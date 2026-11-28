@@ -215,12 +215,17 @@ def _map(p, mid, title, items, kind):
         legend = "".join(f'<span><i style="background:{SOLD_GRADE[g][1]}"></i><b>{GRADE_NAME[SOLD_GRADE[g][0]]}</b>&nbsp;&middot; {SOLD_GRADE[g][2]}</span>'
                          for g in (2, 1, 0))
     key = "".join(f'<li><span class="rmm-kn" style="background:{q["c"]}">{q["n"]}</span><span>{q["t"]}{q.get("x", "")}</span></li>' for q in pins)
+    # Casey, 28 Nov 2026: the color key sits between the map and the list,
+    # and the list ends with a link to the full Market Snapshot.
+    _slug = (p.get("market") or {}).get("slug")
+    _mss_foot = (f'<p class="rmm-mss"><a href="https://cstmarketupdate.netlify.app/{_slug}.html" '
+                 'target="_blank" rel="noopener">Full Market Snapshot &rarr;</a></p>') if _slug else ""
     data = {"s": [lat, lng], "sl": p["address"], "sv": f"Customary Value ${cv:,}", "pins": pins,
             "sdir": mm.get("subject_dir_solds" if kind == "sold" else "subject_dir", "left")}
     return f"""<div class="rmm"><div class="rmm-h">{title}</div>
 <div style="position:relative;"><div class="rmm-map" id="{mid}"></div>{_compass.html(p.get("facing"), 62)}</div>
-<ol class="rmm-key">{key}</ol>
-<div class="rmm-leg"><span><i style="background:#221C14"></i>Subject</span>{legend}<span class="rmm-note">{"Sale price" if kind == "sold" else "List price"}{" &middot; over or under each home&rsquo;s own Customary Value" if any(a.get("customary") for a in items) else ""}</span></div></div>
+<div class="rmm-leg"><span><i style="background:#221C14"></i>Subject</span>{legend}<span class="rmm-note">{"Sale price" if kind == "sold" else "List price"}{" &middot; over or under each home&rsquo;s own Customary Value" if any(a.get("customary") for a in items) else ""}</span></div>
+<ol class="rmm-key">{key}</ol>{_mss_foot}</div>
 <script>window.addEventListener('load',function(){{var D={json.dumps(data)};
 if(!window.L||!document.getElementById('{mid}'))return;
 var OFF={{right:[14,0],left:[-14,0],top:[0,-14],bottom:[0,14]}};
@@ -268,9 +273,10 @@ STYLE = """<link rel="stylesheet" href="leaflet.css">
 .rmm{margin:26px 0 8px;}
 .rmm-h{font:600 15px 'Playfair Display',Georgia,serif;text-align:center;margin-bottom:10px;}
 .rmm-map{height:440px;border:1px solid var(--rule,#E4DCC8);border-radius:10px;background:#EAE6DE;}
-.rmm-leg{display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:center;margin-top:10px;font-size:12.5px;color:#71695A;}
+.rmm-leg{display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:center;margin:10px 0 4px;font-size:12.5px;color:#71695A;}
 .rmm-leg i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px;vertical-align:-1px;}
 .rmm-note{font-style:italic;}
+.rmm-mss{text-align:center;margin:16px 0 0;}.rmm-mss a{font:700 15px Georgia,serif;color:#1F2A44;text-decoration:none;border-bottom:2px solid #B8902F;padding-bottom:2px;}
 .sold-g{margin:26px 0 4px;}.sold-g-h{text-align:center;font:700 12px Georgia,serif;letter-spacing:.16em;text-transform:uppercase;color:#8A6A2E;margin-bottom:10px;}
 .rmm-map .leaflet-tooltip-pane{z-index:590;}  /* pins sit on top of labels, never under them */
 .rmm-key{list-style:none;padding:0;margin:12px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px 16px;font-size:12.5px;line-height:1.35;}

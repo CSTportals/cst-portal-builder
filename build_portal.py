@@ -6090,7 +6090,6 @@ def build_roadmap(p, s, out):
   <div class="wrap">
     <h2 class="section-title">Market Filter</h2>
     <p class="section-sub" style="margin-top:-4px;">Current Market Conditions</p>
-{_mss_link}
 {market_block(p["market"], compact=True)}
 <!--RMMl-anchor-->
     {f"""<div class="table-wrap">
