@@ -279,7 +279,8 @@
  "tracker_replace": {
   "cst-sample-tracker-v1": "cst-sample-tracker-v1"
  },
- "portal_url": "https://sample.netlify.app",
+ "portal_url": "https://samplesellerportal.netlify.app",
+ "buyer_host_url": "https://samplebuyerportal.netlify.app",
  "net_proceeds": true,
  "sold_for": 2300000,
  "hero_note": "Casey, 23 Nov 2026: the Sample shows 502 MacArthur's front photo (the Sample is MacArthur, sold for $2,300,000).",
