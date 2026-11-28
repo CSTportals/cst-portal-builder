@@ -8013,10 +8013,13 @@ both relaunch prices, with our track record on the back.</p>
     # his wording, Buyer Portal / Sample Portal bullets and the CST Roadmap vs
     # Zillow vs Compass checklist at the bottom instead of the track record.
     # The older standard email below is no longer written.
-    html = inquiry_email_html(p)
+    # Casey, 28 Nov 2026: the standard seller email is now his "Seller email
+    # (Seller)" -- seller_email_html. The potential-seller (inquiry) email is
+    # still written separately.
+    html = seller_email_html(p)
     _subj = ((p.get("seller_email") or {}).get("subject")
-             or (p.get("inquiry_email") or {}).get("subject")
-             or f'{p["address"]} — Your Seller Roadmap')
+             or (p.get("prelisting_email") or {}).get("subject")
+             or f'{p["address"]} — Your Listing Roadmap')
     (out / f"{pre}_Seller_Email.html").write_text(html, encoding="utf-8")
     _write_eml(out, f"{pre}_Seller_Email", html, _subj, p)
     return
@@ -8628,7 +8631,7 @@ strategy.</p>
             'Copy the address and subject from here; copy the email from '
             '&ldquo;Hi&rdquo; down.</div></div>\n')
     (out / f"{_stem}.html").write_text(
-        html.replace(f"<p>{greet}</p>", _box + f"<p>{greet}</p>", 1),
+        re.sub(r"(<body[^>]*>\n)", lambda m: m.group(1) + _box, html, count=1),
         encoding="utf-8")
     casey = dict(p, agent={"lookup": "Casey Samson", "display": "Casey Samson",
                            "email": "casey@caseysamson.com"})
@@ -8711,9 +8714,11 @@ discount.</p>
 
 </body></html>
 """
+    # Casey, 28 Nov 2026: the pre-meeting email is his "Seller email (Seller)".
+    html = seller_email_html(p)
     _stem = f"00_Seller_Email_{pre}"
     _to = cfg.get("to") or ""
-    _subj = cfg.get("subject") or f"A preliminary look at the strategy for {addr}"
+    _subj = cfg.get("subject") or f"{addr} — Your Listing Roadmap"
     _box = ('<div style="max-width:620px;margin:24px auto 0;padding:12px 16px;'
             'border:1px dashed #D3B978;border-radius:6px;background:#FAF7F0;'
             'font:14px/1.6 Georgia,serif;color:#221C14;">'
@@ -8739,6 +8744,63 @@ def build_inquiry_email(p, s, out):
     subj = cfg.get("subject") or f"{p['address']} — Your Seller Roadmap"
     (out / f"{stem}.html").write_text(html, encoding="utf-8")
     _write_eml(out, stem, html, subj, p, to=cfg.get("to") or "")
+
+
+def seller_email_html(p):
+    """Casey, 28 Nov 2026 -- "Seller email (Seller)": the email to the sellers
+    before the listing appointment, his copy word for word. Names, meeting,
+    and links are filled in from "prelisting_email" (or "seller_email"):
+        {"seller_names": "...", "meeting": "Tuesday at 11", "to": "...", "subject": "..."}
+    The CST Roadmap Features checklist follows the signature."""
+    cfg = dict(p.get("seller_email") or {}, **(p.get("prelisting_email") or {}))
+    pre = p["prefix"]
+    root = (seller_host(p) or (p.get("portal_url") or "")).rstrip("/")
+    roadmap = root + "/" if root else f"{pre}_Roadmap.html"
+    bp = buyer_portal_url(p) or buyer_host(p)
+    mkt = market_snapshot_url(p)
+    cmp_pdf = f"{root}/CST_Roadmap_vs_Zillow_vs_Compass.pdf" if root else None
+    guide = f"{root}/{pre}_Roadmap_Guide.html" if root else None
+    names = (cfg.get("seller_names") or p.get("seller_names") or "").strip()
+    meeting = (cfg.get("meeting") or "").strip()
+    day = (cfg.get("meeting_day") or (meeting.split(" at ")[0] if meeting else "")).strip()
+    if not meeting:
+        note('Seller email: "meeting" not set -- reads "(day) at (time)". '
+             'Add "prelisting_email": {"meeting": "Tuesday at 11"}.')
+    ag = p.get("agent") or {}
+    first = (ag.get("display") or ag.get("lookup") or "Casey").split()[0] if p.get("private_label") else "Casey"
+    a = lambda href, text: f'<a href="{href}">{text}</a>' if href else text
+    import zillow_compare as _zc
+    html = f"""<!DOCTYPE html>
+<html><head><meta charset="UTF-8">
+<title>{p["address"]} — seller email</title></head>
+<body style="max-width:620px; margin:24px auto; padding:0 20px; line-height:1.5;">
+
+<p>{names or "(Seller names)"},</p>
+
+<p>I look forward to seeing you and touring your home {meeting or "(day) at (time)"}. We&rsquo;ll focus on your plans and timing, and on which improvements will make the biggest difference to buyers and help you get top dollar.</p>
+
+<p>Here&rsquo;s your {a(roadmap, "Listing Roadmap")} so you can review our team, strategy, and track record before we meet. It includes:</p>
+
+<ul>
+  <li>Your home&rsquo;s details, lot, schools, and a map and table of comparable sales</li>
+  <li>The CST Pricing Engine and authenticated preliminary pricing based on nearby homes of similar size and age
+    <ul><li>Final pricing is done after investigating condition, upgrades, lot, sales outside standard appraisal criteria etc.</li></ul></li>
+  <li>A {a(mkt, "Market Snapshot")} showing current conditions, competition, and momentum, which we&rsquo;ll revisit closer to launch</li>
+  <li>How we prepare your home to maximize your return and price it to reach the largest pool of qualified buyers</li>
+  <li>The Pricing Strategy that puts us on the buyer pool every time</li>
+  <li>The {a(bp + "/" if bp else None, "Buyer Portal")}, so you can see what buyers will see</li>
+  <li>{a(cmp_pdf, "Roadmap comparison")} and {a(guide, "links explaining each step")}</li>
+</ul>
+
+<p>We&rsquo;ll discuss final pricing after we&rsquo;ve seen your home&rsquo;s condition, upgrades, and lot firsthand. If you have a short list of major upgrades from the past 5&ndash;10 years, please send it over before {day or "we meet"}. See you then.</p>
+
+<p>Warmest regards<br>
+{first}</p>
+
+{_zc.email_html(p, root)}
+</body></html>
+"""
+    return re.sub(r"(?<=[^>\n])\n(?=[^<\n])", " ", html)
 
 
 def inquiry_email_html(p):
