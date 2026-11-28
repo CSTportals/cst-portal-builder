@@ -1,0 +1,624 @@
+{
+ "address": "14540 Brinestone Pl",
+ "city": "Haymarket",
+ "state": "Virginia",
+ "state_abbr": "VA",
+ "zip": "20169",
+ "county": "Prince William",
+ "congestion_fees": false,
+ "report_date": "Saturday, November 28, 2026",
+ "prefix": "14540_Brinestone",
+ "listing_url": "14540Brinestone.com",
+ "portal_url": "https://14540brinestone.netlify.app",
+ "include_tracker": true,
+ "listing_status": "new",
+ "private_label": "john_grzejka_gteam",
+ "agent": {
+  "lookup": "John E Grzejka",
+  "display": "John Grzejka",
+  "phone": "703-926-8412",
+  "email": "john@novahomesales.net"
+ },
+ "agent_page": "john-e-grzejka.html",
+ "asset_dir": "assets/14540_Brinestone",
+ "hero_photo": "14540_Brinestone_front.jpg",
+ "photos": [
+  "14540_Brinestone_front.jpg"
+ ],
+ "subject": {
+  "built": 2000,
+  "sf": 4114,
+  "lot": 11900,
+  "assessment": 1049000
+ },
+ "values": {
+  "dated": 937548,
+  "customary": 1041720,
+  "customary_list": null,
+  "premium": 1125057,
+  "upgrades": 0,
+  "preview_override": 1050000,
+  "coming_soon_override": 1000000,
+  "fallback_override": 950000,
+  "deep_override": 900000,
+  "worksheet_note": "CST worksheet dated Saturday, November 28, 2026 (14540 Brinestone Pl, Haymarket). Prices as hardcoded on the worksheet: Preview $1,050,000, Coming Soon $1,000,000, Fall Back $950,000, 0 Showings $900,000."
+ },
+ "comps": {
+  "rows": [
+   [
+    "5356 Mortons Ford Way",
+    2008,
+    3629,
+    18438,
+    1087300,
+    1230000
+   ],
+   [
+    "5905 Flynnsbrooke Ter",
+    2002,
+    3792,
+    50094,
+    1146900,
+    1180000
+   ],
+   [
+    "14562 Stoney Creek Ct",
+    2008,
+    3736,
+    20542,
+    1092500,
+    1150000
+   ],
+   [
+    "14093 Burnley Glen Ct",
+    2003,
+    4234,
+    35536,
+    1225900,
+    1089900
+   ],
+   [
+    "6518 Debhill Ln",
+    2006,
+    4010,
+    17153,
+    1005000,
+    1073500
+   ]
+  ],
+  "customary": {
+   "5356 Mortons Ford Way": 1105709,
+   "5905 Flynnsbrooke Ter": 1113794,
+   "14562 Stoney Creek Ct": 1115865,
+   "14093 Burnley Glen Ct": 1182450,
+   "6518 Debhill Ln": 1077559
+  },
+  "dom": {
+   "5356 Mortons Ford Way": 2,
+   "5905 Flynnsbrooke Ter": 32,
+   "14562 Stoney Creek Ct": 133,
+   "14093 Burnley Glen Ct": 107,
+   "6518 Debhill Ln": 6
+  },
+  "list": {
+   "5356 Mortons Ford Way": 1219900,
+   "5905 Flynnsbrooke Ter": 1249900,
+   "14562 Stoney Creek Ct": 1175000,
+   "14093 Burnley Glen Ct": 1099900,
+   "6518 Debhill Ln": 1098500
+  },
+  "summary": [
+   [
+    "Age &amp; Size &mdash; 5 sales",
+    2004,
+    3862,
+    27306,
+    1093700,
+    1107880
+   ],
+   [
+    "Price Range &mdash; 4 sales",
+    2005,
+    3943,
+    30831,
+    1117575,
+    1123350
+   ]
+  ],
+  "summary_ppsf": {
+   "Age &amp; Size &mdash; 5 sales": {
+    "ppsf": 254
+   },
+   "Price Range &mdash; 4 sales": {
+    "ppsf": 252
+   }
+  },
+  "subject_value": 1041720
+ },
+ "market": {
+  "name": "Haymarket Luxury Market",
+  "slug": "Haymarket_Luxury_Market_Snapshot",
+  "stats": null,
+  "absorption": null
+ },
+ "competition": [
+  {
+   "status": "Active",
+   "address": "5397 Cedarville Ct",
+   "dom": 138,
+   "built": 2006,
+   "sf": 4474,
+   "lot": 20603,
+   "assessment": 1133300,
+   "list": 1250000
+  },
+  {
+   "status": "Active",
+   "address": "5589 Tournament Dr",
+   "dom": 23,
+   "built": 2002,
+   "sf": 3949,
+   "lot": 12440,
+   "assessment": 1064700,
+   "list": 1050000
+  },
+  {
+   "status": "Active",
+   "address": "5950 Tumble Creek Ct",
+   "dom": 64,
+   "built": 2002,
+   "sf": 3723,
+   "lot": 10890,
+   "assessment": 911100,
+   "list": 1050000
+  },
+  {
+   "status": "Active",
+   "address": "15080 Almansor Pl",
+   "dom": 46,
+   "built": 2003,
+   "sf": 3850,
+   "lot": 13172,
+   "assessment": 933900,
+   "list": 969000
+  },
+  {
+   "status": "Active",
+   "address": "13621 Piedmont Vista Dr",
+   "dom": 115,
+   "built": 2002,
+   "sf": 4142,
+   "lot": 12092,
+   "assessment": 1066900,
+   "list": 1194900
+  },
+  {
+   "status": "Active",
+   "address": "13188 Piedmont Vista Dr",
+   "dom": 80,
+   "built": 2001,
+   "sf": 3744,
+   "lot": 21784,
+   "assessment": 1190800,
+   "list": 1200000
+  },
+  {
+   "status": "Active Under Contract",
+   "address": "14831 Ashby Oak Ct",
+   "dom": 24,
+   "built": 2001,
+   "sf": 4368,
+   "lot": 10619,
+   "assessment": 1080100,
+   "list": 1050000
+  },
+  {
+   "status": "Pending",
+   "address": "5404 Emmys Mill Ct",
+   "dom": 55,
+   "built": 2006,
+   "sf": 3915,
+   "lot": 29621,
+   "assessment": 1120600,
+   "list": 1250000
+  },
+  {
+   "status": "Pending",
+   "address": "6032 Erinblair Loop",
+   "dom": 26,
+   "built": 2000,
+   "sf": 4291,
+   "lot": 8137,
+   "assessment": 1049300,
+   "list": 999900
+  }
+ ],
+ "notes": [],
+ "zillow_compare": true,
+ "schools": {
+  "elementary": "Mountain View Elementary School",
+  "middle": "Bull Run Middle School",
+  "high": "Battlefield High School"
+ },
+ "schools_source": "MLS school fields for neighboring 14524 Brinestone Pl (sold Apr 2025): Mountain View / Bull Run / Battlefield",
+ "school_ratings": {
+  "Mountain View Elementary School": 9,
+  "Bull Run Middle School": 7,
+  "Battlefield High School": 9
+ },
+ "school_ratings_year": 2026,
+ "school_ratings_source": "greatschools.org (Mountain View 9, Battlefield 9, checked 28 Nov 2026); Bull Run 7 per GreatSchools rating shown on homes.com/trulia",
+ "market_map": {
+  "subject": [
+   38.8281758,
+   -77.6230163
+  ],
+  "subject_dir": "left",
+  "subject_dir_solds": "right",
+  "solds": [
+   {
+    "address": "5356 Mortons Ford Way",
+    "sale": 1230000,
+    "status": "Sold",
+    "dom": 2,
+    "list": 1219900,
+    "lat": 38.8401106,
+    "lng": -77.6267624
+   },
+   {
+    "address": "5905 Flynnsbrooke Ter",
+    "sale": 1180000,
+    "status": "Sold",
+    "dom": 32,
+    "list": 1249900,
+    "lat": 38.8299306,
+    "lng": -77.621227
+   },
+   {
+    "address": "14562 Stoney Creek Ct",
+    "sale": 1150000,
+    "status": "Sold",
+    "dom": 133,
+    "list": 1175000,
+    "lat": 38.8382694,
+    "lng": -77.6236024
+   },
+   {
+    "address": "14093 Burnley Glen Ct",
+    "sale": 1089900,
+    "status": "Sold",
+    "dom": 107,
+    "list": 1099900,
+    "lat": 38.8291689,
+    "lng": -77.6099067
+   },
+   {
+    "address": "6518 Debhill Ln",
+    "sale": 1073500,
+    "status": "Sold",
+    "dom": 6,
+    "list": 1098500,
+    "lat": 38.8169408,
+    "lng": -77.612268
+   }
+  ],
+  "listings": [
+   {
+    "address": "5397 Cedarville Ct",
+    "status": "Active",
+    "list": 1250000,
+    "dom": 138,
+    "customary": 1162720,
+    "lat": 38.8387613,
+    "lng": -77.6292512
+   },
+   {
+    "address": "5589 Tournament Dr",
+    "status": "Active",
+    "list": 1050000,
+    "dom": 23,
+    "customary": 1081662,
+    "lat": 38.8354314,
+    "lng": -77.6384927
+   },
+   {
+    "address": "5950 Tumble Creek Ct",
+    "status": "Active",
+    "list": 1050000,
+    "dom": 64,
+    "customary": 990922,
+    "lat": 38.8273825,
+    "lng": -77.6379059
+   },
+   {
+    "address": "15080 Almansor Pl",
+    "status": "Active",
+    "list": 969000,
+    "dom": 46,
+    "customary": 1015818,
+    "lat": 38.8350606,
+    "lng": -77.6383633
+   },
+   {
+    "address": "13621 Piedmont Vista Dr",
+    "status": "Active",
+    "list": 1194900,
+    "dom": 115,
+    "customary": 1092628,
+    "lat": 38.8222895,
+    "lng": -77.6117957
+   },
+   {
+    "address": "13188 Piedmont Vista Dr",
+    "status": "Active",
+    "list": 1200000,
+    "dom": 80,
+    "customary": 1127349,
+    "lat": 38.8294218,
+    "lng": -77.6158727
+   },
+   {
+    "address": "14831 Ashby Oak Ct",
+    "status": "Active Under Contract",
+    "list": 1050000,
+    "dom": 24,
+    "customary": 1102993,
+    "lat": 38.8280981,
+    "lng": -77.6274235
+   },
+   {
+    "address": "5404 Emmys Mill Ct",
+    "status": "Pending",
+    "list": 1250000,
+    "dom": 55,
+    "customary": 1130259,
+    "lat": 38.8383991,
+    "lng": -77.6282029
+   },
+   {
+    "address": "6032 Erinblair Loop",
+    "status": "Pending",
+    "list": 999900,
+    "dom": 26,
+    "customary": 1078743,
+    "lat": 38.8267452,
+    "lng": -77.62309
+   }
+  ]
+ },
+ "buyer_portal": {
+  "live": true,
+  "display_address": "14540 Brinestone Place",
+  "asset_dir": "assets/14540_Brinestone/buyer",
+  "hero_photo": "14540_Brinestone_front.jpg",
+  "pricing_pdf": "14540_Brinestone_Buyer_Report.pdf",
+  "facts": [
+   [
+    "2000",
+    "Year Built"
+   ],
+   [
+    "4,114",
+    "Above grade SF"
+   ],
+   [
+    "11,928",
+    "SF lot"
+   ],
+   [
+    "Haymarket",
+    "Prince William"
+   ]
+  ],
+  "url": "https://buybrinestone.netlify.app",
+  "deploy_to": "https://buybrinestone.netlify.app",
+  "list_price": 1000000,
+  "status_line": "Coming Soon",
+  "featured_brand": true,
+  "contacts": {
+   "names": "John Grzejka",
+   "team": "G-TEAM Realty Group &middot; Samson Properties",
+   "lines": [
+    [
+     "John Grzejka",
+     "703-926-8412",
+     "john@novahomesales.net"
+    ]
+   ],
+   "office": "Samson Properties &middot; Northern Virginia"
+  },
+  "locator_map": {
+   "title": "The Neighborhood",
+   "lede": "Inside the gates of Piedmont, with the Piedmont Club down the road and the Town of Haymarket a few minutes away, with Wegmans and Virginia Gateway just past it. The arrows point to everything past the edge of the map.",
+   "center": {
+    "lat": 38.8281758,
+    "lng": -77.6230163,
+    "label": "14540 Brinestone Pl"
+   },
+   "pins": [
+    {
+     "name": "The Piedmont Club",
+     "sub": "Tom Fazio golf, clubhouse, pools and tennis",
+     "lat": 38.8240448,
+     "lng": -77.6207193
+    },
+    {
+     "name": "Haymarket Iceplex",
+     "sub": "Two rinks, Washington St",
+     "lat": 38.8125705,
+     "lng": -77.6400865
+    },
+    {
+     "name": "Giuseppe&rsquo;s",
+     "sub": "Family &middot; Italian, Washington St",
+     "lat": 38.813343,
+     "lng": -77.6381454
+    },
+    {
+     "name": "Hidden Julles",
+     "sub": "Family &middot; brunch and caf&eacute;",
+     "lat": 38.8121559,
+     "lng": -77.6358834
+    },
+    {
+     "name": "Bull Run Mountains Preserve",
+     "sub": "Trails and streams",
+     "lat": 38.8250633,
+     "lng": -77.6985289
+    }
+   ],
+   "arrows": [
+    [
+     207.0,
+     [
+      "Wegmans",
+      "Gainesville &middot; 11 min"
+     ]
+    ],
+    [
+     158.4,
+     [
+      "Virginia Gateway",
+      "Shops, dining, cinema &middot; 8 min"
+     ]
+    ],
+    [
+     105.1,
+     [
+      "Manassas Battlefield",
+      "National park &middot; 11 min"
+     ]
+    ],
+    [
+     47.9,
+     [
+      "Dulles International",
+      "IAD &middot; 27 min"
+     ]
+    ],
+    [
+     81.6,
+     [
+      "Washington, DC",
+      "Union Station &middot; 58 min"
+     ]
+    ]
+   ]
+  },
+  "amenities_lede": "The Piedmont Club down the road, the Town of Haymarket a few minutes away, and I-66 and Route 29 for the drive east.",
+  "amenities": [
+   {
+    "title": "Getting Around",
+    "items": [
+     [
+      "Dulles International",
+      "IAD",
+      16.83
+     ],
+     [
+      "Reagan National",
+      "DCA",
+      40.83
+     ],
+     [
+      "Washington, DC",
+      "Union Station",
+      43.58
+     ]
+    ]
+   },
+   {
+    "title": "Family Dining",
+    "items": [
+     [
+      "Giuseppe&rsquo;s",
+      "Family &middot; Italian, Washington St",
+      1.7
+     ],
+     [
+      "Hidden Julles",
+      "Family &middot; brunch and caf&eacute;",
+      1.7
+     ],
+     [
+      "Ghosted Concepts",
+      "Chicken sandwiches, Washington St",
+      2.0
+     ]
+    ]
+   },
+   {
+    "title": "Shopping",
+    "items": [
+     [
+      "Virginia Gateway",
+      "Shops, dining and cinema",
+      3.08
+     ],
+     [
+      "Wegmans",
+      "Stonewall Shops, Gainesville",
+      4.51
+     ]
+    ]
+   },
+   {
+    "title": "Parks and Recreation",
+    "items": [
+     [
+      "The Piedmont Club",
+      "Tom Fazio golf, clubhouse, pools and tennis",
+      0.4
+     ],
+     [
+      "Haymarket Iceplex",
+      "Two rinks, Washington St",
+      1.84
+     ],
+     [
+      "Bull Run Mountains Preserve",
+      "Trails and streams",
+      5.29
+     ],
+     [
+      "Manassas National Battlefield",
+      "Trails and history",
+      7.33
+     ]
+    ]
+   }
+  ],
+  "lot": {
+   "pin": "7398-25-7985",
+   "area_sf": 11928,
+   "source": "Prince William County GIS parcels (GPIN 7398-25-7985, Piedmont Sec 3 lot 9; 28 Nov 2026)",
+   "polygon": [
+    [
+     38.8281486,
+     -77.62315065
+    ],
+    [
+     38.82832565,
+     -77.62315707
+    ],
+    [
+     38.82832505,
+     -77.62280482
+    ],
+    [
+     38.82813845,
+     -77.6226905
+    ],
+    [
+     38.82796838,
+     -77.62314422
+    ],
+    [
+     38.8281486,
+     -77.62315065
+    ]
+   ]
+  }
+ },
+ "roadmap_title": "Gold Standard Seller Roadmap"
+}
