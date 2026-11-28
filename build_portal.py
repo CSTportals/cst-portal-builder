@@ -7569,6 +7569,20 @@ ANECDOTE = ("Last week a buyer offered $2.15 and when we sent them the "
             "removed all contingencies.")
 
 
+def inline_jpgs(html, out):
+    """Casey, 28 Nov 2026: "Brinestone seller email did not have jpeg" -- the
+    .html copy pointed at the site, which is not up until the zip is
+    uploaded. The picture now rides inside the page itself, so it shows when
+    the file is opened and comes along when the email is copied."""
+    import base64, re as _re
+    def sub(m):
+        f = out / m.group(1)
+        if not f.exists():
+            return m.group(0)
+        return 'src="data:image/jpeg;base64,' + base64.b64encode(f.read_bytes()).decode() + '"'
+    return _re.sub(r'src="(?:[^"]*/)?([^"/]+_Roadmap_Features\.jpg)"', sub, html)
+
+
 def _write_eml(out, stem, html, subject, p, to=""):
     """Write an .eml that opens straight as a draft, with a plain-text
     alternative so HTML-blocked clients still read cleanly."""
@@ -8041,8 +8055,11 @@ both relaunch prices, with our track record on the back.</p>
     _subj = ((p.get("seller_email") or {}).get("subject")
              or (p.get("prelisting_email") or {}).get("subject")
              or f'{p["address"]} — Your Listing Roadmap')
-    (out / f"{pre}_Seller_Email.html").write_text(html, encoding="utf-8")
-    _write_eml(out, f"{pre}_Seller_Email", html, _subj, p)
+    (out / f"{pre}_Seller_Email.html").write_text(inline_jpgs(html, out), encoding="utf-8")
+    _write_eml(out, f"{pre}_Seller_Email", html, _subj, p,
+               to=(p.get("prelisting_email") or p.get("seller_email") or {}).get("to") or "")
+    for _x in ("html", "eml"):
+        (out / f"00_Seller_Email_{pre}.{_x}").unlink(missing_ok=True)
     return
 
     # Casey, 10 Oct 2026: "just say greetings... just have key links... Make
@@ -8652,7 +8669,7 @@ strategy.</p>
             'Copy the address and subject from here; copy the email from '
             '&ldquo;Hi&rdquo; down.</div></div>\n')
     (out / f"{_stem}.html").write_text(
-        re.sub(r"(<body[^>]*>\n)", lambda m: m.group(1) + _box, html, count=1),
+        inline_jpgs(re.sub(r"(<body[^>]*>\n)", lambda m: m.group(1) + _box, html, count=1), out),
         encoding="utf-8")
     casey = dict(p, agent={"lookup": "Casey Samson", "display": "Casey Samson",
                            "email": "casey@caseysamson.com"})
@@ -8765,7 +8782,7 @@ def build_inquiry_email(p, s, out):
     pre = p["prefix"]
     stem = f"{pre}_Potential_Seller_Email"
     subj = cfg.get("subject") or f"{p['address']} — Your Seller Roadmap"
-    (out / f"{stem}.html").write_text(html, encoding="utf-8")
+    (out / f"{stem}.html").write_text(inline_jpgs(html, out), encoding="utf-8")
     _write_eml(out, stem, html, subj, p, to=cfg.get("to") or "")
 
 
@@ -9303,7 +9320,11 @@ def main():
     (out / "_guide_notes.json").write_text(json.dumps(GUIDE_NOTES), encoding="utf-8")
     build_strategy_summary(p, s, out)
     build_strategy_email(p, s, out)
-    build_followup_email(p, s, out)
+    # Casey, 28 Nov 2026: "Get rid of other email. just one seller email."
+    # Only {pre}_Seller_Email is written; the follow-up, pricing summary and
+    # potential seller emails are retired (set "extra_emails": true to keep).
+    if p.get("extra_emails"):
+        build_followup_email(p, s, out)
     build_buyer_report(p, s, out)
     build_marketing(p, s, out)
     build_tracker(p, s, out)
@@ -9347,9 +9368,13 @@ def main():
     # Casey, 24 Nov 2026: three seller emails -- potential seller (inquiry),
     # pre-meeting, post-meeting. The potential seller email goes with every
     # listing that is not already on the market with someone else.
-    if p.get("inquiry_email") or p.get("listing_status") not in ("recovery", "withdrawn", "expired", "relaunch"):
+    if p.get("extra_emails") and (p.get("inquiry_email") or p.get("listing_status") not in ("recovery", "withdrawn", "expired", "relaunch")):
         build_inquiry_email(p, s, out)
-    if p.get("prelisting_email"):
+    if not p.get("extra_emails"):
+        for _stem in ("Follow_Up_Email", "Pricing_Summary_Email", "Potential_Seller_Email"):
+            for _ext in (".html", ".eml"):
+                (out / f'{p["prefix"]}_{_stem}{_ext}').unlink(missing_ok=True)
+    if p.get("prelisting_email") and p.get("extra_emails"):
         build_prelisting_seller_email(p, s, out)
     # Both sites ship an index.html, so each folder says out loud which
     # Netlify site it belongs to — dropping one on the other's site silently
