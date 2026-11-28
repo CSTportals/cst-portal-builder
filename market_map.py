@@ -115,6 +115,19 @@ def _map(p, mid, title, items, kind):
     # Casey, 22 Nov 2026: "Coming Soon should not appear on maps."
     if kind != "sold":
         items = [a for a in items if a.get("status") != "Coming Soon"]
+    # Casey, 28 Nov 2026: "order Green yellow red" -- the numbered homes run
+    # CST Standard first, then yellow, then red (stable within a color).
+    def _pre(a):
+        if kind == "sold":
+            g = comp_grade(p, a.get("address"))
+        else:
+            dom = a.get("dom")
+            if dom is None:
+                dom = next((c.get("dom") for c in p.get("competition") or []
+                            if c.get("address") == a.get("address")), None)
+            g = list_grade(a.get("status"), dom)
+        return -(g if g is not None else -1)
+    items = sorted(items, key=_pre)
     pins = []
     for i, a in enumerate(items):
         st = a.get("status", "Sold")
