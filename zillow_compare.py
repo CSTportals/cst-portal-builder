@@ -239,3 +239,50 @@ def email_html(p, root=None):
             f"{body}</table>\n"
             f'<p style="font-size:11px;color:#71695A;">{FOOT}</p>\n'
             + (f'<p><a href="{root.rstrip("/")}/{PRINT_PDF}">Print the Comparison (PDF)</a></p>\n' if root else ""))
+
+
+# Casey, 28 Nov 2026: "make the seller roadmap comparison a JPEG in email. It
+# doesn't copy right when transferring." The comparison is rendered once per
+# home as an image (the Roadmap's own section, this home's dollar line) and the
+# emails show the picture, linked to the printable PDF.
+def jpg_name(p):
+    return f'{p["prefix"]}_Roadmap_Features.jpg'
+
+
+def render_jpg(p, out):
+    from pathlib import Path
+    out = Path(out)
+    sec = seller_section(p)
+    if not sec:
+        return None
+    import re as _re
+    sec = _re.sub(r'<p style="text-align:center;margin:14px 0 0;"><a href="[^"]*"[^>]*>Print the Comparison.*?</p>', "", sec, flags=_re.S)
+    page = ('<!DOCTYPE html><html><head><meta charset="utf-8"><style>'
+            'body{margin:0;background:#FAF7F0;font-family:Georgia,serif;color:#221C14}'
+            'section{padding:22px 0 18px}.wrap{max-width:660px;margin:0 auto;padding:0 18px}'
+            '</style></head><body>' + sec + '</body></html>')
+    from playwright.sync_api import sync_playwright
+    png = out / (jpg_name(p) + ".png")
+    with sync_playwright() as pw:
+        b = pw.chromium.launch()
+        pg = b.new_page(viewport={"width": 700, "height": 900}, device_scale_factor=2)
+        pg.set_content(page)
+        pg.wait_for_timeout(300)
+        pg.query_selector("section").screenshot(path=str(png))
+        b.close()
+    from PIL import Image
+    Image.open(png).convert("RGB").save(out / jpg_name(p), quality=88, optimize=True)
+    png.unlink()
+    return jpg_name(p)
+
+
+def email_image_html(p, root=None):
+    if not enabled(p):
+        return ""
+    base = (root or "").rstrip("/")
+    src = f"{base}/{jpg_name(p)}" if base else jpg_name(p)
+    pdf = f"{base}/{PRINT_PDF}" if base else PRINT_PDF
+    return (f'<p style="margin:28px 0 8px;text-align:center;"><a href="{pdf}">'
+            f'<img src="{src}" width="620" alt="CST Seller Roadmap Features vs Zillow vs Compass" '
+            'style="display:block;width:100%;max-width:620px;height:auto;border:0;margin:0 auto;"></a></p>\n'
+            f'<p style="text-align:center;"><a href="{pdf}">Print the Comparison (PDF)</a></p>\n')

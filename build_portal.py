@@ -230,6 +230,10 @@ def buyer_host(p):
     not drift, and DEPLOY.txt has to send the folder where the site actually
     is. The override is announced so it never goes unnoticed.
     """
+    # A home whose Buyer Portal lives on another home's site (the Sample's is
+    # MacArthur's, at samplebuyerportal) names it outright.
+    if p.get("buyer_host_url"):
+        return p["buyer_host_url"].rstrip("/")
     s = buyer_slug(p)
     conv = f"https://{s}.netlify.app" if s else None
     set_to = ((p.get("buyer_portal") or {}).get("deploy_to") or "").rstrip("/")
@@ -7593,7 +7597,23 @@ def _write_eml(out, stem, html, subject, p, to=""):
                    f'<{p["agent"].get("email", "")}>')
     msg["To"] = to or ""
     msg.set_content(plain)
-    msg.add_alternative(html, subtype="html")
+    # Casey, 28 Nov 2026: images built for the email (the Roadmap Features
+    # picture) travel inside the draft, so it shows before the site is live.
+    from email.utils import make_msgid
+    _imgs = []
+    def _cid(m):
+        f = out / m.group(1)
+        if not f.exists():
+            return m.group(0)
+        cid = make_msgid(domain="cst")
+        _imgs.append((f, cid))
+        return f'src="cid:{cid[1:-1]}"'
+    html_eml = _re.sub(r'src="(?:[^"]*/)?([^"/]+\.jpg)"', _cid, html)
+    msg.add_alternative(html_eml, subtype="html")
+    if _imgs:
+        part = msg.get_payload()[1]
+        for f, cid in _imgs:
+            part.add_related(f.read_bytes(), maintype="image", subtype="jpeg", cid=cid)
     (out / f"{stem}.eml").write_bytes(bytes(msg))
 
 
@@ -8016,6 +8036,7 @@ both relaunch prices, with our track record on the back.</p>
     # Casey, 28 Nov 2026: the standard seller email is now his "Seller email
     # (Seller)" -- seller_email_html. The potential-seller (inquiry) email is
     # still written separately.
+    __import__("zillow_compare").render_jpg(p, out)
     html = seller_email_html(p)
     _subj = ((p.get("seller_email") or {}).get("subject")
              or (p.get("prelisting_email") or {}).get("subject")
@@ -8715,6 +8736,7 @@ discount.</p>
 </body></html>
 """
     # Casey, 28 Nov 2026: the pre-meeting email is his "Seller email (Seller)".
+    __import__("zillow_compare").render_jpg(p, out)
     html = seller_email_html(p)
     _stem = f"00_Seller_Email_{pre}"
     _to = cfg.get("to") or ""
@@ -8737,6 +8759,7 @@ discount.</p>
 
 
 def build_inquiry_email(p, s, out):
+    __import__("zillow_compare").render_jpg(p, out)
     html = inquiry_email_html(p)
     cfg = p.get("inquiry_email") or {}
     pre = p["prefix"]
@@ -8797,7 +8820,7 @@ def seller_email_html(p):
 <p>Warmest regards<br>
 {first}</p>
 
-{_zc.email_html(p, root)}
+{_zc.email_image_html(p, root)}
 </body></html>
 """
     return re.sub(r"(?<=[^>\n])\n(?=[^<\n])", " ", html)
@@ -8875,7 +8898,7 @@ that may not show up on appraisers&rsquo; searches and analysis of market condit
 REALTOR&reg; &middot; Samson Properties<br>
 {ag.get("phone") or "703-508-2535"}</p>
 
-{_zc.email_html(p, root)}
+{_zc.email_image_html(p, root)}
 </body></html>
 """
     # One line per paragraph, so the plain-text copy does not wrap mid-sentence.
