@@ -5098,7 +5098,9 @@ def build_roadmap(p, s, out):
     def _ladder(cs0):
         fb0 = cs0 - 50_000
         mj = max([t for t in _MTH if t <= fb0], default=0)
-        return cs0, fb0, (mj - 1 if mj else fb0 - 50_000)
+        # under the next major threshold only when it is close (<= $150K
+        # below the fall back); otherwise one more $50K step.
+        return cs0, fb0, (mj - 1 if mj and fb0 - (mj - 1) <= 150_000 else fb0 - 50_000)
     _cv2 = int(p["values"]["customary"])
     _mine = (_launch, _fb, _deep)
     if strategy_figures(p, s)["posture"] == "conservative":
@@ -5109,7 +5111,8 @@ def build_roadmap(p, s, out):
                   ("Aggressive", _mine, True)]
     def _move_under(fb0, dp0):
         mj = dp0 + 1
-        return f"Go under {abbrev(mj)}" if mj in _MTH else f"Drop to {abbrev(dp0)}"
+        return (f"Go under {abbrev(mj)}" if mj in _MTH
+                else f"Drop to {abbrev(dp0)}" if dp0 not in _MTH else f"Drop to {abbrev(dp0)}")
     def _path(name, lad, on):
         l0, f0, d0 = lad
         rows = [(f"{SHOWINGS_FALLBACK_AT + 1} or more showings", "Hold position", l0),
@@ -5119,8 +5122,8 @@ def build_roadmap(p, s, out):
                 + "".join(f'<div class="pp-r"><div class="pp-k">{k}</div><div class="pp-m">{m}</div>'
                           f'<div class="pp-v">{money(v)}</div></div>' for k, m, v in rows)
                 + ('<div class="cs-pick">This market</div>' if on else "") + '</div>')
-    _major_line = (f"{abbrev(_launch + 1)} is a major threshold."
-                   if (_launch + 1) in _MTH else "")
+    _major_line = (f"{abbrev(_launch + 1)} is a major threshold." if (_launch + 1) in _MTH
+                   else f"{abbrev(_launch)} is a major threshold." if _launch in _MTH else "")
     predictive_block = f"""<section class="pred-sec">
   <div class="wrap">
     <h2 class="test-head">The Launch</h2>
