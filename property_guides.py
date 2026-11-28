@@ -390,8 +390,9 @@ def roadmap_guide(p, s_dir):
         (sh.get(names[1]), "Price Authenticated by the CST Pricing Team", "The pricing engine",
          [# Casey, 26 Nov 2026: opens with the engine sentence.
           "The Casey Samson Team Pricing Engine has 10 Cylinders, or models. " 
-          "Cylinders 1&ndash;6 run on every home: age and size, price range, price per square foot, "
-          "assessment, market anomalies and inflation. Cylinders 7&ndash;10 fire only when they apply:",
+          # Casey, 28 Nov 2026 wording.
+          "Cylinders 1&ndash;6 run on every home: age and size, price range, adjusted price per square foot, "
+          "adjusted assessment and removal of market anomalies. Cylinders 7&ndash;10 fire only when they apply:",
           # Casey, 23 Nov 2026: each of (7) (8) (9) (10) on its own line.
           "<b>Neighborhood (7)</b> analyzes neighborhood sales over the past 5 years.",
           "<b>Premium/Discount (8)</b> compares whether the seller paid a premium or a discount at the time "
@@ -654,8 +655,9 @@ def buyer_guide(p, b_dir):
          ["The value of this home was not pulled from an online estimate. The CST Pricing Team authenticates it "
           "by hand, through ten tests.",
           "The Casey Samson Team Pricing Engine has 10 Cylinders, or models. " 
-          "Cylinders 1&ndash;6 run on every home: age and size, price range, price per square foot, assessment, "
-          "market anomalies and inflation. Cylinders 7&ndash;10 fire only when they apply:",
+          # Casey, 28 Nov 2026 wording.
+          "Cylinders 1&ndash;6 run on every home: age and size, price range, adjusted price per square foot, "
+          "adjusted assessment and removal of market anomalies. Cylinders 7&ndash;10 fire only when they apply:",
           "<b>Neighborhood (7)</b> analyzes neighborhood sales over the past 5 years. "
           "<b>Premium/Discount (8)</b> compares whether the seller paid a premium or a discount at the time of "
           "purchase. <b>Extraordinary Upgrades (9)</b> applies when upgrades have been made that move the needle "
