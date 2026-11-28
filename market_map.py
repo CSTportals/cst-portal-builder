@@ -33,8 +33,11 @@ LIST_WORD = {"Active": "Active", "Active Under Contract": "Contingent", "Pending
 # 95-100% of LP, green if sold in less than 7 days over list price." The worse
 # reading wins. Index 0 red, 1 yellow, 2 green.
 SOLD_GRADE = (("red", "#B3261E", "Over 30 days or under 95% of original list"),
-              ("yellow", "#D9A52B", "8&ndash;30 days or under 99% of original list"),
-              ("green", "#2F6B3A", "7 days or less and 99% or more of original list"))
+              ("yellow", "#D9A52B", "8&ndash;30 days or under original list price"),
+              ("green", "#2F6B3A", "Sold first week at or above list price"))
+# Casey, 28 Nov 2026: green is the CST Standard -- "Sold first week at or
+# above LP" (solds) and "Pending first week" (under contract).
+GRADE_NAME = {"red": "Red", "yellow": "Yellow", "green": "CST Standard"}
 # Casey, 21 Nov 2026: yellow = 8-30 days or under 99% of original list;
 # red = over 30 days or under 95%. Green is what is left: 7 days or less
 # at 99%+ of original list.
@@ -43,7 +46,7 @@ SOLD_GRADE = (("red", "#B3261E", "Over 30 days or under 95% of original list"),
 def sold_grade(dom, sale, lp):
     r = sale / lp if lp else 1
     g_dom = 0 if dom > 30 else (1 if dom > 7 else 2)
-    g_pct = 0 if r < 0.95 else (1 if r < 0.99 else 2)
+    g_pct = 0 if r < 0.95 else (1 if r < 1.0 else 2)
     return min(g_dom, g_pct)
 
 
@@ -69,7 +72,7 @@ def grade_dot(p, addr):
     if g is None:
         return ""
     name, color, why = SOLD_GRADE[g]
-    return (f'<span title="{name.title()}: {why}" style="display:inline-block;width:12px;height:12px;'
+    return (f'<span title="{GRADE_NAME[name]}: {why}" style="display:inline-block;width:12px;height:12px;'
             f'border-radius:50%;background:{color};margin-right:8px;vertical-align:-1px;"></span>')
 
 
@@ -78,7 +81,7 @@ def grade_legend(p):
         return ""
     items = "".join(f'<span style="white-space:nowrap;margin:0 10px;"><span style="display:inline-block;width:11px;height:11px;'
                     f'border-radius:50%;background:{c};margin-right:6px;vertical-align:-1px;"></span>'
-                    f'<b>{n.title()}</b> &middot; {w}</span>' for n, c, w in reversed(SOLD_GRADE))
+                    f'<b>{GRADE_NAME[n]}</b> &middot; {w}</span>' for n, c, w in reversed(SOLD_GRADE))
     return (f'<p class="comp-legend" style="text-align:center;font-size:12.5px;color:#5A5446;'
             f'margin:10px 0 0;line-height:2;">{items}</p>')
 
@@ -92,7 +95,9 @@ def list_grade(status, dom):
         return 2
     if status in ("Active", "Temp Off") or (dom or 0) > 30:
         return 0
-    if status == "Pending" and (dom or 0) <= 7:
+    # Casey, 28 Nov 2026: Pending or Active Contingent in the first week is
+    # the CST Standard.
+    if status in ("Pending", "Active Under Contract", "Contingent") and (dom or 0) <= 7:
         return 2
     return 1
 
@@ -189,12 +194,12 @@ def _map(p, mid, title, items, kind):
     legend = "".join(f'<span><i style="background:{COLORS.get(s, "#B3261E")}"></i>{LIST_WORD.get(s, s) if kind != "sold" else s}</span>' for s in seen)
     if kind != "sold" and any("_grade" in a for a in items):
         LIST_GRADE = ("Active, or over 30 days on market",
-                      "Under contract with contingencies, 30 days or less",
-                      "Pending in 7 days or less (no contingencies)")
+                      "Under contract, 8&ndash;30 days",
+                      "<b>CST Standard</b> &middot; Pending first week")
         legend = "".join(f'<span><i style="background:{SOLD_GRADE[g][1]}"></i>{LIST_GRADE[g]}</span>'
                          for g in (2, 1, 0) if any(a.get("_grade") == g for a in items))
     if kind == "sold" and any("_grade" in a for a in items):
-        legend = "".join(f'<span><i style="background:{SOLD_GRADE[g][1]}"></i><b>{SOLD_GRADE[g][0].title()}</b>&nbsp;&middot; {SOLD_GRADE[g][2]}</span>'
+        legend = "".join(f'<span><i style="background:{SOLD_GRADE[g][1]}"></i><b>{GRADE_NAME[SOLD_GRADE[g][0]]}</b>&nbsp;&middot; {SOLD_GRADE[g][2]}</span>'
                          for g in (2, 1, 0))
     key = "".join(f'<li><span class="rmm-kn" style="background:{q["c"]}">{q["n"]}</span><span>{q["t"]}{q.get("x", "")}</span></li>' for q in pins)
     data = {"s": [lat, lng], "sl": p["address"], "sv": f"Customary Value ${cv:,}", "pins": pins,

@@ -380,10 +380,10 @@ def roadmap_guide(p, s_dir):
           "<b>What the colors mean.</b> Each numbered sale on the map is colored by how it sold, measured "
           "against its original list price:"
           '<ul style="margin:6px 0 0 1.1em;padding:0;">'
-          '<li><b style="color:#2F6B3A;">Green</b> &mdash; sold in 7 days or less, at 99% or more of '
-          "original list.</li>"
-          '<li><b style="color:#B8860B;">Yellow</b> &mdash; took 8 to 30 days, or sold under 99% of '
-          "original list.</li>"
+          '<li><b style="color:#2F6B3A;">Green &mdash; CST Standard</b> &mdash; sold in the first week, '
+          "at or above list price.</li>"
+          '<li><b style="color:#B8860B;">Yellow</b> &mdash; took 8 to 30 days, or sold under '
+          "original list price.</li>"
           '<li><b style="color:#B3261E;">Red</b> &mdash; took over 30 days, or sold under 95% of '
           "original list.</li></ul>"
           "The black star is your home."]),
