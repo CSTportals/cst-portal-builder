@@ -8863,6 +8863,17 @@ def _cst_std_pct(p):
     return round(100 * green / len(rows))
 
 
+def _cst_std_where(p):
+    """"Luxury homes currently listed in Vienna" from the market's name
+    (e.g. "Vienna Luxury Market"); Casey, 29 Nov 2026."""
+    import re as _re
+    name = ((p.get("market") or {}).get("name") or "").replace(" Market", "").strip()
+    m = _re.match(r"(.+?)\s+(Luxury|Family|Town ?home|Townhome|Condo)s?$", name, _re.I)
+    if m:
+        return f"{m.group(2).title()} homes currently listed in {m.group(1)}"
+    return f"homes currently listed in {name}" if name else "homes currently listed in the market"
+
+
 def withdrawn_email_html(p):
     """Casey, 28 Nov 2026 -- "Save as Withdrawn email in Sample portal": his
     copy word for word, to a seller whose home was withdrawn from the MLS.
@@ -8880,7 +8891,7 @@ def withdrawn_email_html(p):
 <p><b>Markets Change. Winning Strategies Don&rsquo;t.</b></p>
 <p>The Casey Samson Team&rsquo;s Seller Roadmap&trade; is the Gold Standard of Listing Strategies, designed to maximize your return while minimizing your time on the market.</p>
 <p><b>Our Standard: Sell in the First Week / Over List Price / No Home Inspection Contingency.</b></p>
-<p><b>Only {_cst_std_pct(p)}% of the homes currently listed in the market meet the CST Standard</b></p>
+<p><b>Only {_cst_std_pct(p)}% of the {_cst_std_where(p)} meet the CST Standard</b></p>
 <p>Here is a sample of our {a("roadmap", "Listing Roadmap")}. Your personalized Roadmap would include:</p>
 <ul>
 <li>Your home&rsquo;s details, lot, schools, and a map and table of comparable sales.</li>
