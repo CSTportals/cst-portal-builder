@@ -8880,7 +8880,7 @@ def withdrawn_email_html(p):
 <p><b>Markets Change. Winning Strategies Don&rsquo;t.</b></p>
 <p>The Casey Samson Team&rsquo;s Seller Roadmap&trade; is the Gold Standard of Listing Strategies, designed to maximize your return while minimizing your time on the market.</p>
 <p><b>Our Standard: Sell in the First Week / Over List Price / No Home Inspection Contingency.</b></p>
-<p>Only {_cst_std_pct(p)}% of the homes currently listed in the market meet the CST Standard</p>
+<p><b>Only {_cst_std_pct(p)}% of the homes currently listed in the market meet the CST Standard</b></p>
 <p>Here is a sample of our {a("roadmap", "Listing Roadmap")}. Your personalized Roadmap would include:</p>
 <ul>
 <li>Your home&rsquo;s details, lot, schools, and a map and table of comparable sales.</li>
