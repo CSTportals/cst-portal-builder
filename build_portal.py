@@ -8894,7 +8894,7 @@ def build_withdrawn_seller_email(p, out):
     if not (out / __import__("zillow_compare").jpg_name(p)).exists():
         __import__("zillow_compare").render_jpg(p, out)
     html = withdrawn_email_html(p)
-    subj = (p.get("withdrawn_email") or {}).get("subject") or "A different approach to selling your home"
+    subj = (p.get("withdrawn_email") or {}).get("subject") or "A Winning Strategy for Selling Your Home"
     (out / f'{p["prefix"]}_Withdrawn_Email.html').write_text(inline_jpgs(html, out), encoding="utf-8")
     _write_eml(out, f'{p["prefix"]}_Withdrawn_Email', html, subj, p,
                to=(p.get("withdrawn_email") or {}).get("to") or "")
