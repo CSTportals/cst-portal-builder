@@ -8869,7 +8869,8 @@ def withdrawn_email_html(p):
 <p style="margin:10px 0 14px;"><a href="{L["roadmap"]}"><img src="{L["roadmap"].rstrip("/")}/CST_Track_Record.jpg" width="620" alt="The Casey Samson Team track record" style="display:block;width:100%;max-width:620px;height:auto;border:0;"></a></p>
 <p>The Casey Samson Team&rsquo;s Seller Roadmap&trade; is the Gold Standard of Listing Strategies, designed to maximize your return while minimizing your time on the market.</p>
 <p><b>Our Standard: Sell in the First Week / Over List Price / No Home Inspection Contingency.</b></p>
-<p>Here is a sample of our {a("roadmap", "Listing Roadmap")} so you can review our team, strategy and track record. Your personalized Roadmap would include:</p>
+<p>Here is a sample of our {a("roadmap", "Listing Roadmap")} so you can review our team, strategy and track record.<br>
+Your personalized Roadmap would include:</p>
 <ul>
 <li>Your home&rsquo;s details, lot, schools, and a map and table of comparable sales.</li>
 <li>The CST Pricing Engine and professionally authenticated values.</li>
