@@ -8945,7 +8945,7 @@ def build_withdrawn_seller_email(p, out):
     for _f in ("CST_Desk_Header.jpg", "CST_Signature_Footer.jpg"):
         _sh.copy(HERE / "assets" / "email" / _f, out / _f)
     html = withdrawn_email_html(p)
-    subj = (p.get("withdrawn_email") or {}).get("subject") or "A Winning Strategy from Casey Samson Team"
+    subj = (p.get("withdrawn_email") or {}).get("subject") or "Winning Strategy from The Casey Samson Team"
     # Casey, 29 Nov 2026: "When I copy the picture is not linked" -- email
     # programs turn a pasted embedded (data:) picture into an attachment and
     # drop its link. The Withdrawn email goes out for a site that is already
