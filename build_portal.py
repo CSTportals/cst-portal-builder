@@ -7595,7 +7595,7 @@ def inline_jpgs(html, out):
         if not f.exists():
             return m.group(0)
         return 'src="data:image/jpeg;base64,' + base64.b64encode(f.read_bytes()).decode() + '"'
-    return _re.sub(r'src="(?:[^"]*/)?([^"/]+_Roadmap_Features\.jpg|CST_Track_Record\.jpg)"', sub, html)
+    return _re.sub(r'src="(?:[^"]*/)?([^"/]+_Roadmap_Features\.jpg|CST_Track_Record\.jpg|Roadmap_Standard_Header\.jpg)"', sub, html)
 
 
 def _write_eml(out, stem, html, subject, p, to=""):
@@ -8891,54 +8891,52 @@ def _cst_std_where(p):
 
 
 def withdrawn_email_html(p):
-    """Casey, 28 Nov 2026 -- "Save as Withdrawn email in Sample portal": his
-    copy word for word, to a seller whose home was withdrawn from the MLS.
-    It points at the Sample pages. Seller names come from
-    "withdrawn_email": {"seller_names": "..."} when given."""
+    """Casey, 29 Nov 2026 -- the Withdrawn email is now just the Roadmap's
+    header (hero + Our Standard band, as a picture linked to the Sample
+    Roadmap) and one line. Seller names from "withdrawn_email"."""
     cfg = p.get("withdrawn_email") or {}
     L = dict(WITHDRAWN_LINKS, **(cfg.get("links") or {}))
     names = cfg.get("seller_names") or "(Seller Names)"
-    a = lambda k, t: f'<a href="{L[k]}">{t}</a>'
+    mk = ((p.get("market") or {}).get("name") or "").replace(" Market", "").strip()
+    town = re.sub(r"\s+(Luxury|Family|Town ?homes?|Townhomes?|Condos?)$", "", mk, flags=re.I) or "local"
     return f"""<!DOCTYPE html>
 <html><head><meta charset="UTF-8"><title>Withdrawn seller email</title></head>
 <body style="max-width:620px; margin:24px auto; padding:0 20px; line-height:1.5;">
 <p>Dear {names},</p>
-<p>I noticed your home was recently withdrawn from the MLS. If selling is still in your plans, I would welcome the opportunity to share an approach that has helped hundreds of {((p.get("market") or {}).get("name") or "").replace(" Market", "").strip() or "local"} home sellers.</p>
-<p><b>Markets Change. Winning Strategies Don&rsquo;t.</b></p>
-<p>The Casey Samson Team&rsquo;s Seller Roadmap&trade; is the Gold Standard of Listing Strategies, designed to maximize your return while minimizing your time on the market.</p>
-<p><b>Our Standard: Sell in the First Week / Over List Price / No Home Inspection Contingency.</b></p>
-<p><b>Only {_cst_std_pct(p)}% of the {_cst_std_where(p)} meet the CST Standard</b></p>
-<p>Here is a sample of our {a("roadmap", "Listing Roadmap")}. Your personalized Roadmap would include:</p>
-<ul>
-<li>Your home&rsquo;s details, lot, schools, and a map and table of comparable sales.</li>
-<li>The CST Pricing Engine and professionally authenticated values.</li>
-<li>A {a("mss", "Market Snapshot")} showing current market conditions, competition and momentum.</li>
-<li>Cost-effective home preparation strategies to maximize your profit.</li>
-<li>A pricing strategy designed to reach the largest pool of qualified buyers and create competition.</li>
-<li>Our {a("buyer", "Buyer Portal")}, designed to educate buyers and inspire premium offers.</li>
-<li>A {a("compare", "Roadmap Comparison")} and {a("guide", "Guide to Understanding Each Step")}.</li>
-</ul>
-<p><b>It&rsquo;s Not About Price. It&rsquo;s About Strategy.</b></p>
-<p>Before considering a price reduction or returning to the market, let us evaluate your home, identify missed opportunities and develop a winning strategy.</p>
-<p>I would be happy to prepare a personalized Seller Roadmap for your home, with no obligation.</p>
-<p>Warmest regards,<br>Casey<br>The Casey Samson Team</p>
-{__import__("zillow_compare").email_image_html(p, L["roadmap"].rstrip("/"))}
+<p style="margin:14px 0;"><a href="{L["roadmap"]}"><img src="{L["roadmap"].rstrip("/")}/Roadmap_Standard_Header.jpg" width="620" alt="The Casey Samson Team Gold Standard Seller Roadmap -- Our Standard" style="display:block;width:100%;max-width:620px;height:auto;border:0;"></a></p>
+<p>Our Roadmaps have helped hundreds of {town} Sellers. If we can help you, give me a call.</p>
+<p>Warmest Regards,<br>Casey<br><a href="tel:7035082535">703-508-2535</a></p>
 </body></html>
 """
+
+
+def render_standard_header(p, out):
+    """The Roadmap's top -- hero through the Our Standard band -- as a JPEG."""
+    from playwright.sync_api import sync_playwright
+    from PIL import Image
+    src = out / f'{p["prefix"]}_Roadmap.html'
+    if not src.exists():
+        return None
+    png = out / "_hdr.png"
+    with sync_playwright() as pw:
+        b = pw.chromium.launch()
+        pg = b.new_page(viewport={"width": 1000, "height": 900}, device_scale_factor=1.5)
+        pg.goto(src.resolve().as_uri())
+        pg.wait_for_timeout(1500)
+        pg.evaluate("document.querySelectorAll('a.back').forEach(e=>e.remove())")
+        bottom = pg.evaluate("(()=>{const f=document.querySelector('.rm-std-f')||document.querySelector('.rm-std .rm-cols');"
+                             "return f? f.getBoundingClientRect().bottom+scrollY+26 : 900})()")
+        pg.screenshot(path=str(png), full_page=True, clip={"x": 0, "y": 0, "width": 1000, "height": bottom})
+        b.close()
+    Image.open(png).convert("RGB").save(out / "Roadmap_Standard_Header.jpg", quality=85, optimize=True)
+    png.unlink()
+    return "Roadmap_Standard_Header.jpg"
 
 
 def build_withdrawn_seller_email(p, out):
     if not (p.get("prefix") == "Sample" or p.get("withdrawn_email")):
         return
-    # Casey, 28 Nov 2026: the track record picture under "Markets Change.
-    # Winning Strategies Don't." (assets/email/CST_Track_Record.jpg).
-    import shutil as _sh
-    _tr = Path(__file__).parent / "assets" / "email" / "CST_Track_Record.jpg"
-    if _tr.exists():
-        _sh.copy(_tr, out / "CST_Track_Record.jpg")
-    # Casey, 28 Nov 2026: the comparison picture at the bottom.
-    if not (out / __import__("zillow_compare").jpg_name(p)).exists():
-        __import__("zillow_compare").render_jpg(p, out)
+    render_standard_header(p, out)
     html = withdrawn_email_html(p)
     subj = (p.get("withdrawn_email") or {}).get("subject") or "A Winning Strategy for Selling Your Home"
     (out / f'{p["prefix"]}_Withdrawn_Email.html').write_text(inline_jpgs(html, out), encoding="utf-8")
