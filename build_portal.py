@@ -377,7 +377,9 @@ def record_band_title(p=None):
     # Casey, 16 Nov 2026: "THE CASEY SAMSON TEAM — The Gold Standard of
     # Pricing Strategy" on all portals (replaces "It's about Strategy, not
     # Price", which replaced the record heading on 15 Nov).
-    return "The Casey Samson Team &mdash; The Gold Standard of Listing Strategies"
+    # Casey, 29 Nov 2026: over the track record, "The Casey Samson Team
+    # Track Record".
+    return "The Casey Samson Team Track Record"
 
 
 def track_record_file(p):
@@ -5623,7 +5625,8 @@ def build_roadmap(p, s, out):
                        if p.get("competition") else "")
                     + "</div></div>"
                     "<style>.rm-std-h{display:flex;align-items:center;gap:18px;max-width:760px;margin:0 auto 18px}"
-                    ".rm-std-h .ln{flex:1;height:2px;background:#C9A24A}"
+                    ".rm-std-h .ln{flex:1;height:2px;background:linear-gradient(90deg,rgba(201,162,74,0),#C9A24A)}"
+                    ".rm-std-h .ln:last-child{background:linear-gradient(90deg,#C9A24A,rgba(201,162,74,0))}"
                     ".rm-std-h .t{font:700 15px Georgia,serif;letter-spacing:.28em;text-transform:uppercase;color:#E9C77B;white-space:nowrap}"
                     ".rm-std-f{text-align:center;color:#F3EBDC;font:italic 18px Georgia,serif;margin:20px auto 0;max-width:760px}"
                     ".rm-std-f b{color:#E9C77B;font-style:normal;font-size:22px}"

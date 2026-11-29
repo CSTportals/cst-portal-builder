@@ -86,6 +86,7 @@ def apply(html, pl, fname=""):
             # the track-record band title stays CST's (Casey, 15 Nov 2026)
             ("The Casey Samson Team &mdash; The Gold Standard of Listing Strategies",
              f"{CST} &mdash; The Gold Standard of Listing Strategies"),
+            ("The Casey Samson Team Track Record", f"{CST} Track Record"),
             ("The Casey Samson Team &mdash; $1.5 million", f"{CST} Results &mdash; $1.5 million"),
             ("The Casey Samson Team &mdash; Track Record", f"{CST} &mdash; Track Record"),
             ("Casey Samson Team &mdash; Track Record", f"{CST} &mdash; Track Record"),
