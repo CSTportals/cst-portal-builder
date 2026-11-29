@@ -8902,7 +8902,7 @@ def withdrawn_email_html(p):
     return f"""<!DOCTYPE html>
 <html><head><meta charset="UTF-8"><title>Withdrawn seller email</title></head>
 <body style="max-width:620px; margin:24px auto; padding:0 20px; line-height:1.5;">
-<p style="margin:14px 0;"><a href="{L["roadmap"]}"><img src="{L["roadmap"].rstrip("/")}/Roadmap_Standard_Header.jpg" width="620" alt="The Casey Samson Team Gold Standard Seller Roadmap -- Our Standard" style="display:block;width:100%;max-width:620px;height:auto;border:0;"></a></p>
+<table role="presentation" align="center" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:14px auto;max-width:620px;"><tr><td align="center" style="text-align:center;"><a href="{L["roadmap"]}"><img src="{L["roadmap"].rstrip("/")}/Roadmap_Standard_Header.jpg" width="620" align="center" alt="The Casey Samson Team Gold Standard Seller Roadmap -- Our Standard" style="display:block;margin:0 auto;width:100%;max-width:620px;height:auto;border:0;"></a></td></tr></table>
 <p>Roadmaps have helped hundreds of Sellers. If we can help you, give me a call.</p>
 <p>Warmest Regards,<br>Casey<br><a href="tel:7035082535">703-508-2535</a></p>
 </body></html>
