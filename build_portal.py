@@ -8938,7 +8938,12 @@ def build_withdrawn_seller_email(p, out):
     render_standard_header(p, out)
     html = withdrawn_email_html(p)
     subj = (p.get("withdrawn_email") or {}).get("subject") or "A Winning Strategy for Selling Your Home"
-    (out / f'{p["prefix"]}_Withdrawn_Email.html').write_text(inline_jpgs(html, out), encoding="utf-8")
+    # Casey, 29 Nov 2026: "When I copy the picture is not linked" -- email
+    # programs turn a pasted embedded (data:) picture into an attachment and
+    # drop its link. The Withdrawn email goes out for a site that is already
+    # up, so the copy-and-paste .html points at the picture on that site and
+    # the link survives the paste.
+    (out / f'{p["prefix"]}_Withdrawn_Email.html').write_text(html, encoding="utf-8")
     _write_eml(out, f'{p["prefix"]}_Withdrawn_Email', html, subj, p,
                to=(p.get("withdrawn_email") or {}).get("to") or "")
 
