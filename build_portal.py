@@ -8902,9 +8902,12 @@ def withdrawn_email_html(p):
     return f"""<!DOCTYPE html>
 <html><head><meta charset="UTF-8"><title>Withdrawn seller email</title></head>
 <body style="max-width:620px; margin:24px auto; padding:0 20px; line-height:1.5;">
-<table role="presentation" align="center" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:14px auto;max-width:620px;"><tr><td align="center" style="text-align:center;"><a href="{L["roadmap"]}"><img src="{L["roadmap"].rstrip("/")}/Roadmap_Standard_Header.jpg" width="620" align="center" alt="The Casey Samson Team Gold Standard Seller Roadmap -- Our Standard" style="display:block;margin:0 auto;width:100%;max-width:620px;height:auto;border:0;"></a></td></tr></table>
-<p>Roadmaps have helped hundreds of Sellers. If we can help you, give me a call.</p>
+<table role="presentation" align="center" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:620px;margin:0 auto;"><tr><td align="center" style="text-align:center;"><img src="CST_Desk_Header.jpg" width="620" alt="From the desk of Casey Samson" style="display:block;margin:0 auto;width:100%;max-width:620px;height:auto;border:0;"></td></tr></table>
+<p style="text-align:center;margin:18px 0 10px;">Our Roadmaps have helped hundreds of Sellers.</p>
+<table role="presentation" align="center" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:0 auto 14px;max-width:620px;"><tr><td align="center" style="text-align:center;"><a href="{L["roadmap"]}"><img src="{L["roadmap"].rstrip("/")}/Roadmap_Standard_Header.jpg" width="620" alt="The Casey Samson Team Gold Standard Seller Roadmap -- Our Standard" style="display:block;margin:0 auto;width:100%;max-width:620px;height:auto;border:0;"></a></td></tr></table>
+<p>If we can help you, give me a call.</p>
 <p>Warmest Regards,<br>Casey<br><a href="tel:7035082535">703-508-2535</a></p>
+<table role="presentation" align="center" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:620px;margin:18px auto 0;"><tr><td align="center" style="text-align:center;"><a href="https://caseysamson.com"><img src="CST_Signature_Footer.jpg" width="620" alt="Wall Street Journal Top Team -- CaseySamson.com -- Casey@caseysamson.com -- 703.508.2535" style="display:block;margin:0 auto;width:100%;max-width:620px;height:auto;border:0;"></a></td></tr></table>
 </body></html>
 """
 
@@ -8936,6 +8939,11 @@ def build_withdrawn_seller_email(p, out):
     if not (p.get("prefix") == "Sample" or p.get("withdrawn_email")):
         return
     render_standard_header(p, out)
+    # Casey, 29 Nov 2026: his "From the desk of" header and signature footer
+    # frame the email, so the .eml is ready to "Send Again" in Apple Mail.
+    import shutil as _sh
+    for _f in ("CST_Desk_Header.jpg", "CST_Signature_Footer.jpg"):
+        _sh.copy(HERE / "assets" / "email" / _f, out / _f)
     html = withdrawn_email_html(p)
     subj = (p.get("withdrawn_email") or {}).get("subject") or "A Winning Strategy for Selling Your Home"
     # Casey, 29 Nov 2026: "When I copy the picture is not linked" -- email
