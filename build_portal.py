@@ -5608,13 +5608,26 @@ def build_roadmap(p, s, out):
         # Casey, 24 Nov 2026: no First/Then/Result labels; "Build
         # Confidence" on two lines; the third box is "Inspire Highest and Best
         # Offers" with the Buyer Portal.
-        _steps = (("Build<br>Confidence", "In the value and the condition of the home"),
-                  ("Create<br>Competition", "Maximum exposure to the largest qualified buyer pool"),
-                  ("Inspire Highest<br>and Best Offers", "With the Buyer Portal"))
-        rm_facts = ('<div class="rm-band rm-steps"><div class="wrap"><div class="rm-cols">'
-                    + "".join(f'<div class="rm-col"><div class="v">{b}</div>'
-                              f'<div class="s">{c}</div></div>' for b, c in _steps)
-                    + "</div></div></div>")
+        # Casey, 29 Nov 2026: the navy band is "Our Standard" between two gold
+        # lines, three boxes (Sell in First Week / Sell Over List / No
+        # Inspections), then the share of current listings that meet it.
+        _steps = ("Sell in<br>First Week", "Sell Over<br>List", "No<br>Inspections")
+        _where = _cst_std_where(p).replace(" homes currently listed in ", " home listings in ")
+        _pct = _cst_std_pct(p)
+        rm_facts = ('<div class="rm-band rm-steps rm-std"><div class="wrap">'
+                    '<div class="rm-std-h"><span class="ln"></span><span class="t">Our Standard</span><span class="ln"></span></div>'
+                    '<div class="rm-cols">'
+                    + "".join(f'<div class="rm-col"><div class="v">{b}</div></div>' for b in _steps)
+                    + "</div>"
+                    + (f'<div class="rm-std-f">Only <b>{_pct}%</b> of the current {_where} meet our Standard</div>'
+                       if p.get("competition") else "")
+                    + "</div></div>"
+                    "<style>.rm-std-h{display:flex;align-items:center;gap:18px;max-width:760px;margin:0 auto 18px}"
+                    ".rm-std-h .ln{flex:1;height:2px;background:#C9A24A}"
+                    ".rm-std-h .t{font:700 15px Georgia,serif;letter-spacing:.28em;text-transform:uppercase;color:#E9C77B;white-space:nowrap}"
+                    ".rm-std-f{text-align:center;color:#F3EBDC;font:italic 18px Georgia,serif;margin:20px auto 0;max-width:760px}"
+                    ".rm-std-f b{color:#E9C77B;font-style:normal;font-size:22px}"
+                    "@media(max-width:600px){.rm-std-h .t{font-size:12px;letter-spacing:.18em}.rm-std-f{font-size:15px}}</style>")
         _subj4 = _facts[:4]
         # Casey, 27 Nov 2026: "Add 5th index bring up Money at Risk" -- the
         # Subject card ends with it; the box under Net Proceeds is gone.
