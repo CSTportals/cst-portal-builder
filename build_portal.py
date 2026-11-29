@@ -8902,9 +8902,8 @@ def withdrawn_email_html(p):
     return f"""<!DOCTYPE html>
 <html><head><meta charset="UTF-8"><title>Withdrawn seller email</title></head>
 <body style="max-width:620px; margin:24px auto; padding:0 20px; line-height:1.5;">
-<p>Dear {names},</p>
 <p style="margin:14px 0;"><a href="{L["roadmap"]}"><img src="{L["roadmap"].rstrip("/")}/Roadmap_Standard_Header.jpg" width="620" alt="The Casey Samson Team Gold Standard Seller Roadmap -- Our Standard" style="display:block;width:100%;max-width:620px;height:auto;border:0;"></a></p>
-<p>Our Roadmaps have helped hundreds of {town} Sellers. If we can help you, give me a call.</p>
+<p>Roadmaps have helped hundreds of Sellers. If we can help you, give me a call.</p>
 <p>Warmest Regards,<br>Casey<br><a href="tel:7035082535">703-508-2535</a></p>
 </body></html>
 """
