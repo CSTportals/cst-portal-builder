@@ -8887,7 +8887,7 @@ def withdrawn_email_html(p):
 <html><head><meta charset="UTF-8"><title>Withdrawn seller email</title></head>
 <body style="max-width:620px; margin:24px auto; padding:0 20px; line-height:1.5;">
 <p>Dear {names},</p>
-<p>I noticed your home was recently withdrawn from the MLS. If selling is still in your plans, I would welcome the opportunity to share a different approach.</p>
+<p>I noticed your home was recently withdrawn from the MLS. If selling is still in your plans, I would welcome the opportunity to share an approach that has helped hundreds of {((p.get("market") or {}).get("name") or "").replace(" Market", "").strip() or "local"} home sellers.</p>
 <p><b>Markets Change. Winning Strategies Don&rsquo;t.</b></p>
 <p>The Casey Samson Team&rsquo;s Seller Roadmap&trade; is the Gold Standard of Listing Strategies, designed to maximize your return while minimizing your time on the market.</p>
 <p><b>Our Standard: Sell in the First Week / Over List Price / No Home Inspection Contingency.</b></p>
