@@ -8842,6 +8842,60 @@ def seller_email_html(p):
     return re.sub(r"(?<=[^>\n])\n(?=[^<\n])", " ", html)
 
 
+WITHDRAWN_LINKS = {   # Casey, 28 Nov 2026: the Sample's pages, for any withdrawn seller
+    "roadmap": "https://samplesellerportal.netlify.app/",
+    "mss": "https://cstmarketupdate.netlify.app/Vienna_Luxury_Market_Snapshot.html",
+    "buyer": "https://samplebuyerportal.netlify.app/",
+    "compare": "https://samplesellerportal.netlify.app/CST_Roadmap_vs_Zillow_vs_Compass.pdf",
+    "guide": "https://samplesellerportal.netlify.app/Sample_Roadmap_Guide.html",
+}
+
+
+def withdrawn_email_html(p):
+    """Casey, 28 Nov 2026 -- "Save as Withdrawn email in Sample portal": his
+    copy word for word, to a seller whose home was withdrawn from the MLS.
+    It points at the Sample pages. Seller names come from
+    "withdrawn_email": {"seller_names": "..."} when given."""
+    cfg = p.get("withdrawn_email") or {}
+    L = dict(WITHDRAWN_LINKS, **(cfg.get("links") or {}))
+    names = cfg.get("seller_names") or "(Seller Names)"
+    a = lambda k, t: f'<a href="{L[k]}">{t}</a>'
+    return f"""<!DOCTYPE html>
+<html><head><meta charset="UTF-8"><title>Withdrawn seller email</title></head>
+<body style="max-width:620px; margin:24px auto; padding:0 20px; line-height:1.5;">
+<p>Dear {names},</p>
+<p>I noticed your home was recently withdrawn from the MLS. If selling is still in your plans, I would welcome the opportunity to share a different approach.</p>
+<p><b>Markets Change. Winning Strategies Don&rsquo;t.</b></p>
+<p>The Casey Samson Team&rsquo;s Seller Roadmap&trade; is the Gold Standard of Listing Strategies, designed to maximize your return while minimizing your time on the market.</p>
+<p><b>Our Standard: Sell in the First Week / Over List Price / No Home Inspection Contingency.</b></p>
+<p>Here is a sample of our {a("roadmap", "Listing Roadmap")} so you can review our team, strategy and track record. Your personalized Roadmap would include:</p>
+<ul>
+<li>Your home&rsquo;s details, lot, schools, and a map and table of comparable sales.</li>
+<li>The CST Pricing Engine and professionally authenticated values.</li>
+<li>A {a("mss", "Market Snapshot")} showing current market conditions, competition and momentum.</li>
+<li>Cost-effective home preparation strategies to maximize your profit.</li>
+<li>A pricing strategy designed to reach the largest pool of qualified buyers and create competition.</li>
+<li>Our {a("buyer", "Buyer Portal")}, designed to educate buyers and inspire premium offers.</li>
+<li>A {a("compare", "Roadmap Comparison")} and {a("guide", "Guide to Understanding Each Step")}.</li>
+</ul>
+<p><b>It&rsquo;s Not About Price. It&rsquo;s About Strategy.</b></p>
+<p>Before considering a price reduction or returning to the market, let us evaluate your home, identify missed opportunities and develop a winning strategy.</p>
+<p>I would be happy to prepare a personalized Seller Roadmap for your home, with no obligation.</p>
+<p>Warmest regards,<br>Casey<br>The Casey Samson Team</p>
+</body></html>
+"""
+
+
+def build_withdrawn_seller_email(p, out):
+    if not (p.get("prefix") == "Sample" or p.get("withdrawn_email")):
+        return
+    html = withdrawn_email_html(p)
+    subj = (p.get("withdrawn_email") or {}).get("subject") or "A different approach to selling your home"
+    (out / f'{p["prefix"]}_Withdrawn_Email.html').write_text(html, encoding="utf-8")
+    _write_eml(out, f'{p["prefix"]}_Withdrawn_Email', html, subj, p,
+               to=(p.get("withdrawn_email") or {}).get("to") or "")
+
+
 def inquiry_email_html(p):
     """Potential seller email -- the reply to a seller inquiry (Casey, 24 Nov
     2026, on 2159 Bonaventure for Zunera and Allen). The first of the three
@@ -9319,6 +9373,7 @@ def main():
     (out / "_guide_notes.json").write_text(json.dumps(GUIDE_NOTES), encoding="utf-8")
     build_strategy_summary(p, s, out)
     build_strategy_email(p, s, out)
+    build_withdrawn_seller_email(p, out)
     # Casey, 28 Nov 2026: "Get rid of other email. just one seller email."
     # Only {pre}_Seller_Email is written; the follow-up, pricing summary and
     # potential seller emails are retired (set "extra_emails": true to keep).
