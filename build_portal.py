@@ -8851,6 +8851,18 @@ WITHDRAWN_LINKS = {   # Casey, 28 Nov 2026: the Sample's pages, for any withdraw
 }
 
 
+def _cst_std_pct(p):
+    """Casey, 29 Nov 2026: the share of current listings that meet the CST
+    Standard -- under contract (Pending or Active Contingent) in the first
+    week -- out of every home in the Current Market list."""
+    import market_map as _mm
+    rows = p.get("competition") or []
+    if not rows:
+        return "&mdash;"
+    green = sum(1 for c in rows if _mm.list_grade(c.get("status"), c.get("dom")) == 2)
+    return round(100 * green / len(rows))
+
+
 def withdrawn_email_html(p):
     """Casey, 28 Nov 2026 -- "Save as Withdrawn email in Sample portal": his
     copy word for word, to a seller whose home was withdrawn from the MLS.
@@ -8866,11 +8878,10 @@ def withdrawn_email_html(p):
 <p>Dear {names},</p>
 <p>I noticed your home was recently withdrawn from the MLS. If selling is still in your plans, I would welcome the opportunity to share a different approach.</p>
 <p><b>Markets Change. Winning Strategies Don&rsquo;t.</b></p>
-<p style="margin:10px 0 14px;"><a href="{L["roadmap"]}"><img src="{L["roadmap"].rstrip("/")}/CST_Track_Record.jpg" width="620" alt="The Casey Samson Team track record" style="display:block;width:100%;max-width:620px;height:auto;border:0;"></a></p>
 <p>The Casey Samson Team&rsquo;s Seller Roadmap&trade; is the Gold Standard of Listing Strategies, designed to maximize your return while minimizing your time on the market.</p>
 <p><b>Our Standard: Sell in the First Week / Over List Price / No Home Inspection Contingency.</b></p>
-<p>Here is a sample of our {a("roadmap", "Listing Roadmap")} so you can review our team, strategy and track record.<br>
-Your personalized Roadmap would include:</p>
+<p>Only {_cst_std_pct(p)}% of the homes currently listed in the market meet the CST Standard</p>
+<p>Here is a sample of our {a("roadmap", "Listing Roadmap")}. Your personalized Roadmap would include:</p>
 <ul>
 <li>Your home&rsquo;s details, lot, schools, and a map and table of comparable sales.</li>
 <li>The CST Pricing Engine and professionally authenticated values.</li>
