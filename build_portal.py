@@ -8882,6 +8882,7 @@ def withdrawn_email_html(p):
 <p>Before considering a price reduction or returning to the market, let us evaluate your home, identify missed opportunities and develop a winning strategy.</p>
 <p>I would be happy to prepare a personalized Seller Roadmap for your home, with no obligation.</p>
 <p>Warmest regards,<br>Casey<br>The Casey Samson Team</p>
+{__import__("zillow_compare").email_image_html(p, L["roadmap"].rstrip("/"))}
 </body></html>
 """
 
@@ -8889,9 +8890,12 @@ def withdrawn_email_html(p):
 def build_withdrawn_seller_email(p, out):
     if not (p.get("prefix") == "Sample" or p.get("withdrawn_email")):
         return
+    # Casey, 28 Nov 2026: the comparison picture at the bottom.
+    if not (out / __import__("zillow_compare").jpg_name(p)).exists():
+        __import__("zillow_compare").render_jpg(p, out)
     html = withdrawn_email_html(p)
     subj = (p.get("withdrawn_email") or {}).get("subject") or "A different approach to selling your home"
-    (out / f'{p["prefix"]}_Withdrawn_Email.html').write_text(html, encoding="utf-8")
+    (out / f'{p["prefix"]}_Withdrawn_Email.html').write_text(inline_jpgs(html, out), encoding="utf-8")
     _write_eml(out, f'{p["prefix"]}_Withdrawn_Email', html, subj, p,
                to=(p.get("withdrawn_email") or {}).get("to") or "")
 
