@@ -374,17 +374,18 @@ def roadmap_guide(p, s_dir):
         (sh.get(names[0]), "Appraisal-Quality Comparable Analysis", "The sales an appraiser would use",
          [f"Your home sits at the top of the table, built {p['subject'].get('built')}, "
           f"{p['subject'].get('sf'):,} square feet, with the average of the comparable sales right under it.",
-          "Each comparable is a real closed sale of similar size, age, location and time, so the price holds "
+          "Each comparable is a qualified closed sale of similar size, age, location and time, so the price holds "
           "up when the buyer&rsquo;s lender orders the appraisal.",
           # Casey, 23 Nov 2026: say what the colours mean (market_map.SOLD_GRADE).
           "<b>What the colors mean.</b> Each numbered sale on the map is colored by how it sold, measured "
           "against its original list price:"
           '<ul style="margin:6px 0 0 1.1em;padding:0;">'
-          '<li><b style="color:#2F6B3A;">Green &mdash; CST Standard</b> &mdash; sold in the first week, '
-          "at or above list price.</li>"
-          '<li><b style="color:#B8860B;">Yellow</b> &mdash; took 8 to 30 days, or sold under '
-          "original list price.</li>"
-          '<li><b style="color:#B3261E;">Red</b> &mdash; took over 30 days, or sold under 95% of '
+          # Casey, 29 Nov 2026 wording.
+          '<li><b style="color:#2F6B3A;">Green</b> &mdash; Meets CST Standard: Sold in first week, '
+          "over List Price</li>"
+          '<li><b style="color:#B8860B;">Yellow</b> &mdash; 8 to 30 days on market, or sold at less '
+          "than original list.</li>"
+          '<li><b style="color:#B3261E;">Red</b> &mdash; Over 30 days on market, or sold under 95% of '
           "original list.</li></ul>"
           "The black star is your home."]),
         (sh.get(names[1]), "Price Authenticated by the CST Pricing Team", "The pricing engine",
@@ -743,7 +744,7 @@ def buyer_report_guide(p, s_dir):
          ["A one-page summary for buyers and their agents: the home, the sales that authenticate its value, "
           "and the value range itself. It is displayed at the listing and at open houses, and prints as a PDF."]),
         (sh.get(names[0]), "Comparable Property Analysis", "The sales behind the value",
-         ["Each comparable is a real closed sale of similar size, age, location and time &mdash; the same tests "
+         ["Each comparable is a qualified closed sale of similar size, age, location and time &mdash; the same tests "
           "an appraiser applies &mdash; with the averages by age and size and by price range.",
           "Compare the home&rsquo;s year built, size and lot with the sales to see where it stands."]),
         (sh.get(names[1]), "Authenticated Values&trade;", "What the home is worth",
