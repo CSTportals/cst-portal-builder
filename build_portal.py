@@ -8902,17 +8902,17 @@ def withdrawn_email_html(p):
     town = re.sub(r"\s+(Luxury|Family|Town ?homes?|Townhomes?|Condos?)$", "", mk, flags=re.I) or "local"
     return f"""<!DOCTYPE html>
 <html><head><meta charset="UTF-8"><title>Withdrawn seller email</title></head>
-<body style="max-width:620px; margin:24px auto; padding:0 20px; line-height:1.4; font-size:18pt;">
+<body style="max-width:620px; margin:24px auto; padding:0 20px; line-height:1.4; font-size:18px;">
 <table role="presentation" align="center" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:620px;margin:0 auto;"><tr><td align="center" style="text-align:center;"><img src="CST_Desk_Header.jpg" width="620" alt="From the desk of Casey Samson" style="display:block;margin:0 auto;width:100%;max-width:620px;height:auto;border:0;"></td></tr></table>
-<p style="text-align:center;margin:20px 0 6px;font-size:24pt;font-weight:bold;font-style:italic;line-height:1.2;">How Is the Market Doing?</p>
-<p style="text-align:center;margin:0 0 12px;font-size:18pt;">{cfg.get("market_line") or "52% of Northern Virginia&rsquo;s family markets are currently buyer&rsquo;s markets. In this environment, having the right listing strategy is more important than ever."}</p>
+<p style="text-align:center;margin:20px 0 6px;font-size:24px;font-weight:bold;font-style:italic;line-height:1.2;">How Is the Market Doing?</p>
+<p style="text-align:center;margin:0 0 12px;font-size:18px;">{cfg.get("market_line") or "52% of Northern Virginia&rsquo;s family markets are currently buyer&rsquo;s markets. In this environment, having the right listing strategy is more important than ever."}</p>
 <table role="presentation" align="center" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:0 auto 14px;max-width:620px;"><tr><td align="center" style="text-align:center;"><a href="{L["mss_home"]}"><img src="MSS_Map_Snapshot.jpg" width="620" alt="The Casey Samson Team Market Snapshot -- Northern Virginia" style="display:block;margin:0 auto;width:100%;max-width:620px;height:auto;border:0;"></a></td></tr></table>
-<p style="text-align:center;margin:22px 0 6px;font-size:24pt;font-weight:bold;font-style:italic;line-height:1.2;">Markets Change. Winning Strategies Don&rsquo;t.</p>
-<p style="text-align:center;margin:0 0 6px;font-size:18pt;">Our Seller Roadmaps have helped hundreds of sellers successfully navigate changing markets and maximize the return on their homes.</p>
-<p style="text-align:center;margin:0 0 10px;font-size:18pt;"><a href="{L["roadmap"]}">The Casey Samson Team &mdash; Gold Standard Seller Roadmap&trade;</a></p>
+<p style="text-align:center;margin:22px 0 6px;font-size:24px;font-weight:bold;font-style:italic;line-height:1.2;">Markets Change. Winning Strategies Don&rsquo;t.</p>
+<p style="text-align:center;margin:0 0 6px;font-size:18px;">Our Seller Roadmaps have helped hundreds of sellers successfully navigate changing markets and maximize the return on their homes.</p>
+<p style="text-align:center;margin:0 0 10px;font-size:18px;"><a href="{L["roadmap"]}">The Casey Samson Team &mdash; Gold Standard Seller Roadmap&trade;</a></p>
 <table role="presentation" align="center" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:0 auto 14px;max-width:620px;"><tr><td align="center" style="text-align:center;"><a href="{L["roadmap"]}"><img src="{L["roadmap"].rstrip("/")}/Roadmap_Standard_Header.jpg" width="620" alt="The Casey Samson Team Gold Standard Seller Roadmap -- Our Standard" style="display:block;margin:0 auto;width:100%;max-width:620px;height:auto;border:0;"></a></td></tr></table>
-<p style="font-size:18pt;">If we can help you, give me a call.</p>
-<p style="font-size:18pt;">Warmest Regards,<br>Casey<br><a href="tel:7035082535">703-508-2535</a></p>
+<p style="font-size:18px;">If we can help you, give me a call.</p>
+<p style="font-size:18px;">Warmest Regards,<br>Casey<br><a href="tel:7035082535">703-508-2535</a></p>
 <table role="presentation" align="center" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:620px;margin:18px auto 0;"><tr><td align="center" style="text-align:center;"><a href="https://caseysamson.com"><img src="CST_Signature_Footer.jpg" width="620" alt="Wall Street Journal Top Team -- CaseySamson.com -- Casey@caseysamson.com -- 703.508.2535" style="display:block;margin:0 auto;width:100%;max-width:620px;height:auto;border:0;"></a></td></tr></table>
 </body></html>
 """
