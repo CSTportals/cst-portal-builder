@@ -7579,7 +7579,7 @@ def inline_jpgs(html, out):
         if not f.exists():
             return m.group(0)
         return 'src="data:image/jpeg;base64,' + base64.b64encode(f.read_bytes()).decode() + '"'
-    return _re.sub(r'src="(?:[^"]*/)?([^"/]+_Roadmap_Features\.jpg)"', sub, html)
+    return _re.sub(r'src="(?:[^"]*/)?([^"/]+_Roadmap_Features\.jpg|CST_Track_Record\.jpg)"', sub, html)
 
 
 def _write_eml(out, stem, html, subject, p, to=""):
@@ -8866,6 +8866,7 @@ def withdrawn_email_html(p):
 <p>Dear {names},</p>
 <p>I noticed your home was recently withdrawn from the MLS. If selling is still in your plans, I would welcome the opportunity to share a different approach.</p>
 <p><b>Markets Change. Winning Strategies Don&rsquo;t.</b></p>
+<p style="margin:10px 0 14px;"><a href="{L["roadmap"]}"><img src="{L["roadmap"].rstrip("/")}/CST_Track_Record.jpg" width="620" alt="The Casey Samson Team track record" style="display:block;width:100%;max-width:620px;height:auto;border:0;"></a></p>
 <p>The Casey Samson Team&rsquo;s Seller Roadmap&trade; is the Gold Standard of Listing Strategies, designed to maximize your return while minimizing your time on the market.</p>
 <p><b>Our Standard: Sell in the First Week / Over List Price / No Home Inspection Contingency.</b></p>
 <p>Here is a sample of our {a("roadmap", "Listing Roadmap")} so you can review our team, strategy and track record. Your personalized Roadmap would include:</p>
@@ -8890,6 +8891,12 @@ def withdrawn_email_html(p):
 def build_withdrawn_seller_email(p, out):
     if not (p.get("prefix") == "Sample" or p.get("withdrawn_email")):
         return
+    # Casey, 28 Nov 2026: the track record picture under "Markets Change.
+    # Winning Strategies Don't." (assets/email/CST_Track_Record.jpg).
+    import shutil as _sh
+    _tr = Path(__file__).parent / "assets" / "email" / "CST_Track_Record.jpg"
+    if _tr.exists():
+        _sh.copy(_tr, out / "CST_Track_Record.jpg")
     # Casey, 28 Nov 2026: the comparison picture at the bottom.
     if not (out / __import__("zillow_compare").jpg_name(p)).exists():
         __import__("zillow_compare").render_jpg(p, out)
