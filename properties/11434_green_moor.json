@@ -1,0 +1,657 @@
+{
+ "address": "11434 Green Moor Ln",
+ "city": "Oakton",
+ "state": "Virginia",
+ "state_abbr": "VA",
+ "zip": "22124",
+ "county": "Fairfax County",
+ "congestion_fees": true,
+ "report_date": "Monday, November 30, 2026",
+ "prefix": "11434_Green_Moor",
+ "listing_url": "11434GreenMoor.com",
+ "portal_url": "https://11434greenmoor.netlify.app",
+ "include_tracker": true,
+ "listing_status": "new",
+ "property_type": "single family",
+ "asset_dir": "assets/11434_Green_Moor",
+ "hero_photo": null,
+ "photos": [],
+ "subject": {
+  "built": 2001,
+  "sf": 4191,
+  "lot": 49000,
+  "assessment": 1372000
+ },
+ "values": {
+  "dated": 1440092,
+  "customary": 1600102,
+  "customary_list": null,
+  "premium": 1728110,
+  "upgrades": 0,
+  "preview_override": 1650000,
+  "coming_soon_override": 1600000,
+  "fallback_override": 1550000,
+  "deep_override": 1500000,
+  "worksheet_note": "CST worksheet dated Monday, November 30, 2026 (11434 Green Moor Ln, Oakton). Prices as on the worksheet: Preview $1,650,000, Coming Soon $1,600,000, Fall Back $1,550,000, 0 Showings $1,500,000. Price Range comps = 10160 Palmer Dr and 10855 Weisiger Ln (average sale $1,498,648 matches); Age & Size average (4 sales) entered from the worksheet. Competition digits under the Draft watermark: 2530 Leeds Rd SF/lot, 11404 Green Moor year from Fairfax County records; 11728 Stuart Mill SF not readable."
+ },
+ "comps": {
+  "rows": [
+   [
+    "3415 Miller Heights Rd",
+    1986,
+    5350,
+    84104,
+    1445240,
+    1630000
+   ],
+   [
+    "10526 Marbury Rd",
+    1910,
+    2731,
+    25918,
+    946210,
+    1555719
+   ],
+   [
+    "10160 Palmer Dr",
+    1996,
+    3415,
+    11212,
+    1437970,
+    1547296
+   ],
+   [
+    "10855 Weisiger Ln",
+    1979,
+    2768,
+    37604,
+    1202680,
+    1450000
+   ],
+   [
+    "2817 Berryland Dr",
+    1984,
+    2608,
+    8217,
+    1428040,
+    1440000
+   ]
+  ],
+  "customary": {
+   "3415 Miller Heights Rd": 1537633,
+   "10526 Marbury Rd": 696361,
+   "10160 Palmer Dr": 1657796,
+   "10855 Weisiger Ln": 1334986,
+   "2817 Berryland Dr": 1477705
+  },
+  "dom": {
+   "3415 Miller Heights Rd": 37,
+   "10526 Marbury Rd": 6,
+   "10160 Palmer Dr": 5,
+   "10855 Weisiger Ln": 7,
+   "2817 Berryland Dr": 23
+  },
+  "list": {
+   "3415 Miller Heights Rd": 1699000,
+   "10526 Marbury Rd": 1485000,
+   "10160 Palmer Dr": 1491000,
+   "10855 Weisiger Ln": 1450000,
+   "2817 Berryland Dr": 1499999
+  },
+  "summary": [
+   [
+    "Age &amp; Size &mdash; 4 sales",
+    1998,
+    3945,
+    26900,
+    1547293,
+    1809274
+   ],
+   [
+    "Price Range &mdash; 2 sales",
+    1988,
+    3092,
+    24408,
+    1320325,
+    1498648
+   ]
+  ],
+  "summary_ppsf": {
+   "Age &amp; Size &mdash; 4 sales": {
+    "ppsf": 387
+   },
+   "Price Range &mdash; 2 sales": {
+    "ppsf": 377
+   }
+  },
+  "subject_value": 1600102
+ },
+ "market": {
+  "name": "Oakton Luxury Market",
+  "slug": "Oakton_Luxury_Market_Snapshot",
+  "stats": null,
+  "absorption": null
+ },
+ "competition": [
+  {
+   "status": "Active",
+   "address": "12187 Brecknock St",
+   "dom": 247,
+   "built": 1989,
+   "sf": 4362,
+   "lot": 42707,
+   "assessment": 1613560,
+   "list": 1649000
+  },
+  {
+   "status": "Active",
+   "address": "2530 Leeds Rd",
+   "dom": 62,
+   "built": 1961,
+   "sf": 2390,
+   "lot": 87165,
+   "assessment": 1276010,
+   "list": 1500000
+  },
+  {
+   "status": "Active",
+   "address": "11728 Stuart Mill Rd",
+   "dom": 283,
+   "built": 1977,
+   "sf": null,
+   "lot": 146362,
+   "assessment": 1572670,
+   "list": 1699000
+  },
+  {
+   "status": "Active Under Contract",
+   "address": "11404 Green Moor Ln",
+   "dom": 43,
+   "built": 1994,
+   "sf": 3681,
+   "lot": 20909,
+   "assessment": 1362510,
+   "list": 1625000
+  },
+  {
+   "status": "Pending",
+   "address": "3000 Fox Mill Rd #C",
+   "dom": 2,
+   "built": 1806,
+   "sf": 3342,
+   "lot": 59021,
+   "assessment": 1199000,
+   "list": 1595000
+  },
+  {
+   "status": "Pending",
+   "address": "2973 Palmer St",
+   "dom": 4,
+   "built": 2002,
+   "sf": 3650,
+   "lot": 23506,
+   "assessment": 1263210,
+   "list": 1700000
+  }
+ ],
+ "notes": [],
+ "zillow_compare": true,
+ "agent": {
+  "lookup": "Casey Samson",
+  "display": "Casey Samson",
+  "phone": "703-508-2535",
+  "email": "casey@caseysamson.com"
+ },
+ "schools": {
+  "elementary": "Flint Hill Elementary School",
+  "middle": "Thoreau Middle School",
+  "high": "James Madison High School"
+ },
+ "schools_source": "Fairfax County Public Schools attendance areas 2026-27 (Fairfax County GIS, 30 Nov 2026): Flint Hill ES / Thoreau MS / Madison HS",
+ "school_ratings": {
+  "Flint Hill Elementary School": 10,
+  "Thoreau Middle School": 9,
+  "James Madison High School": 9
+ },
+ "school_ratings_year": 2026,
+ "school_ratings_source": "greatschools.org school pages, GreatSchools Rating 2026 (checked 25 Nov 2026)",
+ "market_map": {
+  "subject": [
+   38.8994726,
+   -77.3457975
+  ],
+  "subject_dir": "left",
+  "subject_dir_solds": "left",
+  "solds": [
+   {
+    "address": "3415 Miller Heights Rd",
+    "sale": 1630000,
+    "list": 1699000,
+    "orig_list": 1699000,
+    "dom": 37,
+    "status": "Sold",
+    "lat": 38.8722226,
+    "lng": -77.3307101
+   },
+   {
+    "address": "10526 Marbury Rd",
+    "sale": 1555719,
+    "list": 1485000,
+    "orig_list": 1485000,
+    "dom": 6,
+    "status": "Sold",
+    "lat": 38.8874584,
+    "lng": -77.3098894
+   },
+   {
+    "address": "10160 Palmer Dr",
+    "sale": 1547296,
+    "list": 1491000,
+    "orig_list": 1491000,
+    "dom": 5,
+    "status": "Sold",
+    "lat": 38.8806203,
+    "lng": -77.2982259
+   },
+   {
+    "address": "10855 Weisiger Ln",
+    "sale": 1450000,
+    "list": 1450000,
+    "orig_list": 1450000,
+    "dom": 7,
+    "status": "Sold",
+    "lat": 38.902956,
+    "lng": -77.3226449
+   },
+   {
+    "address": "2817 Berryland Dr",
+    "sale": 1440000,
+    "list": 1499999,
+    "orig_list": 1499999,
+    "dom": 23,
+    "status": "Sold",
+    "lat": 38.8960303,
+    "lng": -77.3275407
+   }
+  ],
+  "listings": [
+   {
+    "address": "12187 Brecknock St",
+    "status": "Active",
+    "list": 1649000,
+    "dom": 247,
+    "customary": 1724262,
+    "lat": 38.8833751,
+    "lng": -77.3679042
+   },
+   {
+    "address": "2530 Leeds Rd",
+    "status": "Active",
+    "list": 1500000,
+    "dom": 62,
+    "customary": 1207923,
+    "lat": 38.9074348,
+    "lng": -77.3155628
+   },
+   {
+    "address": "11728 Stuart Mill Rd",
+    "status": "Active",
+    "list": 1699000,
+    "dom": 283,
+    "customary": 1607852,
+    "lat": 38.9082397,
+    "lng": -77.3534412
+   },
+   {
+    "address": "11404 Green Moor Ln",
+    "status": "Active Under Contract",
+    "list": 1625000,
+    "dom": 43,
+    "customary": 1614754,
+    "lat": 38.9009252,
+    "lng": -77.3427008
+   },
+   {
+    "address": "3000 Fox Mill Rd #C",
+    "status": "Pending",
+    "list": 1595000,
+    "dom": 2,
+    "customary": 1542618,
+    "lat": 38.9014406,
+    "lng": -77.3573871
+   },
+   {
+    "address": "2973 Palmer St",
+    "status": "Pending",
+    "list": 1700000,
+    "dom": 4,
+    "customary": 1620084,
+    "lat": 38.8781003,
+    "lng": -77.2973393
+   }
+  ]
+ },
+ "buyer_portal": {
+  "live": true,
+  "display_address": "11434 Green Moor Lane",
+  "asset_dir": "assets/11434_Green_Moor/buyer",
+  "hero_photo": null,
+  "pricing_pdf": "11434_Green_Moor_Buyer_Report.pdf",
+  "facts": [
+   [
+    "2001",
+    "Year built"
+   ],
+   [
+    "4,191",
+    "Above grade SF"
+   ],
+   [
+    "1.12",
+    "Acre lot"
+   ],
+   [
+    "Oakton",
+    "Fairfax County"
+   ]
+  ],
+  "url": "https://buygreenmoor.netlify.app",
+  "deploy_to": "https://buygreenmoor.netlify.app",
+  "list_price": 1600000,
+  "status_line": "Coming Soon",
+  "contacts": {
+   "names": "Casey Samson",
+   "team": "The Casey Samson Team &middot; Samson Properties",
+   "lines": [
+    [
+     "Casey Samson",
+     "703-508-2535",
+     "Casey@caseysamson.com"
+    ]
+   ],
+   "office": "Samson Properties &middot; Northern Virginia"
+  },
+  "locator_map": {
+   "title": "The Neighborhood",
+   "lede": "North Oakton on more than an acre, with Fox Mill Centre and the Wiehle-Reston East Metro to the north, Oakton Shopping Center to the east and Fair Oaks Mall to the south. The arrows point to everything past the edge of the map.",
+   "center": {
+    "lat": 38.8994726,
+    "lng": -77.3457975,
+    "label": "11434 Green Moor Ln"
+   },
+   "pins": [
+    {
+     "name": "Fox Mill Centre",
+     "sub": "Grocery, dining and services",
+     "lat": 38.928469,
+     "lng": -77.374978
+    },
+    {
+     "name": "Wiehle-Reston East Metro",
+     "sub": "Silver Line",
+     "lat": 38.947749,
+     "lng": -77.340075
+    },
+    {
+     "name": "Oakton Shopping Center",
+     "sub": "Giant, CVS, dining",
+     "lat": 38.883081,
+     "lng": -77.2998168
+    },
+    {
+     "name": "Oakton Community Park",
+     "sub": "Trails and playing fields",
+     "lat": 38.887871,
+     "lng": -77.300394
+    },
+    {
+     "name": "Fair Oaks Mall",
+     "sub": "Enclosed regional mall",
+     "lat": 38.862801,
+     "lng": -77.358874
+    }
+   ],
+   "arrows": [
+    [
+     351.6,
+     [
+      "Reston Town Center",
+      "Dining, cinema and shops &middot; 4.13 mi"
+     ]
+    ],
+    [
+     79.3,
+     [
+      "Tysons Corner Center",
+      "Shopping and dining &middot; 6.81 mi"
+     ]
+    ],
+    [
+     301.9,
+     [
+      "Dulles International",
+      "IAD &middot; 7.02 mi"
+     ]
+    ],
+    [
+     101.5,
+     [
+      "Reagan National",
+      "DCA &middot; 16.79 mi"
+     ]
+    ],
+    [
+     110.1,
+     [
+      "Vienna/Fairfax-GMU Metro",
+      "Orange Line &middot; 4.24 mi"
+     ]
+    ]
+   ]
+  },
+  "amenities_lede": "Fox Mill Centre and the Silver Line to the north, Oakton's shops to the east, and Reston Town Center, Tysons and Dulles within easy reach.",
+  "amenities": [
+   {
+    "title": "Getting Around",
+    "items": [
+     [
+      "Wiehle-Reston East Metro",
+      "Silver Line",
+      3.35
+     ],
+     [
+      "Vienna/Fairfax-GMU Metro",
+      "Orange Line",
+      4.24
+     ],
+     [
+      "Dulles International",
+      "IAD",
+      7.02
+     ],
+     [
+      "Reagan National",
+      "DCA",
+      16.79
+     ]
+    ]
+   },
+   {
+    "title": "Shopping and Dining",
+    "items": [
+     [
+      "Fox Mill Centre",
+      "Grocery, dining and services",
+      2.55
+     ],
+     [
+      "Oakton Shopping Center",
+      "Giant, CVS, dining",
+      2.72
+     ],
+     [
+      "Fair Oaks Mall",
+      "Enclosed regional mall",
+      2.63
+     ],
+     [
+      "Reston Town Center",
+      "Dining, cinema and shops",
+      4.13
+     ]
+    ]
+   },
+   {
+    "title": "Parks and Recreation",
+    "items": [
+     [
+      "Oakton Community Park",
+      "Trails and playing fields",
+      2.57
+     ],
+     [
+      "Fairfax Corner",
+      "Shops, dining and cinema",
+      3.32
+     ],
+     [
+      "Tysons Corner Center",
+      "Shopping and dining",
+      6.81
+     ]
+    ]
+   }
+  ],
+  "utilities": [
+   [
+    "Electric",
+    "Dominion Energy",
+    "866-366-4357",
+    "confirm"
+   ],
+   [
+    "Natural gas",
+    "Washington Gas",
+    "703-750-1000",
+    "confirm"
+   ],
+   [
+    "Water",
+    "Fairfax Water or private well",
+    "703-698-5800",
+    "confirm"
+   ],
+   [
+    "Sewer",
+    "Fairfax County or septic",
+    "",
+    "confirm"
+   ],
+   [
+    "Trash &amp; recycling",
+    "Private hauler",
+    "",
+    "confirm"
+   ],
+   [
+    "Internet &amp; TV",
+    "Cox or Verizon Fios",
+    "",
+    "confirm"
+   ]
+  ],
+  "utilities_source": "Providers by service area. Confirm water, sewer and gas service with the seller before closing.",
+  "lot": {
+   "pin": "0364 20 0007B",
+   "area_sf": 49000,
+   "source": "Fairfax County GIS parcels (PIN 0364 20 0007B, Ashton; 30 Nov 2026)",
+   "polygon": [
+    [
+     38.8997215,
+     -77.3455445
+    ],
+    [
+     38.8996344,
+     -77.3456263
+    ],
+    [
+     38.8995078,
+     -77.3456148
+    ],
+    [
+     38.8993244,
+     -77.3454948
+    ],
+    [
+     38.8990443,
+     -77.3461945
+    ],
+    [
+     38.9000893,
+     -77.3460571
+    ],
+    [
+     38.9001267,
+     -77.3460478
+    ],
+    [
+     38.9001027,
+     -77.3458983
+    ],
+    [
+     38.9000353,
+     -77.3454773
+    ],
+    [
+     38.900034,
+     -77.3454692
+    ],
+    [
+     38.9000018,
+     -77.3454836
+    ],
+    [
+     38.8999801,
+     -77.3455124
+    ],
+    [
+     38.8999586,
+     -77.3455551
+    ],
+    [
+     38.8999309,
+     -77.3455878
+    ],
+    [
+     38.8999008,
+     -77.345609
+    ],
+    [
+     38.8998678,
+     -77.345621
+    ],
+    [
+     38.8998335,
+     -77.3456231
+    ],
+    [
+     38.8997997,
+     -77.3456153
+    ],
+    [
+     38.8997682,
+     -77.3455979
+    ],
+    [
+     38.8997406,
+     -77.3455719
+    ],
+    [
+     38.8997215,
+     -77.3455445
+    ]
+   ]
+  }
+ },
+ "roadmap_title": "Gold Standard Seller Roadmap"
+}
