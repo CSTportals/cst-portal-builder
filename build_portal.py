@@ -8801,6 +8801,75 @@ def build_inquiry_email(p, s, out):
     _write_eml(out, stem, html, subj, p, to=cfg.get("to") or "")
 
 
+
+def reach_out_email_html(p):
+    """Casey, 30 Nov 2026 -- "The Reach Out": the first email back to a seller
+    who reached out, before a meeting is set. His copy word for word; names
+    from "reach_out_email": {"seller_names": ..., "to": ..., "subject": ...}.
+    Casey's desk header and signature footer frame it (not on private label),
+    so the .eml is ready to "Send Again" in Apple Mail."""
+    cfg = p.get("reach_out_email") or {}
+    pre = p["prefix"]
+    root = (seller_host(p) or (p.get("portal_url") or "")).rstrip("/")
+    roadmap = root + "/" if root else f"{pre}_Roadmap.html"
+    bp = buyer_portal_url(p) or buyer_host(p)
+    mkt = market_snapshot_url(p)
+    cmp_pdf = f"{root}/CST_Roadmap_vs_Zillow_vs_Compass.pdf" if root else None
+    guide = f"{root}/{pre}_Roadmap_Guide.html" if root else None
+    names = (cfg.get("seller_names") or p.get("seller_names") or "(Seller names)").strip()
+    ag = p.get("agent") or {}
+    pl = bool(p.get("private_label"))
+    first = (ag.get("display") or ag.get("lookup") or "Casey").split()[0] if pl else "Casey"
+    a = lambda href, text: f'<a href="{href}">{text}</a>' if href else text
+    T = 'style="font-size:18px;"'
+    li = lambda t: f'<li style="font-size:18px;margin:0 0 6px;">{t}</li>'
+    tbl = lambda img, alt, href=None: (
+        '<table role="presentation" align="center" width="100%" cellpadding="0" cellspacing="0" border="0" '
+        'style="max-width:620px;margin:0 auto;"><tr><td align="center" style="text-align:center;">'
+        + (f'<a href="{href}">' if href else "")
+        + f'<img src="{img}" width="620" alt="{alt}" style="display:block;margin:0 auto;width:100%;max-width:620px;height:auto;border:0;">'
+        + ("</a>" if href else "") + "</td></tr></table>")
+    head = "" if pl else tbl("CST_Desk_Header.jpg", "From the desk of Casey Samson") + '<div style="height:14px;"></div>'
+    foot = "" if pl else '<div style="height:18px;"></div>' + tbl(
+        "CST_Signature_Footer.jpg",
+        "Wall Street Journal Top Team -- CaseySamson.com -- Casey@caseysamson.com -- 703.508.2535",
+        "https://caseysamson.com")
+    return f"""<!DOCTYPE html>
+<html><head><meta charset="UTF-8"><title>{p["address"]} — reach out email</title></head>
+<body style="max-width:620px; margin:24px auto; padding:0 20px; line-height:1.45; font-size:18px;">
+{head}<p {T}>{names},</p>
+<p {T}>Thanks for reaching out. We look forward to meeting you and seeing your home.</p>
+<p {T}>We prepare a personalized Seller Roadmap for every listing. Based on my initial review of your home and the tax records, I have prepared a preliminary {a(roadmap, "Seller Roadmap for " + p["address"])}.</p>
+<p {T}>This allows you to review our team, strategy and track record prior to our meeting. It includes:</p>
+<ul style="padding-left:22px;margin:0 0 14px;">
+{li("Your home&rsquo;s details, lot, schools, and a map and table of comparable sales.")}
+{li("The CST Pricing Engine and authenticated preliminary pricing based on nearby homes of similar size and age. Final pricing will take into consideration condition, upgrades, lot and other relevant sales.")}
+{li("A " + a(mkt, "Market Snapshot") + " showing current conditions, competition and momentum, which we&rsquo;ll revisit closer to launch.")}
+{li("How we prepare your home to maximize your return.")}
+{li("Our proven pricing strategy designed to reach the largest pool of qualified buyers and create competition.")}
+{li("Your " + a(bp, "Buyer Portal") + ", showcasing how we present your home to prospective buyers.")}
+{li("Our " + a(cmp_pdf, "Roadmap Comparison") + " and a " + a(guide, "Guide to Understanding Each Step") + ".")}
+</ul>
+<p {T}>When we meet, we like to focus on your home, your goals, your timeline and what we need to do to maximize your return.</p>
+<p {T}>Please let me know a few dates and times that work for you. If you have a short list of major upgrades completed over the past 5&ndash;10 years, please send it over before we meet.</p>
+<p {T}>We look forward to meeting you.</p>
+<p {T}>Warmest regards,<br>{first}</p>
+{foot}
+</body></html>
+"""
+
+
+def build_reach_out_email(p, out):
+    import shutil as _sh
+    if not p.get("private_label"):
+        for _f in ("CST_Desk_Header.jpg", "CST_Signature_Footer.jpg"):
+            _sh.copy(HERE / "assets" / "email" / _f, out / _f)
+    html = reach_out_email_html(p)
+    cfg = p.get("reach_out_email") or {}
+    subj = cfg.get("subject") or f'Your Seller Roadmap for {p["address"]}'
+    (out / f'{p["prefix"]}_Reach_Out_Email.html').write_text(html, encoding="utf-8")
+    _write_eml(out, f'{p["prefix"]}_Reach_Out_Email', html, subj, p, to=cfg.get("to") or "")
+
 def seller_email_html(p):
     """Casey, 28 Nov 2026 -- "Seller email (Seller)": the email to the sellers
     before the listing appointment, his copy word for word. Names, meeting,
@@ -9440,6 +9509,7 @@ def main():
     build_strategy_summary(p, s, out)
     build_strategy_email(p, s, out)
     build_withdrawn_seller_email(p, out)
+    build_reach_out_email(p, out)   # Casey, 30 Nov 2026: "The Reach Out"
     # Casey, 28 Nov 2026: "Get rid of other email. just one seller email."
     # Only {pre}_Seller_Email is written; the follow-up, pricing summary and
     # potential seller emails are retired (set "extra_emails": true to keep).
