@@ -982,6 +982,13 @@ def buyer_preview_to_roadmap(p, s_dir, b_dir):
              "<!--/BPV-->\n")
     h = h[:m.end()] + "\n" + block + h[m.end():]
     rm.write_text(h, encoding="utf-8")
+    # Casey, 1 Dec 2026: "the buyer portal picture does not appear" -- the
+    # site's front door (index.html) is a copy of the Roadmap made before the
+    # Buyer Portal was built, still pointing at the Sample picture this
+    # function just removed. Keep the copy in step.
+    idx = s_dir / "index.html"
+    if idx.exists() and 'class="rm-hero"' in idx.read_text(encoding="utf-8", errors="ignore"):
+        idx.write_text(h, encoding="utf-8")
     return True
 
 
