@@ -5625,7 +5625,7 @@ def build_roadmap(p, s, out):
                     '<div class="rm-cols">'
                     + "".join(f'<div class="rm-col"><div class="v">{b}</div></div>' for b in _steps)
                     + "</div>"
-                    + (f'<div class="rm-std-f">Only <b>{_pct}%</b> of the current {_where} meet our Standard</div>'
+                    + (f'<div class="rm-std-f">{"Only " if _pct < 50 else ""}<b>{_pct}%</b> of the current {_where} meet our Standard</div>'
                        if p.get("competition") else "")
                     + "</div></div>"
                     "<style>.rm-std-h{display:flex;align-items:center;gap:18px;max-width:760px;margin:0 auto 18px}"
