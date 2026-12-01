@@ -32,21 +32,21 @@
  ],
  "subject": {
   "built": 1974,
-  "sf": 3200,
+  "sf": 2800,
   "lot": 322000,
   "assessment": 806000
  },
  "values": {
-  "dated": 784140,
-  "customary": 871267,
+  "dated": 869186,
+  "customary": 965762,
   "customary_list": null,
-  "premium": 940969,
+  "premium": 1043023,
   "upgrades": 0,
-  "preview_override": 950000,
-  "coming_soon_override": 900000,
-  "fallback_override": 850000,
-  "deep_override": 800000,
-  "worksheet_note": "CST worksheet dated Tuesday, December 1, 2026 (2821 Lockes Mill, Berryville). Prices as on the worksheet: Preview $950,000, Coming Soon $900,000, Fall Back $850,000, 0 Showings $800,000. Age & Size (3 sales), Price Range (4 sales) and Waterfront averages entered from the worksheet. Lots/SF under the Draft watermark left blank except 135 Longmarsh lot (state parcel layer). RECOVERY (1 Dec 2026): currently listed at $1,299,000 (MLS VACL2007100, as found online); worksheet Fall Back $850,000 = a few calls, 0 Showings $800,000 = Rip Cord / no calls."
+  "preview_override": 1000000,
+  "coming_soon_override": 950000,
+  "fallback_override": 900000,
+  "deep_override": 850000,
+  "worksheet_note": "CST worksheet dated Tuesday, December 1, 2026 (2821 Lockes Mill, Berryville). Prices as on the worksheet: Preview $1,000,000, Coming Soon $950,000, Fall Back $900,000, 0 Showings $850,000 (revised worksheet 1 Dec 2026, SF 2,800). Age & Size (3 sales), Price Range (4 sales) and Waterfront averages entered from the worksheet. Lots/SF under the Draft watermark left blank except 135 Longmarsh lot (state parcel layer). RECOVERY (1 Dec 2026): currently listed at $1,299,000 (MLS VACL2007100, as found online); worksheet Fall Back $900,000 = a few calls, 0 Showings $850,000 = Rip Cord / no calls."
  },
  "comps": {
   "rows": [
@@ -140,16 +140,16 @@
   ],
   "summary_ppsf": {
    "Age &amp; Size &mdash; 3 sales": {
-    "ppsf": 234
+    "ppsf": 270
    },
    "Price Range &mdash; 4 sales": {
-    "ppsf": 289
+    "ppsf": 330
    },
    "Waterfront": {
     "ppsf": 375
    }
   },
-  "subject_value": 871267
+  "subject_value": 965762
  },
  "market": {
   "name": "Winchester Luxury Market",
@@ -310,7 +310,7 @@
     "Year built"
    ],
    [
-    "3,200",
+    "2,800",
     "Above grade SF"
    ],
    [
