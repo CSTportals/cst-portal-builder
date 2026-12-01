@@ -1,0 +1,615 @@
+{
+ "address": "11441 Stone Mill Ct",
+ "city": "Oakton",
+ "state": "Virginia",
+ "state_abbr": "VA",
+ "zip": "22124",
+ "county": "Fairfax County",
+ "congestion_fees": true,
+ "report_date": "Tuesday, December 1, 2026",
+ "prefix": "11441_Stone_Mill",
+ "listing_url": "11441StoneMill.com",
+ "portal_url": "https://11441stonemill.netlify.app",
+ "include_tracker": true,
+ "listing_status": "new",
+ "property_type": "single family",
+ "private_label": "adrianne_sleight",
+ "asset_dir": "assets/11441_Stone_Mill",
+ "hero_photo": "11441_Stone_Mill_front.jpg",
+ "photos": [
+  "11441_Stone_Mill_front.jpg"
+ ],
+ "subject": {
+  "built": 1987,
+  "sf": 3064,
+  "lot": 26990,
+  "assessment": 1210000
+ },
+ "values": {
+  "dated": 1278807,
+  "customary": 1420896,
+  "customary_list": null,
+  "premium": 1534568,
+  "upgrades": 0,
+  "preview_override": 1450000,
+  "coming_soon_override": 1400000,
+  "fallback_override": 1350000,
+  "deep_override": 1300000,
+  "worksheet_note": "CST worksheet dated Tuesday, December 1, 2026 (11441 Stone Mill, Oakton). Prices as on the worksheet: Preview $1,450,000, Coming Soon $1,400,000, Fall Back $1,350,000, 0 Showings $1,300,000. Age & Size (5 sales), Price Range (4 sales) and Waples Mill Estates averages entered from the worksheet. 3766 Penderwood lot (under the Draft watermark) from Fairfax County records."
+ },
+ "comps": {
+  "rows": [
+   [
+    "3000 Havencrest St",
+    1994,
+    3489,
+    36004,
+    1180420,
+    1675000
+   ],
+   [
+    "12500 Falkirk Dr",
+    1998,
+    3666,
+    32234,
+    1338430,
+    1500000
+   ],
+   [
+    "10855 Weisiger Ln",
+    1979,
+    2768,
+    37604,
+    1202680,
+    1450000
+   ],
+   [
+    "2817 Berryland Dr",
+    1984,
+    2608,
+    87217,
+    1428040,
+    1440000
+   ],
+   [
+    "3766 Penderwood Dr",
+    2000,
+    3359,
+    8075,
+    1234420,
+    1435000
+   ]
+  ],
+  "customary": {
+   "3000 Havencrest St": 1446888,
+   "12500 Falkirk Dr": 1575282,
+   "10855 Weisiger Ln": 1287211,
+   "2817 Berryland Dr": 1428229,
+   "3766 Penderwood Dr": 1513375
+  },
+  "dom": {
+   "3000 Havencrest St": 8,
+   "12500 Falkirk Dr": 4,
+   "10855 Weisiger Ln": 7,
+   "2817 Berryland Dr": 23,
+   "3766 Penderwood Dr": 1
+  },
+  "list": {
+   "3000 Havencrest St": 1675000,
+   "12500 Falkirk Dr": 1475000,
+   "10855 Weisiger Ln": 1450000,
+   "2817 Berryland Dr": 1499999,
+   "3766 Penderwood Dr": 1435000
+  },
+  "summary": [
+   [
+    "Age &amp; Size &mdash; 5 sales",
+    1981,
+    2719,
+    41909,
+    1108646,
+    1328950
+   ],
+   [
+    "Price Range &mdash; 4 sales",
+    1990,
+    3100,
+    41283,
+    1300893,
+    1456250
+   ],
+   [
+    "Waples Mill Estates",
+    1986,
+    2926,
+    26469,
+    1163677,
+    1390750
+   ]
+  ],
+  "summary_ppsf": {
+   "Age &amp; Size &mdash; 5 sales": {
+    "ppsf": 480
+   },
+   "Price Range &mdash; 4 sales": {
+    "ppsf": 437
+   },
+   "Waples Mill Estates": {
+    "ppsf": 461
+   }
+  },
+  "subject_value": 1420896
+ },
+ "market": {
+  "name": "Oakton Family Market",
+  "slug": "Oakton_Family_Market_Snapshot",
+  "stats": null,
+  "absorption": null
+ },
+ "competition": [
+  {
+   "status": "Active Under Contract",
+   "address": "11440 Norwegian Mill Ct",
+   "dom": 3,
+   "built": 1986,
+   "sf": 2762,
+   "lot": 36701,
+   "assessment": 1228240,
+   "list": 1350000
+  },
+  {
+   "status": "Active Under Contract",
+   "address": "11404 Green Moor Ln",
+   "dom": 43,
+   "built": 1994,
+   "sf": 3681,
+   "lot": 20909,
+   "assessment": 1362510,
+   "list": 1625000
+  },
+  {
+   "status": "Temp Off",
+   "address": "12011 Bennett Farms Ct",
+   "dom": 126,
+   "built": 1993,
+   "sf": 3524,
+   "lot": 75154,
+   "assessment": 1306250,
+   "list": 1675000
+  },
+  {
+   "status": "Pending",
+   "address": "3202 Pommel Ct",
+   "dom": 2,
+   "built": 1979,
+   "sf": 2890,
+   "lot": 21775,
+   "assessment": 1039080,
+   "list": 1295000
+  }
+ ],
+ "notes": [],
+ "zillow_compare": true,
+ "agent": {
+  "lookup": "Adrianne Sleight",
+  "display": "Adrianne Sleight",
+  "phone": "703-946-4987"
+ },
+ "schools": {
+  "elementary": "Waples Mill Elementary School",
+  "middle": "Franklin Middle School",
+  "high": "Oakton High School"
+ },
+ "schools_source": "Fairfax County Public Schools attendance areas 2026-27 (Fairfax County GIS, 1 Dec 2026): Waples Mill ES / Franklin MS / Oakton HS",
+ "school_ratings": {
+  "Waples Mill Elementary School": 10,
+  "Franklin Middle School": 6,
+  "Oakton High School": 8
+ },
+ "school_ratings_year": 2026,
+ "school_ratings_source": "GreatSchools Ratings (greatschools.org district list; Homes.com/Trulia school pages), 1 Dec 2026",
+ "market_map": {
+  "subject": [
+   38.8798149,
+   -77.343047
+  ],
+  "subject_dir": "top",
+  "subject_dir_solds": "top",
+  "solds": [
+   {
+    "address": "3000 Havencrest St",
+    "sale": 1675000,
+    "list": 1675000,
+    "orig_list": 1675000,
+    "dom": 8,
+    "status": "Sold",
+    "lat": 38.9002146,
+    "lng": -77.3645207
+   },
+   {
+    "address": "12500 Falkirk Dr",
+    "sale": 1500000,
+    "list": 1475000,
+    "orig_list": 1475000,
+    "dom": 4,
+    "status": "Sold",
+    "lat": 38.8892146,
+    "lng": -77.3773812
+   },
+   {
+    "address": "10855 Weisiger Ln",
+    "sale": 1450000,
+    "list": 1450000,
+    "orig_list": 1450000,
+    "dom": 7,
+    "status": "Sold",
+    "lat": 38.902956,
+    "lng": -77.3226449
+   },
+   {
+    "address": "2817 Berryland Dr",
+    "sale": 1440000,
+    "list": 1499999,
+    "orig_list": 1499999,
+    "dom": 23,
+    "status": "Sold",
+    "lat": 38.8960303,
+    "lng": -77.3275407
+   },
+   {
+    "address": "3766 Penderwood Dr",
+    "sale": 1435000,
+    "list": 1435000,
+    "orig_list": 1435000,
+    "dom": 1,
+    "status": "Sold",
+    "lat": 38.8773271,
+    "lng": -77.3708449
+   }
+  ],
+  "listings": [
+   {
+    "address": "11440 Norwegian Mill Ct",
+    "status": "Active Under Contract",
+    "list": 1350000,
+    "dom": 3,
+    "customary": 1349235,
+    "lat": 38.8830311,
+    "lng": -77.34546
+   },
+   {
+    "address": "11404 Green Moor Ln",
+    "status": "Active Under Contract",
+    "list": 1625000,
+    "dom": 43,
+    "customary": 1558742,
+    "lat": 38.9009252,
+    "lng": -77.3427008
+   },
+   {
+    "address": "12011 Bennett Farms Ct",
+    "status": "Temp Off",
+    "list": 1675000,
+    "dom": 126,
+    "customary": 1511789,
+    "lat": 38.8968818,
+    "lng": -77.3633174
+   },
+   {
+    "address": "3202 Pommel Ct",
+    "status": "Pending",
+    "list": 1295000,
+    "dom": 2,
+    "customary": 1208483,
+    "lat": 38.8883352,
+    "lng": -77.358851
+   }
+  ]
+ },
+ "buyer_portal": {
+  "live": true,
+  "display_address": "11441 Stone Mill Court",
+  "asset_dir": "assets/11441_Stone_Mill/buyer",
+  "hero_photo": "11441_Stone_Mill_front.jpg",
+  "pricing_pdf": "11441_Stone_Mill_Buyer_Report.pdf",
+  "facts": [
+   [
+    "1987",
+    "Year built"
+   ],
+   [
+    "3,064",
+    "Above grade SF"
+   ],
+   [
+    "26,990",
+    "SF lot"
+   ],
+   [
+    "Oakton",
+    "Fairfax County"
+   ]
+  ],
+  "url": "https://buystonemill.netlify.app",
+  "deploy_to": "https://buystonemill.netlify.app",
+  "list_price": 1400000,
+  "status_line": "Coming Soon",
+  "contacts": {
+   "names": "Adrianne Sleight",
+   "team": "Samson Properties, Cardinal Club",
+   "lines": [
+    [
+     "Adrianne Sleight",
+     "703-946-4987",
+     ""
+    ]
+   ],
+   "office": "Samson Properties &middot; Cardinal Club"
+  },
+  "locator_map": {
+   "title": "The Neighborhood",
+   "lede": "Waples Mill Estates in Oakton, a short walk from Waples Mill Elementary, with Fair Oaks Mall and Fairfax Corner to the southwest and Oakton's shops to the east. The arrows point to everything past the edge of the map.",
+   "center": {
+    "lat": 38.8798149,
+    "lng": -77.343047,
+    "label": "11441 Stone Mill Ct"
+   },
+   "pins": [
+    {
+     "name": "Waples Mill Elementary School",
+     "sub": "GreatSchools 10/10",
+     "lat": 38.8762924,
+     "lng": -77.3447978
+    },
+    {
+     "name": "Flint Hill School",
+     "sub": "Private JK&ndash;12",
+     "lat": 38.8702797,
+     "lng": -77.3197133
+    },
+    {
+     "name": "Fair Oaks Mall",
+     "sub": "Enclosed regional mall",
+     "lat": 38.862801,
+     "lng": -77.358874
+    },
+    {
+     "name": "Fairfax Corner",
+     "sub": "Shops, dining and cinema",
+     "lat": 38.8548,
+     "lng": -77.3681
+    },
+    {
+     "name": "Oakton Shopping Center",
+     "sub": "Giant, CVS, dining",
+     "lat": 38.883081,
+     "lng": -77.2998168
+    },
+    {
+     "name": "Vienna/Fairfax-GMU Metro",
+     "sub": "Orange Line",
+     "lat": 38.8783642,
+     "lng": -77.2718132
+    }
+   ],
+   "arrows": [
+    [
+     68.2,
+     [
+      "Tysons Corner Center",
+      "Shopping and dining &middot; 7.05 mi"
+     ]
+    ],
+    [
+     352.2,
+     [
+      "Reston Town Center",
+      "Dining, cinema and shops &middot; 5.5 mi"
+     ]
+    ],
+    [
+     309.7,
+     [
+      "Dulles International",
+      "IAD &middot; 7.94 mi"
+     ]
+    ],
+    [
+     96.9,
+     [
+      "Reagan National",
+      "DCA &middot; 16.43 mi"
+     ]
+    ],
+    [
+     86.2,
+     [
+      "Washington, DC",
+      "18.17 mi"
+     ]
+    ]
+   ]
+  },
+  "amenities_lede": "Waples Mill Elementary around the corner, Fair Oaks Mall and Fairfax Corner minutes away, and the Vienna Metro and I-66 for the commute.",
+  "amenities": [
+   {
+    "title": "Getting Around",
+    "items": [
+     [
+      "Vienna/Fairfax-GMU Metro",
+      "Orange Line",
+      3.84
+     ],
+     [
+      "Dulles International",
+      "IAD",
+      7.94
+     ],
+     [
+      "Reagan National",
+      "DCA",
+      16.43
+     ],
+     [
+      "Washington, DC",
+      "Union Station",
+      18.17
+     ]
+    ]
+   },
+   {
+    "title": "Shopping and Dining",
+    "items": [
+     [
+      "Fair Oaks Mall",
+      "Enclosed regional mall",
+      1.45
+     ],
+     [
+      "Fairfax Corner",
+      "Shops, dining and cinema",
+      2.19
+     ],
+     [
+      "Oakton Shopping Center",
+      "Giant, CVS, dining",
+      2.34
+     ],
+     [
+      "Mosaic District",
+      "Dining and shopping",
+      6.08
+     ]
+    ]
+   },
+   {
+    "title": "Parks and Recreation",
+    "items": [
+     [
+      "Oakton Community Park",
+      "Trails and playing fields",
+      2.36
+     ],
+     [
+      "Reston Town Center",
+      "Dining, cinema and shops",
+      5.5
+     ],
+     [
+      "Tysons Corner Center",
+      "Shopping and dining",
+      7.05
+     ]
+    ]
+   }
+  ],
+  "utilities": [
+   [
+    "Electric",
+    "Dominion Energy",
+    "866-366-4357"
+   ],
+   [
+    "Natural gas",
+    "Washington Gas",
+    "703-750-1000"
+   ],
+   [
+    "Water",
+    "Fairfax Water",
+    "703-698-5800"
+   ],
+   [
+    "Sewer",
+    "Private septic system",
+    "",
+    "confirm"
+   ],
+   [
+    "Trash &amp; recycling",
+    "Private hauler",
+    "",
+    "confirm"
+   ],
+   [
+    "Internet &amp; TV",
+    "Cox or Verizon Fios",
+    "",
+    "confirm"
+   ]
+  ],
+  "utilities_source": "Fairfax County tax records show water and gas connected and public sewer not available (septic), 1 Dec 2026.",
+  "lot": {
+   "pin": "0462 13 0913",
+   "area_sf": 26990,
+   "source": "Fairfax County GIS parcels (PIN 0462 13 0913, Waples Mill Estates; 1 Dec 2026)",
+   "polygon": [
+    [
+     38.879579,
+     -77.3433022
+    ],
+    [
+     38.8795432,
+     -77.3434396
+    ],
+    [
+     38.879625,
+     -77.3434048
+    ],
+    [
+     38.8797622,
+     -77.3433463
+    ],
+    [
+     38.8801301,
+     -77.3431894
+    ],
+    [
+     38.8799935,
+     -77.3427037
+    ],
+    [
+     38.8799721,
+     -77.3426609
+    ],
+    [
+     38.8799434,
+     -77.3426395
+    ],
+    [
+     38.8799103,
+     -77.3426354
+    ],
+    [
+     38.879879,
+     -77.3426494
+    ],
+    [
+     38.8798405,
+     -77.3426696
+    ],
+    [
+     38.8797993,
+     -77.3426766
+    ],
+    [
+     38.8797581,
+     -77.34267
+    ],
+    [
+     38.8797448,
+     -77.3426649
+    ],
+    [
+     38.8796633,
+     -77.3429782
+    ],
+    [
+     38.879579,
+     -77.3433022
+    ]
+   ]
+  }
+ },
+ "roadmap_title": "Gold Standard Seller Roadmap"
+}
