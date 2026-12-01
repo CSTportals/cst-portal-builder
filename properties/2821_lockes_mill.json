@@ -1,0 +1,506 @@
+{
+ "address": "2821 Lockes Mill Rd",
+ "city": "Berryville",
+ "state": "Virginia",
+ "state_abbr": "VA",
+ "zip": "22611",
+ "county": "Clarke County",
+ "congestion_fees": false,
+ "report_date": "Tuesday, December 1, 2026",
+ "prefix": "2821_Lockes_Mill",
+ "listing_url": "2821LockesMill.com",
+ "portal_url": "https://2821lockesmill.netlify.app",
+ "include_tracker": true,
+ "listing_status": "new",
+ "property_type": "single family",
+ "private_label": "michele_gibson",
+ "asset_dir": "assets/2821_Lockes_Mill",
+ "hero_photo": "2821_Lockes_Mill_front.jpg",
+ "photos": [
+  "2821_Lockes_Mill_front.jpg"
+ ],
+ "subject": {
+  "built": 1974,
+  "sf": 3200,
+  "lot": 322000,
+  "assessment": 806000
+ },
+ "values": {
+  "dated": 784140,
+  "customary": 871267,
+  "customary_list": null,
+  "premium": 940969,
+  "upgrades": 0,
+  "preview_override": 950000,
+  "coming_soon_override": 900000,
+  "fallback_override": 850000,
+  "deep_override": 800000,
+  "worksheet_note": "CST worksheet dated Tuesday, December 1, 2026 (2821 Lockes Mill, Berryville). Prices as on the worksheet: Preview $950,000, Coming Soon $900,000, Fall Back $850,000, 0 Showings $800,000. Age & Size (3 sales), Price Range (4 sales) and Waterfront averages entered from the worksheet. Lots/SF under the Draft watermark left blank except 135 Longmarsh lot (state parcel layer)."
+ },
+ "comps": {
+  "rows": [
+   [
+    "774 Russell Rd",
+    1987,
+    2456,
+    304920,
+    807200,
+    815000
+   ],
+   [
+    "11590 S Harry Byrd Hwy",
+    1948,
+    3469,
+    106286,
+    656000,
+    741000
+   ],
+   [
+    "325 S Church St",
+    1890,
+    3599,
+    23087,
+    579400,
+    725000
+   ],
+   [
+    "401 Hancock Ct",
+    2000,
+    2602,
+    null,
+    694300,
+    699500
+   ],
+   [
+    "2072 Senseny Rd",
+    1922,
+    2336,
+    774497,
+    429100,
+    850000
+   ]
+  ],
+  "customary": {
+   "774 Russell Rd": 879124,
+   "11590 S Harry Byrd Hwy": 714481,
+   "325 S Church St": 447996,
+   "401 Hancock Ct": 876806,
+   "2072 Senseny Rd": 448390
+  },
+  "dom": {
+   "774 Russell Rd": 4,
+   "11590 S Harry Byrd Hwy": 68,
+   "325 S Church St": 6,
+   "401 Hancock Ct": 3,
+   "2072 Senseny Rd": 171
+  },
+  "list": {
+   "774 Russell Rd": 799990,
+   "11590 S Harry Byrd Hwy": 750000,
+   "325 S Church St": 749900,
+   "401 Hancock Ct": 700000,
+   "2072 Senseny Rd": 850000
+  },
+  "summary": [
+   [
+    "Age &amp; Size &mdash; 3 sales",
+    1998,
+    2545,
+    10019,
+    648867,
+    668133
+   ],
+   [
+    "Price Range &mdash; 4 sales",
+    1956,
+    3032,
+    112385,
+    684225,
+    745125
+   ],
+   [
+    "Waterfront",
+    1969,
+    2199,
+    302016,
+    680433,
+    816625
+   ]
+  ],
+  "summary_ppsf": {
+   "Age &amp; Size &mdash; 3 sales": {
+    "ppsf": 234
+   },
+   "Price Range &mdash; 4 sales": {
+    "ppsf": 289
+   },
+   "Waterfront": {
+    "ppsf": 375
+   }
+  },
+  "subject_value": 871267
+ },
+ "market": {
+  "name": "Winchester Luxury Market",
+  "slug": "Winchester_Luxury_Market_Snapshot",
+  "stats": null,
+  "absorption": null
+ },
+ "competition": [
+  {
+   "status": "Active",
+   "address": "186 Grigsby Ln",
+   "dom": 26,
+   "built": 1976,
+   "sf": 3100,
+   "lot": null,
+   "assessment": 697700,
+   "list": 899000
+  },
+  {
+   "status": "Active",
+   "address": "179 Clifton Rd",
+   "dom": 120,
+   "built": 1997,
+   "sf": null,
+   "lot": null,
+   "assessment": 684800,
+   "list": 878900
+  },
+  {
+   "status": "Active",
+   "address": "135 Longmarsh Rd",
+   "dom": 29,
+   "built": 1910,
+   "sf": null,
+   "lot": 3476260,
+   "assessment": 1188500,
+   "list": 874000
+  }
+ ],
+ "notes": [],
+ "zillow_compare": true,
+ "agent": {
+  "lookup": "Michele Gibson",
+  "display": "Michele Gibson",
+  "phone": "703-401-6221"
+ },
+ "schools": {
+  "elementary": "D.G. Cooley Elementary School",
+  "middle": "Johnson-Williams Middle School",
+  "high": "Clarke County High School"
+ },
+ "schools_source": "Clarke County Public Schools (Berryville). Elementary assignment to confirm: D.G. Cooley or Boyce.",
+ "school_ratings": {
+  "D.G. Cooley Elementary School": 5,
+  "Johnson-Williams Middle School": 3,
+  "Clarke County High School": 8
+ },
+ "school_ratings_year": 2026,
+ "school_ratings_source": "GreatSchools Ratings (greatschools.org; Movoto/Homes.com school pages), 1 Dec 2026",
+ "market_map": {
+  "subject": [
+   39.0986465,
+   -77.9548758
+  ],
+  "subject_dir": "bottom",
+  "subject_dir_solds": "bottom",
+  "solds": [
+   {
+    "address": "774 Russell Rd",
+    "sale": 815000,
+    "list": 799990,
+    "orig_list": 799990,
+    "dom": 4,
+    "status": "Sold",
+    "lat": 39.1860277,
+    "lng": -78.0313252
+   },
+   {
+    "address": "11590 S Harry Byrd Hwy",
+    "sale": 741000,
+    "list": 750000,
+    "orig_list": 750000,
+    "dom": 68,
+    "status": "Sold",
+    "lat": 39.1753969,
+    "lng": -78.0324365
+   },
+   {
+    "address": "325 S Church St",
+    "sale": 725000,
+    "list": 749900,
+    "orig_list": 749900,
+    "dom": 6,
+    "status": "Sold",
+    "lat": 39.1465079,
+    "lng": -77.9845559
+   },
+   {
+    "address": "401 Hancock Ct",
+    "sale": 699500,
+    "list": 700000,
+    "orig_list": 700000,
+    "dom": 3,
+    "status": "Sold",
+    "lat": 39.1616353,
+    "lng": -77.9865467
+   },
+   {
+    "address": "2072 Senseny Rd",
+    "sale": 850000,
+    "list": 850000,
+    "orig_list": 850000,
+    "dom": 171,
+    "status": "Sold",
+    "lat": 39.1460265,
+    "lng": -78.0281546
+   }
+  ],
+  "listings": [
+   {
+    "address": "186 Grigsby Ln",
+    "status": "Active",
+    "list": 899000,
+    "dom": 26,
+    "customary": 829939,
+    "lat": 39.0994256,
+    "lng": -77.9527059
+   },
+   {
+    "address": "179 Clifton Rd",
+    "status": "Active",
+    "list": 878900,
+    "dom": 120,
+    "customary": 808884,
+    "lat": 39.1878543,
+    "lng": -77.9396824
+   },
+   {
+    "address": "135 Longmarsh Rd",
+    "status": "Active",
+    "list": 874000,
+    "dom": 29,
+    "customary": 827191,
+    "lat": 39.1990268,
+    "lng": -78.0091337
+   }
+  ]
+ },
+ "buyer_portal": {
+  "live": true,
+  "display_address": "2821 Lockes Mill Road",
+  "asset_dir": "assets/2821_Lockes_Mill/buyer",
+  "hero_photo": "2821_Lockes_Mill_front.jpg",
+  "pricing_pdf": "2821_Lockes_Mill_Buyer_Report.pdf",
+  "facts": [
+   [
+    "1974",
+    "Year built"
+   ],
+   [
+    "3,200",
+    "Above grade SF"
+   ],
+   [
+    "7.39",
+    "Acre lot"
+   ],
+   [
+    "Berryville",
+    "Clarke County"
+   ]
+  ],
+  "url": "https://buylockesmill.netlify.app",
+  "deploy_to": "https://buylockesmill.netlify.app",
+  "list_price": 900000,
+  "status_line": "Coming Soon",
+  "contacts": {
+   "names": "Michele Gibson",
+   "team": "Samson Properties",
+   "lines": [
+    [
+     "Michele Gibson",
+     "703-401-6221",
+     ""
+    ]
+   ],
+   "office": "Samson Properties &middot; Licensed in VA &amp; WV"
+  },
+  "locator_map": {
+   "title": "The Neighborhood",
+   "lede": "Waterfront acreage in eastern Clarke County, about four miles from downtown Berryville, with the Blue Ridge and Bears Den to the east and Winchester to the west. The arrows point to everything past the edge of the map.",
+   "center": {
+    "lat": 39.0986465,
+    "lng": -77.9548758,
+    "label": "2821 Lockes Mill Rd"
+   },
+   "pins": [
+    {
+     "name": "Downtown Berryville",
+     "sub": "Shops, dining and services",
+     "lat": 39.150268,
+     "lng": -77.979748
+    },
+    {
+     "name": "Clarke County High School",
+     "sub": "GreatSchools 8/10",
+     "lat": 39.162162,
+     "lng": -77.996718
+    },
+    {
+     "name": "Bears Den Overlook",
+     "sub": "Appalachian Trail",
+     "lat": 39.1109,
+     "lng": -77.855
+    },
+    {
+     "name": "Blandy Experimental Farm",
+     "sub": "State Arboretum of Virginia",
+     "lat": 39.0633,
+     "lng": -78.0628
+    }
+   ],
+   "arrows": [
+    [
+     298.3,
+     [
+      "Winchester",
+      "Shopping, dining and hospital &middot; 12.71 mi"
+     ]
+    ],
+    [
+     78.4,
+     [
+      "Purcellville",
+      "Shops and dining &middot; 13.16 mi"
+     ]
+    ],
+    [
+     86.8,
+     [
+      "Leesburg",
+      "Leesburg Premium Outlets &middot; 21.04 mi"
+     ]
+    ],
+    [
+     110.6,
+     [
+      "Dulles International",
+      "IAD &middot; 28.58 mi"
+     ]
+    ],
+    [
+     105.3,
+     [
+      "Washington, DC",
+      "52.79 mi"
+     ]
+    ]
+   ]
+  },
+  "amenities_lede": "Downtown Berryville close by, the Appalachian Trail and Blue Ridge to the east, and Winchester, Purcellville and Leesburg within easy reach.",
+  "amenities": [
+   {
+    "title": "Getting Around",
+    "items": [
+     [
+      "Route 7 to Leesburg",
+      "Leesburg",
+      21.04
+     ],
+     [
+      "Dulles International",
+      "IAD",
+      28.58
+     ],
+     [
+      "Washington, DC",
+      "",
+      52.79
+     ]
+    ]
+   },
+   {
+    "title": "Shopping and Dining",
+    "items": [
+     [
+      "Downtown Berryville",
+      "Shops, dining and services",
+      3.95
+     ],
+     [
+      "Winchester",
+      "Shopping and dining",
+      12.71
+     ],
+     [
+      "Purcellville",
+      "Shops and dining",
+      13.16
+     ]
+    ]
+   },
+   {
+    "title": "Parks and Recreation",
+    "items": [
+     [
+      "Bears Den Overlook",
+      "Appalachian Trail",
+      5.43
+     ],
+     [
+      "Blandy Experimental Farm",
+      "State Arboretum of Virginia",
+      6.29
+     ],
+     [
+      "Middleburg",
+      "Hunt country",
+      14.81
+     ]
+    ]
+   }
+  ],
+  "utilities": [
+   [
+    "Electric",
+    "Dominion Energy or Rappahannock Electric Cooperative",
+    "",
+    "confirm"
+   ],
+   [
+    "Heat / fuel",
+    "Propane or oil",
+    "",
+    "confirm"
+   ],
+   [
+    "Water",
+    "Private well",
+    "",
+    "confirm"
+   ],
+   [
+    "Sewer",
+    "Private septic system",
+    "",
+    "confirm"
+   ],
+   [
+    "Trash &amp; recycling",
+    "Private hauler / county convenience site",
+    "",
+    "confirm"
+   ],
+   [
+    "Internet &amp; TV",
+    "Confirm available providers",
+    "",
+    "confirm"
+   ]
+  ],
+  "utilities_source": "Rural Clarke County: confirm electric provider, well, septic and fuel with the seller."
+ },
+ "roadmap_title": "Gold Standard Seller Roadmap"
+}
