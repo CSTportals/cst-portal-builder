@@ -87,6 +87,8 @@ def apply(html, pl, fname=""):
             ("The Casey Samson Team &mdash; The Gold Standard of Listing Strategies",
              f"{CST} &mdash; The Gold Standard of Listing Strategies"),
             ("The Casey Samson Team Track Record", f"{CST} Track Record"),
+            # the MSS flier's track-record box (Casey, 1 Dec 2026): CST's numbers
+            ("Casey Samson Team Advantage!", f"{CST} Advantage!"),
             ("The Casey Samson Team &mdash; $1.5 million", f"{CST} Results &mdash; $1.5 million"),
             ("The Casey Samson Team &mdash; Track Record", f"{CST} &mdash; Track Record"),
             ("Casey Samson Team &mdash; Track Record", f"{CST} &mdash; Track Record"),
@@ -124,6 +126,7 @@ def apply(html, pl, fname=""):
 
     # contacts, only when the agent is someone else
     if pl["name"] != "Casey Samson":
+        html = html.replace("Contact Casey ", f'Contact {pl["name"].split()[0]} ')
         html = re.sub(r"Casey Samson(?! Team)", pl["name"], html)
     for old, key in (("703-508-2535", "phone"), ("703.508.2535", "phone"),
                      ("Casey@caseysamson.com", "email"), ("casey@caseysamson.com", "email")):
@@ -210,4 +213,122 @@ def add_letterhead(folder, pl):
         if i > 0:
             f.write_text(t[:i] + letterhead(pl) + "\n" + t[i:], encoding="utf-8")
             n += 1
+    return n
+
+
+# Casey, 1 Dec 2026: "put private label everywhere". The Market Snapshot links
+# went to the CST-branded MSS site. On a private-label home the property's
+# market page is copied into the seller site (from the weekly MSS cache), the
+# agent's branding goes on it with everything else, and every link to the MSS
+# site points at that copy instead.
+_MSS_LINK = re.compile(r"https://cstmarketupdate\.netlify\.app/(?![^\"'\s<)]*\.js)[^\"'\s<)]*")
+
+
+def mss_copy(folder, p):
+    """Copy the market's cached MSS page into the folder; returns its file name."""
+    import shutil
+    slug = (p.get("market") or {}).get("slug")
+    if not slug:
+        return None
+    here = Path(__file__).resolve().parent
+    name = slug[3:] if slug.startswith("TH_") else slug
+    for src in (here / "mss_pages" / f"{slug}.html", here / "mss_pages_townhome" / f"{name}.html",
+                here / "mss_pages" / f"{name}.html"):
+        if src.exists():
+            dst = Path(folder) / f"{slug}.html"
+            shutil.copy(src, dst)
+            return dst.name
+    return None
+
+
+def flier_copy(folder, p):
+    """Casey, 1 Dec 2026 (the haymarket_luxury_flier link): the market's
+    one-page flier, from mss_fliers/ (copied out of the weekly MSS package),
+    goes into the seller site too, branded with everything else."""
+    import shutil
+    slug = (p.get("market") or {}).get("slug") or ""
+    name = slug.replace("_Market_Snapshot", "_Flier")
+    here = Path(__file__).resolve().parent / "mss_fliers"
+    src = here / f"{name}.html"
+    if not slug or not src.exists():
+        return None
+    html = src.read_text(encoding="utf-8")
+    # QR codes: the market update, seller roadmap and buyer roadmap codes
+    # point at this home's own sites instead of CST's.
+    root = (p.get("portal_url") or "").rstrip("/")
+    buyer = ((p.get("buyer_portal") or {}).get("url") or "").rstrip("/")
+    targets = {"market update": f"{root}/{slug}.html" if root else None,
+               "seller roadmap": f"{root}/" if root else None,
+               "buyer roadmap": f"{buyer}/" if buyer else None}
+    try:
+        import segno
+        def _qr(m):
+            label = m.group(2)
+            url = next((u for k, u in targets.items() if k in label.lower() and u), None)
+            if not url:
+                return m.group(0)
+            w = re.search(r'width="(\d+)"', m.group(1)).group(1)
+            q = segno.make(url, error="m")
+            n = q.symbol_size(border=0)[0]
+            rects = "".join(f'<rect x="{x}" y="{y}" width="1" height="1"/>'
+                            for y, row in enumerate(q.matrix) for x, v in enumerate(row) if v)
+            return (f'<svg viewBox="0 0 {n} {n}" width="{w}" height="{w}" role="img" '
+                    f'aria-label="QR code linking to {url}" shape-rendering="crispEdges">'
+                    f'<rect width="{n}" height="{n}" fill="#fff"/><g fill="#1F2A44">{rects}</g></svg>')
+        html = re.sub(r'(<svg[^>]*aria-label="QR code linking to ([^"]*)"[^>]*>).*?</svg>', _qr, html, flags=re.S)
+    except ImportError:
+        pass
+    (Path(folder) / src.name).write_text(html, encoding="utf-8")
+    if (here / "flier-fonts.css").exists():
+        shutil.copy(here / "flier-fonts.css", Path(folder) / "flier-fonts.css")
+    return src.name
+
+
+def flier_pdf(folder, flier):
+    """Print the branded flier to a one-page PDF next to it."""
+    from playwright.sync_api import sync_playwright
+    src = Path(folder) / flier
+    dst = src.with_suffix(".pdf")
+    with sync_playwright() as pw:
+        b = pw.chromium.launch()
+        pg = b.new_page()
+        pg.goto(src.resolve().as_uri(), wait_until="load")
+        pg.wait_for_timeout(1500)
+        pg.pdf(path=str(dst), format="Letter", print_background=True)
+        b.close()
+    return dst.name
+
+
+def mss_relink(folder, local, root=None, files=None, flier=None):
+    """Point every MSS-site link at the local copy (absolute in emails);
+    flier links go to the local flier when there is one."""
+    n = 0
+    def _target(base):
+        def f(m):
+            to = flier if (flier and m.group(0).lower().rstrip("/").split("?")[0].removesuffix(".html").endswith("_flier")) else local
+            return f"{base}{to}"
+        return f
+    for f in (files or Path(folder).glob("*.html")):
+        f = Path(f)
+        t = f.read_text(encoding="utf-8")
+        absolute = root and ("Email" in f.name or f.name.startswith("00_"))
+        t2 = _MSS_LINK.sub(_target(f"{root.rstrip('/')}/" if absolute else ""), t)
+        if t2 != t:
+            f.write_text(t2, encoding="utf-8")
+            n += 1
+    if root:
+        import email, email.policy
+        for f in Path(folder).glob("*.eml"):
+            msg = email.message_from_bytes(f.read_bytes(), policy=email.policy.default)
+            changed = False
+            for part in msg.walk():
+                if part.get_content_type() == "text/html":
+                    h = part.get_content()
+                    h2 = _MSS_LINK.sub(_target(f"{root.rstrip('/')}/"), h)
+                    if h2 != h:
+                        part.set_content(h2, subtype="html", cte="quoted-printable")
+                        changed = True
+            if changed:
+                f.write_bytes(msg.as_bytes())
+                n += 1
     return n

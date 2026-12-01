@@ -2550,6 +2550,12 @@ def build(p, out):
     if p.get("private_label"):   # Casey, 9 Nov 2026: private label
         import private_label as _pl
         html, _ = _pl.apply(html, p["private_label"], "index.html")
+        # Casey, 1 Dec 2026: Market Snapshot links go to the agent-branded
+        # copy in the seller site, not the CST MSS site.
+        _slug = (p.get("market") or {}).get("slug")
+        _root = (p.get("portal_url") or "").rstrip("/")
+        if _slug and _root:
+            html = _pl._MSS_LINK.sub(f"{_root}/{_slug}.html", html)
         _pl.copy_assets(out, p["private_label"])
         for _l in _pl.leftovers(html)[:3]:
             note(f"Private label: team name still on the buyer page: {_l}")

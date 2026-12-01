@@ -10,7 +10,9 @@ source of truth for the CST portal builder.
            python3 check_portal.py <stem>
 4. After EVERY builder change: commit and push here.
 5. New MSS package each week: copy its *_Market_Snapshot.html pages into mss_pages/,
-   run `python3 refresh_cache_from_mss.py`, swap templates/MSS_Map.html, commit.
+   copy its *_Flier.html pages and flier-fonts.css into mss_fliers/ (private-label homes
+   get a branded copy of their market's flier and snapshot), run `python3 refresh_cache_from_mss.py`,
+   swap templates/MSS_Map.html, commit.
 6. Town home MSS package (csttownhomes.netlify.app, same page names): copy its
    *_Market_Snapshot.html pages into mss_pages_townhome/, save its map_embed.html as
    templates/MSS_Map_Townhome.html (keep the ?seg=/resize snippet), run

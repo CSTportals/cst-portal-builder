@@ -332,6 +332,10 @@ def market_snapshot_url(p):
     report, and each says which it is.
     """
     slug = (p.get("market") or {}).get("slug")
+    # Casey, 1 Dec 2026: private label -- the market page is a branded copy
+    # in the agent's seller site (private_label.mss_copy).
+    if slug and p.get("private_label") and (seller_host(p) or p.get("portal_url")):
+        return f'{(seller_host(p) or p.get("portal_url")).rstrip("/")}/{slug}.html'
     if not slug:
         note('Market Snapshot card: no "slug" on the market block, so there '
              "is no MSS page to link to. The card falls back to this "
@@ -9663,8 +9667,17 @@ def main():
     # Casey, 9 Nov 2026: private label -- another agent, powered by CST Pricing.
     if p.get("private_label"):
         import private_label as _pl
+        _mss_local = _pl.mss_copy(out, p)
+        _flier = _pl.flier_copy(out, p)
+        if _mss_local:
+            _pl.mss_relink(out, _mss_local, seller_host(p) or p.get("portal_url"), flier=_flier)
         _pl.apply_dir(out, p["private_label"])
         _pl.add_letterhead(out, p["private_label"])
+        if _flier and not args.no_pdf:
+            try:
+                _pl.flier_pdf(out, _flier)
+            except Exception as _e:
+                print(f"\n  !! flier PDF not printed: {_e}")
     if not args.no_pdf:
         render_pdfs(out, p["prefix"])
         fit_buyer_report(p, s, out)

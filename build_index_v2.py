@@ -797,7 +797,10 @@ def build_index_v2(p, s, out, filename="index.html"):
         if not getattr(_mcp, "_built", False):
             _mcp.build()   # fresh each run, so the PDF matches zillow_compare.py
             _mcp._built = True
-        shutil.copy(_mcp.OUT, out / "CST_Roadmap_vs_Zillow_vs_Compass.pdf")
+        if p.get("private_label"):   # Casey, 1 Dec 2026: private label everywhere
+            _mcp.build(str(out / "CST_Roadmap_vs_Zillow_vs_Compass.pdf"), p["private_label"])
+        else:
+            shutil.copy(_mcp.OUT, out / "CST_Roadmap_vs_Zillow_vs_Compass.pdf")
     except Exception as e:
         print("  comparison PDF not copied:", e)
     if p.get("zillow_compare"):

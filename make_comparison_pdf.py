@@ -18,7 +18,7 @@ EXAMPLE_HOME = 2_000_000
 HEADER_LINE = zc.HEADER_LINE
 
 
-def page(title, sub, inner):
+def page(title, sub, inner, pl=None):
     logo = ""
     if os.path.exists(LOGO):
         logo = ('<img class="logo" src="data:image/png;base64,'
@@ -26,17 +26,25 @@ def page(title, sub, inner):
     # Casey, 26 Nov 2026: four rows -- logo, The CASEY SAMSON Team,
     # CST Seller Roadmap, The Gold Standard of Listing Strategy, Preparation
     # and Launch Protocols.
-    return (f'<div class="pg"><header>{logo}<div class="team">The CASEY SAMSON Team</div>'
+    # Casey, 1 Dec 2026: "put private label everywhere" -- on a private-label
+    # home the team line and footer are the agent's, powered by CST Pricing.
+    team = ("The CASEY SAMSON Team" if not pl else
+            f'{pl.get("team") or pl["name"]}<span class="pltag">Powered by CST Pricing</span>')
+    foot = ("The Casey Samson Team &middot; Samson Properties &middot; 703.508.2535 &middot; Casey@caseysamson.com"
+            if not pl else " &middot; ".join(x for x in (pl.get("team") or pl["name"], pl.get("office") or "Samson Properties",
+                                                         pl.get("phone"), pl.get("email")) if x))
+    return (f'<div class="pg"><header>{logo}<div class="team">{team}</div>'
             '<div class="prod">CST Seller Roadmap</div>'
             f'<div class="tag">{HEADER_LINE}</div></header>'
             + (f'<h1>{title}</h1>' if title else "") + (f'<p class="sub">{sub}</p>' if sub else "") + inner +
-            '<footer>The Casey Samson Team &middot; Samson Properties &middot; 703.508.2535 &middot; Casey@caseysamson.com</footer></div>')
+            f'<footer>{foot}</footer></div>')
 
 
-def build():
+def build(out=None, pl=None):
+    out = out or OUT
     callout = zc.error_callout({"values": {"customary": EXAMPLE_HOME}})
     seller = page("", "",
-                  callout + zc._table(zc.SELLER_ROWS, "CST Roadmap", "CST Roadmap Features"))
+                  callout + zc._table(zc.SELLER_ROWS, "CST Roadmap", "CST Roadmap Features"), pl)
     buyer = page("CST Buyer Portal vs Zillow vs Compass",
                  "What buyers get from our Buyer Portal, from Zillow, and from Compass.",
                  zc._table(zc.BUYER_ROWS, "CST Buyer Portal"))
@@ -48,6 +56,7 @@ body{margin:0;background:#FAF7F0;font-family:Georgia,serif;color:#1F2A44}
 header{text-align:center;border-bottom:1.5px solid #C9A961;padding-bottom:10px}
 .logo{height:46px;display:block;margin:0 auto 6px}
 .team{font:700 16px Georgia,serif;letter-spacing:.14em;color:#1F2A44}
+.pltag{display:block;font:600 9.5px Georgia,serif;letter-spacing:.2em;text-transform:uppercase;color:#8A6A2E;margin-top:3px}
 .prod{font:700 24px Georgia,serif;color:#1F2A44;margin-top:4px}
 .tag{font:italic 600 15px Georgia,serif;color:#8A6A2E;margin-top:3px}
 h1{font:700 23px Georgia,serif;text-align:center;margin:10px 0 2px}
@@ -62,9 +71,9 @@ footer{position:absolute;bottom:.35in;left:0;right:0;text-align:center;font:11px
         b = p.chromium.launch()
         pg = b.new_page()
         pg.set_content(html, wait_until="load")
-        pg.pdf(path=OUT, format="Letter", print_background=True, margin={"top": "0", "bottom": "0", "left": "0", "right": "0"})
+        pg.pdf(path=out, format="Letter", print_background=True, margin={"top": "0", "bottom": "0", "left": "0", "right": "0"})
         b.close()
-    print("PDF", OUT)
+    print("PDF", out)
 
 
 if __name__ == "__main__":
