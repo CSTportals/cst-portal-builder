@@ -1,0 +1,474 @@
+{
+ "address": "1496 Truslow Rd",
+ "city": "Fredericksburg",
+ "state": "Virginia",
+ "state_abbr": "VA",
+ "zip": "22406",
+ "county": "Stafford County",
+ "congestion_fees": false,
+ "report_date": "Tuesday, December 1, 2026",
+ "prefix": "1496_Truslow",
+ "listing_url": "1496Truslow.com",
+ "portal_url": "https://1496truslow.netlify.app",
+ "include_tracker": true,
+ "listing_status": "new",
+ "property_type": "single family",
+ "private_label": "patrick_sowers",
+ "asset_dir": "assets/1496_Truslow",
+ "hero_photo": "1496_Truslow_front.jpg",
+ "photos": [
+  "1496_Truslow_front.jpg"
+ ],
+ "subject": {
+  "built": 1990,
+  "sf": 2442,
+  "lot": 139000,
+  "assessment": 609000
+ },
+ "values": {
+  "dated": 605282,
+  "customary": 672536,
+  "customary_list": null,
+  "premium": 726338,
+  "upgrades": 0,
+  "preview_override": 700000,
+  "coming_soon_override": 675000,
+  "fallback_override": 650000,
+  "deep_override": 625000,
+  "worksheet_note": "Revised CST worksheet dated Tuesday, December 1, 2026 (1496 Truslow Rd, Fredericksburg). Prices as on the worksheet: Preview $700,000, Coming Soon $675,000, Fall Back $650,000, 0 Showings $625,000. Age & Size (4), Price Range (4) and The Willows averages from the worksheet. 444 Gentle Breeze lot and 285 Gentle Breeze year under the Draft watermark left blank."
+ },
+ "comps": {
+  "rows": [
+   [
+    "400 Gentle Breeze Cir",
+    2004,
+    3495,
+    131551,
+    770000,
+    937500
+   ],
+   [
+    "325 Gentle Breeze Cir",
+    2004,
+    2700,
+    156811,
+    731800,
+    845000
+   ],
+   [
+    "68 Willow Ridge Ct",
+    2004,
+    4669,
+    138525,
+    860800,
+    854000
+   ],
+   [
+    "335 Gentle Breeze Cir",
+    2006,
+    3590,
+    158479,
+    706200,
+    813300
+   ],
+   [
+    "444 Gentle Breeze Cir",
+    2005,
+    2596,
+    null,
+    637600,
+    808500
+   ]
+  ],
+  "customary": {
+   "400 Gentle Breeze Cir": 852310,
+   "325 Gentle Breeze Cir": 782081,
+   "68 Willow Ridge Ct": 925707,
+   "335 Gentle Breeze Cir": 828707,
+   "444 Gentle Breeze Cir": 724067
+  },
+  "dom": {
+   "400 Gentle Breeze Cir": 12,
+   "325 Gentle Breeze Cir": 34,
+   "68 Willow Ridge Ct": 36,
+   "335 Gentle Breeze Cir": 61,
+   "444 Gentle Breeze Cir": 6
+  },
+  "list": {
+   "400 Gentle Breeze Cir": 969000,
+   "325 Gentle Breeze Cir": 865000,
+   "68 Willow Ridge Ct": 869900,
+   "335 Gentle Breeze Cir": 839900,
+   "444 Gentle Breeze Cir": 839900
+  },
+  "summary": [
+   [
+    "Age &amp; Size &mdash; 4 sales",
+    1998,
+    2574,
+    19099,
+    497925,
+    581825
+   ],
+   [
+    "Price Range &mdash; 4 sales",
+    2005,
+    3389,
+    146642,
+    734100,
+    830200
+   ],
+   [
+    "The Willows",
+    2006,
+    3093,
+    145616,
+    671900,
+    810900
+   ]
+  ],
+  "summary_ppsf": {
+   "Age &amp; Size &mdash; 4 sales": {
+    "ppsf": 283
+   },
+   "Price Range &mdash; 4 sales": {
+    "ppsf": 262
+   },
+   "The Willows": {
+    "ppsf": 272
+   }
+  },
+  "subject_value": 672536
+ },
+ "market": {
+  "name": "Prince William County Market",
+  "slug": "Prince_William_County_Market_Snapshot",
+  "stats": null,
+  "absorption": null
+ },
+ "competition": [
+  {
+   "status": "Pending",
+   "address": "285 Gentle Breeze Cir",
+   "dom": 7,
+   "built": null,
+   "sf": 3457,
+   "lot": 148003,
+   "assessment": 803400,
+   "list": 749999
+  }
+ ],
+ "notes": [],
+ "zillow_compare": true,
+ "agent": {
+  "lookup": "Patrick Sowers",
+  "display": "Patrick Sowers",
+  "phone": "571-233-1949",
+  "email": "Patrick@TeamSowers.com"
+ },
+ "schools": {
+  "elementary": "Hartwood Elementary School",
+  "middle": "T. Benton Gayle Middle School",
+  "high": "Colonial Forge High School"
+ },
+ "schools_source": "Stafford County Public Schools as listed for neighboring Truslow Rd homes; confirm 2026-27 assignment (new Falls Run ES / Hartwood HS nearby).",
+ "school_ratings": {
+  "T. Benton Gayle Middle School": 5
+ },
+ "school_ratings_year": 2026,
+ "school_ratings_source": "GreatSchools Rating via Rocket Homes school listing (1 Dec 2026)",
+ "market_map": {
+  "subject": [
+   38.3810065,
+   -77.5278804
+  ],
+  "subject_dir": "top",
+  "subject_dir_solds": "top",
+  "solds": [
+   {
+    "address": "400 Gentle Breeze Cir",
+    "sale": 937500,
+    "list": 969000,
+    "orig_list": 969000,
+    "dom": 12,
+    "status": "Sold",
+    "lat": 38.3921684,
+    "lng": -77.5126329
+   },
+   {
+    "address": "325 Gentle Breeze Cir",
+    "sale": 845000,
+    "list": 865000,
+    "orig_list": 865000,
+    "dom": 34,
+    "status": "Sold",
+    "lat": 38.3899712,
+    "lng": -77.5125388
+   },
+   {
+    "address": "68 Willow Ridge Ct",
+    "sale": 854000,
+    "list": 869900,
+    "orig_list": 869900,
+    "dom": 36,
+    "status": "Sold",
+    "lat": 38.3901568,
+    "lng": -77.5175216
+   },
+   {
+    "address": "335 Gentle Breeze Cir",
+    "sale": 813300,
+    "list": 839900,
+    "orig_list": 839900,
+    "dom": 61,
+    "status": "Sold",
+    "lat": 38.3902583,
+    "lng": -77.5125664
+   },
+   {
+    "address": "444 Gentle Breeze Cir",
+    "sale": 808500,
+    "list": 839900,
+    "orig_list": 839900,
+    "dom": 6,
+    "status": "Sold",
+    "lat": 38.3925914,
+    "lng": -77.51426
+   }
+  ],
+  "listings": [
+   {
+    "address": "285 Gentle Breeze Cir",
+    "status": "Pending",
+    "list": 749999,
+    "dom": 7,
+    "customary": 877858,
+    "lat": 38.3888229,
+    "lng": -77.5124281
+   }
+  ]
+ },
+ "buyer_portal": {
+  "live": true,
+  "display_address": "1496 Truslow Road",
+  "asset_dir": "assets/1496_Truslow/buyer",
+  "hero_photo": "1496_Truslow_front.jpg",
+  "pricing_pdf": "1496_Truslow_Buyer_Report.pdf",
+  "facts": [
+   [
+    "1990",
+    "Year built"
+   ],
+   [
+    "2,442",
+    "Above grade SF"
+   ],
+   [
+    "3.19",
+    "Acre lot"
+   ],
+   [
+    "Fredericksburg",
+    "Stafford County"
+   ]
+  ],
+  "url": "https://buytruslow.netlify.app",
+  "deploy_to": "https://buytruslow.netlify.app",
+  "list_price": 675000,
+  "status_line": "Coming Soon",
+  "contacts": {
+   "names": "Patrick Sowers",
+   "team": "Spouses Listing Houses &middot; Samson Properties",
+   "lines": [
+    [
+     "Patrick Sowers",
+     "571-233-1949",
+     "Patrick@TeamSowers.com"
+    ]
+   ],
+   "office": "Samson Properties &middot; 4500 Pond Way, Suite 100, Woodbridge, VA 22192"
+  },
+  "locator_map": {
+   "title": "The Neighborhood",
+   "lede": "Over three acres near The Willows and Gentle Breeze in Stafford County, minutes from T. Benton Gayle Middle and Hartwood Elementary, with downtown Fredericksburg and the VRE to the southeast. The arrows point to everything past the edge of the map.",
+   "center": {
+    "lat": 38.3810065,
+    "lng": -77.5278804,
+    "label": "1496 Truslow Rd"
+   },
+   "pins": [
+    {
+     "name": "T. Benton Gayle Middle School",
+     "sub": "Stafford County Public Schools",
+     "lat": 38.365913,
+     "lng": -77.499715
+    },
+    {
+     "name": "Hartwood Elementary School",
+     "sub": "Stafford County Public Schools",
+     "lat": 38.40264,
+     "lng": -77.564193
+    },
+    {
+     "name": "Central Park",
+     "sub": "Shopping and dining",
+     "lat": 38.3018,
+     "lng": -77.513
+    },
+    {
+     "name": "Downtown Fredericksburg",
+     "sub": "Historic district, dining and shops",
+     "lat": 38.3032,
+     "lng": -77.4605
+    },
+    {
+     "name": "Fredericksburg VRE",
+     "sub": "Commuter rail to DC",
+     "lat": 38.298665,
+     "lng": -77.456515
+    },
+    {
+     "name": "Stafford Hospital",
+     "sub": "Mary Washington Healthcare",
+     "lat": 38.414013,
+     "lng": -77.408699
+    }
+   ],
+   "arrows": [
+    [
+     52.5,
+     [
+      "Quantico",
+      "Marine Corps Base &middot; 16.05 mi"
+     ]
+    ],
+    [
+     34.7,
+     [
+      "Potomac Mills",
+      "Outlet shopping &middot; 22.06 mi"
+     ]
+    ],
+    [
+     38.4,
+     [
+      "Washington, DC",
+      "45.55 mi"
+     ]
+    ],
+    [
+     5.6,
+     [
+      "Dulles International",
+      "IAD &middot; 39.76 mi"
+     ]
+    ],
+    [
+     175.1,
+     [
+      "Richmond",
+      "58.34 mi"
+     ]
+    ]
+   ]
+  },
+  "amenities_lede": "Schools close by, Central Park and downtown Fredericksburg for shopping and dining, and the VRE and I-95 for the commute north.",
+  "amenities": [
+   {
+    "title": "Getting Around",
+    "items": [
+     [
+      "Fredericksburg VRE",
+      "Commuter rail to DC",
+      6.89
+     ],
+     [
+      "Quantico",
+      "Marine Corps Base",
+      16.05
+     ],
+     [
+      "Washington, DC",
+      "",
+      45.55
+     ],
+     [
+      "Dulles International",
+      "IAD",
+      39.76
+     ]
+    ]
+   },
+   {
+    "title": "Shopping and Dining",
+    "items": [
+     [
+      "Central Park",
+      "Shopping and dining",
+      5.54
+     ],
+     [
+      "Downtown Fredericksburg",
+      "Historic district",
+      6.5
+     ],
+     [
+      "Potomac Mills",
+      "Outlet shopping",
+      22.06
+     ]
+    ]
+   },
+   {
+    "title": "Health and Services",
+    "items": [
+     [
+      "Stafford Hospital",
+      "Mary Washington Healthcare",
+      6.85
+     ]
+    ]
+   }
+  ],
+  "utilities": [
+   [
+    "Electric",
+    "Dominion Energy or Rappahannock Electric Cooperative",
+    "",
+    "confirm"
+   ],
+   [
+    "Heat / fuel",
+    "Propane, oil or electric",
+    "",
+    "confirm"
+   ],
+   [
+    "Water",
+    "Private well or Stafford County Utilities",
+    "",
+    "confirm"
+   ],
+   [
+    "Sewer",
+    "Private septic or Stafford County Utilities",
+    "",
+    "confirm"
+   ],
+   [
+    "Trash &amp; recycling",
+    "Private hauler",
+    "",
+    "confirm"
+   ],
+   [
+    "Internet &amp; TV",
+    "Confirm available providers",
+    "",
+    "confirm"
+   ]
+  ],
+  "utilities_source": "Confirm providers with the seller."
+ },
+ "roadmap_title": "Gold Standard Seller Roadmap"
+}
