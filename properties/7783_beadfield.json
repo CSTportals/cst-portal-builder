@@ -1,0 +1,486 @@
+{
+ "address": "7783 Beadfield Ct",
+ "city": "Manassas",
+ "state": "Virginia",
+ "state_abbr": "VA",
+ "zip": "20112",
+ "county": "Prince William County",
+ "congestion_fees": false,
+ "report_date": "Tuesday, December 1, 2026",
+ "prefix": "7783_Beadfield",
+ "listing_url": "7783Beadfield.com",
+ "portal_url": "https://7783beadfield.netlify.app",
+ "include_tracker": true,
+ "listing_status": "new",
+ "property_type": "single family",
+ "private_label": "patrick_sowers",
+ "asset_dir": "assets/7783_Beadfield",
+ "hero_photo": "7783_Beadfield_front.jpg",
+ "photos": [
+  "7783_Beadfield_front.jpg"
+ ],
+ "subject": {
+  "built": 1982,
+  "sf": 1962,
+  "lot": 46000,
+  "assessment": 615000
+ },
+ "values": {
+  "dated": 675262,
+  "customary": 750291,
+  "customary_list": null,
+  "premium": 810314,
+  "upgrades": 0,
+  "preview_override": 750000,
+  "coming_soon_override": 725000,
+  "fallback_override": 699000,
+  "deep_override": 649000,
+  "worksheet_note": "CST worksheet dated Tuesday, December 1, 2026 (7783 Beadfield Ct, Manassas). Prices as on the worksheet: Preview $750,000, Coming Soon $725,000, Fall Back $699,000, 0 Showings $649,000. Age & Size (2 sales) and Price Range (1 sale) averages from the worksheet; Fernbrook row empty. 7492 Devon and 7778 Beadfield lots (under the Draft watermark) from Prince William County GIS."
+ },
+ "comps": {
+  "rows": [
+   [
+    "11905 Falling Creek Dr",
+    1984,
+    2738,
+    246131,
+    621800,
+    843000
+   ],
+   [
+    "7779 Fern Oak Ct",
+    1981,
+    2116,
+    65776,
+    338200,
+    720000
+   ],
+   [
+    "11913 Falling Creek Dr",
+    1984,
+    2116,
+    45337,
+    572200,
+    689670
+   ],
+   [
+    "12000 Falling Creek Dr",
+    1982,
+    1104,
+    53352,
+    366300,
+    589000
+   ]
+  ],
+  "customary": {
+   "11905 Falling Creek Dr": 742229,
+   "7779 Fern Oak Ct": 538305,
+   "11913 Falling Creek Dr": 689670,
+   "12000 Falling Creek Dr": 447660
+  },
+  "dom": {
+   "11905 Falling Creek Dr": 44,
+   "7779 Fern Oak Ct": 2,
+   "11913 Falling Creek Dr": 19,
+   "12000 Falling Creek Dr": 19
+  },
+  "list": {
+   "11905 Falling Creek Dr": 850000,
+   "7779 Fern Oak Ct": 699900,
+   "11913 Falling Creek Dr": 699900,
+   "12000 Falling Creek Dr": 589900
+  },
+  "summary": [
+   [
+    "Age &amp; Size &mdash; 2 sales",
+    1979,
+    2016,
+    78343,
+    476050,
+    585750
+   ],
+   [
+    "Price Range &mdash; 1 sale",
+    1984,
+    2116,
+    45337,
+    572200,
+    689670
+   ]
+  ],
+  "summary_ppsf": {
+   "Age &amp; Size &mdash; 2 sales": {
+    "ppsf": 390
+   },
+   "Price Range &mdash; 1 sale": {
+    "ppsf": 375
+   }
+  },
+  "subject_value": 750291
+ },
+ "market": {
+  "name": "Prince William County Market",
+  "slug": "Prince_William_County_Market_Snapshot",
+  "stats": null,
+  "absorption": null
+ },
+ "competition": [
+  {
+   "status": "Active",
+   "address": "7492 Devon Ln",
+   "dom": 86,
+   "built": 1985,
+   "sf": 3362,
+   "lot": 217800,
+   "assessment": 808800,
+   "list": 969000
+  },
+  {
+   "status": "Temp Off",
+   "address": "7778 Beadfield Ct",
+   "dom": 61,
+   "built": 1982,
+   "sf": 1098,
+   "lot": 65244,
+   "assessment": 533500,
+   "list": 649900
+  }
+ ],
+ "notes": [],
+ "zillow_compare": true,
+ "agent": {
+  "lookup": "Patrick Sowers",
+  "display": "Patrick Sowers",
+  "phone": "571-233-1949",
+  "email": "Patrick@TeamSowers.com"
+ },
+ "schools": {
+  "elementary": "Thurgood Marshall Elementary School",
+  "middle": "Louise A. Benton Middle School",
+  "high": "Charles J. Colgan Sr. High School"
+ },
+ "schools_source": "Prince William County Public Schools as listed for neighboring 7778 Beadfield Ct; middle school to confirm.",
+ "school_ratings": {
+  "Louise A. Benton Middle School": 8,
+  "Charles J. Colgan Sr. High School": 8
+ },
+ "school_ratings_year": 2026,
+ "school_ratings_source": "GreatSchools Ratings via Homes.com school listings (1 Dec 2026)",
+ "market_map": {
+  "subject": [
+   38.6932,
+   -77.4345
+  ],
+  "subject_dir": "top",
+  "subject_dir_solds": "top",
+  "solds": [
+   {
+    "address": "11905 Falling Creek Dr",
+    "sale": 843000,
+    "list": 850000,
+    "orig_list": 850000,
+    "dom": 44,
+    "status": "Sold",
+    "lat": 38.6999924,
+    "lng": -77.4271118
+   },
+   {
+    "address": "7779 Fern Oak Ct",
+    "sale": 720000,
+    "list": 699900,
+    "orig_list": 699900,
+    "dom": 2,
+    "status": "Sold",
+    "lat": 38.6914753,
+    "lng": -77.4369078
+   },
+   {
+    "address": "11913 Falling Creek Dr",
+    "sale": 689670,
+    "list": 699900,
+    "orig_list": 699900,
+    "dom": 19,
+    "status": "Sold",
+    "lat": 38.6994589,
+    "lng": -77.4273402
+   },
+   {
+    "address": "12000 Falling Creek Dr",
+    "sale": 589000,
+    "list": 589900,
+    "orig_list": 589900,
+    "dom": 19,
+    "status": "Sold",
+    "lat": 38.6937232,
+    "lng": -77.4373786
+   }
+  ],
+  "listings": [
+   {
+    "address": "7492 Devon Ln",
+    "status": "Active",
+    "list": 969000,
+    "dom": 86,
+    "customary": 845281,
+    "lat": 38.7037869,
+    "lng": -77.4264633
+   },
+   {
+    "address": "7778 Beadfield Ct",
+    "status": "Temp Off",
+    "list": 649900,
+    "dom": 61,
+    "customary": 547488,
+    "lat": 38.6938051,
+    "lng": -77.4365761
+   }
+  ]
+ },
+ "buyer_portal": {
+  "live": true,
+  "display_address": "7783 Beadfield Court",
+  "asset_dir": "assets/7783_Beadfield/buyer",
+  "hero_photo": "7783_Beadfield_front.jpg",
+  "pricing_pdf": "7783_Beadfield_Buyer_Report.pdf",
+  "facts": [
+   [
+    "1982",
+    "Year built"
+   ],
+   [
+    "1,962",
+    "Above grade SF"
+   ],
+   [
+    "1.06",
+    "Acre lot"
+   ],
+   [
+    "Manassas",
+    "Prince William County"
+   ]
+  ],
+  "url": "https://buybeadfield.netlify.app",
+  "deploy_to": "https://buybeadfield.netlify.app",
+  "list_price": 725000,
+  "status_line": "Coming Soon",
+  "contacts": {
+   "names": "Patrick Sowers",
+   "team": "Spouses Listing Houses &middot; Samson Properties",
+   "lines": [
+    [
+     "Patrick Sowers",
+     "571-233-1949",
+     "Patrick@TeamSowers.com"
+    ]
+   ],
+   "office": "Samson Properties &middot; 4500 Pond Way, Suite 100, Woodbridge, VA 22192"
+  },
+  "locator_map": {
+   "title": "The Neighborhood",
+   "lede": "An acre in Fernbrook, east of Manassas, minutes from Thurgood Marshall Elementary, Benton Middle and Colgan High, with Old Town Manassas and the VRE to the northwest and Potomac Mills to the southeast. The arrows point to everything past the edge of the map.",
+   "center": {
+    "lat": 38.6932,
+    "lng": -77.4345,
+    "label": "7783 Beadfield Ct"
+   },
+   "pins": [
+    {
+     "name": "Thurgood Marshall Elementary School",
+     "sub": "Prince William County Public Schools",
+     "lat": 38.685116,
+     "lng": -77.420562
+    },
+    {
+     "name": "Louise A. Benton Middle School",
+     "sub": "GreatSchools 8/10",
+     "lat": 38.658995,
+     "lng": -77.430703
+    },
+    {
+     "name": "Charles J. Colgan Sr. High School",
+     "sub": "GreatSchools 8/10",
+     "lat": 38.654429,
+     "lng": -77.442033
+    },
+    {
+     "name": "Old Town Manassas",
+     "sub": "Dining, shops and the VRE",
+     "lat": 38.7509,
+     "lng": -77.4753
+    },
+    {
+     "name": "Prince William Forest Park",
+     "sub": "National Park trails",
+     "lat": 38.5859,
+     "lng": -77.3776
+    }
+   ],
+   "arrows": [
+    [
+     114.9,
+     [
+      "Potomac Mills",
+      "Outlet shopping &middot; 8.23 mi"
+     ]
+    ],
+    [
+     356.2,
+     [
+      "Dulles International",
+      "IAD &middot; 18.02 mi"
+     ]
+    ],
+    [
+     58.6,
+     [
+      "Washington, DC",
+      "27.09 mi"
+     ]
+    ],
+    [
+     147.2,
+     [
+      "Quantico",
+      "Marine Corps Base &middot; 14.09 mi"
+     ]
+    ],
+    [
+     36.5,
+     [
+      "Tysons Corner Center",
+      "Shopping and dining &middot; 19.32 mi"
+     ]
+    ]
+   ]
+  },
+  "amenities_lede": "Schools close by, Old Town Manassas and the VRE to the northwest, and Potomac Mills and Prince William Forest Park to the southeast.",
+  "amenities": [
+   {
+    "title": "Getting Around",
+    "items": [
+     [
+      "Manassas VRE",
+      "Commuter rail to DC",
+      4.52
+     ],
+     [
+      "Dulles International",
+      "IAD",
+      18.02
+     ],
+     [
+      "Washington, DC",
+      "",
+      27.09
+     ]
+    ]
+   },
+   {
+    "title": "Shopping and Dining",
+    "items": [
+     [
+      "Old Town Manassas",
+      "Dining and shops",
+      4.56
+     ],
+     [
+      "Potomac Mills",
+      "Outlet shopping",
+      8.23
+     ],
+     [
+      "Tysons Corner Center",
+      "Shopping and dining",
+      19.32
+     ]
+    ]
+   },
+   {
+    "title": "Parks and Recreation",
+    "items": [
+     [
+      "Prince William Forest Park",
+      "National Park trails",
+      8.03
+     ]
+    ]
+   }
+  ],
+  "utilities": [
+   [
+    "Electric",
+    "Dominion Energy or NOVEC",
+    "",
+    "confirm"
+   ],
+   [
+    "Natural gas",
+    "Columbia Gas of Virginia",
+    "",
+    "confirm"
+   ],
+   [
+    "Water",
+    "Private well or Prince William Water",
+    "",
+    "confirm"
+   ],
+   [
+    "Sewer",
+    "Private septic or Prince William Water",
+    "",
+    "confirm"
+   ],
+   [
+    "Trash &amp; recycling",
+    "Private hauler",
+    "",
+    "confirm"
+   ],
+   [
+    "Internet &amp; TV",
+    "Comcast Xfinity or Verizon Fios",
+    "",
+    "confirm"
+   ]
+  ],
+  "utilities_source": "Confirm providers with the seller.",
+  "lot": {
+   "pin": "7893-77-0524",
+   "area_sf": 46000,
+   "source": "Prince William County GIS parcels (GPIN 7893-77-0524, Fernbrook; 1 Dec 2026)",
+   "polygon": [
+    [
+     38.6928374,
+     -77.4342314
+    ],
+    [
+     38.6928288,
+     -77.4347041
+    ],
+    [
+     38.6928271,
+     -77.4348009
+    ],
+    [
+     38.6936108,
+     -77.4348278
+    ],
+    [
+     38.6936193,
+     -77.4342934
+    ],
+    [
+     38.693259,
+     -77.4342264
+    ],
+    [
+     38.6928374,
+     -77.4342314
+    ]
+   ]
+  }
+ },
+ "roadmap_title": "Gold Standard Seller Roadmap"
+}
