@@ -155,7 +155,7 @@
    "list": 1225000
   },
   {
-   "status": "Temporarily Off Market",
+   "status": "Temp Off",
    "address": "10236 Lawyers Rd",
    "dom": 66,
    "built": 1974,
@@ -264,7 +264,7 @@
    },
    {
     "address": "10236 Lawyers Rd",
-    "status": "Temporarily Off Market",
+    "status": "Temp Off",
     "list": 1395000,
     "dom": 66,
     "lat": 38.9173454,
