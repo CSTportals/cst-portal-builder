@@ -119,7 +119,15 @@
     "ppsf": 340
    }
   },
-  "subject_value": 1220267
+  "subject_value": 1220267,
+  "dom": {
+   "5356 Mortons Ford Way": 2,
+   "14562 Stoney Creek Ct": 133
+  },
+  "list": {
+   "5356 Mortons Ford Way": 1219900,
+   "14562 Stoney Creek Ct": 1175000
+  }
  },
  "market": {
   "name": "Haymarket Luxury Market",
@@ -187,14 +195,20 @@
     "sale": 1230000,
     "status": "Sold",
     "lat": 38.840271,
-    "lng": -77.6267217
+    "lng": -77.6267217,
+    "dom": 2,
+    "list": 1219900,
+    "orig_list": 1219900
    },
    {
     "address": "14562 Stoney Creek Ct",
     "sale": 1150000,
     "status": "Sold",
     "lat": 38.8381618,
-    "lng": -77.6236843
+    "lng": -77.6236843,
+    "dom": 133,
+    "list": 1175000,
+    "orig_list": 1175000
    },
    {
     "address": "15043 Gaines Mill Cir",
