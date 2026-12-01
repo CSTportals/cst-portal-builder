@@ -1,0 +1,557 @@
+{
+ "address": "9302 Kilby Glen Dr",
+ "city": "Vienna",
+ "state": "Virginia",
+ "state_abbr": "VA",
+ "zip": "22182",
+ "county": "Fairfax County",
+ "congestion_fees": true,
+ "report_date": "Tuesday, December 1, 2026",
+ "prefix": "9302_Kilby_Glen",
+ "listing_url": "9302KilbyGlen.com",
+ "portal_url": "https://9302kilbyglen.netlify.app",
+ "include_tracker": true,
+ "listing_status": "new",
+ "property_type": "single family",
+ "asset_dir": "assets/9302_Kilby_Glen",
+ "hero_photo": "9302_Kilby_Glen_front.jpg",
+ "photos": [
+  "9302_Kilby_Glen_front.jpg"
+ ],
+ "subject": {
+  "built": 1982,
+  "sf": 1695,
+  "lot": 13600,
+  "assessment": 1153000
+ },
+ "values": {
+  "dated": 1110005,
+  "customary": 1233339,
+  "customary_list": null,
+  "premium": 1332006,
+  "upgrades": 0,
+  "preview_override": 1250000,
+  "coming_soon_override": 1200000,
+  "fallback_override": 1150000,
+  "deep_override": 1150000,
+  "worksheet_note": "CST worksheet dated Tuesday, December 1, 2026 (9302 Kilby Glen, Vienna). Prices as on the worksheet: Preview $1,250,000, Coming Soon $1,200,000, Fall Back $1,150,000, 0 Showings $1,150,000. Age & Size (3 sales) and Price Range (3 sales) averages entered from the worksheet. Digits under the Draft watermark from Fairfax County records: 2106 Bobbyber lot, 1710 Prelude Dr SF and lot, 10236 Lawyers Rd SF; 501 Council Ct NE and 1526 Laurel Hill Rd lots not readable. 2106 Bobbyber has no Customary Value on the worksheet."
+ },
+ "comps": {
+  "rows": [
+   [
+    "2022 Labrador Ln",
+    1976,
+    1890,
+    25285,
+    1180190,
+    1411500
+   ],
+   [
+    "2107 Silentree Dr",
+    1984,
+    1632,
+    10923,
+    1034650,
+    1075730
+   ],
+   [
+    "9923 Corsica St",
+    1971,
+    1581,
+    16809,
+    1119870,
+    1100000
+   ],
+   [
+    "501 Council Ct NE",
+    1981,
+    1796,
+    null,
+    924400,
+    1010000
+   ]
+  ],
+  "customary": {
+   "2022 Labrador Ln": 1248595,
+   "2107 Silentree Dr": 1185210,
+   "9923 Corsica St": 1146798,
+   "501 Council Ct NE": 1131713
+  },
+  "dom": {
+   "2022 Labrador Ln": 5,
+   "2107 Silentree Dr": 8,
+   "9923 Corsica St": 5,
+   "501 Council Ct NE": 0
+  },
+  "list": {
+   "2022 Labrador Ln": 1300000,
+   "2107 Silentree Dr": 1099000,
+   "9923 Corsica St": 1049900,
+   "501 Council Ct NE": 1005000
+  },
+  "summary": [
+   [
+    "Age &amp; Size &mdash; 3 sales",
+    1979,
+    1670,
+    13866,
+    1026307,
+    1061910
+   ],
+   [
+    "Price Range &mdash; 3 sales",
+    1977,
+    1701,
+    17672,
+    1111570,
+    1195743
+   ]
+  ],
+  "summary_ppsf": {
+   "Age &amp; Size &mdash; 3 sales": {
+    "ppsf": 712
+   },
+   "Price Range &mdash; 3 sales": {
+    "ppsf": 744
+   }
+  },
+  "subject_value": 1233339
+ },
+ "market": {
+  "name": "Vienna Family Market",
+  "slug": "Vienna_Family_Market_Snapshot",
+  "stats": null,
+  "absorption": null
+ },
+ "competition": [
+  {
+   "status": "Active",
+   "address": "2106 Bobbyber Dr",
+   "dom": 165,
+   "built": 1989,
+   "sf": 1800,
+   "lot": 1716,
+   "assessment": 384570,
+   "list": 1140000
+  },
+  {
+   "status": "Active",
+   "address": "1526 Laurel Hill Rd",
+   "dom": 61,
+   "built": 1979,
+   "sf": 1763,
+   "lot": null,
+   "assessment": 1224190,
+   "list": 1399000
+  },
+  {
+   "status": "Active",
+   "address": "1710 Prelude Dr",
+   "dom": 19,
+   "built": 1976,
+   "sf": 1624,
+   "lot": 11739,
+   "assessment": 1046600,
+   "list": 1225000
+  },
+  {
+   "status": "Temporarily Off Market",
+   "address": "10236 Lawyers Rd",
+   "dom": 66,
+   "built": 1974,
+   "sf": 1680,
+   "lot": 87120,
+   "assessment": 1028290,
+   "list": 1395000
+  }
+ ],
+ "notes": [],
+ "zillow_compare": true,
+ "agent": {
+  "lookup": "Casey Samson",
+  "display": "Casey Samson",
+  "phone": "703-508-2535",
+  "email": "casey@caseysamson.com"
+ },
+ "schools": {
+  "elementary": "Colvin Run Elementary School",
+  "middle": "Cooper Middle School",
+  "high": "Langley High School"
+ },
+ "schools_source": "Fairfax County Public Schools attendance areas 2026-27 (Fairfax County GIS, 1 Dec 2026): Colvin Run ES / Cooper MS / Langley HS",
+ "school_ratings": {
+  "Colvin Run Elementary School": 10,
+  "Cooper Middle School": 10,
+  "Langley High School": 10
+ },
+ "school_ratings_year": 2026,
+ "school_ratings_source": "greatschools.org school pages, GreatSchools Rating (checked 1 Dec 2026)",
+ "market_map": {
+  "subject": [
+   38.9497805,
+   -77.267083
+  ],
+  "subject_dir": "top",
+  "subject_dir_solds": "top",
+  "solds": [
+   {
+    "address": "2022 Labrador Ln",
+    "sale": 1411500,
+    "list": 1300000,
+    "orig_list": 1300000,
+    "dom": 5,
+    "status": "Sold",
+    "lat": 38.9154664,
+    "lng": -77.2766126
+   },
+   {
+    "address": "2107 Silentree Dr",
+    "sale": 1075730,
+    "list": 1099000,
+    "orig_list": 1099000,
+    "dom": 8,
+    "status": "Sold",
+    "lat": 38.9052019,
+    "lng": -77.2331854
+   },
+   {
+    "address": "9923 Corsica St",
+    "sale": 1100000,
+    "list": 1049900,
+    "orig_list": 1049900,
+    "dom": 5,
+    "status": "Sold",
+    "lat": 38.9032279,
+    "lng": -77.287632
+   },
+   {
+    "address": "501 Council Ct NE",
+    "sale": 1010000,
+    "list": 1005000,
+    "orig_list": 1005000,
+    "dom": 0,
+    "status": "Sold",
+    "lat": 38.9098368,
+    "lng": -77.2579676
+   }
+  ],
+  "listings": [
+   {
+    "address": "2106 Bobbyber Dr",
+    "status": "Active",
+    "list": 1140000,
+    "dom": 165,
+    "lat": 38.9045356,
+    "lng": -77.2194847
+   },
+   {
+    "address": "1526 Laurel Hill Rd",
+    "status": "Active",
+    "list": 1399000,
+    "dom": 61,
+    "lat": 38.9341581,
+    "lng": -77.260002,
+    "customary": 1276680
+   },
+   {
+    "address": "1710 Prelude Dr",
+    "status": "Active",
+    "list": 1225000,
+    "dom": 19,
+    "lat": 38.9163367,
+    "lng": -77.2757347,
+    "customary": 1143375
+   },
+   {
+    "address": "10236 Lawyers Rd",
+    "status": "Temporarily Off Market",
+    "list": 1395000,
+    "dom": 66,
+    "lat": 38.9173454,
+    "lng": -77.3000538,
+    "customary": 1130097
+   }
+  ]
+ },
+ "buyer_portal": {
+  "live": true,
+  "display_address": "9302 Kilby Glen Drive",
+  "asset_dir": "assets/9302_Kilby_Glen/buyer",
+  "hero_photo": "9302_Kilby_Glen_front.jpg",
+  "pricing_pdf": "9302_Kilby_Glen_Buyer_Report.pdf",
+  "facts": [
+   [
+    "1982",
+    "Year built"
+   ],
+   [
+    "1,695",
+    "Above grade SF"
+   ],
+   [
+    "13,600",
+    "SF lot"
+   ],
+   [
+    "Vienna",
+    "Fairfax County"
+   ]
+  ],
+  "url": "https://buykilbyglen.netlify.app",
+  "deploy_to": "https://buykilbyglen.netlify.app",
+  "list_price": 1200000,
+  "status_line": "Coming Soon",
+  "contacts": {
+   "names": "Casey Samson",
+   "team": "The Casey Samson Team &middot; Samson Properties",
+   "lines": [
+    [
+     "Casey Samson",
+     "703-508-2535",
+     "Casey@caseysamson.com"
+    ]
+   ],
+   "office": "Samson Properties &middot; Northern Virginia"
+  },
+  "locator_map": {
+   "title": "The Neighborhood",
+   "lede": "Towlston Meadow in north Vienna, a short walk from Colvin Run Elementary, with Wolf Trap to the south, Spring Hill to the east and Great Falls to the north. The arrows point to everything past the edge of the map.",
+   "center": {
+    "lat": 38.9497805,
+    "lng": -77.267083,
+    "label": "9302 Kilby Glen Dr"
+   },
+   "pins": [
+    {
+     "name": "Colvin Run Elementary School",
+     "sub": "GreatSchools 10/10",
+     "lat": 38.946772,
+     "lng": -77.263483
+    },
+    {
+     "name": "Wolf Trap National Park",
+     "sub": "Filene Center performances",
+     "lat": 38.931825,
+     "lng": -77.265973
+    },
+    {
+     "name": "Spring Hill RECenter",
+     "sub": "Pools, gym and fields",
+     "lat": 38.942093,
+     "lng": -77.230121
+    },
+    {
+     "name": "Colvin Run Mill Park",
+     "sub": "Historic mill and trails",
+     "lat": 38.96952,
+     "lng": -77.293242
+    },
+    {
+     "name": "Spring Hill Metro",
+     "sub": "Silver Line",
+     "lat": 38.9292,
+     "lng": -77.2417
+    },
+    {
+     "name": "Great Falls Village Centre",
+     "sub": "Shops and dining",
+     "lat": 38.99706,
+     "lng": -77.288487
+    }
+   ],
+   "arrows": [
+    [
+     132.1,
+     [
+      "Tysons Corner Center",
+      "Shopping and dining &middot; 3.31 mi"
+     ]
+    ],
+    [
+     277.2,
+     [
+      "Reston Town Center",
+      "Dining, cinema and shops &middot; 4.88 mi"
+     ]
+    ],
+    [
+     271.3,
+     [
+      "Dulles International",
+      "IAD &middot; 10.19 mi"
+     ]
+    ],
+    [
+     119.2,
+     [
+      "Reagan National",
+      "DCA &middot; 13.98 mi"
+     ]
+    ],
+    [
+     104.5,
+     [
+      "Washington, DC",
+      "14.49 mi"
+     ]
+    ]
+   ]
+  },
+  "amenities_lede": "Colvin Run Elementary around the corner, Wolf Trap and the Silver Line within two miles, and Tysons, Reston and Great Falls close by.",
+  "amenities": [
+   {
+    "title": "Getting Around",
+    "items": [
+     [
+      "Spring Hill Metro",
+      "Silver Line",
+      1.97
+     ],
+     [
+      "Vienna/Fairfax-GMU Metro",
+      "Orange Line",
+      4.95
+     ],
+     [
+      "Dulles International",
+      "IAD",
+      10.19
+     ],
+     [
+      "Reagan National",
+      "DCA",
+      13.98
+     ]
+    ]
+   },
+   {
+    "title": "Shopping and Dining",
+    "items": [
+     [
+      "Tysons Corner Center",
+      "Shopping and dining",
+      3.31
+     ],
+     [
+      "Great Falls Village Centre",
+      "Shops and dining",
+      3.47
+     ],
+     [
+      "Maple Avenue, Vienna",
+      "Shops and restaurants",
+      3.4
+     ],
+     [
+      "Reston Town Center",
+      "Dining, cinema and shops",
+      4.88
+     ]
+    ]
+   },
+   {
+    "title": "Parks and Recreation",
+    "items": [
+     [
+      "Wolf Trap National Park",
+      "Filene Center performances",
+      1.24
+     ],
+     [
+      "Colvin Run Mill Park",
+      "Historic mill and trails",
+      1.96
+     ],
+     [
+      "Spring Hill RECenter",
+      "Pools, gym and fields",
+      2.06
+     ]
+    ]
+   }
+  ],
+  "utilities": [
+   [
+    "Electric",
+    "Dominion Energy",
+    "866-366-4357"
+   ],
+   [
+    "Natural gas",
+    "Washington Gas",
+    "703-750-1000"
+   ],
+   [
+    "Water",
+    "Fairfax Water",
+    "703-698-5800"
+   ],
+   [
+    "Sewer",
+    "Fairfax County Wastewater",
+    ""
+   ],
+   [
+    "Trash &amp; recycling",
+    "Private hauler",
+    "",
+    "confirm"
+   ],
+   [
+    "Internet &amp; TV",
+    "Cox or Verizon Fios",
+    "",
+    "confirm"
+   ]
+  ],
+  "utilities_source": "Fairfax County tax records show water, sewer and gas connected (1 Dec 2026).",
+  "lot": {
+   "pin": "0194 18 0040",
+   "area_sf": 13600,
+   "source": "Fairfax County GIS parcels (PIN 0194 18 0040, Towlston Meadow; 1 Dec 2026)",
+   "polygon": [
+    [
+     38.9499591,
+     -77.266906
+    ],
+    [
+     38.949623,
+     -77.266861
+    ],
+    [
+     38.9496171,
+     -77.2669876
+    ],
+    [
+     38.9496186,
+     -77.2670544
+    ],
+    [
+     38.9496234,
+     -77.2671208
+    ],
+    [
+     38.9496317,
+     -77.2671867
+    ],
+    [
+     38.9496433,
+     -77.2672518
+    ],
+    [
+     38.9496582,
+     -77.2673158
+    ],
+    [
+     38.9500148,
+     -77.2671475
+    ],
+    [
+     38.9499591,
+     -77.266906
+    ]
+   ]
+  }
+ },
+ "roadmap_title": "Gold Standard Seller Roadmap"
+}
