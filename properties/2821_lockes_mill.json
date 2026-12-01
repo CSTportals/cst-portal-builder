@@ -11,7 +11,7 @@
  "listing_url": "2821LockesMill.com",
  "portal_url": "https://2821lockesmill.netlify.app",
  "include_tracker": true,
- "listing_status": "new",
+ "listing_status": "recovery",
  "property_type": "single family",
  "private_label": "michele_gibson",
  "asset_dir": "assets/2821_Lockes_Mill",
@@ -35,7 +35,7 @@
   "coming_soon_override": 900000,
   "fallback_override": 850000,
   "deep_override": 800000,
-  "worksheet_note": "CST worksheet dated Tuesday, December 1, 2026 (2821 Lockes Mill, Berryville). Prices as on the worksheet: Preview $950,000, Coming Soon $900,000, Fall Back $850,000, 0 Showings $800,000. Age & Size (3 sales), Price Range (4 sales) and Waterfront averages entered from the worksheet. Lots/SF under the Draft watermark left blank except 135 Longmarsh lot (state parcel layer)."
+  "worksheet_note": "CST worksheet dated Tuesday, December 1, 2026 (2821 Lockes Mill, Berryville). Prices as on the worksheet: Preview $950,000, Coming Soon $900,000, Fall Back $850,000, 0 Showings $800,000. Age & Size (3 sales), Price Range (4 sales) and Waterfront averages entered from the worksheet. Lots/SF under the Draft watermark left blank except 135 Longmarsh lot (state parcel layer). RECOVERY (1 Dec 2026): currently listed at $1,299,000 (MLS VACL2007100, as found online); worksheet Fall Back $850,000 = a few calls, 0 Showings $800,000 = Rip Cord / no calls."
  },
  "comps": {
   "rows": [
@@ -313,8 +313,8 @@
   ],
   "url": "https://buylockesmill.netlify.app",
   "deploy_to": "https://buylockesmill.netlify.app",
-  "list_price": 900000,
-  "status_line": "Coming Soon",
+  "list_price": 1299000,
+  "status_line": "For Sale",
   "contacts": {
    "names": "Michele Gibson",
    "team": "Samson Properties",
@@ -502,5 +502,11 @@
   ],
   "utilities_source": "Rural Clarke County: confirm electric provider, well, septic and fuel with the seller."
  },
- "roadmap_title": "Gold Standard Seller Roadmap"
+ "roadmap_title": "Gold Standard Seller Roadmap",
+ "current_list": 1299000,
+ "days_on_market": null,
+ "recovery": {
+  "exact": true
+ },
+ "listing_agent_name": "Michele"
 }
