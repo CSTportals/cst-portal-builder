@@ -59,5 +59,16 @@
   "email": "john@novahomesales.net",
   "website": "novahomesales.net",
   "logo": "assets/brands/gteam/GTEAM_logo.png"
+ },
+ "adrianne_sleight": {
+  "name": "Adrianne Sleight",
+  "title": "REALTOR&reg;",
+  "office": "Samson Properties, Cardinal Club",
+  "phone": "703-946-4987",
+  "accolades": [
+   "NVAR Top Producer",
+   "e-PRO&reg;",
+   "Accredited Buyer&rsquo;s Representative (ABR&reg;)"
+  ]
  }
 }

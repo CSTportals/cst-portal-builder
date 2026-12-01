@@ -1,0 +1,595 @@
+{
+ "address": "1558 Kingstream Cir",
+ "city": "Herndon",
+ "state": "Virginia",
+ "state_abbr": "VA",
+ "zip": "20170",
+ "county": "Fairfax County",
+ "congestion_fees": true,
+ "report_date": "Tuesday, December 1, 2026",
+ "prefix": "1558_Kingstream",
+ "listing_url": "1558Kingstream.com",
+ "portal_url": "https://1558kingstream.netlify.app",
+ "include_tracker": true,
+ "listing_status": "new",
+ "property_type": "single family",
+ "private_label": "adrianne_sleight",
+ "asset_dir": "assets/1558_Kingstream",
+ "hero_photo": "1558_Kingstream_front.jpg",
+ "photos": [
+  "1558_Kingstream_front.jpg"
+ ],
+ "subject": {
+  "built": 1989,
+  "sf": 2500,
+  "lot": 9724,
+  "assessment": 854000
+ },
+ "values": {
+  "dated": 862830,
+  "customary": 958700,
+  "customary_list": null,
+  "premium": 1035396,
+  "upgrades": 0,
+  "preview_override": 950000,
+  "coming_soon_override": 950000,
+  "fallback_override": 899000,
+  "deep_override": 850000,
+  "worksheet_note": "CST worksheet dated Tuesday, December 1, 2026 (1558 Kingstream Cir, Herndon). Prices as on the worksheet: Preview $950,000, Coming Soon $950,000, Fall Back $899,000, 0 Showings $850,000. Age & Size (5 sales), Price Range (2 sales) and Kingstream averages entered from the worksheet. 11410 Hollow Timber Way lot and 1986 Logan Manor year (under the Draft watermark) from Fairfax County records."
+ },
+ "comps": {
+  "rows": [
+   [
+    "1252 Lamplighter Way",
+    1990,
+    2292,
+    6130,
+    1060330,
+    1135000
+   ],
+   [
+    "1585 Regatta Ln",
+    1987,
+    2132,
+    4433,
+    989950,
+    1120000
+   ],
+   [
+    "1101 Sugar Maple Ln",
+    1991,
+    2674,
+    25777,
+    1054830,
+    1120000
+   ],
+   [
+    "12035 Lake Newport Rd",
+    1986,
+    2427,
+    15791,
+    1032980,
+    976500
+   ],
+   [
+    "11410 Hollow Timber Way",
+    1991,
+    2062,
+    3394,
+    931150,
+    975000
+   ]
+  ],
+  "customary": {
+   "1252 Lamplighter Way": 1124075,
+   "1585 Regatta Ln": 1056397,
+   "1101 Sugar Maple Ln": 1143912,
+   "12035 Lake Newport Rd": 1095711,
+   "11410 Hollow Timber Way": 1038288
+  },
+  "dom": {
+   "1252 Lamplighter Way": 5,
+   "1585 Regatta Ln": 8,
+   "1101 Sugar Maple Ln": 237,
+   "12035 Lake Newport Rd": 71,
+   "11410 Hollow Timber Way": 3
+  },
+  "list": {
+   "1252 Lamplighter Way": 1135000,
+   "1585 Regatta Ln": 1135000,
+   "1101 Sugar Maple Ln": 1150000,
+   "12035 Lake Newport Rd": 995000,
+   "11410 Hollow Timber Way": 975000
+  },
+  "summary": [
+   [
+    "Age &amp; Size &mdash; 5 sales",
+    1968,
+    2336,
+    10271,
+    792526,
+    866855
+   ],
+   [
+    "Price Range &mdash; 2 sales",
+    1989,
+    2097,
+    3914,
+    960550,
+    1047500
+   ],
+   [
+    "Kingstream",
+    1988,
+    2685,
+    11087,
+    827820,
+    934369
+   ]
+  ],
+  "summary_ppsf": {
+   "Age &amp; Size &mdash; 5 sales": {
+    "ppsf": 398
+   },
+   "Price Range &mdash; 2 sales": {
+    "ppsf": 369
+   },
+   "Kingstream": {
+    "ppsf": 353
+   }
+  },
+  "subject_value": 958700
+ },
+ "market": {
+  "name": "Reston Family Market",
+  "slug": "Reston_Family_Market_Snapshot",
+  "stats": null,
+  "absorption": null
+ },
+ "competition": [
+  {
+   "status": "Active",
+   "address": "1986 Logan Manor Dr",
+   "dom": 60,
+   "built": 1998,
+   "sf": 2102,
+   "lot": 1875,
+   "assessment": 944600,
+   "list": 1150000
+  },
+  {
+   "status": "Active",
+   "address": "11423 Hollow Timber Ct",
+   "dom": 40,
+   "built": 1993,
+   "sf": 2062,
+   "lot": 3756,
+   "assessment": 912250,
+   "list": 960000
+  },
+  {
+   "status": "Active Under Contract",
+   "address": "11607 Auburn Grove Ct",
+   "dom": 55,
+   "built": 1984,
+   "sf": 2250,
+   "lot": 18422,
+   "assessment": 1029080,
+   "list": 1099000
+  },
+  {
+   "status": "Active Under Contract",
+   "address": "12119 Sandy Ct",
+   "dom": 3,
+   "built": 1988,
+   "sf": 2975,
+   "lot": 20052,
+   "assessment": 1061380,
+   "list": 1150000
+  },
+  {
+   "status": "Temp Off",
+   "address": "11201 Pavilion Club Ct",
+   "dom": 99,
+   "built": 1993,
+   "sf": 2740,
+   "lot": 4792,
+   "assessment": 984360,
+   "list": 1125000
+  }
+ ],
+ "notes": [],
+ "zillow_compare": true,
+ "agent": {
+  "lookup": "Adrianne Sleight",
+  "display": "Adrianne Sleight",
+  "phone": "703-946-4987"
+ },
+ "schools": {
+  "elementary": "Dranesville Elementary School",
+  "middle": "Herndon Middle School",
+  "high": "Herndon High School"
+ },
+ "schools_source": "Fairfax County Public Schools attendance areas 2026-27 (Fairfax County GIS, 1 Dec 2026): Dranesville ES / Herndon MS / Herndon HS",
+ "school_ratings": {
+  "Dranesville Elementary School": 5,
+  "Herndon Middle School": 3,
+  "Herndon High School": 3
+ },
+ "school_ratings_year": 2026,
+ "school_ratings_source": "GreatSchools Rating as shown on Trulia/Homes.com school pages (1 Dec 2026)",
+ "market_map": {
+  "subject": [
+   38.9854253,
+   -77.3676792
+  ],
+  "subject_dir": "top",
+  "subject_dir_solds": "top",
+  "solds": [
+   {
+    "address": "1252 Lamplighter Way",
+    "sale": 1135000,
+    "list": 1135000,
+    "orig_list": 1135000,
+    "dom": 5,
+    "status": "Sold",
+    "lat": 38.9845753,
+    "lng": -77.3345271
+   },
+   {
+    "address": "1585 Regatta Ln",
+    "sale": 1120000,
+    "list": 1135000,
+    "orig_list": 1135000,
+    "dom": 8,
+    "status": "Sold",
+    "lat": 38.9716714,
+    "lng": -77.3461461
+   },
+   {
+    "address": "1101 Sugar Maple Ln",
+    "sale": 1120000,
+    "list": 1150000,
+    "orig_list": 1150000,
+    "dom": 237,
+    "status": "Sold",
+    "lat": 39.0042862,
+    "lng": -77.3631218
+   },
+   {
+    "address": "12035 Lake Newport Rd",
+    "sale": 976500,
+    "list": 995000,
+    "orig_list": 995000,
+    "dom": 71,
+    "status": "Sold",
+    "lat": 38.9795078,
+    "lng": -77.3640105
+   },
+   {
+    "address": "11410 Hollow Timber Way",
+    "sale": 975000,
+    "list": 975000,
+    "orig_list": 975000,
+    "dom": 3,
+    "status": "Sold",
+    "lat": 38.979747,
+    "lng": -77.3422244
+   }
+  ],
+  "listings": [
+   {
+    "address": "1986 Logan Manor Dr",
+    "status": "Active",
+    "list": 1150000,
+    "dom": 60,
+    "customary": 1086483,
+    "lat": 38.9575785,
+    "lng": -77.3660699
+   },
+   {
+    "address": "11423 Hollow Timber Ct",
+    "status": "Active",
+    "list": 960000,
+    "dom": 40,
+    "customary": 1038386,
+    "lat": 38.9802989,
+    "lng": -77.3416841
+   },
+   {
+    "address": "11607 Auburn Grove Ct",
+    "status": "Active Under Contract",
+    "list": 1099000,
+    "dom": 55,
+    "customary": 1071611,
+    "lat": 38.9857343,
+    "lng": -77.3471063
+   },
+   {
+    "address": "12119 Sandy Ct",
+    "status": "Active Under Contract",
+    "list": 1150000,
+    "dom": 3,
+    "customary": 1129542,
+    "lat": 38.9951171,
+    "lng": -77.3680483
+   },
+   {
+    "address": "11201 Pavilion Club Ct",
+    "status": "Temp Off",
+    "list": 1125000,
+    "dom": 99,
+    "customary": 1117513,
+    "lat": 38.9816093,
+    "lng": -77.3346194
+   }
+  ]
+ },
+ "buyer_portal": {
+  "live": true,
+  "display_address": "1558 Kingstream Circle",
+  "asset_dir": "assets/1558_Kingstream/buyer",
+  "hero_photo": "1558_Kingstream_front.jpg",
+  "pricing_pdf": "1558_Kingstream_Buyer_Report.pdf",
+  "facts": [
+   [
+    "1989",
+    "Year built"
+   ],
+   [
+    "2,500",
+    "Above grade SF"
+   ],
+   [
+    "9,724",
+    "SF lot"
+   ],
+   [
+    "Herndon",
+    "Fairfax County"
+   ]
+  ],
+  "url": "https://buykingstream.netlify.app",
+  "deploy_to": "https://buykingstream.netlify.app",
+  "list_price": 950000,
+  "status_line": "Coming Soon",
+  "contacts": {
+   "names": "Adrianne Sleight",
+   "team": "Samson Properties, Cardinal Club",
+   "lines": [
+    [
+     "Adrianne Sleight",
+     "703-946-4987",
+     ""
+    ]
+   ],
+   "office": "Samson Properties &middot; Cardinal Club"
+  },
+  "locator_map": {
+   "title": "The Neighborhood",
+   "lede": "Kingstream in north Herndon, between downtown Herndon and North Point Village Center, with Reston Town Center and the Silver Line minutes away. The arrows point to everything past the edge of the map.",
+   "center": {
+    "lat": 38.9854253,
+    "lng": -77.3676792,
+    "label": "1558 Kingstream Cir"
+   },
+   "pins": [
+    {
+     "name": "North Point Village Center",
+     "sub": "Grocery, dining and services",
+     "lat": 38.977983,
+     "lng": -77.350051
+    },
+    {
+     "name": "Downtown Herndon",
+     "sub": "Shops, dining and the W&amp;OD Trail",
+     "lat": 38.971732,
+     "lng": -77.386013
+    },
+    {
+     "name": "Reston Town Center",
+     "sub": "Dining, cinema and shops",
+     "lat": 38.9586,
+     "lng": -77.357
+    },
+    {
+     "name": "Herndon Metro",
+     "sub": "Silver Line",
+     "lat": 38.9529,
+     "lng": -77.3853
+    },
+    {
+     "name": "Lake Newport",
+     "sub": "Pool, tennis and paths",
+     "lat": 38.97995,
+     "lng": -77.357156
+    }
+   ],
+   "arrows": [
+    [
+     244.9,
+     [
+      "Dulles International",
+      "IAD &middot; 5.27 mi"
+     ]
+    ],
+    [
+     317.9,
+     [
+      "Dulles Town Center",
+      "Regional mall &middot; 4.61 mi"
+     ]
+    ],
+    [
+     120.8,
+     [
+      "Tysons Corner Center",
+      "Shopping and dining &middot; 9.15 mi"
+     ]
+    ],
+    [
+     117.8,
+     [
+      "Reagan National",
+      "DCA &middot; 19.91 mi"
+     ]
+    ],
+    [
+     107.4,
+     [
+      "Washington, DC",
+      "20.36 mi"
+     ]
+    ]
+   ]
+  },
+  "amenities_lede": "North Point Village Center and downtown Herndon close by, Reston Town Center and the Silver Line minutes away, and Dulles Airport just to the west.",
+  "amenities": [
+   {
+    "title": "Getting Around",
+    "items": [
+     [
+      "Herndon Metro",
+      "Silver Line",
+      2.44
+     ],
+     [
+      "Wiehle-Reston East Metro",
+      "Silver Line",
+      3.0
+     ],
+     [
+      "Dulles International",
+      "IAD",
+      5.27
+     ],
+     [
+      "Reagan National",
+      "DCA",
+      19.91
+     ]
+    ]
+   },
+   {
+    "title": "Shopping and Dining",
+    "items": [
+     [
+      "North Point Village Center",
+      "Grocery, dining and services",
+      1.08
+     ],
+     [
+      "Downtown Herndon",
+      "Shops and dining",
+      1.37
+     ],
+     [
+      "Reston Town Center",
+      "Dining, cinema and shops",
+      1.94
+     ],
+     [
+      "Dulles Town Center",
+      "Regional mall",
+      4.61
+     ]
+    ]
+   },
+   {
+    "title": "Parks and Recreation",
+    "items": [
+     [
+      "Lake Newport",
+      "Pool, tennis and paths",
+      0.68
+     ],
+     [
+      "W&amp;OD Trail",
+      "Downtown Herndon",
+      1.37
+     ],
+     [
+      "One Loudoun",
+      "Shops and dining",
+      6.86
+     ]
+    ]
+   }
+  ],
+  "utilities": [
+   [
+    "Electric",
+    "Dominion Energy",
+    "866-366-4357"
+   ],
+   [
+    "Natural gas",
+    "Washington Gas",
+    "703-750-1000"
+   ],
+   [
+    "Water",
+    "Fairfax Water",
+    "703-698-5800"
+   ],
+   [
+    "Sewer",
+    "Fairfax County Wastewater",
+    ""
+   ],
+   [
+    "Trash &amp; recycling",
+    "Private hauler",
+    "",
+    "confirm"
+   ],
+   [
+    "Internet &amp; TV",
+    "Cox or Verizon Fios",
+    "",
+    "confirm"
+   ]
+  ],
+  "utilities_source": "Fairfax County tax records show water, sewer and gas connected (1 Dec 2026).",
+  "lot": {
+   "pin": "0113 17 0330",
+   "area_sf": 9724,
+   "source": "Fairfax County GIS parcels (PIN 0113 17 0330, Kingstream; 1 Dec 2026)",
+   "polygon": [
+    [
+     38.9852778,
+     -77.3679154
+    ],
+    [
+     38.9853252,
+     -77.3679294
+    ],
+    [
+     38.9853721,
+     -77.3679454
+    ],
+    [
+     38.9854186,
+     -77.3679635
+    ],
+    [
+     38.9854646,
+     -77.3679837
+    ],
+    [
+     38.985585,
+     -77.3675972
+    ],
+    [
+     38.9853609,
+     -77.3674744
+    ],
+    [
+     38.9852778,
+     -77.3679154
+    ]
+   ]
+  }
+ },
+ "roadmap_title": "Gold Standard Seller Roadmap"
+}
