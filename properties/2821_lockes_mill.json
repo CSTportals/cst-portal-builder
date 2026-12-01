@@ -17,7 +17,18 @@
  "asset_dir": "assets/2821_Lockes_Mill",
  "hero_photo": "2821_Lockes_Mill_front.jpg",
  "photos": [
-  "2821_Lockes_Mill_front.jpg"
+  "2821_Lockes_Mill_front.jpg",
+  "2821_Lockes_Mill_aerial_lot.jpg",
+  "2821_Lockes_Mill_river_view.jpg",
+  "2821_Lockes_Mill_aerial_river.jpg",
+  "2821_Lockes_Mill_river_drive.jpg",
+  "2821_Lockes_Mill_stone_entry.jpg",
+  "2821_Lockes_Mill_grounds.jpg",
+  "2821_Lockes_Mill_rear_lawn.jpg",
+  "2821_Lockes_Mill_pool.jpg",
+  "2821_Lockes_Mill_deck.jpg",
+  "2821_Lockes_Mill_deck_spa.jpg",
+  "2821_Lockes_Mill_gazebo.jpg"
  ],
  "subject": {
   "built": 1974,
@@ -500,7 +511,53 @@
     "confirm"
    ]
   ],
-  "utilities_source": "Rural Clarke County: confirm electric provider, well, septic and fuel with the seller."
+  "utilities_source": "Rural Clarke County: confirm electric provider, well, septic and fuel with the seller.",
+  "gallery": [
+   [
+    "2821_Lockes_Mill_aerial_lot.jpg",
+    "Aerial view of the riverfront acreage"
+   ],
+   [
+    "2821_Lockes_Mill_river_view.jpg",
+    "Shenandoah River frontage"
+   ],
+   [
+    "2821_Lockes_Mill_aerial_river.jpg",
+    "Aerial view over the river and woods"
+   ],
+   [
+    "2821_Lockes_Mill_river_drive.jpg",
+    "Private drive along the river"
+   ],
+   [
+    "2821_Lockes_Mill_stone_entry.jpg",
+    "Stone pillar entrance"
+   ],
+   [
+    "2821_Lockes_Mill_grounds.jpg",
+    "Open lawn and mature trees"
+   ],
+   [
+    "2821_Lockes_Mill_rear_lawn.jpg",
+    "Rear of the home across the lawn"
+   ],
+   [
+    "2821_Lockes_Mill_pool.jpg",
+    "Backyard swimming pool and deck"
+   ],
+   [
+    "2821_Lockes_Mill_deck.jpg",
+    "Wraparound deck"
+   ],
+   [
+    "2821_Lockes_Mill_deck_spa.jpg",
+    "Deck with spa and dining area"
+   ],
+   [
+    "2821_Lockes_Mill_gazebo.jpg",
+    "Covered seating overlooking the grounds"
+   ]
+  ]
  },
  "roadmap_title": "Gold Standard Seller Roadmap",
  "current_list": 1299000,
