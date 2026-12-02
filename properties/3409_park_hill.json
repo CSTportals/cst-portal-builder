@@ -251,7 +251,193 @@
    "Built 1956",
    "14,500 SF lot"
   ],
-  "hero_photo": "3409_Park_Hill_front.jpg"
+  "hero_photo": "3409_Park_Hill_front.jpg",
+  "amenities_lede": "Old Town Fairfax and Fairfax Circle a few minutes away, City of Fairfax parks all around, and the Vienna Metro and I-66 just north.",
+  "amenities": [
+   {
+    "title": "Getting Around",
+    "items": [
+     [
+      "Vienna Metro",
+      "Orange Line",
+      "7 min"
+     ],
+     [
+      "I-66",
+      "Via Chain Bridge Rd",
+      "5 min"
+     ],
+     [
+      "Dulles International",
+      "IAD",
+      "25 min"
+     ],
+     [
+      "Reagan National",
+      "DCA",
+      "25 min"
+     ]
+    ]
+   },
+   {
+    "title": "Dining",
+    "items": [
+     [
+      "Artie&rsquo;s",
+      "American, Fairfax Circle",
+      "4 min"
+     ],
+     [
+      "Ned&rsquo;s New England Deck",
+      "Seafood, Fairfax Blvd",
+      "5 min"
+     ],
+     [
+      "Hamrock&rsquo;s",
+      "Old Town Fairfax",
+      "6 min"
+     ],
+     [
+      "Milk &amp; Honey",
+      "Southern kitchen, Main St",
+      "6 min"
+     ]
+    ]
+   },
+   {
+    "title": "Shopping and Every Day",
+    "items": [
+     [
+      "Giant Food",
+      "Fairfax Circle",
+      "4 min"
+     ],
+     [
+      "Safeway",
+      "Willard Way",
+      "6 min"
+     ],
+     [
+      "Trader Joe&rsquo;s",
+      "Main St",
+      "7 min"
+     ],
+     [
+      "Mosaic District",
+      "Shops, dining and cinema",
+      "12 min"
+     ]
+    ]
+   },
+   {
+    "title": "Parks and Recreation",
+    "items": [
+     [
+      "Stafford Drive Park",
+      "Fields, playground and trails",
+      "3 min"
+     ],
+     [
+      "Van Dyck Park",
+      "Courts, trails and playgrounds",
+      "4 min"
+     ],
+     [
+      "Daniels Run Park",
+      "Wooded stream trail",
+      "5 min"
+     ],
+     [
+      "Ratcliffe Park",
+      "Old Town Fairfax",
+      "6 min"
+     ]
+    ]
+   }
+  ],
+  "locator_map": {
+   "title": "The Neighborhood",
+   "lede": "Fairfax Circle, Old Town Fairfax and the city&rsquo;s parks are all a few minutes away; the arrows point to everything past the edge of the map.",
+   "center": {
+    "lat": 38.8594557,
+    "lng": -77.2944793,
+    "label": "3409 Park Hill Pl"
+   },
+   "pins": [
+    {
+     "name": "Stafford Drive Park",
+     "sub": "Fields, playground and trails",
+     "lat": 38.8634506,
+     "lng": -77.2923341
+    },
+    {
+     "name": "Van Dyck Park",
+     "sub": "Courts, trails and playgrounds",
+     "lat": 38.8524062,
+     "lng": -77.2984086
+    },
+    {
+     "name": "Daniels Run Park",
+     "sub": "Wooded stream trail",
+     "lat": 38.8512299,
+     "lng": -77.2854915
+    },
+    {
+     "name": "Giant Food",
+     "sub": "Fairfax Circle",
+     "lat": 38.8645955,
+     "lng": -77.279699
+    },
+    {
+     "name": "Artie&rsquo;s",
+     "sub": "Fairfax Circle",
+     "lat": 38.8623584,
+     "lng": -77.2773561
+    },
+    {
+     "name": "Ned&rsquo;s New England Deck",
+     "sub": "Fairfax Blvd",
+     "lat": 38.856277,
+     "lng": -77.3122422
+    },
+    {
+     "name": "Old Town Fairfax",
+     "sub": "Hamrock&rsquo;s, Ratcliffe Park and Main St",
+     "lat": 38.8473447,
+     "lng": -77.3065727
+    }
+   ],
+   "arrows": [
+    [
+     44.4,
+     [
+      "Vienna Metro",
+      "Orange Line &middot; 7 min"
+     ]
+    ],
+    [
+     75.2,
+     [
+      "Mosaic District",
+      "Shopping &middot; 12 min"
+     ]
+    ],
+    [
+     306.7,
+     [
+      "Dulles International",
+      "IAD &middot; 25 min"
+     ]
+    ],
+    [
+     92.3,
+     [
+      "Reagan National",
+      "DCA &middot; 25 min"
+     ]
+    ]
+   ]
+  }
  },
  "hero_photo": "3409_Park_Hill_front.jpg",
  "photos": [
