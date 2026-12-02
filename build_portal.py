@@ -8070,6 +8070,10 @@ both relaunch prices, with our track record on the back.</p>
     # (Seller)" -- seller_email_html. The potential-seller (inquiry) email is
     # still written separately.
     __import__("zillow_compare").render_jpg(p, out)
+    if not p.get("private_label"):   # 2 Dec 2026: desk header and footer
+        import shutil as _sh
+        for _f in ("CST_Desk_Header.jpg", "CST_Signature_Footer.jpg"):
+            _sh.copy(HERE / "assets" / "email" / _f, out / _f)
     html = seller_email_html(p)
     _subj = ((p.get("seller_email") or {}).get("subject")
              or (p.get("prelisting_email") or {}).get("subject")
@@ -8773,6 +8777,10 @@ discount.</p>
 """
     # Casey, 28 Nov 2026: the pre-meeting email is his "Seller email (Seller)".
     __import__("zillow_compare").render_jpg(p, out)
+    if not p.get("private_label"):   # 2 Dec 2026: desk header and footer
+        import shutil as _sh
+        for _f in ("CST_Desk_Header.jpg", "CST_Signature_Footer.jpg"):
+            _sh.copy(HERE / "assets" / "email" / _f, out / _f)
     html = seller_email_html(p)
     _stem = f"00_Seller_Email_{pre}"
     _to = cfg.get("to") or ""
@@ -8898,33 +8906,63 @@ def seller_email_html(p):
     first = (ag.get("display") or ag.get("lookup") or "Casey").split()[0] if p.get("private_label") else "Casey"
     a = lambda href, text: f'<a href="{href}">{text}</a>' if href else text
     import zillow_compare as _zc
+    # Casey, 2 Dec 2026: new wording, word for word -- the two goals, the
+    # track record (80 / 74 / 90), then what the Roadmap holds. Framed like the
+    # Reach Out email (desk header and footer, 18 px), ready to Send Again.
+    T = 'style="font-size:18px;"'
+    li = lambda t: f'<li style="font-size:18px;margin:0 0 6px;">{t}</li>'
+    tbl = lambda img, alt, href=None: (
+        '<table role="presentation" align="center" width="100%" cellpadding="0" cellspacing="0" border="0" '
+        'style="max-width:620px;margin:0 auto;"><tr><td align="center" style="text-align:center;">'
+        + (f'<a href="{href}">' if href else "")
+        + f'<img src="{img}" width="620" alt="{alt}" style="display:block;margin:0 auto;width:100%;max-width:620px;height:auto;border:0;">'
+        + ("</a>" if href else "") + "</td></tr></table>")
+    pl = bool(p.get("private_label"))
+    head = "" if pl else tbl("CST_Desk_Header.jpg", "From the desk of Casey Samson") + '<div style="height:14px;"></div>'
+    foot = "" if pl else '<div style="height:18px;"></div>' + tbl(
+        "CST_Signature_Footer.jpg",
+        "Wall Street Journal Top Team -- CaseySamson.com -- Casey@caseysamson.com -- 703.508.2535",
+        "https://caseysamson.com")
     html = f"""<!DOCTYPE html>
 <html><head><meta charset="UTF-8">
 <title>{p["address"]} — seller email</title></head>
-<body style="max-width:620px; margin:24px auto; padding:0 20px; line-height:1.5;">
+<body style="max-width:620px; margin:24px auto; padding:0 20px; line-height:1.45; font-size:18px;">
+{head}
+<p {T}>{names or "(Seller names)"},</p>
 
-<p>{names or "(Seller names)"},</p>
+<p {T}>I look forward to seeing you and touring your home on {meeting or "(day) at (time)"}.</p>
 
-<p>I look forward to seeing you and touring your home {meeting or "(day) at (time)"}. We&rsquo;ll focus on your plans and timing, and on which improvements will make the biggest difference to buyers and help you get top dollar.</p>
+<p {T}>There are two primary goals of every successful listing: prepare the home for today&rsquo;s buyer and attract the largest pool of qualified buyers. The first wave of buyers is typically the most motivated &mdash; ready, willing and able to compete for your home.</p>
 
-<p>Here&rsquo;s your {a(roadmap, "Listing Roadmap")} so you can review our team, strategy, and track record before we meet. It includes:</p>
-
-<ul>
-  <li>Your home&rsquo;s details, lot, schools, and a map and table of comparable sales</li>
-  <li>The CST Pricing Engine and authenticated preliminary pricing based on nearby homes of similar size and age
-    <ul><li>Final pricing is done after investigating condition, upgrades, lot, sales outside standard appraisal criteria etc.</li></ul></li>
-  <li>A {a(mkt, "Market Snapshot")} showing current conditions, competition, and momentum, which we&rsquo;ll revisit closer to launch</li>
-  <li>How we prepare your home to maximize your return and price it to reach the largest pool of qualified buyers</li>
-  <li>The Pricing Strategy that puts us on the buyer pool every time</li>
-  <li>The {a(bp + "/" if bp else None, "Buyer Portal")}, so you can see what buyers will see</li>
-  <li>{a(cmp_pdf, "Roadmap comparison")} and {a(guide, "links explaining each step")}</li>
+<p {T}>Our Seller Roadmap&trade; is the Gold Standard of Listing Strategies, with a proven track record of delivering:</p>
+<ul style="padding-left:22px;margin:0 0 14px;">
+{li("Sell in the first week &mdash; 80%")}
+{li("Sell over list price &mdash; 74%")}
+{li("Sell without a home inspection contingency &mdash; 90%")}
 </ul>
 
-<p>We&rsquo;ll discuss final pricing after we&rsquo;ve seen your home&rsquo;s condition, upgrades, and lot firsthand. If you have a short list of major upgrades from the past 5&ndash;10 years, please send it over before {day or "we meet"}. See you then.</p>
+<p {T}>Please review your Roadmap before we meet so we can focus on your needs, preparing your home, reviewing market conditions and establishing a schedule that works for you.</p>
 
-<p>Warmest regards<br>
+<p {T}>Your {a(roadmap, "Seller Roadmap")} for {p["address"]} includes:</p>
+<ul style="padding-left:22px;margin:0 0 14px;">
+{li("Your home&rsquo;s details, lot, schools, and a map and table of comparable sales.")}
+{li("The CST Pricing Engine and authenticated preliminary pricing based on homes of similar size, age and location.")}
+{li("A " + a(mkt, "Market Snapshot") + " showing current conditions, competition and market momentum, which we&rsquo;ll revisit closer to launch.")}
+{li("How we prepare your home to maximize your return.")}
+{li("Our pricing and marketing strategy designed to reach the largest buyer pool and create competition.")}
+{li("The " + a(bp + "/" if bp else None, "Buyer Portal") + ", so you can see how we showcase your home to prospective buyers.")}
+{li("A " + a(cmp_pdf, "Roadmap Comparison") + " and a " + a(guide, "Guide to Understanding Each Step") + ".")}
+</ul>
+
+<p {T}>We&rsquo;ll finalize our pricing strategy after reviewing your home&rsquo;s condition, upgrades, lot and any factors outside traditional appraisal criteria.</p>
+
+<p {T}>If you have a brief list of major upgrades from the past 5&ndash;10 years, please send it over before we meet.</p>
+
+<p {T}>See you then!</p>
+
+<p {T}>Warmest regards,<br>
 {first}</p>
-
+{foot}
 {_zc.email_image_html(p, root)}
 </body></html>
 """
