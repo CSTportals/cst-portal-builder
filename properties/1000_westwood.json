@@ -604,18 +604,6 @@
     "Kitchen and appliances &mdash; about 12 years old"
    ]
   },
-  "owner_favorites": [
-   "Location within the Town of Vienna",
-   "The schools",
-   "Walkable neighborhood with sidewalks",
-   "Screened porch, deck and outdoor living",
-   "Open gourmet kitchen with gas cooktop",
-   "Abundance of storage space",
-   "The basement bar",
-   "The corner lot",
-   "Natural light and skylights",
-   "Cardinal Hill Swim and Racquet Club close by"
-  ],
   "schools": [
    "Westbriar Elementary School",
    "Kilmer Middle School",
@@ -677,6 +665,18 @@
     "Hot Sheet",
     "Top features, updates, schools and systems"
    ]
+  ],
+  "loves": [
+   "Location within the Town of Vienna",
+   "The schools",
+   "Walkable neighborhood with sidewalks",
+   "Screened porch, deck and outdoor living",
+   "Open gourmet kitchen with gas cooktop",
+   "Abundance of storage space",
+   "The basement bar",
+   "The corner lot",
+   "Natural light and skylights",
+   "Cardinal Hill Swim and Racquet Club close by"
   ]
  },
  "market_map": {
