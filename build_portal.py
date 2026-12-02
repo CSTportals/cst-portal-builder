@@ -8946,6 +8946,8 @@ def seller_email_html(p):
 
 <p {T}>Please review your Roadmap before we meet so we can focus on your needs, preparing your home, reviewing market conditions and establishing a schedule that works for you.</p>
 
+<p {T}>It&rsquo;s not simply about price. It&rsquo;s about strategy.</p>
+
 <p {T}>Your {a(roadmap, "Seller Roadmap")} for {p["address"]} includes:</p>
 <ul style="padding-left:22px;margin:0 0 14px;">
 {li("Your home&rsquo;s details, lot, schools, and a map and table of comparable sales.")}
