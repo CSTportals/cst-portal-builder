@@ -25,7 +25,7 @@
   "subject": {
     "built": 2008,
     "sf": 3066,
-    "lot": 14500,
+    "lot": 13470,
     "assessment": 1797000
   },
   "values": {
@@ -229,7 +229,7 @@
         "label": "Property Details",
         "items": [
           "4,842 finished square feet",
-          "0.33-acre lot",
+          "0.31-acre lot",
           "Public sewer, public water"
         ]
       },
