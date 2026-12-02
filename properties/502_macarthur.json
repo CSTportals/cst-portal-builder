@@ -18,7 +18,7 @@
  "subject": {
   "built": 2007,
   "sf": 3854,
-  "lot": 13400,
+  "lot": 13470,
   "assessment": 2068000
  },
  "values": {
@@ -796,8 +796,8 @@
   ],
   "lot": {
    "pin": "0382 03 0003",
-   "area_sf": 13270,
-   "source": "Fairfax County GIS parcels (23 Nov 2026)",
+   "area_sf": 13470,
+   "source": "Town of Vienna plat, Lot 3 Ayr Hill Heights (house location survey, 2007); outline from Fairfax County GIS parcels",
    "polygon": [
     [
      38.9137554394728,
