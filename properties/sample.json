@@ -441,8 +441,9 @@
   "roadmap_title": "Gold Standard Seller Roadmap",
   "roadmap_lot": {
     "pin": "0382 03 0003",
-    "area_sf": 13270,
-    "source": "Fairfax County GIS parcels (23 Nov 2026)",
+    "area_sf": 13470,
+    "plat_lot": "Lot 3, Ayr Hill Heights",
+    "source": "Town of Vienna plat (house location survey, 2007); outline from Fairfax County GIS parcels",
     "polygon": [
       [
         38.9137554394728,
