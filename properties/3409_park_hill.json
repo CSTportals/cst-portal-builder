@@ -250,6 +250,11 @@
    "Country Club Hills",
    "Built 1956",
    "14,500 SF lot"
-  ]
- }
+  ],
+  "hero_photo": "3409_Park_Hill_front.jpg"
+ },
+ "hero_photo": "3409_Park_Hill_front.jpg",
+ "photos": [
+  "3409_Park_Hill_front.jpg"
+ ]
 }
