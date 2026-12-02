@@ -244,7 +244,7 @@
   "deploy_to": "https://buyparkhill.netlify.app",
   "list_price": 695000,
   "status_line": "Active &middot; 83 days on market",
-  "headline": "A 1956 home on a 14,500 SF lot in Country Club Hills, City of Fairfax &mdash; listed at $695,000 against a Customary Value of $775,000.",
+  "headline": "A 1956 home on a 14,500 SF lot in Country Club Hills, City of Fairfax &mdash; listed at $695,000 against an Authenticated Dated Value of $658,750.",
   "highlights": [
    "City of Fairfax",
    "Country Club Hills",
@@ -437,7 +437,8 @@
      ]
     ]
    ]
-  }
+  },
+  "condition": "dated"
  },
  "hero_photo": "3409_Park_Hill_front.jpg",
  "photos": [
