@@ -6,7 +6,7 @@
  "zip": "22180",
  "county": "Fairfax County",
  "congestion_fees": true,
- "report_date": "Thursday, November 5, 2026",
+ "report_date": "December 2, 2026",
  "prefix": "1000_Westwood",
  "listing_url": "1000Westwood.com",
  "portal_url": "https://1000westwood.netlify.app",
@@ -15,28 +15,59 @@
  "asset_dir": "assets/1000_Westwood",
  "hero_photo": "1000_Westwood_front.jpg",
  "photos": [
-  "1000_Westwood_front.jpg"
+  "1000_Westwood_front.jpg",
+  "1000_Westwood_front_garage.jpg",
+  "1000_Westwood_living.jpg",
+  "1000_Westwood_living_2.jpg",
+  "1000_Westwood_living_dining.jpg",
+  "1000_Westwood_kitchen.jpg",
+  "1000_Westwood_primary_bedroom.jpg",
+  "1000_Westwood_rear.jpg"
  ],
  "subject": {
   "built": 1963,
-  "sf": 1472,
-  "lot": 12502,
-  "assessment": 1085180
+  "sf": 1485,
+  "lot": 12500,
+  "assessment": 1084000
  },
  "values": {
-  "dated": 1098057,
-  "customary": 1220063,
+  "dated": 1102996,
+  "customary": 1225551,
   "customary_list": null,
-  "premium": 1317668,
+  "premium": 1323596,
   "upgrades": 0,
-  "preview_override": 1199999,
-  "coming_soon_override": 1199999,
-  "fallback_override": 1149999,
-  "deep_override": 1099999,
-  "worksheet_note": "Rebuilt 24 Nov 2026 from the 5 Nov 2026 site: Preview/Coming Soon $1,199,999, Fall Back $1,149,999, deep $1,099,999."
+  "preview_override": 1300000,
+  "coming_soon_override": 1250000,
+  "fallback_override": 1200000,
+  "deep_override": 1200000,
+  "worksheet_note": "CST worksheet dated Wednesday, December 2, 2026 (1000 Westwood Dr, Vienna). Prices as on the worksheet: Preview $1,300,000, Coming Soon $1,250,000, Fall Back $1,200,000, 0 Showings $1,200,000. Subject 1963, 1,485 SF, 12,500 lot, assessment $1,084,000 per the worksheet. 8215 Bucknell Dr lot under the Draft watermark read as 11,631 (Fairfax County parcel 0491 09B 0010 measures about 11,300 SF)."
  },
  "comps": {
   "rows": [
+   [
+    "2022 Labrador Ln",
+    1976,
+    1890,
+    25285,
+    1180190,
+    1411500
+   ],
+   [
+    "403 John Marshall Dr NE",
+    1959,
+    1992,
+    12735,
+    1195230,
+    1383000
+   ],
+   [
+    "2018 Labrador Ln",
+    1976,
+    1932,
+    27029,
+    1115740,
+    1280000
+   ],
    [
     "1013 Westwood Dr NE",
     1966,
@@ -46,69 +77,134 @@
     1280000
    ],
    [
-    "408 Holloway Ct NE",
-    1969,
-    2408,
-    16117,
-    1011110,
-    1270000
+    "8215 Bucknell Dr",
+    1963,
+    1992,
+    11631,
+    917870,
+    1245000
    ]
   ],
+  "customary": {
+   "2022 Labrador Ln": 1417516,
+   "403 John Marshall Dr NE": 1326088,
+   "2018 Labrador Ln": 1385227,
+   "1013 Westwood Dr NE": 1261798,
+   "8215 Bucknell Dr": 1189117
+  },
+  "dom": {
+   "2022 Labrador Ln": 5,
+   "403 John Marshall Dr NE": 6,
+   "2018 Labrador Ln": 2,
+   "1013 Westwood Dr NE": 5,
+   "8215 Bucknell Dr": 13
+  },
+  "list": {
+   "2022 Labrador Ln": 1300000,
+   "403 John Marshall Dr NE": 1299000,
+   "2018 Labrador Ln": 1249900,
+   "1013 Westwood Dr NE": 1249000,
+   "8215 Bucknell Dr": 1289900
+  },
   "summary": [
    [
-    "Age &amp; Size Average",
+    "Age &amp; Size &mdash; 3 sales",
     1966,
-    1397,
-    11877,
-    1079485,
-    1245000
+    1333,
+    12260,
+    1027433,
+    1148733
    ],
    [
-    "Price Range Average",
-    1968,
-    1922,
-    14604,
-    1089050,
-    1275000
+    "Price Range &mdash; 4 sales",
+    1966,
+    1838,
+    15871,
+    1098958,
+    1297000
+   ],
+   [
+    "Subdivision &mdash; 1 sale",
+    1966,
+    1436,
+    13090,
+    1166990,
+    1280000
    ]
-  ]
+  ],
+  "summary_ppsf": {
+   "Age &amp; Size &mdash; 3 sales": {
+    "ppsf": 806
+   },
+   "Price Range &mdash; 4 sales": {
+    "ppsf": 844
+   },
+   "Subdivision &mdash; 1 sale": {
+    "ppsf": 870
+   }
+  },
+  "subject_value": 1225551
  },
  "competition": [
   {
    "status": "Active",
-   "address": "304 Jean Pl NE",
-   "dom": 3,
-   "built": 1969,
-   "sf": 1525,
-   "list": 1149500,
-   "assessment": 1112790
+   "address": "1107 Hillcrest Dr SW",
+   "dom": 62,
+   "built": 1959,
+   "sf": 1750,
+   "lot": 12224,
+   "assessment": 890010,
+   "list": 1150000
   },
   {
-   "status": "Active Under Contract",
-   "address": "244 Old Courthouse Rd NE",
-   "dom": 72,
+   "status": "Active",
+   "address": "2558 Oak Valley Dr",
+   "dom": 7,
+   "built": 1967,
+   "sf": 1786,
+   "lot": 17957,
+   "assessment": 1145840,
+   "list": 1300000
+  },
+  {
+   "status": "Active",
+   "address": "1010 Lynn St SW",
+   "dom": 49,
+   "built": 1959,
+   "sf": 1598,
+   "lot": 13547,
+   "assessment": 947600,
+   "list": 1100000
+  },
+  {
+   "status": "Active",
+   "address": "131 Casmar St SE",
+   "dom": 84,
    "built": 1960,
-   "sf": 2535,
-   "list": 1250000,
-   "assessment": 1116470
+   "sf": 1354,
+   "lot": 15246,
+   "assessment": 930540,
+   "list": 1140000
+  },
+  {
+   "status": "Active",
+   "address": "1710 Prelude Dr",
+   "dom": 20,
+   "built": 1976,
+   "sf": 1624,
+   "lot": 11739,
+   "assessment": 1046600,
+   "list": 1225000
   },
   {
    "status": "Pending",
-   "address": "403 John Marshall Dr NE",
-   "dom": 6,
-   "built": 1959,
-   "sf": 1992,
-   "list": 1299000,
-   "assessment": 1195230
-  },
-  {
-   "status": "Coming Soon",
-   "address": "312 Branch Cir SE",
-   "dom": 0,
-   "built": 1956,
-   "sf": 1680,
-   "list": 1150000,
-   "assessment": 932730
+   "address": "304 Jean Pl NE",
+   "dom": 9,
+   "built": 1969,
+   "sf": 1525,
+   "lot": 14737,
+   "assessment": 1112790,
+   "list": 1149500
   }
  ],
  "notes": [],
@@ -135,7 +231,7 @@
     "Year built"
    ],
    [
-    "1,472",
+    "1,485",
     "Square feet above grade"
    ],
    [
@@ -160,7 +256,7 @@
    "office": "Samson Properties &middot; Northern Virginia"
   },
   "pricing_pdf": "1000_Westwood_Buyer_Report.pdf",
-  "list_price": 1199999,
+  "list_price": 1250000,
   "headline": "A 1963 Town of Vienna home on a 12,500 SF lot, just down the street from Westwood Country Club.",
   "highlights": [
    "Town of Vienna",
@@ -433,7 +529,39 @@
      -77.2533483010142
     ]
    ]
-  }
+  },
+  "asset_dir": "assets/1000_Westwood/buyer",
+  "hero_photo": "1000_Westwood_front.jpg",
+  "gallery": [
+   [
+    "1000_Westwood_front_garage.jpg",
+    "Front walk and two-car garage"
+   ],
+   [
+    "1000_Westwood_living.jpg",
+    "Living room with wood-burning fireplace"
+   ],
+   [
+    "1000_Westwood_living_2.jpg",
+    "Living room with bay window"
+   ],
+   [
+    "1000_Westwood_living_dining.jpg",
+    "Living room open to the dining room and kitchen"
+   ],
+   [
+    "1000_Westwood_kitchen.jpg",
+    "Kitchen with double ovens and stone counters"
+   ],
+   [
+    "1000_Westwood_primary_bedroom.jpg",
+    "Primary bedroom with bay window"
+   ],
+   [
+    "1000_Westwood_rear.jpg",
+    "Rear yard, brick patio and screened porch"
+   ]
+  ]
  },
  "market_map": {
   "subject": [
@@ -444,52 +572,110 @@
   "subject_dir_solds": "right",
   "solds": [
    {
-    "address": "1013 Westwood Dr NE",
-    "sale": 1280000,
+    "address": "2022 Labrador Ln",
+    "sale": 1411500,
+    "list": 1300000,
+    "orig_list": 1300000,
+    "dom": 5,
     "status": "Sold",
-    "lat": 38.9195988,
-    "lng": -77.2513616
+    "lat": 38.9165297,
+    "lng": -77.2764243
    },
    {
-    "address": "408 Holloway Ct NE",
-    "sale": 1270000,
+    "address": "403 John Marshall Dr NE",
+    "sale": 1383000,
+    "list": 1299000,
+    "orig_list": 1299000,
+    "dom": 6,
     "status": "Sold",
-    "lat": 38.9092545,
-    "lng": -77.2661669
+    "lat": 38.9124887,
+    "lng": -77.2693974
+   },
+   {
+    "address": "2018 Labrador Ln",
+    "sale": 1280000,
+    "list": 1249900,
+    "orig_list": 1249900,
+    "dom": 2,
+    "status": "Sold",
+    "lat": 38.9165891,
+    "lng": -77.2763903
+   },
+   {
+    "address": "1013 Westwood Dr NE",
+    "sale": 1280000,
+    "list": 1249000,
+    "orig_list": 1249000,
+    "dom": 5,
+    "status": "Sold",
+    "lat": 38.9196544,
+    "lng": -77.2515846
+   },
+   {
+    "address": "8215 Bucknell Dr",
+    "sale": 1245000,
+    "list": 1289900,
+    "orig_list": 1289900,
+    "dom": 13,
+    "status": "Sold",
+    "lat": 38.8866569,
+    "lng": -77.2285395
    }
   ],
   "listings": [
    {
-    "address": "312 Branch Cir SE",
-    "status": "Coming Soon",
+    "address": "1107 Hillcrest Dr SW",
+    "status": "Active",
     "list": 1150000,
-    "dom": 0,
-    "lat": 38.9029832,
-    "lng": -77.2555356
+    "dom": 62,
+    "lat": 38.885602,
+    "lng": -77.2552355,
+    "customary": 1115924
+   },
+   {
+    "address": "2558 Oak Valley Dr",
+    "status": "Active",
+    "list": 1300000,
+    "dom": 7,
+    "lat": 38.8984556,
+    "lng": -77.294795,
+    "customary": 1323424
+   },
+   {
+    "address": "1010 Lynn St SW",
+    "status": "Active",
+    "list": 1100000,
+    "dom": 49,
+    "lat": 38.8844971,
+    "lng": -77.2580264,
+    "customary": 1124618
+   },
+   {
+    "address": "131 Casmar St SE",
+    "status": "Active",
+    "list": 1140000,
+    "dom": 84,
+    "lat": 38.8880537,
+    "lng": -77.246701,
+    "customary": 1069134
+   },
+   {
+    "address": "1710 Prelude Dr",
+    "status": "Active",
+    "list": 1225000,
+    "dom": 20,
+    "lat": 38.9160061,
+    "lng": -77.2743501,
+    "customary": 1291929
    },
    {
     "address": "304 Jean Pl NE",
-    "status": "Active",
-    "list": 1149500,
-    "dom": 3,
-    "lat": 38.9074437,
-    "lng": -77.2664743
-   },
-   {
-    "address": "244 Old Courthouse Rd NE",
-    "status": "Active Under Contract",
-    "list": 1250000,
-    "dom": 72,
-    "lat": 38.916512,
-    "lng": -77.244055
-   },
-   {
-    "address": "403 John Marshall Dr NE",
     "status": "Pending",
-    "list": 1299000,
-    "dom": 6,
-    "lat": 38.9127984,
-    "lng": -77.2690286
+    "list": 1149500,
+    "dom": 9,
+    "lat": 38.9077989,
+    "lng": -77.2658066,
+    "customary": 1267496
    }
   ]
  }
