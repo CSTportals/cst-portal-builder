@@ -1131,6 +1131,43 @@ def qr_block(b, p=None):
         '    <div class="hqr-cap">Scan to View</div>\n  </div>\n')
 
 
+def lot_map_pending(b, addr, p=None):
+    """Casey, 2 Dec 2026: "Lot filter needs to be a part of all buyer
+    portals." When the parcel outline could not be pulled, the section still
+    shows the lot from above around the home, with the lot size on file, and
+    says the lot lines are to come. No lines are drawn: none are guessed."""
+    c = (b.get("locator_map") or {}).get("center") or {}
+    mm = ((p or {}).get("market_map") or {}).get("subject")
+    lat, lng = (c.get("lat"), c.get("lng")) if c.get("lat") else ((mm or [None, None])[0], (mm or [None, None])[1])
+    if not lat:
+        return ""
+    import json as _j
+    lot_sf = ((b.get("lot") or {}).get("area_sf") or ((p or {}).get("subject") or {}).get("lot"))
+    note = ((f"Lot size {int(round(float(lot_sf))):,} square feet on file. " if lot_sf else "")
+            + "Lot lines will be drawn in once the parcel outline is on file; "
+              "the recorded plat is the official boundary.")
+    D = _j.dumps({"c": [lat, lng], "label": addr})
+    return (
+        '<section class="lotsec"><div class="wrap"><h2 class="st">The Lot</h2>'
+        '<p class="ss">The property from above.</p>'
+        '<div class="lot-frame" style="position:relative;max-width:1000px;margin:0 auto;border-radius:10px;overflow:hidden;'
+        'border:1px solid #D9CBA6;box-shadow:0 10px 28px rgba(31,42,68,.12)">'
+        '<div id="lot-pend" style="height:480px"></div></div>'
+        f'<p class="lot-note" style="text-align:center;font-size:13.5px;color:#71695A;font-style:italic;margin:12px auto 0;max-width:760px">{note}</p>'
+        '</div></section>\n'
+        '<style>.lotsec .lot-lbl{background:#1F2A44;color:#E8C77A;border:0;font:700 13px Georgia,serif;padding:4px 9px;border-radius:4px;box-shadow:none}'
+        '.lotsec .lot-lbl:before{display:none}</style>\n'
+        '<link rel="stylesheet" href="leaflet.css">\n<script src="leaflet.js"></script>\n'
+        '<script>(function(){var D=' + D + ';if(!window.L)return;'
+        'var m=L.map("lot-pend",{scrollWheelZoom:false}).setView(D.c,19);'
+        'L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",'
+        '{maxZoom:21,maxNativeZoom:19,attribution:"Imagery &copy; Esri, Maxar, Earthstar Geographics"}).addTo(m);'
+        'L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Transportation/MapServer/tile/{z}/{y}/{x}",{maxZoom:21,maxNativeZoom:19}).addTo(m);'
+        'L.circleMarker(D.c,{radius:7,color:"#E8C77A",weight:3,fillColor:"#1F2A44",fillOpacity:1}).addTo(m)'
+        '.bindTooltip(D.label,{permanent:true,direction:"top",offset:[0,-8],className:"lot-lbl"});'
+        'L.control.scale({imperial:true,metric:false}).addTo(m);})();</script>\n')
+
+
 def lot_map(b, addr):
     """Casey, 23 Nov 2026: the lot from above, four ways -- satellite with lot
     lines, satellite with street names, neighborhood aerial, and a street map
@@ -2453,6 +2490,10 @@ def build(p, out):
     # "Maps under the comps".
     locmap_top, locmap_low = (locmap, "") if mktmap else ("", locmap)
     lotmap = lot_map(b, b.get("display_address") or p["address"])
+    if not lotmap:
+        lotmap = lot_map_pending(b, b.get("display_address") or p["address"], p)
+        if lotmap:
+            note("The Lot: no parcel outline on file -- showing the aerial and lot size; add buyer_portal.lot.polygon.")
 
     contact = ""
     c = b.get("contacts")
