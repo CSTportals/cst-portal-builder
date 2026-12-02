@@ -192,7 +192,8 @@
  "agent": {
   "lookup": "Sean Rotbart",
   "display": "Sean Rotbart",
-  "phone": "719.339.4374"
+  "phone": "719.339.4374",
+  "email": "sean@rotbartrealty.com"
  },
  "schools": {
   "elementary": "Columbia Elementary School",
@@ -349,7 +350,7 @@
     [
      "Sean Rotbart",
      "719.339.4374",
-     ""
+     "sean@rotbartrealty.com"
     ]
    ],
    "office": "Samson Properties &middot; rotbartrealty.com"
