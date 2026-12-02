@@ -6536,7 +6536,18 @@ def build_buyer_report(p, s, out, stats=True, balance=False, cover=True, loves=0
 """
     else:
         upgrade_header = ""
-        values_cards = f"""      <div class="value-card">
+        # Casey, 2 Dec 2026: "when we do a buyer portal add dated value".
+        _dv = p["values"].get("dated") if not p.get("new_construction") else None
+        values_cards = (f"""      <div class="value-card">
+        <h3>Dated Value</h3>
+        <div class="value-num">{money(_dv)}</div>
+        <ul>
+          <li>Kitchen and bathrooms are largely original.</li>
+          <li>Paint, lighting, hardware, flooring, and finishes are dated.</li>
+          <li>Overall presentation is below standard.</li>
+        </ul>
+      </div>
+""" if _dv else "") + f"""      <div class="value-card">
         <h3>Customary Value</h3>
         <div class="value-num">{money(p["values"]["customary"])}</div>
         <ul>
@@ -6745,7 +6756,7 @@ def build_buyer_report(p, s, out, stats=True, balance=False, cover=True, loves=0
   <div class="wrap">
     <h2 class="section-title">Authenticated Values&trade;</h2>
     <p class="section-sub">Built {subj["built"]} &middot; {sf(subj["sf"])} SF &middot; Assessment {money(subj["assessment"])}</p>
-{upgrade_header}    <div class="values-grid">
+{upgrade_header}    <div class="values-grid{" three" if values_cards.count("value-card") == 3 else ""}">
 {values_cards}    </div>
 {rating}  </div>
 </section>

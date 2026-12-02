@@ -600,6 +600,8 @@ table.comps tbody tr.total-row td{font-weight:700; background:var(--banner);}
 table.comps td.addr-cell{text-align:left; font-weight:600;}
 .values-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:24px;
   max-width:640px; margin:0 auto;}
+.values-grid.three{grid-template-columns:repeat(3,1fr); max-width:960px;}
+@media (max-width:820px){.values-grid.three{grid-template-columns:1fr;}}
 @media (max-width:560px){.values-grid{grid-template-columns:1fr;}}
 .value-card{background:var(--card); border:1px solid var(--rule); border-radius:8px;
   padding:24px 20px; text-align:center;}
@@ -1765,8 +1767,17 @@ def values_section(p, b):
         meta.append(f'Assessment {money(subj["assessment"])}')
     meta = " &middot; ".join(meta)
 
+    # Casey, 2 Dec 2026: "when we do a buyer portal add dated value" -- the
+    # Dated tier sits first, as on the Roadmap. New construction has none.
+    _dated = v.get("dated") if not p.get("new_construction") else None
+    dated_card = (
+        '<div class="value-card"><h3>Dated Value</h3>'
+        f'<div class="value-num">{money(_dated)}</div><ul>'
+        "<li>Kitchen and bathrooms are largely original.</li>"
+        "<li>Paint, lighting, hardware, flooring and finishes are dated.</li>"
+        "<li>Overall presentation is below standard.</li></ul></div>") if _dated else ""
     cards = (
-        '<div class="values-grid">'
+        f'<div class="values-grid{" three" if _dated else ""}">' + dated_card +
         '<div class="value-card"><h3>Customary Value</h3>'
         f'<div class="value-num">{money(v["customary"])}</div><ul>'
         "<li>Kitchen and bathrooms updated within ~15 years.</li>"
