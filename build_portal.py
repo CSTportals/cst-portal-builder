@@ -8901,8 +8901,22 @@ def seller_email_html(p):
     # Casey, 2 Dec 2026: new wording, word for word -- the two goals, the
     # track record (80 / 74 / 90), then what the Roadmap holds. Framed like the
     # Reach Out email (desk header and footer, 18 px), ready to Send Again.
-    T = 'style="font-size:18px;"'
-    li = lambda t: f'<li style="font-size:18px;margin:0 0 6px;">{t}</li>'
+    pl = bool(p.get("private_label"))
+    # Casey, 2 Dec 2026: on a private-label home the email goes to the agent
+    # first -- a note to them on top, and all of it 24 pt Times New Roman.
+    FS = "font-family:'Times New Roman',Times,serif;font-size:24pt;" if pl else "font-size:18px;"
+    T = f'style="{FS}"'
+    # Casey, 2 Dec 2026: his note to the private-label agent, word for word,
+    # then the email they personalize and send.
+    _agent_name = ((p.get("agent") or {}).get("display") or (p.get("agent") or {}).get("lookup") or "(Agent Name)").split()[0]
+    _agent_note = (
+        f'<p {T}>{_agent_name},</p>\n'
+        f'<p {T}>Here is an email you can personalize and send to your sellers before your listing appointment.</p>\n'
+        f'<p {T}>The Seller Roadmap&trade; lays out the strategy designed to achieve The Gold Standard: Sell in the first week, over list price, without a home inspection contingency.</p>\n'
+        f'<p {T}>By having sellers review the Roadmap before your appointment, you can spend less time presenting and more time focusing on their needs, home preparation, pricing strategy and schedule.</p>\n'
+        f'<p {T}>Warmest regards,<br>Casey</p>\n'
+        '<hr style="border:0;border-top:2px solid #999;margin:28px 0;">\n')
+    li = lambda t: f'<li style="{FS}margin:0 0 6px;">{t}</li>'
     tbl = lambda img, alt, href=None: (
         '<table role="presentation" align="center" width="100%" cellpadding="0" cellspacing="0" border="0" '
         'style="max-width:620px;margin:0 auto;"><tr><td align="center" style="text-align:center;">'
@@ -8915,8 +8929,8 @@ def seller_email_html(p):
     html = f"""<!DOCTYPE html>
 <html><head><meta charset="UTF-8">
 <title>{p["address"]} — seller email</title></head>
-<body style="max-width:620px; margin:24px auto; padding:0 20px; line-height:1.45; font-size:18px;">
-{head}
+<body style="max-width:{"900" if pl else "620"}px; margin:24px auto; padding:0 20px; line-height:1.45; {FS}">
+{head}{_agent_note if pl else ""}
 <p {T}>{names or "(Seller names)"},</p>
 
 <p {T}>I look forward to seeing you and touring your home on {meeting or "(day) at (time)"}.</p>
