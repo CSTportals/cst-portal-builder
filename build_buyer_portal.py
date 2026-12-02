@@ -2148,7 +2148,9 @@ def build(p, out):
             cols.append('<div class="col"><div class="lbl">Your Agent</div>'
                         '<div class="val">Questions or a Private Showing</div>'
                         f'<div class="band-contacts">{_who}</div></div>')
-        elif b.get("show_deadlines") is False:
+        elif b.get("show_deadlines") is False or b.get("buyer_analysis"):
+            # A buyer analysis (another brokerage's listing) has no contract
+            # deadlines or co-listing agents to show.
             # Casey, 15 Oct 2026, on 117A Park: "Replace contract deadlines on
             # just Park buyer portal with Open House." The band holds two
             # columns, so suppressing this one is what makes the Open House
