@@ -193,7 +193,8 @@
  "agent": {
   "lookup": "Adrianne Sleight",
   "display": "Adrianne Sleight",
-  "phone": "703-946-4987"
+  "phone": "703-946-4987",
+  "email": "afsleight@yahoo.com"
  },
  "schools": {
   "elementary": "Waples Mill Elementary School",
@@ -341,7 +342,7 @@
     [
      "Adrianne Sleight",
      "703-946-4987",
-     ""
+     "afsleight@yahoo.com"
     ]
    ],
    "office": "Samson Properties &middot; Cardinal Club"
