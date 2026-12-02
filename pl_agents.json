@@ -41,7 +41,8 @@
    "Certified Military Residential Specialist (CMRS)",
    "Virginia Housing Qualified Trainer",
    "Licensed in Virginia, Maryland and D.C."
-  ]
+  ],
+  "email": "danielle@daniellebest.realtor"
  },
  "cathy_kane": {
   "name": "Cathy Kane",
@@ -69,7 +70,8 @@
    "NVAR Top Producer",
    "e-PRO&reg;",
    "Accredited Buyer&rsquo;s Representative (ABR&reg;)"
-  ]
+  ],
+  "email": "afsleight@yahoo.com"
  },
  "michele_gibson": {
   "name": "Michele Gibson",
@@ -82,7 +84,8 @@
    "Luxury Collection &amp; Equine Farm Specialist, eCertified&reg;",
    "Over 32 Years&rsquo; Experience",
    "Licensed in VA &amp; WV"
-  ]
+  ],
+  "email": "michele@michelegibson.com"
  },
  "patrick_sowers": {
   "name": "Patrick Sowers",
@@ -106,6 +109,7 @@
   "office": "Samson Properties",
   "phone": "719.339.4374",
   "website": "rotbartrealty.com",
-  "logo": "assets/brands/rotbart/Rotbart_logo.png"
+  "logo": "assets/brands/rotbart/Rotbart_logo.png",
+  "email": "sean@rotbartrealty.com"
  }
 }
