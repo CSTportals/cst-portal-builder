@@ -24,6 +24,51 @@ def _drop_div(h, start):
     return h
 
 
+FOLD_ASSETS = ('<style>.mf-fold>summary{list-style:none;cursor:pointer;text-align:center;'
+    'font:700 16px Georgia,serif;color:#1F2A44;margin:6px auto 4px;width:max-content;'
+    'border-bottom:2px solid #B8902F;padding-bottom:2px}'
+    '.mf-fold>summary::-webkit-details-marker{display:none}'
+    '.mf-fold>summary::after{content:" \\25BE"}'
+    '.mf-fold[open]>summary::after{content:" \\25B4"}'
+    '.mf-fold[open]>summary{margin-bottom:18px}'
+    '@media print{.mf-fold>summary{display:none}}</style>\n'
+    '<script>document.querySelectorAll(".mf-fold").forEach(function(d){'
+    'd.addEventListener("toggle",function(){setTimeout(function(){'
+    'window.dispatchEvent(new Event("resize"));},60);});});'
+    'window.addEventListener("beforeprint",function(){document.querySelectorAll(".mf-fold")'
+    '.forEach(function(d){d.open=true;});});</script>\n')
+
+
+def _fold(h, h2_pattern, summary, heading=None):
+    """Keep the section's heading; put the rest of its wrap behind a link."""
+    m = re.search(h2_pattern, h, re.S)
+    if not m:
+        return h
+    sec_end = h.find("</section>", m.end())
+    wrap_end = h.rfind("</div>", m.end(), sec_end)
+    if sec_end < 0 or wrap_end < 0:
+        return h
+    inner = h[m.end():wrap_end]
+    head = heading or m.group(0)
+    return (h[:m.start()] + head + f'<details class="mf-fold"><summary>{summary}</summary>'
+            + inner + "</details>\n" + h[wrap_end:])
+
+
+def _fold_div(h, start_tag, summary):
+    """Put one <div> element (balanced) behind a link."""
+    i = h.find(start_tag)
+    if i < 0:
+        return h
+    depth = 0
+    for m in re.finditer(r"<div\b|</div>", h[i:]):
+        depth += -1 if m.group(0) == "</div>" else 1
+        if depth == 0:
+            j = i + m.end()
+            return (h[:i] + f'<details class="mf-fold"><summary>{summary}</summary>'
+                    + h[i:j] + "</details>" + h[j:])
+    return h
+
+
 def slim(h, full_name):
     if "<!--SLIM-->" in h:
         return h
@@ -36,30 +81,18 @@ def slim(h, full_name):
                r'(?:<div class="glink-row"[^>]*>.*?</div>\s*)?'
                r'(?:<p class="section-sub">[^<]*</p>\s*)?',
                '<span id="s-price-authenticated"></span>\n', h, count=1, flags=re.S)
-    # 3. Current Market Conditions folded behind a link
-    m = re.search(r'(<h2 class="section-title" id="s-market-filter">.*?</h2>)', h, re.S)
-    if m:
-        sec_end = h.find("</section>", m.end())
-        body_start = m.end()
-        # keep the heading; fold the rest of the section's wrap
-        wrap_end = h.rfind("</div>", body_start, sec_end)
-        inner = h[body_start:wrap_end]
-        fold = ('<details class="mf-fold"><summary>Show Current Market Conditions</summary>'
-                + inner + '</details>\n'
-                '<style>.mf-fold>summary{list-style:none;cursor:pointer;text-align:center;'
-                'font:700 16px Georgia,serif;color:#1F2A44;margin:6px auto 4px;width:max-content;'
-                'border-bottom:2px solid #B8902F;padding-bottom:2px}'
-                '.mf-fold>summary::-webkit-details-marker{display:none}'
-                '.mf-fold>summary::after{content:" \\25BE"}'
-                '.mf-fold[open]>summary::after{content:" \\25B4"}'
-                '.mf-fold[open]>summary{margin-bottom:18px}'
-                '@media print{.mf-fold>summary{display:none}}</style>\n'
-                '<script>document.querySelectorAll(".mf-fold").forEach(function(d){'
-                'd.addEventListener("toggle",function(){setTimeout(function(){'
-                'window.dispatchEvent(new Event("resize"));},60);});});'
-                'window.addEventListener("beforeprint",function(){document.querySelectorAll(".mf-fold")'
-                '.forEach(function(d){d.open=true;});});</script>\n')
-        h = h[:body_start] + fold + h[wrap_end:]
+    # 3. folded sections: the heading stays, the rest opens from a link.
+    #    Casey, 2 Dec 2026: Current Market Conditions; then "engine picture
+    #    appears only on dropdown, Lot filter is drop down called The Lot,
+    #    Marketing and Negotiating Strategy are both drop downs".
+    h = _fold_div(h, '<div class="eng">', "Show the CST Pricing Engine")
+    h = _fold(h, r'<h2 class="section-title" id="s-market-filter">.*?</h2>', "Show Current Market Conditions")
+    h = _fold(h, r'<h2 class="section-title">Lot Filter</h2>', "Show The Lot",
+              heading='<h2 class="section-title">The Lot</h2>')
+    h = _fold(h, r'<h2 class="section-title">Marketing</h2>', "Show the Marketing Strategy")
+    h = _fold(h, r'<h2 class="section-title">Negotiation</h2>', "Show the Negotiating Strategy")
+    if "mf-fold" in h:
+        h = h.replace("</body>", FOLD_ASSETS + "</body>", 1)
     # 4. a link to the full Roadmap, over the closing motto
     link = ('<!--SLIM--><div style="text-align:center;margin:22px 0 6px;">'
             f'<a href="{full_name}" style="font:700 15px Georgia,serif;color:#1F2A44;'
