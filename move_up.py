@@ -90,9 +90,22 @@ def section(p, brand_line="", mode="seller"):
             for k, t in (("customary", "Customary"), ("premium", "Premium")))
     title = "Move Up Calculator" if buyer else "Move Up (or Down) Calculator"
     c["cust"] = int(p["values"]["customary"]) if (buyer and not alone) else 0
+    c["clabel"] = "Customary"
+    # Casey, 2 Dec 2026: a buyer analysis shows only the value that fits the
+    # home's condition (dated, customary or updated) -- the calculator too.
+    _b = p.get("buyer_portal") or {}
+    _cond = (_b.get("condition") or "").lower() if _b.get("buyer_analysis") else ""
+    _ck = {"dated": ("dated", "Dated"), "customary": ("customary", "Customary"),
+           "updated": ("premium", "Updated")}.get(_cond)
+    if buyer and not alone and _ck and p["values"].get(_ck[0]):
+        _val = int(p["values"][_ck[0]])
+        c["new_price"], c["cust"], c["clabel"] = _val, _val, _ck[1]
+        bpicks = (f'<button type="button" class="mu-q mu-qb on" data-v="{_val}">{_ck[1]} ${_val:,}</button>'
+                  + (f'<button type="button" class="mu-q mu-qb" data-v="{int(_b["list_price"])}">List ${int(_b["list_price"]):,}</button>'
+                     if _b.get("list_price") else ""))
     data = json.dumps({k: c[k] for k in (
         "listing_pct", "buyer_pct", "seller_flat", "lender_fees", "title_base", "title_pct",
-        "escrows", "prepaid_days", "tax_rate", "ins_hoa", "values", "cust")})
+        "escrows", "prepaid_days", "tax_rate", "ins_hoa", "values", "cust", "clabel")})
     m = lambda x: f"${int(x):,}"
     addr = _h.escape(p.get("address") or "your home")
     vbtn = "".join(f'<button type="button" class="mu-q" data-v="{val}">{_h.escape(t)}</button>'
@@ -237,7 +250,7 @@ function run(){{
   var dl='';
   if(C.cust && val && Math.round(price)!==C.cust){{
     var K=buy(C.cust), d1=B.y1-K.y1, d3=B.y3-K.y3, sg=function(x){{return (x>=0?'+':'\u2212')+m(Math.abs(x));}};
-    dl=(price>C.cust?'Over':'Under')+' Customary by '+m(Math.abs(price-C.cust))+': '+sg(d1)+'/mo in Year 1, '+sg(d3)+'/mo from Year 3';
+    dl=(price>C.cust?'Over':'Under')+' '+(C.clabel||'Customary')+' by '+m(Math.abs(price-C.cust))+': '+sg(d1)+'/mo in Year 1, '+sg(d3)+'/mo from Year 3';
   }}
   $('muDelta').textContent=dl;
   $('muP1').textContent=m(Math.max(0,walk)); $('muLf').textContent=neg(lf); $('muTi').textContent=neg(title);

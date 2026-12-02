@@ -213,6 +213,12 @@ def check_property(path):
             # What matters is that the built key carries times, checked below.
 
         r.check(b.get("schools"), "no schools on the buyer portal", hard=False)
+        # Casey, 2 Dec 2026: "Moving forward, buyer portals still need
+        # amenities maps and The Lot info."
+        r.check(b.get("amenities") and b.get("locator_map"),
+                "buyer portal has no amenities list and neighborhood map")
+        r.check(len(((b.get("lot") or {}).get("polygon")) or []) >= 3,
+                "buyer portal has no lot (add buyer_portal.lot with the parcel polygon)")
         r.check(b.get("snapshot"), "no Market Snapshot block on the buyer "
                                    "portal", hard=False)
         r.check(b.get("facts"), "no facts strip on the buyer portal")

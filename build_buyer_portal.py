@@ -1801,6 +1801,31 @@ def values_section(p, b):
     # cards, which read as a footnote. It is a button now, with the document
     # named and a line saying what is in it, so a buyer's agent cannot miss
     # the one page that carries the authenticated values.
+    # Casey, 2 Dec 2026: "When we are working for a buyer they are trying to
+    # validate value. I will ask condition first and we will only show
+    # dated, customary or updated Value." A buyer analysis with
+    # "condition" on the buyer_portal block shows that one value alone.
+    _cond = (b.get("condition") or "").lower() if b.get("buyer_analysis") else ""
+    _one = {"dated": ("Dated Value", v.get("dated"), [
+                "Kitchen and bathrooms are largely original.",
+                "Paint, lighting, hardware, flooring and finishes are dated.",
+                "Overall presentation is below standard."]),
+            "customary": ("Customary Value", v.get("customary"), [
+                "Kitchen and bathrooms updated within ~15 years.",
+                "Paint, lighting, hardware, flooring and finishes reflect the current standard.",
+                "Overall presentation is competitive with comparable homes."]),
+            "updated": ("Updated Value", v.get("premium"), [
+                "Kitchen and bathrooms updated within ~10 years.",
+                "Upgrades, finishes and craftsmanship exceed the standard.",
+                "Overall presentation distinguishes the property from the competition."]),
+            }.get(_cond)
+    if _one and _one[1]:
+        cards = ('<div class="values-grid one-val" style="grid-template-columns:1fr;max-width:380px;">'
+                 '<div class="value-card" style="border-color:var(--gold-line); '
+                 'box-shadow:0 4px 14px rgba(138,106,46,.08);">'
+                 f'<h3>Authenticated {_one[0]}</h3>'
+                 f'<div class="value-num">{money(_one[1])}</div><ul>'
+                 + "".join(f"<li>{x}</li>" for x in _one[2]) + "</ul></div></div>")
     pr = ""
     if b.get("pricing_pdf"):
         pr = (f'<div class="value-print"><a class="pdf-btn" '
@@ -1819,7 +1844,12 @@ def values_section(p, b):
     # its Premium Range sits above it -- so the sentence is written to match
     # where the price actually falls rather than asserting a discount.
     foot = ""
-    if b.get("list_price"):
+    if b.get("list_price") and _one and _one[1]:
+        _lp = b["list_price"]
+        _rel = "below" if _lp < _one[1] else ("at" if _lp == _one[1] else "above")
+        foot = (f'<p class="value-foot">Offered at {money(_lp)} &mdash; {_rel} the '
+                f'authenticated {_one[0]} of {money(_one[1])}.</p>')
+    elif b.get("list_price"):
         _lp = b["list_price"]
         if _lp < v["customary"]:
             _claim = ("below the authenticated Customary Value of "
@@ -1898,7 +1928,7 @@ def values_section(p, b):
                  f'font-size:14.5px;line-height:1.55;color:var(--ink);">{_abn}</p>')
     return (f'<section><div class="wrap">{_abl}<h2 class="st">Authenticated Values&trade;</h2>'
             f'<p class="ss">{lede}{" " + meta if meta else ""}</p>'
-            f"{table}{cards}" + (f'<p class="ss" style="margin-top:14px;"><b>{_buyer_note(v)}</b></p>' if _buyer_note(v) else "") + f"{pr}{stamp}{foot}" + _cst_history(b) + "</div></section>\n")
+            f"{table}{cards}" + (f'<p class="ss" style="margin-top:14px;"><b>{_buyer_note(v)}</b></p>' if _buyer_note(v) else "") + f"{pr}{stamp}{foot}" + ("" if (_one and _one[1]) else _cst_history(b)) + "</div></section>\n")
 
 
 def _cst_history(b):

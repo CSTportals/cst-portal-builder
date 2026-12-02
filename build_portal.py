@@ -6567,6 +6567,34 @@ def build_buyer_report(p, s, out, stats=True, balance=False, cover=True, loves=0
       </div>
 """
 
+    # Casey, 2 Dec 2026: a buyer analysis shows only the value that fits the
+    # home's condition -- "This home is Dated so Authenticated Dated Value is
+    # all we show."
+    _bpa = p.get("buyer_portal") or {}
+    _cnd = (_bpa.get("condition") or "").lower() if _bpa.get("buyer_analysis") else ""
+    _onev = {"dated": ("Dated Value", p["values"].get("dated"), [
+                 "Kitchen and bathrooms are largely original.",
+                 "Paint, lighting, hardware, flooring, and finishes are dated.",
+                 "Overall presentation is below standard."]),
+             "customary": ("Customary Value", p["values"].get("customary"), [
+                 "Kitchen and bathrooms updated within ~15 years.",
+                 "Paint, lighting, hardware, flooring, finishes reflect current standard.",
+                 "Overall presentation is competitive with comparable homes."]),
+             "updated": ("Updated Value", p["values"].get("premium"), [
+                 "Kitchen and bathrooms updated within ~10 years.",
+                 "Upgrades, finishes, and craftsmanship exceed the standard.",
+                 "Overall presentation distinguishes the property from the competition."]),
+             }.get(_cnd)
+    if _onev and _onev[1]:
+        upgrade_header = ""
+        values_cards = (f"""      <div class="value-card" style="grid-column:1 / -1; max-width:360px; margin:0 auto; border-color:var(--gold-line);">
+        <h3>Authenticated {_onev[0]}</h3>
+        <div class="value-num">{money(_onev[1])}</div>
+        <ul>""" + "".join(f"\n          <li>{x}</li>" for x in _onev[2]) + """
+        </ul>
+      </div>
+""")
+
     # The printable Buyer Pricing document: condensed header, the headline
     # features, the authenticated pricing and the premiums. Photography lives
     # on the Buyer Portal; this is the page an agent hands across a table.
@@ -6758,7 +6786,7 @@ def build_buyer_report(p, s, out, stats=True, balance=False, cover=True, loves=0
     <p class="section-sub">Built {subj["built"]} &middot; {sf(subj["sf"])} SF &middot; Assessment {money(subj["assessment"])}</p>
 {upgrade_header}    <div class="values-grid{" three" if values_cards.count("value-card") == 3 else ""}">
 {values_cards}    </div>
-{rating}  </div>
+{"" if (_onev and _onev[1]) else rating}  </div>
 </section>
 
 {br_features}{br_loves}{br_pdf}
