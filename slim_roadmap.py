@@ -69,7 +69,7 @@ def _fold_div(h, start_tag, summary):
     return h
 
 
-def slim(h, full_name):
+def slim(h, full_name, p=None):
     if "<!--SLIM-->" in h:
         return h
     # 1. the gauges over the comparable sales
@@ -85,7 +85,9 @@ def slim(h, full_name):
     #    Casey, 2 Dec 2026: Current Market Conditions; then "engine picture
     #    appears only on dropdown, Lot filter is drop down called The Lot,
     #    Marketing and Negotiating Strategy are both drop downs".
-    h = _fold_div(h, '<div class="eng">', "Show the CST Pricing Engine")
+    eng_t = ("Look under the hood at the Pricing Engine" if (p or {}).get("engine_fold_full")
+             else "Show the CST Pricing Engine")
+    h = _fold_div(h, '<div class="eng">', eng_t)
     h = _fold(h, r'<h2 class="section-title" id="s-market-filter">.*?</h2>', "Show Current Market Conditions")
     h = _fold(h, r'<h2 class="section-title">Lot Filter</h2>', "Show The Lot",
               heading='<h2 class="section-title">The Lot</h2>')
@@ -115,7 +117,7 @@ def apply(p, out):
     full = out / f"{pre}_Full_Roadmap.html"
     if "<!--SLIM-->" not in h:
         full.write_text(h, encoding="utf-8")
-    s = slim(h, full.name)
+    s = slim(h, full.name, p)
     rm.write_text(s, encoding="utf-8")
     idx = out / "index.html"
     if idx.exists() and 'class="rm-hero"' in idx.read_text(encoding="utf-8", errors="ignore"):

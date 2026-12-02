@@ -6029,6 +6029,10 @@ def build_roadmap(p, s, out):
                              if is_recovery(p) and p.get("current_list") else 0))
     # Casey, 27 Nov 2026: the cylinder explanations move to the Guide.
     _engine_html = _eng.panel(p, cards=False, **_eng_kw)
+    # Casey, 2 Dec 2026 (Sample): "if they ask for the engine they should get
+    # the whole section with descriptions" -- the drop-down opens the full panel.
+    if p.get("engine_fold_full"):
+        _engine_html = _eng.panel(p, **_eng_kw)
     GUIDE_NOTES["engine_cards"] = _eng.panel(p, image=False, **_eng_kw)
     # Casey, 18 Nov 2026: "add sold for $2.3M over authenticated values". A
     # closed sale ("sold_for") is stamped above the three value cards.
