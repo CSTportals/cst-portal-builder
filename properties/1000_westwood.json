@@ -227,8 +227,8 @@
   "status_line": "Coming Soon",
   "facts": [
    [
-    "1963",
-    "Year built"
+    "4 / 3",
+    "Bedrooms / full baths"
    ],
    [
     "1,485",
@@ -257,12 +257,12 @@
   },
   "pricing_pdf": "1000_Westwood_Buyer_Report.pdf",
   "list_price": 1250000,
-  "headline": "A 1963 Town of Vienna home on a 12,500 SF lot, just down the street from Westwood Country Club.",
+  "headline": "A Town of Vienna split-level on a corner lot with no HOA &mdash; four bedrooms, three full baths, an open kitchen with a gas cooktop, and a 16&prime; x 16&prime; screened porch over the deck and brick patio.",
   "highlights": [
-   "Town of Vienna",
-   "Built 1963",
-   "12,502 SF lot",
-   "Near Westwood CC"
+   "4 BR / 3 BA",
+   "Corner lot, no HOA",
+   "Screened porch",
+   "Westbriar &middot; Kilmer &middot; Madison"
   ],
   "amenities_lede": "Westwood Country Club down the street, downtown Vienna minutes away, and Tysons and the Silver Line just east.",
   "amenities": [
@@ -560,6 +560,122 @@
    [
     "1000_Westwood_rear.jpg",
     "Rear yard, brick patio and screened porch"
+   ],
+   [
+    "1000_Westwood_floor_plan.jpg",
+    "Floor plan &mdash; all four levels"
+   ]
+  ],
+  "features": {
+   "The Home": [
+    "Four bedrooms and three full baths &mdash; three bedrooms and two full baths on the upper level",
+    "Lower-level fourth bedroom and full bath",
+    "Open gourmet kitchen with quartz countertops and a gas cooktop",
+    "Abundant natural light and skylights",
+    "Hardwood flooring throughout the main and upper levels",
+    "Lower-level recreation room with bar",
+    "Walkout basement",
+    "Abundant storage space"
+   ],
+   "Outdoor Living": [
+    "Spacious 16&prime; x 16&prime; screened-in porch",
+    "Deck and brick patio for outdoor entertaining",
+    "Desirable corner lot with no HOA",
+    "Two-car garage"
+   ],
+   "The Neighborhood": [
+    "Prime location within the Town of Vienna",
+    "Walkable neighborhood with sidewalks",
+    "Close to Cardinal Hill Swim &amp; Racquet Club &mdash; membership can transfer with the sale of the house (10-year waiting list)"
+   ],
+   "Updates": [
+    "2026 &mdash; New hardwood flooring in the kitchen",
+    "2026 &mdash; Main-level hardwood floors refinished",
+    "2026 &mdash; Walkout basement drain sump pump inspected",
+    "2019 &mdash; Lowest-level basement carpet and laminate flooring",
+    "2016 &mdash; Foyer tile flooring",
+    "2012 &mdash; Siding",
+    "2010 &mdash; Recreation room and fourth bedroom laminate flooring",
+    "2009 &mdash; Water heater",
+    "2006 &mdash; Furnace",
+    "1998 &mdash; Windows",
+    "1998 &mdash; Screened-in porch, deck and brick patio",
+    "Roof &mdash; about 10 years old; inspected 11/26",
+    "Kitchen and appliances &mdash; about 12 years old"
+   ]
+  },
+  "owner_favorites": [
+   "Location within the Town of Vienna",
+   "The schools",
+   "Walkable neighborhood with sidewalks",
+   "Screened porch, deck and outdoor living",
+   "Open gourmet kitchen with gas cooktop",
+   "Abundance of storage space",
+   "The basement bar",
+   "The corner lot",
+   "Natural light and skylights",
+   "Cardinal Hill Swim and Racquet Club close by"
+  ],
+  "schools": [
+   "Westbriar Elementary School",
+   "Kilmer Middle School",
+   "Madison High School"
+  ],
+  "school_ratings": {
+   "Westbriar Elementary School": 9,
+   "Kilmer Middle School": 9,
+   "Madison High School": 9
+  },
+  "school_ratings_year": 2026,
+  "school_ratings_source": "greatschools.org ratings as shown on homes.com (checked 2 Dec 2026)",
+  "utilities": [
+   [
+    "Heating",
+    "Natural gas furnace",
+    ""
+   ],
+   [
+    "Cooling",
+    "Electric air conditioning",
+    ""
+   ],
+   [
+    "Electric",
+    "Dominion Energy",
+    "866-366-4357"
+   ],
+   [
+    "Natural gas",
+    "Washington Gas",
+    "703-750-1000"
+   ],
+   [
+    "Water &amp; sewer",
+    "Town of Vienna (public)",
+    ""
+   ],
+   [
+    "Trash &amp; recycling",
+    "Town of Vienna",
+    ""
+   ],
+   [
+    "Internet &amp; TV",
+    "Verizon",
+    ""
+   ],
+   [
+    "Laundry",
+    "Basement level",
+    ""
+   ]
+  ],
+  "utilities_source": "Seller&rsquo;s hot sheet (2 Dec 2026).",
+  "documents": [
+   [
+    "WW_Hot_Sheet.pdf",
+    "Hot Sheet",
+    "Top features, updates, schools and systems"
    ]
   ]
  },
