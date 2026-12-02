@@ -194,7 +194,8 @@
  "agent": {
   "lookup": "Michele Gibson",
   "display": "Michele Gibson",
-  "phone": "703-401-6221"
+  "phone": "703-401-6221",
+  "email": "michele@michelegibson.com"
  },
  "schools": {
   "elementary": "D.G. Cooley Elementary School",
@@ -333,7 +334,7 @@
     [
      "Michele Gibson",
      "703-401-6221",
-     ""
+     "michele@michelegibson.com"
     ]
    ],
    "office": "Samson Properties &middot; Licensed in VA &amp; WV"
