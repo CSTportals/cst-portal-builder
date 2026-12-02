@@ -1,0 +1,255 @@
+{
+ "address": "3409 Park Hill Pl",
+ "city": "Fairfax",
+ "state": "Virginia",
+ "state_abbr": "VA",
+ "zip": "22030",
+ "county": "City of Fairfax",
+ "congestion_fees": true,
+ "report_date": "Wednesday, December 2, 2026",
+ "prefix": "3409_Park_Hill",
+ "listing_url": "",
+ "portal_url": "https://buyparkhill.netlify.app",
+ "include_tracker": false,
+ "listing_status": "new",
+ "property_type": "single family",
+ "asset_dir": "assets/3409_Park_Hill",
+ "subject": {
+  "built": 1956,
+  "sf": 1492,
+  "lot": 14500,
+  "assessment": 715000
+ },
+ "values": {
+  "dated": 658750,
+  "customary": 775000,
+  "customary_list": null,
+  "premium": 837000,
+  "upgrades": 0,
+  "worksheet_note": "CST worksheet dated Wednesday, December 2, 2026 (3409 Park Hill Pl, Fairfax). Buyer analysis: the home is active at $695,000 with 83 days on market; the worksheet has no Preview/Coming Soon prices. Subject 1956, 1,492 SF, 14,500 lot, assessment $715,000. 4300 Lamarre Dr lot is under the Draft watermark and not readable; left blank. Country Club Hills average row is empty on the worksheet and is left off."
+ },
+ "comps": {
+  "rows": [
+   [
+    "3426 Brookwood Dr",
+    1954,
+    1477,
+    10454,
+    706000,
+    925000
+   ],
+   [
+    "3713 Randolph St",
+    1956,
+    1322,
+    10897,
+    727700,
+    778500
+   ],
+   [
+    "3702 Mason St",
+    1957,
+    1738,
+    14810,
+    706900,
+    775000
+   ],
+   [
+    "4216 Sideburn Rd",
+    1959,
+    1380,
+    11066,
+    648500,
+    738000
+   ],
+   [
+    "4300 Lamarre Dr",
+    1965,
+    1344,
+    null,
+    606530,
+    750000
+   ]
+  ],
+  "customary": {
+   "3426 Brookwood Dr": 763360,
+   "3713 Randolph St": 766625,
+   "3702 Mason St": 791476,
+   "4216 Sideburn Rd": 740135,
+   "4300 Lamarre Dr": 734403
+  },
+  "dom": {
+   "3426 Brookwood Dr": 5,
+   "3713 Randolph St": 39,
+   "3702 Mason St": 2,
+   "4216 Sideburn Rd": 9,
+   "4300 Lamarre Dr": 26
+  },
+  "list": {
+   "3426 Brookwood Dr": 900000,
+   "3713 Randolph St": 799000,
+   "3702 Mason St": 750000,
+   "4216 Sideburn Rd": 785000,
+   "4300 Lamarre Dr": 735000
+  },
+  "summary": [
+   [
+    "Age &amp; Size &mdash; 3 sales",
+    1956,
+    1447,
+    11952,
+    699200,
+    760500
+   ],
+   [
+    "Price Range &mdash; 5 sales",
+    1958,
+    1413,
+    11089,
+    670526,
+    753900
+   ]
+  ],
+  "summary_ppsf": {
+   "Age &amp; Size &mdash; 3 sales": {
+    "ppsf": 521
+   },
+   "Price Range &mdash; 5 sales": {
+    "ppsf": 534
+   }
+  },
+  "subject_value": 775000
+ },
+ "market": {
+  "name": "Fairfax City Family Market",
+  "slug": "Fairfax_City_Family_Market_Snapshot",
+  "stats": null,
+  "absorption": null
+ },
+ "competition": [
+  {
+   "status": "Active",
+   "address": "10212 Stratford Ave",
+   "dom": 91,
+   "built": 1956,
+   "sf": 1378,
+   "lot": 10875,
+   "assessment": 617000,
+   "list": 634901
+  }
+ ],
+ "notes": [],
+ "agent": {
+  "lookup": "Casey Samson",
+  "display": "Casey Samson",
+  "phone": "703-508-2535",
+  "email": "casey@caseysamson.com"
+ },
+ "market_map": {
+  "subject": [
+   38.8594557,
+   -77.2944793
+  ],
+  "subject_dir": "top",
+  "subject_dir_solds": "top",
+  "solds": [
+   {
+    "address": "3426 Brookwood Dr",
+    "sale": 925000,
+    "list": 900000,
+    "orig_list": 900000,
+    "dom": 5,
+    "status": "Sold",
+    "lat": 38.8591359,
+    "lng": -77.2911033
+   },
+   {
+    "address": "3713 Randolph St",
+    "sale": 778500,
+    "list": 799000,
+    "orig_list": 799000,
+    "dom": 39,
+    "status": "Sold",
+    "lat": 38.8524536,
+    "lng": -77.3043309
+   },
+   {
+    "address": "3702 Mason St",
+    "sale": 775000,
+    "list": 750000,
+    "orig_list": 750000,
+    "dom": 2,
+    "status": "Sold",
+    "lat": 38.8533333,
+    "lng": -77.3059636
+   },
+   {
+    "address": "4216 Sideburn Rd",
+    "sale": 738000,
+    "list": 785000,
+    "orig_list": 785000,
+    "dom": 9,
+    "status": "Sold",
+    "lat": 38.8389848,
+    "lng": -77.3037572
+   },
+   {
+    "address": "4300 Lamarre Dr",
+    "sale": 750000,
+    "list": 735000,
+    "orig_list": 735000,
+    "dom": 26,
+    "status": "Sold",
+    "lat": 38.8419143,
+    "lng": -77.3204115
+   }
+  ],
+  "listings": [
+   {
+    "address": "10212 Stratford Ave",
+    "status": "Active",
+    "list": 634901,
+    "dom": 91,
+    "lat": 38.8594698,
+    "lng": -77.2984087,
+    "customary": 711004
+   }
+  ]
+ },
+ "buyer_portal": {
+  "live": true,
+  "buyer_analysis": true,
+  "display_address": "3409 Park Hill Place",
+  "asset_dir": "assets/3409_Park_Hill/buyer",
+  "pricing_pdf": "3409_Park_Hill_Buyer_Report.pdf",
+  "facts": [
+   [
+    "1956",
+    "Year built"
+   ],
+   [
+    "1,492",
+    "Above grade SF"
+   ],
+   [
+    "14,500",
+    "SF lot"
+   ],
+   [
+    "Fairfax",
+    "City of Fairfax"
+   ]
+  ],
+  "url": "https://buyparkhill.netlify.app",
+  "deploy_to": "https://buyparkhill.netlify.app",
+  "list_price": 695000,
+  "status_line": "Active &middot; 83 days on market",
+  "headline": "A 1956 home on a 14,500 SF lot in Country Club Hills, City of Fairfax &mdash; listed at $695,000 against a Customary Value of $775,000.",
+  "highlights": [
+   "City of Fairfax",
+   "Country Club Hills",
+   "Built 1956",
+   "14,500 SF lot"
+  ]
+ }
+}
