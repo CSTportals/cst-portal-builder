@@ -9892,6 +9892,19 @@ if __name__ == "__main__":
     except Exception as _e:
         print("  Town home MSS: skipped --", _e)
 
+    # Casey, 2 Dec 2026: the Roadmap shown is a lighter one; the whole page
+    # is kept as the Full Roadmap. Last, after the guides read the full page.
+    try:
+        import json as _j, slim_roadmap as _sr
+        _a = [x for x in sys.argv[1:] if x.endswith(".json")]
+        if _a:
+            _pp = _j.loads(Path(_a[0]).read_text())
+            _f = _sr.apply(_pp, HERE / "output" / _pp["prefix"])
+            if _f:
+                print(f"  Full Roadmap: {_f}")
+    except Exception as _e:
+        print("  !! Slim Roadmap skipped --", _e)
+
     # Casey, 26 Nov 2026: every home is saved to GitHub after each build.
     try:
         import save_to_github as _sg

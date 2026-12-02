@@ -989,6 +989,13 @@ def buyer_preview_to_roadmap(p, s_dir, b_dir):
     idx = s_dir / "index.html"
     if idx.exists() and 'class="rm-hero"' in idx.read_text(encoding="utf-8", errors="ignore"):
         idx.write_text(h, encoding="utf-8")
+    # Casey, 2 Dec 2026: the Full Roadmap carries the same picture.
+    full = s_dir / f"{p['prefix']}_Full_Roadmap.html"
+    if full.exists():
+        fh = re.sub(r"<!--BPV-->.*?<!--/BPV-->\n?", "", full.read_text(encoding="utf-8"), flags=re.S)
+        fm = re.search(r'<div class="bp-words".*?</div>', fh, re.S)
+        if fm:
+            full.write_text(fh[:fm.end()] + "\n" + block + fh[fm.end():], encoding="utf-8")
     return True
 
 
