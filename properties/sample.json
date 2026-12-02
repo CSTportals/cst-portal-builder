@@ -443,6 +443,9 @@
     "pin": "0382 03 0003",
     "area_sf": 13470,
     "plat_lot": "Lot 3, Ayr Hill Heights",
+    "plat": "502_MacArthur_plat.jpg",
+    "plat_source": "House location survey, Lot 3, Ayr Hill Heights &middot; Daniel K. Andrews, 2007 &middot; Town of Vienna address file",
+    "plat_url": "https://portal.laserfiche.com/portal/DocView.aspx?id=74152&repo=r-3f4ff937",
     "source": "Town of Vienna plat (house location survey, 2007); outline from Fairfax County GIS parcels",
     "polygon": [
       [
