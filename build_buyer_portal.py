@@ -1175,10 +1175,16 @@ def lot_map(b, addr):
         if ft >= 15:
             sides.append([(a[0] + c[0]) / 2, (a[1] + c[1]) / 2, ft])
     area = lot.get("area_sf")
-    note = (f'County parcel {lot["pin"]}' if lot.get("pin") else "County parcel") + (
-        f', about {int(round(float(area))):,} square feet' if area else "") + (
-        ". Lot lines and dimensions are approximate, from the county parcel map; "
-        "the recorded plat is the official boundary.")
+    # Casey, 2 Dec 2026: "use plat sf" -- when the recorded plat gives the
+    # lot size, the note quotes the plat, not the county map's estimate.
+    if lot.get("plat_lot"):
+        note = (f'{lot["plat_lot"]}: {int(round(float(area))):,} square feet per the recorded plat. '
+                "Lot lines on the map are approximate, from the county parcel map.")
+    else:
+      note = (f'County parcel {lot["pin"]}' if lot.get("pin") else "County parcel") + (
+          f', about {int(round(float(area))):,} square feet' if area else "") + (
+          ". Lot lines and dimensions are approximate, from the county parcel map; "
+          "the recorded plat is the official boundary.")
     D = _j.dumps({"lot": poly, "sides": sides, "label": addr})
     tabs = [("a", "Satellite"), ("b", "With street names"), ("c", "Neighborhood"), ("d", "Lot dimensions")]
     # Casey, 24 Nov 2026: "If you can identify which is the plat, replace one
