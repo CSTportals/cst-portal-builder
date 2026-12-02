@@ -35,6 +35,9 @@ def parse(path):
     return {k: v for k, v in st.items() if v}, head, cap, read, asof
 
 def main():
+    # Casey, 2 Dec 2026: crowded map pins are spread apart (mss_declutter.py).
+    import mss_declutter as _md
+    _md.main([str(HERE / 'mss_pages'), str(HERE / 'mss_pages_townhome')])
     cache_f = HERE / "market_cache.json"
     cache = json.loads(cache_f.read_text())
     n = 0

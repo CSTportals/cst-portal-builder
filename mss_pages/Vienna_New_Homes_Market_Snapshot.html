@@ -1730,6 +1730,64 @@ a.cstf-one:hover{background:#26304B;}
 (function(){
   var LAST_WEEK = 'November 18', THIS_WEEK = 'November 25';
 
+/* hm-declutter */
+  function hmDeclutter(map, pts){
+    var GAP = 32, DOTGAP = 20;
+    function run(){
+      var items = [];
+      pts.forEach(function(p){
+        if (!p.__m || p.w === 'g') return;
+        var el = p.__m.getElement(); if (!el) return;
+        var pin = el.querySelector('.hm-pin');
+        var c = map.latLngToContainerPoint(p.__m.getLatLng());
+        items.push({p:p, el:el, pin:pin, x:c.x, y:c.y, ox:0, oy:0, fixed:!pin});
+      });
+      for (var it = 0; it < 120; it++){
+        var moved = false;
+        for (var i = 0; i < items.length; i++){
+          for (var j = i + 1; j < items.length; j++){
+            var a = items[i], b = items[j];
+            if (a.fixed && b.fixed) continue;
+            var need = (a.fixed || b.fixed) ? DOTGAP : GAP;
+            var dx = (b.x + b.ox) - (a.x + a.ox), dy = (b.y + b.oy) - (a.y + a.oy);
+            var d = Math.sqrt(dx*dx + dy*dy);
+            if (d >= need) continue;
+            if (d < 0.01){ var ang = (i * 2.4 + j) ; dx = Math.cos(ang); dy = Math.sin(ang); d = 1; }
+            var push = (need - d) / d;
+            var sa = a.fixed ? 0 : (b.fixed ? 1 : 0.5), sb = 1 - sa;
+            a.ox -= dx * push * sa; a.oy -= dy * push * sa;
+            b.ox += dx * push * sb; b.oy += dy * push * sb;
+            moved = true;
+          }
+        }
+        if (!moved) break;
+      }
+      items.forEach(function(t){
+        if (!t.pin) return;
+        var ox = Math.round(t.ox), oy = Math.round(t.oy);
+        var off = Math.abs(ox) > 1 || Math.abs(oy) > 1;
+        t.pin.style.translate = off ? (ox + 'px ' + oy + 'px') : '';
+        t.pin.style.position = 'relative'; t.pin.style.zIndex = off ? 2 : '';
+        var ln = t.el.querySelector('.hm-lead');
+        if (!off){ if (ln) ln.remove(); return; }
+        if (!ln){
+          ln = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+          ln.setAttribute('class', 'hm-lead');
+          ln.style.cssText = 'position:absolute;left:15px;top:15px;width:1px;height:1px;overflow:visible;pointer-events:none;z-index:1';
+          ln.innerHTML = '<line stroke="#1F2A44" stroke-width="1.5" stroke-opacity=".75"/>'
+                       + '<circle r="3.5" fill="#1F2A44" stroke="#fff" stroke-width="1"/>';
+          t.el.insertBefore(ln, t.el.firstChild);
+        }
+        var l = ln.querySelector('line');
+        l.setAttribute('x1', 0); l.setAttribute('y1', 0);
+        l.setAttribute('x2', ox); l.setAttribute('y2', oy);
+      });
+    }
+    map.on('zoomend resize', run);
+    map.whenReady(function(){ setTimeout(run, 60); });
+    run();
+  }
+
   function draw(id, pts, home, hist, canPlay){
     pts = pts || [];
     // An EMPTY market still gets its map. Casey, 12 Nov 2026:
@@ -1784,6 +1842,7 @@ a.cstf-one:hover{background:#26304B;}
     map.__b = b;
     link(id);
     replay(id, map, pts, hist, canPlay);
+    hmDeclutter(map, pts);
     return map;
   }
 
