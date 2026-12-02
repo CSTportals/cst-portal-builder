@@ -8070,10 +8070,6 @@ both relaunch prices, with our track record on the back.</p>
     # (Seller)" -- seller_email_html. The potential-seller (inquiry) email is
     # still written separately.
     __import__("zillow_compare").render_jpg(p, out)
-    if not p.get("private_label"):   # 2 Dec 2026: desk header and footer
-        import shutil as _sh
-        for _f in ("CST_Desk_Header.jpg", "CST_Signature_Footer.jpg"):
-            _sh.copy(HERE / "assets" / "email" / _f, out / _f)
     html = seller_email_html(p)
     _subj = ((p.get("seller_email") or {}).get("subject")
              or (p.get("prelisting_email") or {}).get("subject")
@@ -8777,10 +8773,6 @@ discount.</p>
 """
     # Casey, 28 Nov 2026: the pre-meeting email is his "Seller email (Seller)".
     __import__("zillow_compare").render_jpg(p, out)
-    if not p.get("private_label"):   # 2 Dec 2026: desk header and footer
-        import shutil as _sh
-        for _f in ("CST_Desk_Header.jpg", "CST_Signature_Footer.jpg"):
-            _sh.copy(HERE / "assets" / "email" / _f, out / _f)
     html = seller_email_html(p)
     _stem = f"00_Seller_Email_{pre}"
     _to = cfg.get("to") or ""
@@ -8917,12 +8909,9 @@ def seller_email_html(p):
         + (f'<a href="{href}">' if href else "")
         + f'<img src="{img}" width="620" alt="{alt}" style="display:block;margin:0 auto;width:100%;max-width:620px;height:auto;border:0;">'
         + ("</a>" if href else "") + "</td></tr></table>")
-    pl = bool(p.get("private_label"))
-    head = "" if pl else tbl("CST_Desk_Header.jpg", "From the desk of Casey Samson") + '<div style="height:14px;"></div>'
-    foot = "" if pl else '<div style="height:18px;"></div>' + tbl(
-        "CST_Signature_Footer.jpg",
-        "Wall Street Journal Top Team -- CaseySamson.com -- Casey@caseysamson.com -- 703.508.2535",
-        "https://caseysamson.com")
+    # Casey, 2 Dec 2026: no desk header and no footer on the Seller Email --
+    # the comparison picture follows the signature.
+    head = foot = ""
     html = f"""<!DOCTYPE html>
 <html><head><meta charset="UTF-8">
 <title>{p["address"]} — seller email</title></head>
