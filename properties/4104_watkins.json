@@ -1,0 +1,600 @@
+{
+ "address": "4104 Watkins Trl",
+ "city": "Annandale",
+ "state": "Virginia",
+ "state_abbr": "VA",
+ "zip": "22003",
+ "county": "Fairfax County",
+ "congestion_fees": true,
+ "report_date": "Wednesday, December 2, 2026",
+ "prefix": "4104_Watkins",
+ "listing_url": "4104Watkins.com",
+ "portal_url": "https://4104watkins.netlify.app",
+ "include_tracker": true,
+ "listing_status": "new",
+ "property_type": "single family",
+ "private_label": "sean_rotbart",
+ "asset_dir": "assets/4104_Watkins",
+ "hero_photo": "4104_Watkins_front.jpg",
+ "photos": [
+  "4104_Watkins_front.jpg"
+ ],
+ "subject": {
+  "built": 1962,
+  "sf": 1695,
+  "lot": 16252,
+  "assessment": 887480
+ },
+ "values": {
+  "dated": 821359,
+  "customary": 912621,
+  "customary_list": null,
+  "premium": 985630,
+  "upgrades": 0,
+  "preview_override": 925000,
+  "coming_soon_override": 899000,
+  "fallback_override": 850000,
+  "deep_override": 800000,
+  "worksheet_note": "CST worksheet dated Wednesday, December 2, 2026 (4104 Watkins Trl, Annandale). Prices as on the worksheet: Preview $925,000, Coming Soon $899,000, Fall Back $850,000, 0 Showings $800,000. Age & Size (4) and Price Range (5) averages from the worksheet."
+ },
+ "comps": {
+  "rows": [
+   [
+    "3713 Chanel Rd",
+    1965,
+    1680,
+    20443,
+    886080,
+    925000
+   ],
+   [
+    "4107 Watkins Trl",
+    1962,
+    1655,
+    15719,
+    913400,
+    915500
+   ],
+   [
+    "3907 Forest Grove Dr",
+    1961,
+    1195,
+    11863,
+    799220,
+    848700
+   ],
+   [
+    "4300 Roberts Ave",
+    1973,
+    1558,
+    15000,
+    777880,
+    837000
+   ],
+   [
+    "3803 Tall Oak Ct",
+    1960,
+    1933,
+    11150,
+    811020,
+    817500
+   ]
+  ],
+  "customary": {
+   "3713 Chanel Rd": 905089,
+   "4107 Watkins Trl": 903664,
+   "3907 Forest Grove Dr": 775660,
+   "4300 Roberts Ave": 870354,
+   "3803 Tall Oak Ct": 860380
+  },
+  "dom": {
+   "3713 Chanel Rd": 123,
+   "4107 Watkins Trl": 12,
+   "3907 Forest Grove Dr": 5,
+   "4300 Roberts Ave": 109,
+   "3803 Tall Oak Ct": 39
+  },
+  "list": {
+   "3713 Chanel Rd": 949800,
+   "4107 Watkins Trl": 920000,
+   "3907 Forest Grove Dr": 850000,
+   "4300 Roberts Ave": 859900,
+   "3803 Tall Oak Ct": 825000
+  },
+  "summary": [
+   [
+    "Age &amp; Size &mdash; 4 sales",
+    1962,
+    1616,
+    14794,
+    852430,
+    876675
+   ],
+   [
+    "Price Range &mdash; 5 sales",
+    1964,
+    1604,
+    14835,
+    837520,
+    868740
+   ]
+  ],
+  "summary_ppsf": {
+   "Age &amp; Size &mdash; 4 sales": {
+    "ppsf": 543
+   },
+   "Price Range &mdash; 5 sales": {
+    "ppsf": 542
+   }
+  },
+  "subject_value": 912621
+ },
+ "market": {
+  "name": "Falls Church Family Market",
+  "slug": "Falls_Church_Family_Market_Snapshot",
+  "stats": null,
+  "absorption": null
+ },
+ "competition": [
+  {
+   "status": "Active",
+   "address": "6723 Rosewood St",
+   "dom": 7,
+   "built": 1960,
+   "sf": 2010,
+   "lot": 11966,
+   "assessment": 825240,
+   "list": 849900
+  },
+  {
+   "status": "Active",
+   "address": "6403 Holyoke Dr",
+   "dom": 48,
+   "built": 1980,
+   "sf": 1066,
+   "lot": 7096,
+   "assessment": 629300,
+   "list": 895000
+  },
+  {
+   "status": "Active",
+   "address": "3903 Ivydale Dr",
+   "dom": 218,
+   "built": 1961,
+   "sf": 1350,
+   "lot": 13688,
+   "assessment": 837530,
+   "list": 879999
+  },
+  {
+   "status": "Active Under Contract",
+   "address": "4212 Wynnwood Dr",
+   "dom": 10,
+   "built": 1970,
+   "sf": 2037,
+   "lot": 15150,
+   "assessment": 860930,
+   "list": 945000
+  },
+  {
+   "status": "Pending",
+   "address": "4200 Cordell St",
+   "dom": 3,
+   "built": 1969,
+   "sf": 1876,
+   "lot": 12286,
+   "assessment": 866050,
+   "list": 945000
+  }
+ ],
+ "notes": [],
+ "zillow_compare": true,
+ "agent": {
+  "lookup": "Sean Rotbart",
+  "display": "Sean Rotbart",
+  "phone": "719.339.4374"
+ },
+ "schools": {
+  "elementary": "Columbia Elementary School",
+  "middle": "Holmes Middle School",
+  "high": "Annandale High School"
+ },
+ "schools_source": "Fairfax County Public Schools attendance areas 2026-27 (Fairfax County GIS, 2 Dec 2026): Columbia ES / Holmes MS / Annandale HS",
+ "school_ratings": {
+  "Columbia Elementary School": 7,
+  "Holmes Middle School": 3,
+  "Annandale High School": 3
+ },
+ "school_ratings_year": 2026,
+ "school_ratings_source": "GreatSchools Ratings (greatschools.org; Homes.com/Movoto school pages), 2 Dec 2026",
+ "market_map": {
+  "subject": [
+   38.8358046,
+   -77.1660847
+  ],
+  "subject_dir": "top",
+  "subject_dir_solds": "top",
+  "solds": [
+   {
+    "address": "3713 Chanel Rd",
+    "sale": 925000,
+    "list": 949800,
+    "orig_list": 949800,
+    "dom": 123,
+    "status": "Sold",
+    "lat": 38.8422944,
+    "lng": -77.1745799
+   },
+   {
+    "address": "4107 Watkins Trl",
+    "sale": 915500,
+    "list": 920000,
+    "orig_list": 920000,
+    "dom": 12,
+    "status": "Sold",
+    "lat": 38.8362668,
+    "lng": -77.1653474
+   },
+   {
+    "address": "3907 Forest Grove Dr",
+    "sale": 848700,
+    "list": 850000,
+    "orig_list": 850000,
+    "dom": 5,
+    "status": "Sold",
+    "lat": 38.8382087,
+    "lng": -77.1799389
+   },
+   {
+    "address": "4300 Roberts Ave",
+    "sale": 837000,
+    "list": 859900,
+    "orig_list": 859900,
+    "dom": 109,
+    "status": "Sold",
+    "lat": 38.8314954,
+    "lng": -77.1773351
+   },
+   {
+    "address": "3803 Tall Oak Ct",
+    "sale": 817500,
+    "list": 825000,
+    "orig_list": 825000,
+    "dom": 39,
+    "status": "Sold",
+    "lat": 38.8409429,
+    "lng": -77.1775095
+   }
+  ],
+  "listings": [
+   {
+    "address": "6723 Rosewood St",
+    "status": "Active",
+    "list": 849900,
+    "dom": 7,
+    "customary": 870257,
+    "lat": 38.8411867,
+    "lng": -77.177529
+   },
+   {
+    "address": "6403 Holyoke Dr",
+    "status": "Active",
+    "list": 895000,
+    "dom": 48,
+    "customary": 727908,
+    "lat": 38.8320303,
+    "lng": -77.157683
+   },
+   {
+    "address": "3903 Ivydale Dr",
+    "status": "Active",
+    "list": 879999,
+    "dom": 218,
+    "customary": 821860,
+    "lat": 38.8390719,
+    "lng": -77.1760073
+   },
+   {
+    "address": "4212 Wynnwood Dr",
+    "status": "Active Under Contract",
+    "list": 945000,
+    "dom": 10,
+    "customary": 935599,
+    "lat": 38.8323406,
+    "lng": -77.1793039
+   },
+   {
+    "address": "4200 Cordell St",
+    "status": "Pending",
+    "list": 945000,
+    "dom": 3,
+    "customary": 927397,
+    "lat": 38.8334234,
+    "lng": -77.1831519
+   }
+  ]
+ },
+ "buyer_portal": {
+  "live": true,
+  "display_address": "4104 Watkins Trail",
+  "asset_dir": "assets/4104_Watkins/buyer",
+  "hero_photo": "4104_Watkins_front.jpg",
+  "pricing_pdf": "4104_Watkins_Buyer_Report.pdf",
+  "facts": [
+   [
+    "1962",
+    "Year built"
+   ],
+   [
+    "1,695",
+    "Above grade SF"
+   ],
+   [
+    "16,252",
+    "SF lot"
+   ],
+   [
+    "Annandale",
+    "Fairfax County"
+   ]
+  ],
+  "url": "https://buywatkins.netlify.app",
+  "deploy_to": "https://buywatkins.netlify.app",
+  "list_price": 899000,
+  "status_line": "Coming Soon",
+  "contacts": {
+   "names": "Sean Rotbart",
+   "team": "Samson Properties",
+   "lines": [
+    [
+     "Sean Rotbart",
+     "719.339.4374",
+     ""
+    ]
+   ],
+   "office": "Samson Properties &middot; rotbartrealty.com"
+  },
+  "locator_map": {
+   "title": "The Neighborhood",
+   "lede": "Forest Hills in Annandale, a short walk from Mason District Park, with Columbia Elementary and Annandale's restaurants close by and Bailey's Crossroads and Seven Corners to the northeast. The arrows point to everything past the edge of the map.",
+   "center": {
+    "lat": 38.8358046,
+    "lng": -77.1660847,
+    "label": "4104 Watkins Trl"
+   },
+   "pins": [
+    {
+     "name": "Mason District Park",
+     "sub": "Trails, fields and courts",
+     "lat": 38.836898,
+     "lng": -77.172331
+    },
+    {
+     "name": "Columbia Elementary School",
+     "sub": "GreatSchools 7/10",
+     "lat": 38.828175,
+     "lng": -77.176227
+    },
+    {
+     "name": "Downtown Annandale",
+     "sub": "Restaurants and shops",
+     "lat": 38.831534,
+     "lng": -77.193751
+    },
+    {
+     "name": "Bailey&rsquo;s Crossroads",
+     "sub": "Shopping and dining",
+     "lat": 38.850089,
+     "lng": -77.117968
+    },
+    {
+     "name": "Seven Corners",
+     "sub": "Shopping",
+     "lat": 38.869081,
+     "lng": -77.148648
+    }
+   ],
+   "arrows": [
+    [
+     306.0,
+     [
+      "Mosaic District",
+      "Dining and shopping &middot; 4.3 mi"
+     ]
+    ],
+    [
+     72.1,
+     [
+      "Pentagon City",
+      "Fashion Centre &middot; 6.02 mi"
+     ]
+    ],
+    [
+     63.7,
+     [
+      "Washington, DC",
+      "9.6 mi"
+     ]
+    ],
+    [
+     81.1,
+     [
+      "Reagan National",
+      "DCA &middot; 6.87 mi"
+     ]
+    ],
+    [
+     332.2,
+     [
+      "Tysons Corner Center",
+      "Shopping and dining &middot; 6.4 mi"
+     ]
+    ]
+   ]
+  },
+  "amenities_lede": "Mason District Park around the corner, Annandale's restaurants and Bailey's Crossroads close by, and Reagan National, Pentagon City and DC within easy reach.",
+  "amenities": [
+   {
+    "title": "Getting Around",
+    "items": [
+     [
+      "Reagan National",
+      "DCA",
+      6.87
+     ],
+     [
+      "Pentagon City",
+      "Fashion Centre and Metro",
+      6.02
+     ],
+     [
+      "Washington, DC",
+      "",
+      9.6
+     ],
+     [
+      "Dulles International",
+      "IAD",
+      17.63
+     ]
+    ]
+   },
+   {
+    "title": "Shopping and Dining",
+    "items": [
+     [
+      "Downtown Annandale",
+      "Restaurants and shops",
+      1.52
+     ],
+     [
+      "Bailey&rsquo;s Crossroads",
+      "Shopping and dining",
+      2.77
+     ],
+     [
+      "Seven Corners",
+      "Shopping",
+      2.49
+     ],
+     [
+      "Mosaic District",
+      "Dining and shopping",
+      4.3
+     ]
+    ]
+   },
+   {
+    "title": "Parks and Recreation",
+    "items": [
+     [
+      "Mason District Park",
+      "Trails, fields and courts",
+      0.34
+     ],
+     [
+      "Tysons Corner Center",
+      "Shopping and dining",
+      6.4
+     ]
+    ]
+   }
+  ],
+  "utilities": [
+   [
+    "Electric",
+    "Dominion Energy",
+    "866-366-4357"
+   ],
+   [
+    "Water",
+    "Fairfax Water",
+    "703-698-5800"
+   ],
+   [
+    "Sewer",
+    "Fairfax County Wastewater",
+    ""
+   ],
+   [
+    "Heat / fuel",
+    "Electric or oil (no gas at street)",
+    "",
+    "confirm"
+   ],
+   [
+    "Trash &amp; recycling",
+    "Private hauler",
+    "",
+    "confirm"
+   ],
+   [
+    "Internet &amp; TV",
+    "Cox or Verizon Fios",
+    "",
+    "confirm"
+   ]
+  ],
+  "utilities_source": "Fairfax County tax records show water and sewer connected, gas not available (2 Dec 2026).",
+  "lot": {
+   "pin": "0613 15 0056",
+   "area_sf": 16252,
+   "source": "Fairfax County GIS parcels (PIN 0613 15 0056, Forest Hills; 2 Dec 2026)",
+   "polygon": [
+    [
+     38.835592,
+     -77.1663682
+    ],
+    [
+     38.8356217,
+     -77.1664
+    ],
+    [
+     38.8356804,
+     -77.1663682
+    ],
+    [
+     38.8360212,
+     -77.1661824
+    ],
+    [
+     38.8359884,
+     -77.1660925
+    ],
+    [
+     38.8359631,
+     -77.1659986
+    ],
+    [
+     38.8359506,
+     -77.1659344
+    ],
+    [
+     38.8359409,
+     -77.1659041
+    ],
+    [
+     38.8359241,
+     -77.1658794
+    ],
+    [
+     38.8359135,
+     -77.16587
+    ],
+    [
+     38.8357761,
+     -77.1657698
+    ],
+    [
+     38.835544,
+     -77.1663168
+    ],
+    [
+     38.835592,
+     -77.1663682
+    ]
+   ]
+  }
+ },
+ "roadmap_title": "Gold Standard Seller Roadmap"
+}
