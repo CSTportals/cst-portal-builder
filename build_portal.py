@@ -9057,6 +9057,66 @@ def render_standard_header(p, out):
     return "Roadmap_Standard_Header.jpg"
 
 
+
+def recovery_withdraw_email_html(p):
+    """Casey, 2 Dec 2026 -- the Withdraw email for a recovery: his note to the
+    listing agent on top, then the email the agent personalizes and sends to
+    the sellers. His words, 18 pt Times New Roman (24 pt showed as 36 in Mail)."""
+    pre = p["prefix"]
+    root = (seller_host(p) or (p.get("portal_url") or "")).rstrip("/")
+    roadmap = root + "/" if root else f"{pre}_Roadmap.html"
+    bp = buyer_portal_url(p) or buyer_host(p)
+    mkt = market_snapshot_url(p)
+    cfg = p.get("withdraw_email") or {}
+    ag = p.get("agent") or {}
+    agent_full = p.get("listing_agent_full") or ag.get("display") or ag.get("lookup") or ""
+    agent_first = (p.get("listing_agent_name") or agent_full.split(" ")[0] or "(Agent Name)").strip()
+    names = (cfg.get("seller_names") or p.get("seller_names") or "(Seller Names)").strip()
+    a = lambda href, text: f'<a href="{href}">{text}</a>' if href else text
+    FS = "font-family:'Times New Roman',Times,serif;font-size:18pt;"
+    T = f'style="{FS}"'
+    li = lambda t: f'<li style="{FS}margin:0 0 6px;">{t}</li>'
+    return f"""<!DOCTYPE html>
+<html><head><meta charset="UTF-8"><title>{p["address"]} — withdraw email</title></head>
+<body style="max-width:900px; margin:24px auto; padding:0 20px; line-height:1.45; {FS}">
+<p {T}>{agent_first},</p>
+<p {T}>Here is an email you can personalize and send to your sellers.</p>
+<p {T}>The {a(roadmap, "Listing Recovery Roadmap&trade;")} is designed to breathe new life into listings that have lost momentum or are at risk of being withdrawn unsold.</p>
+<p {T}>Our objective is not simply to reduce the price. It is to identify why the home hasn&rsquo;t sold, reposition it in the market, reconnect with the largest pool of qualified buyers and establish a clear strategy for moving forward.</p>
+<p {T}>Have your sellers review the Roadmap before you meet so you can focus on the solution rather than the problem.</p>
+<p {T}>Warmest regards,<br>Casey</p>
+<hr style="border:0;border-top:2px solid #999;margin:28px 0;">
+<p {T}>{names},</p>
+<p {T}>Although our listing has not generated the results we had hoped for, I believe we have an opportunity to reposition your home and regain market momentum.</p>
+<p {T}>I have enlisted the expertise of the CST Pricing Team to develop a {a(roadmap, "Listing Recovery Roadmap&trade;")} specifically for your home.</p>
+<p {T}>It&rsquo;s not about price. It&rsquo;s about strategy.</p>
+<p {T}>Your Listing Recovery Roadmap includes:</p>
+<ul style="padding-left:28px;margin:0 0 14px;">
+{li("An updated analysis of comparable sales and current competition.")}
+{li("Authenticated pricing by the CST Pricing Team.")}
+{li("A " + a(mkt, "Market Snapshot") + " showing current conditions and buyer activity.")}
+{li("Opportunities to improve your home&rsquo;s marketability and maximize your return.")}
+{li("A pricing and relaunch strategy designed to reach the largest pool of qualified buyers.")}
+{li("Predictive Analysis&trade; establishing our next steps based on buyer response.")}
+{li("A " + a(bp + "/" if bp else None, "Buyer Portal") + " showcasing your home&rsquo;s features, community and authenticated value to prospective buyers.")}
+</ul>
+<p {T}>Rather than continuing to accumulate days on the market or withdrawing your home unsold, we now have an opportunity to implement a fresh strategy with clearly defined objectives and decision points.</p>
+<p {T}>Please review your Roadmap before we meet so we can focus on the solution and establish a plan that meets your needs.</p>
+<p {T}>I remain committed to getting your home sold.</p>
+<p {T}>Warmest regards,<br>{agent_first if agent_first != "(Agent Name)" else "(Agent Name)"}</p>
+</body></html>
+"""
+
+
+def build_recovery_withdraw_email(p, out):
+    if p.get("listing_status") != "recovery":
+        return
+    html = recovery_withdraw_email_html(p)
+    subj = (p.get("withdraw_email") or {}).get("subject") or "A New Strategy for Selling Your Home"
+    stem = f'{p["prefix"]}_Withdraw_Email'
+    (out / f"{stem}.html").write_text(html, encoding="utf-8")
+    _write_eml(out, stem, html, subj, p, to=(p.get("withdraw_email") or {}).get("to") or "")
+
 def build_withdrawn_seller_email(p, out):
     if not (p.get("prefix") == "Sample" or p.get("withdrawn_email")):
         return
@@ -9556,6 +9616,7 @@ def main():
     build_strategy_summary(p, s, out)
     build_strategy_email(p, s, out)
     build_withdrawn_seller_email(p, out)
+    build_recovery_withdraw_email(p, out)   # Casey, 2 Dec 2026
     build_reach_out_email(p, out)   # Casey, 30 Nov 2026: "The Reach Out"
     # Casey, 28 Nov 2026: "Get rid of other email. just one seller email."
     # Only {pre}_Seller_Email is written; the follow-up, pricing summary and
