@@ -21,7 +21,8 @@
   "lookup": "Danielle Best",
   "display": "Danielle Best",
   "title": "REALTOR&reg;",
-  "phone": "703.298.4821"
+  "phone": "703.298.4821",
+  "email": "danielle@daniellebest.realtor"
  },
  "listing_agent_name": "Danielle",
  "private_label": "danielle_best",
@@ -269,7 +270,7 @@
     [
      "Danielle Best",
      "703.298.4821",
-     ""
+     "danielle@daniellebest.realtor"
     ]
    ],
    "office": "Samson Properties"
