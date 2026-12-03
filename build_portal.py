@@ -9055,7 +9055,71 @@ def seller_email_html(p):
 {_zc.email_image_html(p, root)}
 </body></html>
 """
+    if pl:
+        html = _pl_seller_email_html(p, locals())
     return re.sub(r"(?<=[^>\n])\n(?=[^<\n])", " ", html)
+
+
+_SUFFIX = {"Cir": "Circle", "Dr": "Drive", "Ct": "Court", "Ln": "Lane", "Rd": "Road",
+           "St": "Street", "Pl": "Place", "Ave": "Avenue", "Blvd": "Boulevard",
+           "Ter": "Terrace", "Pkwy": "Parkway", "Sq": "Square", "Hwy": "Highway"}
+
+
+def _long_address(addr):
+    """"1558 Kingstream Cir" -> "1558 Kingstream Circle" (the way Casey wrote it)."""
+    w = (addr or "").split()
+    for i in range(len(w) - 1, 0, -1):
+        k = w[i].rstrip(".")
+        if k in _SUFFIX:
+            w[i] = _SUFFIX[k]
+            break
+    return " ".join(w)
+
+
+def _pl_seller_email_html(p, v):
+    """Casey, 3 Dec 2026 -- "PL Example 1 -- New Listing Roadmap": the
+    private-label seller email, his copy word for word (Adrianne / 1558
+    Kingstream as the example), with the track record set beside the rest
+    of the home's market."""
+    T, li, a, FS = v["T"], v["li"], v["a"], v["FS"]
+    _vs, roadmap, mkt, bp = v["_vs"], v["roadmap"], v["mkt"], v["bp"]
+    cmp_pdf, guide, names, meeting = v["cmp_pdf"], v["guide"], v["names"], v["meeting"]
+    agent = v["_agent_name"]
+    longa = _long_address(p["address"])
+    return f"""<!DOCTYPE html>
+<html><head><meta charset="UTF-8">
+<title>{p["address"]} — seller email</title></head>
+<body style="max-width:900px; margin:24px auto; padding:0 20px; line-height:1.45; {FS}">
+<p {T}>{agent},</p>
+<p {T}>Here is an email you can personalize and send to your sellers before your listing appointment.</p>
+<p {T}>The {a(roadmap, "Seller Roadmap&trade;")} lays out the strategy designed to achieve the Gold Standard: Sell in the first week, over list price, without a home inspection contingency.</p>
+<p {T}>Warmest regards,<br>Casey</p>
+<hr style="border:0;border-top:2px solid #999;margin:28px 0;">
+<p {T}><b>Email to Seller:</b></p>
+<p {T}>{names or "(Seller Names)"},</p>
+<p {T}>I look forward to seeing you and touring your home on {meeting or "(day) at (time)"}.</p>
+<p {T}>There are two primary goals of every successful listing: prepare the home for today&rsquo;s buyer and attract the largest pool of qualified buyers.</p>
+<p {T}>Our Seller Roadmap&trade; is the Gold Standard of Listing Strategies, with a proven track record of delivering:</p>
+<ul style="padding-left:22px;margin:0 0 14px;">
+{li("Success rate &mdash; 97%" + _vs("success"))}
+{li("Sell in the first week &mdash; 80%" + _vs("first 10"))}
+{li("Sell over list price &mdash; 74%" + _vs("above list"))}
+{li("Sell without a home inspection contingency &mdash; 90%")}
+</ul>
+<p {T}>Your {a(roadmap, "Seller Roadmap for " + longa)} includes:</p>
+<ul style="padding-left:22px;margin:0 0 14px;">
+{li("Your home&rsquo;s details, schools, lot and comparable sales.")}
+{li("Authenticated preliminary pricing by the CST Pricing Team.")}
+{li("A " + a(mkt, "Market Snapshot") + " showing current conditions and momentum.")}
+{li("Home preparation to maximize your return.")}
+{li("Pricing and marketing strategies to reach the largest buyer pool.")}
+{li("The " + a(bp + "/" if bp else None, "Buyer Portal") + " &mdash; what buyers will see.")}
+{li(a(cmp_pdf, "Roadmap Comparison") + " and " + a(guide, "Guide to Understanding Each Step") + ".")}
+</ul>
+<p {T}>Please review your Roadmap before we meet so we can focus on your needs, home preparation, pricing strategy and schedule.</p>
+<p {T}>Warmest regards,<br>{agent}</p>
+</body></html>
+"""
 
 
 WITHDRAWN_LINKS = {   # Casey, 28 Nov 2026: the Sample's pages, for any withdrawn seller
