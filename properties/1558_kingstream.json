@@ -6,7 +6,7 @@
  "zip": "20170",
  "county": "Fairfax County",
  "congestion_fees": true,
- "report_date": "Tuesday, December 1, 2026",
+ "report_date": "Thursday, December 3, 2026",
  "prefix": "1558_Kingstream",
  "listing_url": "1558Kingstream.com",
  "portal_url": "https://1558kingstream.netlify.app",
@@ -23,122 +23,100 @@
   "built": 1989,
   "sf": 2500,
   "lot": 9724,
-  "assessment": 854000
+  "assessment": 854700
  },
  "values": {
-  "dated": 862830,
-  "customary": 958700,
+  "dated": 843619,
+  "customary": 937354,
   "customary_list": null,
-  "premium": 1035396,
+  "premium": 1012342,
   "upgrades": 0,
   "preview_override": 950000,
-  "coming_soon_override": 950000,
-  "fallback_override": 899000,
-  "deep_override": 850000,
-  "worksheet_note": "CST worksheet dated Tuesday, December 1, 2026 (1558 Kingstream Cir, Herndon). Prices as on the worksheet: Preview $950,000, Coming Soon $950,000, Fall Back $899,000, 0 Showings $850,000. Age & Size (5 sales), Price Range (2 sales) and Kingstream averages entered from the worksheet. 11410 Hollow Timber Way lot and 1986 Logan Manor year (under the Draft watermark) from Fairfax County records."
+  "coming_soon_override": 900000,
+  "fallback_override": 850000,
+  "deep_override": 800000,
+  "worksheet_note": "CST worksheet dated Thursday, December 3, 2026 (1558 Kingstream Cir, Herndon). Prices as on the worksheet: Preview $950,000, Coming Soon $900,000, Fall Back $850,000, 0 Showings $800,000. Subject 1989, 2,500 SF, 9,724 lot, assessment $854,700. Age & Size (3 sales) and Price Range (4 sales) averages from the worksheet; the one-home Active and Withdrawn rows are shown as competition."
  },
  "comps": {
   "rows": [
    [
-    "1252 Lamplighter Way",
-    1990,
-    2292,
-    6130,
-    1060330,
-    1135000
+    "12043 Forbes Glen Dr",
+    1976,
+    2818,
+    12505,
+    890180,
+    1025000
    ],
    [
-    "1585 Regatta Ln",
-    1987,
-    2132,
-    4433,
-    989950,
-    1120000
+    "405 Madison Forest Dr",
+    1988,
+    2552,
+    10154,
+    827250,
+    925000
    ],
    [
-    "1101 Sugar Maple Ln",
-    1991,
-    2674,
-    25777,
-    1054830,
-    1120000
+    "1588 Kingstream Cir",
+    1988,
+    2500,
+    9558,
+    816600,
+    912026
    ],
    [
-    "12035 Lake Newport Rd",
+    "1454 Parkvale Ct",
     1986,
-    2427,
-    15791,
-    1032980,
-    976500
-   ],
-   [
-    "11410 Hollow Timber Way",
-    1991,
-    2062,
-    3394,
-    931150,
-    975000
+    2220,
+    9883,
+    774390,
+    852250
    ]
   ],
   "customary": {
-   "1252 Lamplighter Way": 1124075,
-   "1585 Regatta Ln": 1056397,
-   "1101 Sugar Maple Ln": 1143912,
-   "12035 Lake Newport Rd": 1095711,
-   "11410 Hollow Timber Way": 1038288
+   "12043 Forbes Glen Dr": 935279,
+   "405 Madison Forest Dr": 941867,
+   "1588 Kingstream Cir": 932010,
+   "1454 Parkvale Ct": 874364
   },
   "dom": {
-   "1252 Lamplighter Way": 5,
-   "1585 Regatta Ln": 8,
-   "1101 Sugar Maple Ln": 237,
-   "12035 Lake Newport Rd": 71,
-   "11410 Hollow Timber Way": 3
+   "12043 Forbes Glen Dr": 5,
+   "405 Madison Forest Dr": 6,
+   "1588 Kingstream Cir": 73,
+   "1454 Parkvale Ct": 44
   },
   "list": {
-   "1252 Lamplighter Way": 1135000,
-   "1585 Regatta Ln": 1135000,
-   "1101 Sugar Maple Ln": 1150000,
-   "12035 Lake Newport Rd": 995000,
-   "11410 Hollow Timber Way": 975000
+   "12043 Forbes Glen Dr": 950000,
+   "405 Madison Forest Dr": 949000,
+   "1588 Kingstream Cir": 959000,
+   "1454 Parkvale Ct": 865000
   },
   "summary": [
    [
-    "Age &amp; Size &mdash; 5 sales",
-    1968,
-    2336,
-    10271,
-    792526,
-    866855
+    "Age &amp; Size &mdash; 3 sales",
+    1987,
+    2424,
+    9865,
+    806080,
+    896425
    ],
    [
-    "Price Range &mdash; 2 sales",
-    1989,
-    2097,
-    3914,
-    960550,
-    1047500
-   ],
-   [
-    "Kingstream",
-    1988,
-    2685,
-    11087,
-    827820,
-    934369
+    "Price Range &mdash; 4 sales",
+    1985,
+    2523,
+    10525,
+    827105,
+    928569
    ]
   ],
   "summary_ppsf": {
-   "Age &amp; Size &mdash; 5 sales": {
-    "ppsf": 398
+   "Age &amp; Size &mdash; 3 sales": {
+    "ppsf": 370
    },
-   "Price Range &mdash; 2 sales": {
-    "ppsf": 369
-   },
-   "Kingstream": {
-    "ppsf": 353
+   "Price Range &mdash; 4 sales": {
+    "ppsf": 368
    }
   },
-  "subject_value": 958700
+  "subject_value": 937354
  },
  "market": {
   "name": "Reston Family Market",
@@ -149,53 +127,13 @@
  "competition": [
   {
    "status": "Active",
-   "address": "1986 Logan Manor Dr",
-   "dom": 60,
-   "built": 1998,
-   "sf": 2102,
-   "lot": 1875,
-   "assessment": 944600,
-   "list": 1150000
-  },
-  {
-   "status": "Active",
-   "address": "11423 Hollow Timber Ct",
-   "dom": 40,
-   "built": 1993,
-   "sf": 2062,
-   "lot": 3756,
-   "assessment": 912250,
-   "list": 960000
-  },
-  {
-   "status": "Active Under Contract",
-   "address": "11607 Auburn Grove Ct",
-   "dom": 55,
-   "built": 1984,
-   "sf": 2250,
-   "lot": 18422,
-   "assessment": 1029080,
-   "list": 1099000
-  },
-  {
-   "status": "Active Under Contract",
-   "address": "12119 Sandy Ct",
-   "dom": 3,
-   "built": 1988,
-   "sf": 2975,
-   "lot": 20052,
-   "assessment": 1061380,
-   "list": 1150000
-  },
-  {
-   "status": "Temp Off",
-   "address": "11201 Pavilion Club Ct",
-   "dom": 99,
-   "built": 1993,
-   "sf": 2740,
-   "lot": 4792,
-   "assessment": 984360,
-   "list": 1125000
+   "address": "1312 Grant St",
+   "dom": 13,
+   "built": 1985,
+   "sf": 2420,
+   "lot": 10125,
+   "assessment": 803380,
+   "list": 850000
   }
  ],
  "notes": [],
@@ -228,101 +166,55 @@
   "subject_dir_solds": "top",
   "solds": [
    {
-    "address": "1252 Lamplighter Way",
-    "sale": 1135000,
-    "list": 1135000,
-    "orig_list": 1135000,
+    "address": "12043 Forbes Glen Dr",
+    "sale": 1025000,
+    "list": 950000,
+    "orig_list": 950000,
     "dom": 5,
     "status": "Sold",
-    "lat": 38.9845753,
-    "lng": -77.3345271
+    "lat": 38.9839167,
+    "lng": -77.3652073
    },
    {
-    "address": "1585 Regatta Ln",
-    "sale": 1120000,
-    "list": 1135000,
-    "orig_list": 1135000,
-    "dom": 8,
+    "address": "405 Madison Forest Dr",
+    "sale": 925000,
+    "list": 949000,
+    "orig_list": 949000,
+    "dom": 6,
     "status": "Sold",
-    "lat": 38.9716714,
-    "lng": -77.3461461
+    "lat": 38.9724387,
+    "lng": -77.3733947
    },
    {
-    "address": "1101 Sugar Maple Ln",
-    "sale": 1120000,
-    "list": 1150000,
-    "orig_list": 1150000,
-    "dom": 237,
+    "address": "1588 Kingstream Cir",
+    "sale": 912026,
+    "list": 959000,
+    "orig_list": 959000,
+    "dom": 73,
     "status": "Sold",
-    "lat": 39.0042862,
-    "lng": -77.3631218
+    "lat": 38.9863561,
+    "lng": -77.3700598
    },
    {
-    "address": "12035 Lake Newport Rd",
-    "sale": 976500,
-    "list": 995000,
-    "orig_list": 995000,
-    "dom": 71,
+    "address": "1454 Parkvale Ct",
+    "sale": 852250,
+    "list": 865000,
+    "orig_list": 865000,
+    "dom": 44,
     "status": "Sold",
-    "lat": 38.9795078,
-    "lng": -77.3640105
-   },
-   {
-    "address": "11410 Hollow Timber Way",
-    "sale": 975000,
-    "list": 975000,
-    "orig_list": 975000,
-    "dom": 3,
-    "status": "Sold",
-    "lat": 38.979747,
-    "lng": -77.3422244
+    "lat": 38.9899653,
+    "lng": -77.3727324
    }
   ],
   "listings": [
    {
-    "address": "1986 Logan Manor Dr",
+    "address": "1312 Grant St",
     "status": "Active",
-    "list": 1150000,
-    "dom": 60,
-    "customary": 1086483,
-    "lat": 38.9575785,
-    "lng": -77.3660699
-   },
-   {
-    "address": "11423 Hollow Timber Ct",
-    "status": "Active",
-    "list": 960000,
-    "dom": 40,
-    "customary": 1038386,
-    "lat": 38.9802989,
-    "lng": -77.3416841
-   },
-   {
-    "address": "11607 Auburn Grove Ct",
-    "status": "Active Under Contract",
-    "list": 1099000,
-    "dom": 55,
-    "customary": 1071611,
-    "lat": 38.9857343,
-    "lng": -77.3471063
-   },
-   {
-    "address": "12119 Sandy Ct",
-    "status": "Active Under Contract",
-    "list": 1150000,
-    "dom": 3,
-    "customary": 1129542,
-    "lat": 38.9951171,
-    "lng": -77.3680483
-   },
-   {
-    "address": "11201 Pavilion Club Ct",
-    "status": "Temp Off",
-    "list": 1125000,
-    "dom": 99,
-    "customary": 1117513,
-    "lat": 38.9816093,
-    "lng": -77.3346194
+    "list": 850000,
+    "dom": 13,
+    "customary": 904435,
+    "lat": 38.9835,
+    "lng": -77.3813723
    }
   ]
  },
@@ -352,7 +244,7 @@
   ],
   "url": "https://buykingstream.netlify.app",
   "deploy_to": "https://buykingstream.netlify.app",
-  "list_price": 950000,
+  "list_price": 900000,
   "status_line": "Coming Soon",
   "contacts": {
    "names": "Adrianne Sleight",
