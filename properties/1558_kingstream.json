@@ -120,10 +120,9 @@
  },
  "market": {
   "name": "Herndon Family Market",
-  "slug": "Reston_Family_Market_Snapshot",
+  "slug": "Herndon_Family_Market_Snapshot",
   "stats": null,
-  "absorption": null,
-  "segment_source": "Reston Family"
+  "absorption": null
  },
  "competition": [
   {
