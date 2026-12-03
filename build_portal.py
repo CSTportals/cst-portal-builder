@@ -8938,14 +8938,11 @@ def build_reach_out_email(p, out):
     (out / f'{p["prefix"]}_Reach_Out_Email.html').write_text(html, encoding="utf-8")
     _write_eml(out, f'{p["prefix"]}_Reach_Out_Email', html, subj, p, to=cfg.get("to") or "")
 
-def seller_email_html(p):
-    """Casey, 28 Nov 2026 -- "Seller email (Seller)": the email to the sellers
-    before the listing appointment, his copy word for word. Names, meeting,
-    and links are filled in from "prelisting_email" (or "seller_email"):
-        {"seller_names": "...", "meeting": "Tuesday at 11", "to": "...", "subject": "..."}
-    The CST Roadmap Features checklist follows the signature."""
-    # Casey, 3 Dec 2026: each team figure is set beside the rest of the
-    # home's own market over the last 90 days (the MSS "Rest of" row).
+def market_vs(p):
+    """Casey, 3 Dec 2026: a team figure set beside the rest of the home's own
+    market over the last 90 days (the MSS "Rest of" row). Returns a function
+    of a cell key ("success", "first 10", "above list") giving the grey
+    " · Rest of <Market>: n" tail, or "" when the market has no row."""
     _ml = p.get("market_local")
     if not _ml:
         try:
@@ -8958,10 +8955,20 @@ def seller_email_html(p):
         if not _ml:
             return ""
         n = next((n for n, l in _ml.get("cells") or [] if key in l.lower()), None)
-        if not n:
+        if not n or not re.search(r"\d", n):
             return ""
         what = " in the first 10 days" if key == "first 10" else ""
-        return (f' <span style="color:#71695A">&middot; {_mlab} Market: {n}{what}</span>')
+        return f' <span style="color:#71695A">&middot; {_mlab} Market: {n}{what}</span>'
+    return _vs
+
+
+def seller_email_html(p):
+    """Casey, 28 Nov 2026 -- "Seller email (Seller)": the email to the sellers
+    before the listing appointment, his copy word for word. Names, meeting,
+    and links are filled in from "prelisting_email" (or "seller_email"):
+        {"seller_names": "...", "meeting": "Tuesday at 11", "to": "...", "subject": "..."}
+    The CST Roadmap Features checklist follows the signature."""
+    _vs = market_vs(p)
 
     cfg = dict(p.get("seller_email") or {}, **(p.get("prelisting_email") or {}))
     pre = p["prefix"]
@@ -9224,34 +9231,45 @@ def recovery_withdraw_email_html(p):
     FS = "font-family:'Times New Roman',Times,serif;font-size:18pt;"
     T = f'style="{FS}"'
     li = lambda t: f'<li style="{FS}margin:0 0 6px;">{t}</li>'
+    _vs = market_vs(p)
+    # Casey, 3 Dec 2026 -- "PL LISTING RECOVERY EMAIL", his copy word for
+    # word (Michele / Lockes Mill as the example), the track record set
+    # beside the rest of the home's own market.
     return f"""<!DOCTYPE html>
 <html><head><meta charset="UTF-8"><title>{p["address"]} — withdraw email</title></head>
 <body style="max-width:900px; margin:24px auto; padding:0 20px; line-height:1.45; {FS}">
 <p {T}>{agent_first},</p>
 <p {T}>Here is an email you can personalize and send to your sellers.</p>
 <p {T}>The {a(roadmap, "Listing Recovery Roadmap&trade;")} is designed to breathe new life into listings that have lost momentum or are at risk of being withdrawn unsold.</p>
-<p {T}>Our objective is not simply to reduce the price. It is to identify why the home hasn&rsquo;t sold, reposition it in the market, reconnect with the largest pool of qualified buyers and establish a clear strategy for moving forward.</p>
-<p {T}>Have your sellers review the Roadmap before you meet so you can focus on the solution rather than the problem.</p>
 <p {T}>Warmest regards,<br>Casey</p>
 <hr style="border:0;border-top:2px solid #999;margin:28px 0;">
+<p {T}><b>Email to Seller:</b></p>
 <p {T}>{names},</p>
-<p {T}>Although our listing has not generated the results we had hoped for, I believe we have an opportunity to reposition your home and regain market momentum.</p>
+<p {T}>Although our listing has not generated the results we had hoped for, I believe we have an opportunity to reposition your home and regain market momentum. Our Seller Roadmap&trade; is the Gold Standard of Listing Strategies, with a proven track record of delivering:</p>
+<ul style="padding-left:28px;margin:0 0 14px;">
+{li("Success rate &mdash; 97%" + _vs("success"))}
+{li("Sell in the first week &mdash; 80%" + _vs("first 10"))}
+{li("Sell over list price &mdash; 74%" + _vs("above list"))}
+{li("Sell without a home inspection contingency &mdash; 90%")}
+</ul>
 <p {T}>I have enlisted the expertise of the CST Pricing Team to develop a {a(roadmap, "Listing Recovery Roadmap&trade;")} specifically for your home.</p>
 <p {T}>It&rsquo;s not about price. It&rsquo;s about strategy.</p>
-<p {T}>Your Listing Recovery Roadmap includes:</p>
+<p {T}>Your Roadmap includes:</p>
 <ul style="padding-left:28px;margin:0 0 14px;">
-{li("An updated analysis of comparable sales and current competition.")}
+{li("Updated comparable sales and current competition.")}
 {li("Authenticated pricing by the CST Pricing Team.")}
 {li("A " + a(mkt, "Market Snapshot") + " showing current conditions and buyer activity.")}
-{li("Opportunities to improve your home&rsquo;s marketability and maximize your return.")}
-{li("A pricing and relaunch strategy designed to reach the largest pool of qualified buyers.")}
+{li("Opportunities to improve your home&rsquo;s marketability.")}
+{li("A pricing and relaunch strategy to reach the largest buyer pool.")}
 {li("Predictive Analysis&trade; establishing our next steps based on buyer response.")}
-{li("A " + a(bp + "/" if bp else None, "Buyer Portal") + " showcasing your home&rsquo;s features, community and authenticated value to prospective buyers.")}
+{li("A " + a(bp + "/" if bp else None, "Buyer Portal") + " showcasing your home&rsquo;s features, community and authenticated value.")}
 </ul>
-<p {T}>Rather than continuing to accumulate days on the market or withdrawing your home unsold, we now have an opportunity to implement a fresh strategy with clearly defined objectives and decision points.</p>
-<p {T}>Please review your Roadmap before we meet so we can focus on the solution and establish a plan that meets your needs.</p>
-<p {T}>I remain committed to getting your home sold.</p>
-<p {T}>Warmest regards,<br>{agent_first if agent_first != "(Agent Name)" else "(Agent Name)"}</p>
+<p {T}>Please review your Roadmap before we meet so we can focus on the solution and establish a strategy to get your home sold.</p>
+<p {T}>Warmest regards,<br>{agent_first}</p>
+<p {T}><b><i>Markets Change. Winning Strategies Don&rsquo;t.</i></b><br>
+The Casey Samson Team<br>
+Your Professional Listing Partner<br>
+<a href="mailto:Pricing@caseysamson.com">Pricing@caseysamson.com</a></p>
 </body></html>
 """
 
