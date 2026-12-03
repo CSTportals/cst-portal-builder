@@ -8727,8 +8727,8 @@ strategy.</p>
     # Casey, 21 Oct 2026: "bring realtor email on top so I don't need to go
     # looking for it" -- 00_ sorts it first in the folder.
     _stem = f"00_Realtor_Email_{pre}"
-    for _ext in ("html", "eml"):
-        (out / f"{pre}_Recovery_Email.{_ext}").unlink(missing_ok=True)
+    # (The old {pre}_Recovery_Email clean-up is gone: since 3 Dec 2026 that
+    # name is the seller-facing Recovery email every zip carries.)
     # Casey, 21 Oct 2026: "put Realtor email address on top so I can just
     # copy and paste". The HTML copy gets a To / Subject box above the body;
     # the .eml carries them as real headers, so the box is not in it.
@@ -9062,8 +9062,10 @@ def seller_email_html(p):
 {_zc.email_image_html(p, root)}
 </body></html>
 """
-    if pl:
-        html = _pl_seller_email_html(p, locals())
+    # Casey, 3 Dec 2026: "PL means we add the PL agent instructions. If we
+    # are sending it [to] our sellers no agent instructions." One email for
+    # every home; the private-label one carries the note to the agent.
+    html = _pl_seller_email_html(p, locals())
     return re.sub(r"(?<=[^>\n])\n(?=[^<\n])", " ", html)
 
 
@@ -9091,19 +9093,21 @@ def _pl_seller_email_html(p, v):
     T, li, a, FS = v["T"], v["li"], v["a"], v["FS"]
     _vs, roadmap, mkt, bp = v["_vs"], v["roadmap"], v["mkt"], v["bp"]
     cmp_pdf, guide, names, meeting = v["cmp_pdf"], v["guide"], v["names"], v["meeting"]
-    agent = v["_agent_name"]
+    pl = v["pl"]
+    agent = v["_agent_name"] if pl else "Casey"
     longa = _long_address(p["address"])
-    return f"""<!DOCTYPE html>
-<html><head><meta charset="UTF-8">
-<title>{p["address"]} — seller email</title></head>
-<body style="max-width:900px; margin:24px auto; padding:0 20px; line-height:1.45; {FS}">
-<p {T}>{agent},</p>
+    note_html = (f"""<p {T}>{agent},</p>
 <p {T}>Here is an email you can personalize and send to your sellers before your listing appointment.</p>
 <p {T}>The {a(roadmap, "Seller Roadmap&trade;")} lays out the strategy designed to achieve the Gold Standard: Sell in the first week, over list price, without a home inspection contingency.</p>
 <p {T}>Warmest regards,<br>Casey</p>
 <hr style="border:0;border-top:2px solid #999;margin:28px 0;">
 <p {T}><b>Email to Seller:</b></p>
-<p {T}>{names or "(Seller Names)"},</p>
+""" if pl else "")
+    return f"""<!DOCTYPE html>
+<html><head><meta charset="UTF-8">
+<title>{p["address"]} — seller email</title></head>
+<body style="max-width:{"900" if pl else "620"}px; margin:24px auto; padding:0 20px; line-height:1.45; {FS}">
+{note_html}<p {T}>{names or "(Seller Names)"},</p>
 <p {T}>I look forward to seeing you and touring your home on {meeting or "(day) at (time)"}.</p>
 <p {T}>There are two primary goals of every successful listing: prepare the home for today&rsquo;s buyer and attract the largest pool of qualified buyers.</p>
 <p {T}>Our Seller Roadmap&trade; is the Gold Standard of Listing Strategies, with a proven track record of delivering:</p>
@@ -9125,6 +9129,7 @@ def _pl_seller_email_html(p, v):
 </ul>
 <p {T}>Please review your Roadmap before we meet so we can focus on your needs, home preparation, pricing strategy and schedule.</p>
 <p {T}>Warmest regards,<br>{agent}</p>
+{"" if pl else v["_zc"].email_image_html(p, v["root"])}
 </body></html>
 """
 
@@ -9228,23 +9233,27 @@ def recovery_withdraw_email_html(p):
     agent_first = (p.get("listing_agent_name") or agent_full.split(" ")[0] or "(Agent Name)").strip()
     names = (cfg.get("seller_names") or p.get("seller_names") or "(Seller Names)").strip()
     a = lambda href, text: f'<a href="{href}">{text}</a>' if href else text
-    FS = "font-family:'Times New Roman',Times,serif;font-size:18pt;"
+    pl = bool(p.get("private_label"))
+    if not pl:
+        agent_first = "Casey"
+    FS = "font-family:'Times New Roman',Times,serif;font-size:18pt;" if pl else "font-size:18px;"
     T = f'style="{FS}"'
     li = lambda t: f'<li style="{FS}margin:0 0 6px;">{t}</li>'
     _vs = market_vs(p)
-    # Casey, 3 Dec 2026 -- "PL LISTING RECOVERY EMAIL", his copy word for
-    # word (Michele / Lockes Mill as the example), the track record set
-    # beside the rest of the home's own market.
-    return f"""<!DOCTYPE html>
-<html><head><meta charset="UTF-8"><title>{p["address"]} — withdraw email</title></head>
-<body style="max-width:900px; margin:24px auto; padding:0 20px; line-height:1.45; {FS}">
-<p {T}>{agent_first},</p>
+    note_html = (f"""<p {T}>{agent_first},</p>
 <p {T}>Here is an email you can personalize and send to your sellers.</p>
 <p {T}>The {a(roadmap, "Listing Recovery Roadmap&trade;")} is designed to breathe new life into listings that have lost momentum or are at risk of being withdrawn unsold.</p>
 <p {T}>Warmest regards,<br>Casey</p>
 <hr style="border:0;border-top:2px solid #999;margin:28px 0;">
 <p {T}><b>Email to Seller:</b></p>
-<p {T}>{names},</p>
+""" if pl else "")
+    # Casey, 3 Dec 2026 -- "PL LISTING RECOVERY EMAIL", his copy word for
+    # word (Michele / Lockes Mill as the example), the track record set
+    # beside the rest of the home's own market.
+    return f"""<!DOCTYPE html>
+<html><head><meta charset="UTF-8"><title>{p["address"]} — withdraw email</title></head>
+<body style="max-width:{"900" if pl else "620"}px; margin:24px auto; padding:0 20px; line-height:1.45; {FS}">
+{note_html}<p {T}>{names},</p>
 <p {T}>Although our listing has not generated the results we had hoped for, I believe we have an opportunity to reposition your home and regain market momentum. Our Seller Roadmap&trade; is the Gold Standard of Listing Strategies, with a proven track record of delivering:</p>
 <ul style="padding-left:28px;margin:0 0 14px;">
 {li("Success rate &mdash; 97%" + _vs("success"))}
@@ -9275,11 +9284,11 @@ Your Professional Listing Partner<br>
 
 
 def build_recovery_withdraw_email(p, out):
-    if p.get("listing_status") != "recovery":
-        return
+    # Casey, 3 Dec 2026: "Email and Recovery email should both be a part of
+    # our zip file" -- built for every home, not only recovery listings.
     html = recovery_withdraw_email_html(p)
     subj = (p.get("withdraw_email") or {}).get("subject") or "A New Strategy for Selling Your Home"
-    stem = f'{p["prefix"]}_Withdraw_Email'
+    stem = f'{p["prefix"]}_Recovery_Email'
     (out / f"{stem}.html").write_text(html, encoding="utf-8")
     _write_eml(out, stem, html, subj, p, to=(p.get("withdraw_email") or {}).get("to") or "")
 
