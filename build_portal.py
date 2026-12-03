@@ -2112,7 +2112,12 @@ def market_block(market, compact=False):
         if not market.get("stats") and cached.get("stats"):
             market["stats"] = cached["stats"]
 
-    if market.get("conditions"):
+    if market.get("hide_conditions"):
+        # Fewer than three competing homes (local_snapshot.py): no headline,
+        # no gauges -- the segment's read drives the strategy instead.
+        if compact:
+            return ""
+    elif market.get("conditions"):
         # The MSS flag block replaces the old subhead line: it says the same
         # thing and more, and two reads of the market stacked is noise.
         _mc = market_conditions(market, three=True)

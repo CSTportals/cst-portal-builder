@@ -1742,7 +1742,17 @@ def build_local_snapshot(p, out, note=print, buyer_url=None):
     # property's own competition but too thin a sample to set the posture,
     # so "conditions": "market" on the local_snapshot block keeps the page
     # and hands the dashboard back to the city MSS report instead.
-    if (cfg.get("conditions") or "").lower() == "market":
+    # Casey, 3 Dec 2026: "When a local market has less then 3 units, default
+    # to market segment ... leave the headlines and gauges out for Current
+    # market." Under three competing homes the posture reads the market
+    # segment and the Current Market Conditions headline and gauges are left
+    # off; the homes themselves still show.
+    if f.get("n", 0) < 3 and (cfg.get("conditions") or "").lower() != "local":
+        mk["hide_conditions"] = True
+        note("Local Market Snapshot: only %d competing home(s) -- Current Market "
+             "Conditions headline and gauges left out; the posture reads the %s."
+             % (f.get("n", 0), p.get("market", {}).get("name") or "market segment"))
+    elif (cfg.get("conditions") or "").lower() == "market":
         note("Local Market Snapshot: built as a page, but Current Market "
              "Conditions and the pricing posture read the %s instead of "
              "these %d competing homes."
