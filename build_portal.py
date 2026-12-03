@@ -8952,6 +8952,24 @@ def market_vs(p):
             _ml = None
     _mlab = re.sub(r"\s*Market$", "", (_ml or {}).get("label") or "")
     def _vs(key):
+        if key == "inspection":
+            # Casey, 3 Dec 2026: "You can figure the % without Inspection by
+            # dividing Pending under 10 days / Total listings in [the]
+            # current market." A plain Pending (not Active Under Contract)
+            # carries no inspection contingency.
+            rows = p.get("competition") or []
+            if not rows:
+                return ""
+            def _dom(c):
+                try:
+                    return int(c.get("dom"))
+                except (TypeError, ValueError):
+                    return 999
+            pend = sum(1 for c in rows if (c.get("status") or "").strip().lower() in ("pending", "pnd")
+                       and _dom(c) < 10)
+            mname = re.sub(r"\s*Market$", "", (p.get("market") or {}).get("name") or "") or "the"
+            return (f' <span style="color:#71695A">&middot; Current {mname} Market: '
+                    f'{round(100 * pend / len(rows))}% ({pend} of {len(rows)} listing{"" if len(rows) == 1 else "s"})</span>')
         if not _ml:
             return ""
         n = next((n for n, l in _ml.get("cells") or [] if key in l.lower()), None)
@@ -9032,7 +9050,7 @@ def seller_email_html(p):
 {li("Success rate &mdash; 97%" + _vs("success"))}
 {li("Sell in the first week &mdash; 80%" + _vs("first 10"))}
 {li("Sell over list price &mdash; 74%" + _vs("above list"))}
-{li("Sell without a home inspection contingency &mdash; 90%")}
+{li("Sell without a home inspection contingency &mdash; 90%" + _vs("inspection"))}
 </ul>
 
 <p {T}>Please review your Roadmap before we meet so we can focus on your needs, preparing your home, reviewing market conditions and establishing a schedule that works for you.</p>
@@ -9115,7 +9133,7 @@ def _pl_seller_email_html(p, v):
 {li("Success rate &mdash; 97%" + _vs("success"))}
 {li("Sell in the first week &mdash; 80%" + _vs("first 10"))}
 {li("Sell over list price &mdash; 74%" + _vs("above list"))}
-{li("Sell without a home inspection contingency &mdash; 90%")}
+{li("Sell without a home inspection contingency &mdash; 90%" + _vs("inspection"))}
 </ul>
 <p {T}>Your {a(roadmap, "Seller Roadmap for " + longa)} includes:</p>
 <ul style="padding-left:22px;margin:0 0 14px;">
@@ -9259,7 +9277,7 @@ def recovery_withdraw_email_html(p):
 {li("Success rate &mdash; 97%" + _vs("success"))}
 {li("Sell in the first week &mdash; 80%" + _vs("first 10"))}
 {li("Sell over list price &mdash; 74%" + _vs("above list"))}
-{li("Sell without a home inspection contingency &mdash; 90%")}
+{li("Sell without a home inspection contingency &mdash; 90%" + _vs("inspection"))}
 </ul>
 <p {T}>I have enlisted the expertise of the CST Pricing Team to develop a {a(roadmap, "Listing Recovery Roadmap&trade;")} specifically for your home.</p>
 <p {T}>It&rsquo;s not about price. It&rsquo;s about strategy.</p>
