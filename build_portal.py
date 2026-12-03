@@ -8944,6 +8944,25 @@ def seller_email_html(p):
     and links are filled in from "prelisting_email" (or "seller_email"):
         {"seller_names": "...", "meeting": "Tuesday at 11", "to": "...", "subject": "..."}
     The CST Roadmap Features checklist follows the signature."""
+    # Casey, 3 Dec 2026: each team figure is set beside the rest of the
+    # home's own market over the last 90 days (the MSS "Rest of" row).
+    _ml = p.get("market_local")
+    if not _ml:
+        try:
+            import market_compare as _mc
+            _ml = _mc.read_row((p.get("market") or {}).get("slug") or "")
+        except Exception:
+            _ml = None
+    _mlab = re.sub(r"\s*Market$", "", (_ml or {}).get("label") or "")
+    def _vs(key):
+        if not _ml:
+            return ""
+        n = next((n for n, l in _ml.get("cells") or [] if key in l.lower()), None)
+        if not n:
+            return ""
+        what = " in the first 10 days" if key == "first 10" else ""
+        return (f' <span style="color:#71695A">&middot; {_mlab} Market: {n}{what}</span>')
+
     cfg = dict(p.get("seller_email") or {}, **(p.get("prelisting_email") or {}))
     pre = p["prefix"]
     root = (seller_host(p) or (p.get("portal_url") or "")).rstrip("/")
@@ -9003,8 +9022,9 @@ def seller_email_html(p):
 
 <p {T}>Our Seller Roadmap&trade; is the Gold Standard of Listing Strategies, with a proven track record of delivering:</p>
 <ul style="padding-left:22px;margin:0 0 14px;">
-{li("Sell in the first week &mdash; 80%")}
-{li("Sell over list price &mdash; 74%")}
+{li("Success rate &mdash; 97%" + _vs("success"))}
+{li("Sell in the first week &mdash; 80%" + _vs("first 10"))}
+{li("Sell over list price &mdash; 74%" + _vs("above list"))}
 {li("Sell without a home inspection contingency &mdash; 90%")}
 </ul>
 
