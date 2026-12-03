@@ -1,0 +1,567 @@
+{
+ "address": "2044 Stephanie Marie Dr",
+ "city": "Falls Church",
+ "state": "Virginia",
+ "state_abbr": "VA",
+ "zip": "22043",
+ "county": "Fairfax County",
+ "congestion_fees": true,
+ "report_date": "Thursday, December 3, 2026",
+ "prefix": "2044_Stephanie_Marie",
+ "listing_url": "2044StephanieMarie.com",
+ "portal_url": "https://2044stephaniemarie.netlify.app",
+ "include_tracker": true,
+ "listing_status": "new",
+ "asset_dir": "assets/2044_Stephanie_Marie",
+ "hero_photo": "2044_Stephanie_Marie_front.jpg",
+ "photos": [
+  "2044_Stephanie_Marie_front.jpg"
+ ],
+ "engine_fold_full": true,
+ "subject": {
+  "built": 1997,
+  "sf": 3894,
+  "lot": 21143,
+  "assessment": 1710930
+ },
+ "values": {
+  "dated": 1660072,
+  "customary": 1844525,
+  "customary_list": null,
+  "premium": 1955196,
+  "upgrades": 0,
+  "preview_override": 1850000,
+  "coming_soon_override": 1799000,
+  "fallback_override": 1750000,
+  "deep_override": 1700000,
+  "worksheet_note": "CST worksheet dated Thursday, December 3, 2026 (2044 Stephanie Marie Dr, Falls Church). Prices as on the worksheet: Preview $1,850,000, Coming Soon $1,799,000, Fall Back $1,750,000, 0 Showings $1,700,000. Subject 1997, 3,894 SF, 21,143 lot, assessment $1,710,930. Age & Size (2 sales) and Price Range (6 sales) averages from the worksheet; the one-home Pending/Active/Withdrawn rows are shown as competition."
+ },
+ "comps": {
+  "rows": [
+   [
+    "2020 Kilgore Rd",
+    2022,
+    3854,
+    10582,
+    1785590,
+    2050000
+   ],
+   [
+    "7286 Highland Estates Pl",
+    2001,
+    4387,
+    9117,
+    1743000,
+    1995500
+   ],
+   [
+    "7314 Hughes Ct",
+    2021,
+    3610,
+    12040,
+    1576340,
+    2000000
+   ],
+   [
+    "6799 Colby Crossing Way",
+    2008,
+    3671,
+    10645,
+    1932380,
+    1974999
+   ],
+   [
+    "119 S Spring St",
+    2012,
+    3589,
+    8276,
+    1756900,
+    1828125
+   ],
+   [
+    "1203b Lincoln Ave",
+    2015,
+    3123,
+    6001,
+    1721600,
+    1825000
+   ],
+   [
+    "7602 Virginia Ln",
+    2014,
+    4415,
+    36394,
+    1507680,
+    1750000
+   ]
+  ],
+  "customary": {
+   "2020 Kilgore Rd": 2104579,
+   "7286 Highland Estates Pl": 1899916,
+   "7314 Hughes Ct": 1950187,
+   "6799 Colby Crossing Way": 2024807,
+   "119 S Spring St": 1958214,
+   "1203b Lincoln Ave": 1902214,
+   "7602 Virginia Ln": 1908655
+  },
+  "dom": {
+   "2020 Kilgore Rd": 3,
+   "7286 Highland Estates Pl": 119,
+   "7314 Hughes Ct": 0,
+   "6799 Colby Crossing Way": 6,
+   "119 S Spring St": 1,
+   "1203b Lincoln Ave": 35,
+   "7602 Virginia Ln": 131
+  },
+  "list": {
+   "2020 Kilgore Rd": 1950000,
+   "7286 Highland Estates Pl": 2125000,
+   "7314 Hughes Ct": 1949000,
+   "6799 Colby Crossing Way": 1975000,
+   "119 S Spring St": 1800000,
+   "1203b Lincoln Ave": 1899000,
+   "7602 Virginia Ln": 1800000
+  },
+  "summary": [
+   [
+    "Age &amp; Size &mdash; 2 sales",
+    2005,
+    4029,
+    9881,
+    1837690,
+    1985249
+   ],
+   [
+    "Price Range &mdash; 6 sales",
+    2013,
+    3706,
+    9444,
+    1752635,
+    1945604
+   ]
+  ],
+  "summary_ppsf": {
+   "Age &amp; Size &mdash; 2 sales": {
+    "ppsf": 493
+   },
+   "Price Range &mdash; 6 sales": {
+    "ppsf": 544
+   }
+  },
+  "subject_value": 1844525
+ },
+ "market": {
+  "name": "Falls Church Luxury Market",
+  "slug": "Falls_Church_Luxury_Market_Snapshot",
+  "stats": null,
+  "absorption": null
+ },
+ "competition": [
+  {
+   "status": "Active",
+   "address": "1815 Peabody Dr",
+   "dom": 43,
+   "built": 2023,
+   "sf": 3596,
+   "lot": 10075,
+   "assessment": 1718520,
+   "list": 1999900
+  },
+  {
+   "status": "Active",
+   "address": "1732 Pimmit Dr",
+   "dom": 42,
+   "built": 2016,
+   "sf": 4453,
+   "lot": 11729,
+   "assessment": 1736290,
+   "list": 1869000
+  },
+  {
+   "status": "Active Under Contract",
+   "address": "2300 Brilyn Pl",
+   "dom": 25,
+   "built": 2017,
+   "sf": 3685,
+   "lot": 12657,
+   "assessment": 1599360,
+   "list": 1899000
+  }
+ ],
+ "model_unsold": [
+  {
+   "status": "EXP",
+   "address": "2301 Grove Ave",
+   "dom": 97,
+   "list": 1890000
+  },
+  {
+   "status": "EXP",
+   "address": "7606 Leonard Dr",
+   "dom": 48,
+   "list": 1900000
+  }
+ ],
+ "notes": [],
+ "agent": {
+  "lookup": "Casey Samson",
+  "display": "Casey Samson",
+  "phone": "703-508-2535",
+  "email": "casey@caseysamson.com"
+ },
+ "market_map": {
+  "subject": [
+   38.9079824,
+   -77.1905646
+  ],
+  "subject_dir": "top",
+  "subject_dir_solds": "top",
+  "solds": [
+   {
+    "address": "2020 Kilgore Rd",
+    "sale": 2050000,
+    "list": 1950000,
+    "orig_list": 1950000,
+    "dom": 3,
+    "status": "Sold",
+    "lat": 38.909209,
+    "lng": -77.2055684
+   },
+   {
+    "address": "7286 Highland Estates Pl",
+    "sale": 1995500,
+    "list": 2125000,
+    "orig_list": 2125000,
+    "dom": 119,
+    "status": "Sold",
+    "lat": 38.8962996,
+    "lng": -77.1988556
+   },
+   {
+    "address": "7314 Hughes Ct",
+    "sale": 2000000,
+    "list": 1949000,
+    "orig_list": 1949000,
+    "dom": 0,
+    "status": "Sold",
+    "lat": 38.889171,
+    "lng": -77.1966445
+   },
+   {
+    "address": "6799 Colby Crossing Way",
+    "sale": 1974999,
+    "list": 1975000,
+    "orig_list": 1975000,
+    "dom": 6,
+    "status": "Sold",
+    "lat": 38.9011038,
+    "lng": -77.1792126
+   },
+   {
+    "address": "119 S Spring St",
+    "sale": 1828125,
+    "list": 1800000,
+    "orig_list": 1800000,
+    "dom": 1,
+    "status": "Sold",
+    "lat": 38.8879246,
+    "lng": -77.1829825
+   },
+   {
+    "address": "1203b Lincoln Ave",
+    "sale": 1825000,
+    "list": 1899000,
+    "orig_list": 1899000,
+    "dom": 35,
+    "status": "Sold",
+    "lat": 38.8943762,
+    "lng": -77.1832695
+   },
+   {
+    "address": "7602 Virginia Ln",
+    "sale": 1750000,
+    "list": 1800000,
+    "orig_list": 1800000,
+    "dom": 131,
+    "status": "Sold",
+    "lat": 38.8899195,
+    "lng": -77.2065319
+   }
+  ],
+  "listings": [
+   {
+    "address": "1815 Peabody Dr",
+    "status": "Active",
+    "list": 1999900,
+    "dom": 43,
+    "lat": 38.9175886,
+    "lng": -77.2030999,
+    "customary": 2047235
+   },
+   {
+    "address": "1732 Pimmit Dr",
+    "status": "Active",
+    "list": 1869000,
+    "dom": 42,
+    "lat": 38.9213527,
+    "lng": -77.197595,
+    "customary": 2058549
+   },
+   {
+    "address": "2300 Brilyn Pl",
+    "status": "Active Under Contract",
+    "list": 1899000,
+    "dom": 25,
+    "lat": 38.8987502,
+    "lng": -77.1748021,
+    "customary": 1931951
+   }
+  ]
+ },
+ "buyer_portal": {
+  "live": true,
+  "display_address": "2044 Stephanie Marie Dr",
+  "site": "2044StephanieMarie.com",
+  "status_line": "Coming Soon",
+  "asset_dir": "assets/2044_Stephanie_Marie/buyer",
+  "hero_photo": "2044_Stephanie_Marie_front.jpg",
+  "pricing_pdf": "2044_Stephanie_Marie_Buyer_Report.pdf",
+  "url": "https://buystephaniemarie.netlify.app",
+  "deploy_to": "https://buystephaniemarie.netlify.app",
+  "list_price": 1799000,
+  "facts": [
+   [
+    "1997",
+    "Year built"
+   ],
+   [
+    "3,894",
+    "Square feet above grade"
+   ],
+   [
+    "0.49",
+    "Acres"
+   ],
+   [
+    "Falls Church",
+    "Fairfax County"
+   ]
+  ],
+  "contacts": {
+   "names": "Casey Samson",
+   "team": "The Casey Samson Team &middot; Samson Properties",
+   "lines": [
+    [
+     "Casey Samson",
+     "703-508-2535",
+     "Casey@caseysamson.com"
+    ]
+   ],
+   "office": "Samson Properties &middot; Northern Virginia"
+  },
+  "headline": "A brick-front colonial on nearly half an acre in the McLean High School pyramid &mdash; minutes from the West Falls Church Metro, Tysons and the City of Falls Church.",
+  "highlights": [
+   "Built 1997",
+   "21,143 SF lot",
+   "3,894 SF above grade",
+   "Longfellow &middot; McLean"
+  ],
+  "schools": [
+   "Lemon Road Elementary School",
+   "Longfellow Middle School",
+   "McLean High School"
+  ],
+  "school_ratings": {
+   "Longfellow Middle School": 7,
+   "McLean High School": 9
+  },
+  "school_ratings_year": 2026,
+  "school_ratings_source": "greatschools.org ratings as shown on homes.com (checked 3 Dec 2026)",
+  "amenities_lede": "The West Falls Church Metro a few minutes away, the shops and restaurants of the City of Falls Church just south, and Tysons a short drive west.",
+  "amenities": [
+   {
+    "title": "Getting Around",
+    "items": [
+     [
+      "West Falls Church Metro",
+      "Orange Line",
+      "4 min"
+     ],
+     [
+      "I-66 and the Dulles Toll Road",
+      "Via Route 7",
+      "5 min"
+     ],
+     [
+      "Reagan National",
+      "DCA",
+      "18 min"
+     ],
+     [
+      "Dulles International",
+      "IAD",
+      "22 min"
+     ]
+    ]
+   },
+   {
+    "title": "Dining",
+    "items": [
+     [
+      "Idylwood Grill &amp; Wine Bar",
+      "Pimmit Dr",
+      "5 min"
+     ],
+     [
+      "Ellie Bird",
+      "Founders Ave, Falls Church",
+      "6 min"
+     ],
+     [
+      "Stratford Garden",
+      "W Broad St",
+      "8 min"
+     ],
+     [
+      "Northside Social",
+      "Park Ave",
+      "8 min"
+     ]
+    ]
+   },
+   {
+    "title": "Shopping and Every Day",
+    "items": [
+     [
+      "Giant Food",
+      "W Broad St",
+      "4 min"
+     ],
+     [
+      "Trader Joe&rsquo;s",
+      "Leesburg Pike",
+      "5 min"
+     ],
+     [
+      "Harris Teeter",
+      "W Broad St",
+      "8 min"
+     ],
+     [
+      "Tysons Corner Center",
+      "Shopping and dining",
+      "10 min"
+     ]
+    ]
+   },
+   {
+    "title": "Parks and Recreation",
+    "items": [
+     [
+      "Haycock Longfellow Park",
+      "Wooded trails",
+      "4 min"
+     ],
+     [
+      "West End Park",
+      "W&amp;OD Trail",
+      "5 min"
+     ],
+     [
+      "Lincoln Park",
+      "Playground and courts",
+      "6 min"
+     ],
+     [
+      "Cherry Hill Park",
+      "Fields and playgrounds",
+      "8 min"
+     ]
+    ]
+   }
+  ],
+  "locator_map": {
+   "title": "The Neighborhood",
+   "lede": "The West Falls Church Metro, the shops along Route 7 and the City of Falls Church are all a few minutes away; the arrows point to everything past the edge of the map.",
+   "center": {
+    "lat": 38.9079824,
+    "lng": -77.1905646,
+    "label": "2044 Stephanie Marie Dr"
+   },
+   "pins": [
+    {
+     "name": "West Falls Church Metro",
+     "sub": "Orange Line",
+     "lat": 38.900818,
+     "lng": -77.188919
+    },
+    {
+     "name": "Haycock Longfellow Park",
+     "sub": "Wooded trails",
+     "lat": 38.9069497,
+     "lng": -77.1769143
+    },
+    {
+     "name": "Trader Joe&rsquo;s",
+     "sub": "Leesburg Pike",
+     "lat": 38.9045266,
+     "lng": -77.2036292
+    },
+    {
+     "name": "Idylwood Grill &amp; Wine Bar",
+     "sub": "Pimmit Dr",
+     "lat": 38.9020547,
+     "lng": -77.2054689
+    },
+    {
+     "name": "Giant Food",
+     "sub": "W Broad St",
+     "lat": 38.8949712,
+     "lng": -77.188856
+    },
+    {
+     "name": "West End Park",
+     "sub": "W&amp;OD Trail",
+     "lat": 38.8919507,
+     "lng": -77.185001
+    },
+    {
+     "name": "Ellie Bird",
+     "sub": "Founders Ave",
+     "lat": 38.8910261,
+     "lng": -77.183293
+    }
+   ],
+   "arrows": [
+    [
+     289.8,
+     [
+      "Tysons Corner Center",
+      "Shopping &middot; 10 min"
+     ]
+    ],
+    [
+     151.1,
+     [
+      "Downtown Falls Church",
+      "W Broad St &middot; 8 min"
+     ]
+    ],
+    [
+     115.8,
+     [
+      "Reagan National",
+      "DCA &middot; 18 min"
+     ]
+    ],
+    [
+     282.4,
+     [
+      "Dulles International",
+      "IAD &middot; 22 min"
+     ]
+    ]
+   ]
+  }
+ }
+}
