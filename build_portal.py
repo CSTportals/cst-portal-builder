@@ -3306,7 +3306,19 @@ def market_posture(p):
     # market update carries all four gauges, and this is the one the city
     # reports used not to supply.
     dom = m.get("avg_dom") or stats.get("avg_dom")
-    return {"posture": posture, "control": control, "name": m.get("name"),
+    # A Coming Soon price set on the worksheet decides the position: under
+    # Customary Value is conservative, at or over it aggressive -- whatever
+    # the market reads. (3 Dec 2026: Kingstream's $900,000 sits under its
+    # $937,354 Customary in a market the MSS now calls a seller's market.)
+    _v = p.get("values") or {}
+    team_set = False
+    if _v.get("coming_soon_override") and _v.get("customary"):
+        _hand = ("conservative" if int(_v["coming_soon_override"]) < int(_v["customary"])
+                 else "aggressive")
+        if posture and _hand != posture:
+            team_set = True
+        posture = _hand
+    return {"posture": posture, "control": control, "name": m.get("name"), "team_set": team_set,
             "under_contract": stats.get("under_contract"),
             "uc_30": stats.get("uc_30"), "uc_14": stats.get("uc_14"),
             # Casey, 18 Oct 2026: Success Rate opens the Summary's four.
@@ -5796,7 +5808,11 @@ def build_roadmap(p, s, out):
     _uc = _gauge_value(_mk.get("under_contract"))
     _post = _mk.get("posture")
     _mname = _mk.get("name") or "this market"
-    if _post == "aggressive":
+    if _mk.get("team_set"):
+        _ps_read = (f"{'Sellers hold the advantage in' if 'seller' in (_mk.get('control') or '').lower() else 'Buyers control'} the {_mname}, "
+                    f"and the CST Pricing Team has set a <b>{_post}</b> position for this home, "
+                    f"pricing at the first threshold <b>{'under' if _post == 'conservative' else 'above'}</b> the authenticated values.")
+    elif _post == "aggressive":
         _ps_read = (f"Sellers hold the advantage in the {_mname}. Positive "
                     "market momentum allows a more <b>aggressive</b> "
                     "position, so the strategy prices at the first "

@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
-<!-- CST-FP 2026-11-25 cf3bb5c1 (c) The Casey Samson Team LLC -->
+<!-- CST-FP 2026-12-02 e488fced (c) The Casey Samson Team LLC -->
 <head>
-<meta name="cst-fp" content="2026-11-25.cf3bb5c1">
+<meta name="cst-fp" content="2026-12-02.e488fced">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Under Contract by Town &mdash; Under Contract by Town &mdash; The Casey Samson Team</title>
@@ -797,7 +797,18 @@
   .fl-row .sep{opacity:.5; padding:0 8px;}
   @media print{.fl-row{display:none;}}
   /* end mss-flier-css */
-  /* seg-switch-css */
+/*LMSNEWS*/
+.lms-head{font-size:clamp(21px,2.9vw,34px); line-height:1.16;}
+.lms-news{font-family:'Lora',Georgia,serif; font-size:15px;
+  line-height:1.55; color:#5C5244; max-width:620px;
+  margin:10px auto 0; text-align:center;}
+/*/LMSNEWS*//*UC30*/
+.cmi-n.uc30-n{display:block; text-align:center; margin:6px auto 2px;
+  color:#8A6A2E; line-height:1.05;
+  font-size:clamp(30px,3.8vw,40px); padding:0 6px;}
+.cmi-card .cmi-d.uc30-d{text-align:center; font-weight:700;
+  letter-spacing:.06em; text-transform:uppercase; color:#6B5A3E;}
+/*/UC30*/  /* seg-switch-css */
   .seg-switch{display:flex; gap:8px; justify-content:center;
     max-width:780px; margin:22px auto 0; padding:0 16px;}
   .seg-switch a{flex:1; max-width:220px; text-align:center;
@@ -969,40 +980,16 @@
      back, and only the pieces named below come forward. Forgetting
      one now costs a late position, not a page the reader meets
      upside down. */
-  /* Every control row carries its label, left aligned, the way
-     Casey drew it on 27 Nov 2026 - in the site's own colours, which
-     is the part of the mockup he asked to keep as it is. */
-  /* Casey, 27 Nov 2026: "center everything." The mockup had the
-     labels and rows ranged left; on the page, with the masthead and
-     the headline centred above and below them, four left-ranged rows
-     read as a column that had come loose from the rest. */
-  .umap-lab{font:700 11px/1.3 system-ui,sans-serif; letter-spacing:.18em;
-    text-transform:uppercase; color:#9A8E79; margin:16px 0 7px;
-    text-align:center;}
-  .umap-wrap > .umap-tabs, .umap-wrap > .umap-groups,
-  .umap-wrap > .umap-metrics{justify-content:center;}
-  .umap-wrap > .umap-brand{margin-top:28px;
-    border-top:1px solid #E6DCC6; padding-top:22px;}
   .umap-wrap{display:flex; flex-direction:column;}
-  .umap-wrap > *{order:20;}
-  .umap-wrap > .umap-lab-seg{order:1;}
+  .umap-wrap > *{order:6;}
+  .umap-wrap > .umap-brand{order:1;}
   .umap-wrap > .umap-tabs{order:2;}
-  .umap-wrap > .umap-lab-period{order:3;}
-  .umap-wrap > .umap-lab-metric{order:5;}
-  .umap-wrap > .umap-brand{order:7;}
-  /* Casey, 27 Nov 2026, with the order drawn out: the group tabs and
-     the view pills go back above the map. They were moved below it
-     this morning ("To busy, move under map"), but what was crowding
-     the top was the headline stack and the MARKET MOMENTUM rule, and
-     both of those are dealt with now - so the controls can sit with
-     the thing they control instead of under the key and the note. */
-  .umap-wrap > .umap-groups{order:4;}
-  .umap-wrap > .umap-metrics{order:6;}
-  .umap-wrap > [data-panel]{order:8;}
+  .umap-wrap > [data-panel]{order:3;}
+  .umap-wrap > .umap-groups, .umap-wrap > .umap-metrics{order:4;}
   /* apply_cst_footer replaces the strategy block with its own card,
      so name both: .umap-strategy before that pass has run, .cstf
      after it. Casey, 27 Nov 2026: "Move our track record to bottom." */
-  .umap-wrap > .umap-strategy, .umap-wrap > .cstf{order:9;}
+  .umap-wrap > .umap-strategy, .umap-wrap > .cstf{order:5;}
   .umap-wrap > [data-panel]{display:flex; flex-direction:column;}
   /* A flex display would override the hidden attribute, and the
      panel that is not on screen would appear under the one that is. */
@@ -1018,37 +1005,7 @@
   [data-panel] > .umap-note{order:8;}
   [data-panel] > .table-wrap{order:9;}
   [data-panel] > .umap-head{margin:4px 0 3px;}
-  /* One treatment for all four rows of controls, the way Casey drew
-     them - pills in the site's gold rather than two rows of pills and
-     two of underlined text. The selected one is filled the same way
-     the week pill and the property switch are. */
-  /* Casey, 27 Nov 2026: "All of the levels should look the same ...
-     next level same size ... All levels look the same." One rule for
-     every pill on the page, including the property-type row, which
-     add_nav_switch writes and which matches this exactly. A level is
-     a level whatever it is choosing between. */
-  .umap-wrap > .umap-tabs, .umap-wrap > .umap-groups,
-  .umap-wrap > .umap-metrics{gap:10px; margin:0 0 4px;}
-  .umap-wrap > .umap-tabs button, .umap-wrap > .umap-groups button,
-  .umap-wrap > .umap-metrics button{
-    border:1px solid rgba(165,129,59,.45); border-radius:999px;
-    background:rgba(255,253,247,.7); color:#8A6A2E;
-    padding:8px 20px; font-family:'Playfair Display',Georgia,serif;
-    font-size:14px; font-weight:600; letter-spacing:.12em;
-    /* The property row is anchors and these are buttons; without the
-       same line height the two sit three pixels apart in height and
-       "all levels look the same" fails by exactly that much. */
-    line-height:1.3;
-    text-transform:uppercase; cursor:pointer; white-space:nowrap;}
-  .umap-wrap > .umap-tabs button[aria-selected="true"],
-  .umap-wrap > .umap-groups button[aria-selected="true"],
-  .umap-wrap > .umap-metrics button[aria-selected="true"]{
-    background:linear-gradient(180deg,#A5813B,#7C5E26); color:#FFFDF7;
-    border-color:#7C5E26;}
-  /* The underline these rows used to mark the choice with would now
-     sit under a filled pill. */
-  .umap-wrap > .umap-tabs button:after,
-  .umap-wrap > .umap-groups button:after{display:none;}
+  .umap-wrap > .umap-groups{margin-top:22px;}
   .umap-wrap > .umap-strategy, .umap-wrap > .cstf{margin-top:26px;}
   .umap-brand{text-align:center; margin:0 0 7px;}
   .umap-tabs{display:flex; justify-content:center; gap:14px; margin:0 0 18px;
@@ -2713,16 +2670,28 @@ svg.leaflet-image-layer.leaflet-interactive path {
   <section><div class="umap-wrap">
     <div class="eyebrow umap-brand">CST Market
       Intelligence<em>&trade;</em></div>
-    <div class="umap-lab umap-lab-seg">Market Segment</div>
     <div class="umap-tabs" role="tablist">
       <button data-seg="Family" aria-selected="false">Family Homes</button>
       <button data-seg="Luxury" aria-selected="true">Luxury Homes</button>
     </div>
-    <div class="umap-lab umap-lab-metric">Market Metric</div>
+    <div class="umap-groups" role="tablist">
+        <button data-group="0" aria-selected="true">Current Market Conditions</button>
+        <button data-group="1" aria-selected="false">Last 30 Days</button>
+        <button data-group="2" aria-selected="false">Year to Date</button>
+    </div>
     <div class="umap-metrics" data-group="0" role="tablist">
         <button data-metric="uc" aria-selected="true">% Under Contract</button>
         <button data-metric="dom" aria-selected="false">Days on Market</button>
         <button data-metric="success" aria-selected="false">Success Rate</button>
+    </div>
+    <div class="umap-metrics" data-group="1" hidden role="tablist">
+        <button data-metric="p30" aria-selected="false">30-Day</button>
+        <button data-metric="p14" aria-selected="false">14-Day</button>
+    </div>
+    <div class="umap-metrics" data-group="2" hidden role="tablist">
+        <button data-metric="ytd_inv" aria-selected="false">YTD Inv</button>
+        <button data-metric="ytd_sales" aria-selected="false">YTD Sales</button>
+        <button data-metric="ytd_sr" aria-selected="false">YTD Success</button>
     </div>
 
 
@@ -2735,10 +2704,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
            heading telling the reader they are about momentum, and it
            was the third place that word appeared inside sixty pixels.
            One row of page back for nothing lost. -->
-      <!-- The week strip and its Momentum button are gone, 27 Nov
-           2026: "Remove Momentum No 3-Nov 25". buildBar and setBar
-           both return early when this element is absent, so the
-           playback machinery simply never has a bar to draw. -->
+      <div class="umap-when"></div>
       <div class="umap-stage">
         <div id="map-Family" class="umap-map"></div>
         <div class="umap-title">% of Homes Under Contract</div>
@@ -2749,7 +2715,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
         and figures are unaffected</p>
       <div class="umap-key"></div>
       <p class="umap-note">Family homes &middot; 21 markets
-        &middot; 34% under contract region-wide &middot;
+        &middot; 33% under contract region-wide &middot;
         click a town for its full figures</p>
     </div>
     <div data-panel="Luxury">
@@ -2761,10 +2727,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
            heading telling the reader they are about momentum, and it
            was the third place that word appeared inside sixty pixels.
            One row of page back for nothing lost. -->
-      <!-- The week strip and its Momentum button are gone, 27 Nov
-           2026: "Remove Momentum No 3-Nov 25". buildBar and setBar
-           both return early when this element is absent, so the
-           playback machinery simply never has a bar to draw. -->
+      <div class="umap-when"></div>
       <div class="umap-stage">
         <div id="map-Luxury" class="umap-map"></div>
         <div class="umap-title">% of Homes Under Contract</div>
@@ -2775,16 +2738,16 @@ svg.leaflet-image-layer.leaflet-interactive path {
         and figures are unaffected</p>
       <div class="umap-key"></div>
       <p class="umap-note">Luxury homes &middot; 21 markets
-        &middot; 30% under contract region-wide &middot;
+        &middot; 32% under contract region-wide &middot;
         click a town for its full figures</p>
     </div>
 
   </div></section>
   <script>
 (function(){
-  var DATA = {"Family": [{"side": "left", "href": {"Family": "https://cstmarketupdate.netlify.app/willowsford_market_snapshot", "Luxury": "https://cstmarketupdate.netlify.app/willowsford_market_snapshot"}, "name": "Willowsford", "uc": 100, "p30": 50, "p14": 29, "success": 60, "n": 7, "pnd": 4, "ac": 3, "dom": 38, "sold": null, "past": [null, null, null], "strength": 5.2, "control": "Seller\u2019s", "lat": 38.911276, "lon": -77.581021, "sub": true, "d30_inv": 100, "d30_sales": null, "ytd_inv": -45, "ytd_sales": -44, "ytd_sr": 78}, {"side": "right", "href": {"Family": "https://cstmarketupdate.netlify.app/fairfax_station_family_market_snapshot", "Luxury": "https://cstmarketupdate.netlify.app/fairfax_station_luxury_market_snapshot"}, "name": "Fairfax Station", "uc": 77, "p30": 57, "p14": 31, "success": 80, "n": 13, "pnd": 3, "ac": 7, "dom": 19, "sold": null, "past": [{"uc": 61, "dom": 20, "success": 73, "n": 15}, {"uc": 45, "dom": 20, "success": 79, "n": 13}, {"uc": 59, "dom": 19, "success": 76, "n": 15}], "strength": 6.8, "control": "Seller\u2019s", "lat": 38.7572, "lon": -77.3161, "sub": false, "d30_inv": 15, "d30_sales": 0, "ytd_inv": 2, "ytd_sales": 9, "ytd_sr": 86}, {"side": "right", "href": {"Family": "https://cstmarketupdate.netlify.app/fairfax_city_family_market_snapshot", "Luxury": "https://cstmarketupdate.netlify.app/fairfax_city_luxury_market_snapshot"}, "name": "Fairfax", "uc": 52, "p30": 61, "p14": 27, "success": 78, "n": 62, "pnd": 13, "ac": 19, "dom": 30, "sold": null, "past": [{"uc": 35, "dom": 28, "success": 79, "n": 84}, {"uc": 40, "dom": 28, "success": 79, "n": 72}, {"uc": 35, "dom": 29, "success": 78, "n": 69}], "strength": 5.3, "control": "Neutral", "lat": 38.8082, "lon": -77.3064, "sub": false, "d30_inv": 15, "d30_sales": 0, "ytd_inv": -7, "ytd_sales": -2, "ytd_sr": 81}, {"side": "right", "href": {"Family": "https://cstmarketupdate.netlify.app/oakton_family_market_snapshot", "Luxury": "https://cstmarketupdate.netlify.app/oakton_luxury_market_snapshot"}, "name": "Oakton", "uc": 50, "p30": 25, "p14": 17, "success": 88, "n": 12, "pnd": 2, "ac": 4, "dom": 36, "sold": null, "past": [{"uc": 54, "dom": 40, "success": 90, "n": 10}, {"uc": 34, "dom": 38, "success": 90, "n": 10}, {"uc": 46, "dom": 34, "success": 89, "n": 12}], "strength": 5.5, "control": "Neutral", "lat": 38.8527, "lon": -77.3011, "sub": false, "d30_inv": 71, "d30_sales": 175, "ytd_inv": 11, "ytd_sales": 37, "ytd_sr": 95}, {"side": "left", "href": {"Family": "https://cstmarketupdate.netlify.app/chantilly_family_market_snapshot", "Luxury": "https://cstmarketupdate.netlify.app/chantilly_luxury_market_snapshot"}, "name": "Chantilly", "uc": 47, "p30": 50, "p14": 21, "success": 78, "n": 19, "pnd": 4, "ac": 5, "dom": 30, "sold": null, "past": [{"uc": 40, "dom": 26, "success": 78, "n": 22}, {"uc": 37, "dom": 27, "success": 78, "n": 24}, {"uc": 37, "dom": 29, "success": 78, "n": 23}], "strength": 5.1, "control": "Neutral", "lat": 38.8943, "lon": -77.4311, "sub": false, "d30_inv": 47, "d30_sales": 12, "ytd_inv": -8, "ytd_sales": -3, "ytd_sr": 85}, {"side": "bottom", "href": {"Family": "https://cstmarketupdate.netlify.app/centreville_family_market_snapshot", "Luxury": "https://cstmarketupdate.netlify.app/centreville_luxury_market_snapshot"}, "name": "Centreville", "uc": 46, "p30": 47, "p14": 21, "success": 81, "n": 28, "pnd": 4, "ac": 9, "dom": 33, "sold": null, "past": [{"uc": 28, "dom": 28, "success": 83, "n": 27}, {"uc": 26, "dom": 30, "success": 83, "n": 25}, {"uc": 33, "dom": 32, "success": 83, "n": 27}], "strength": 5.1, "control": "Neutral", "lat": 38.8403, "lon": -77.4289, "sub": false, "d30_inv": -4, "d30_sales": -25, "ytd_inv": -2, "ytd_sales": -7, "ytd_sr": 81}, {"side": "left", "href": {"Family": "https://cstmarketupdate.netlify.app/aldie_family_market_snapshot", "Luxury": "https://cstmarketupdate.netlify.app/aldie_luxury_market_snapshot"}, "name": "Aldie", "uc": 44, "p30": 100, "p14": 19, "success": 74, "n": 16, "pnd": 4, "ac": 3, "dom": 59, "sold": null, "past": [{"uc": 36, "dom": 55, "success": 67, "n": 20}, {"uc": 36, "dom": 58, "success": 70, "n": 17}, {"uc": 41, "dom": 59, "success": 70, "n": 16}], "strength": 3.1, "control": "Neutral", "lat": 38.9748, "lon": -77.6422, "sub": false, "d30_inv": -38, "d30_sales": -75, "ytd_inv": -18, "ytd_sales": -21, "ytd_sr": 73}, {"side": "right", "href": {"Family": "https://cstmarketupdate.netlify.app/vienna_family_market_snapshot", "Luxury": "https://cstmarketupdate.netlify.app/vienna_luxury_market_snapshot"}, "name": "Vienna", "uc": 43, "p30": 55, "p14": 18, "success": 70, "n": 44, "pnd": 11, "ac": 8, "dom": 28, "sold": null, "past": [{"uc": 32, "dom": 25, "success": 80, "n": 56}, {"uc": 36, "dom": 26, "success": 75, "n": 56}, {"uc": 35, "dom": 27, "success": 72, "n": 49}], "strength": 4.5, "control": "Neutral", "lat": 38.9012, "lon": -77.2653, "sub": false, "d30_inv": 28, "d30_sales": -10, "ytd_inv": 2, "ytd_sales": -4, "ytd_sr": 80}, {"side": "top", "href": {"Family": "https://cstmarketupdate.netlify.app/ashburn_family_market_snapshot", "Luxury": "https://cstmarketupdate.netlify.app/ashburn_luxury_market_snapshot"}, "name": "Ashburn", "uc": 42, "p30": 56, "p14": 16, "success": 71, "n": 31, "pnd": 3, "ac": 10, "dom": 27, "sold": null, "past": [{"uc": 32, "dom": 25, "success": 75, "n": 42}, {"uc": 34, "dom": 26, "success": 73, "n": 41}, {"uc": 34, "dom": 26, "success": 72, "n": 36}], "strength": 4.6, "control": "Neutral", "lat": 39.0437, "lon": -77.4875, "sub": false, "d30_inv": 59, "d30_sales": -7, "ytd_inv": -7, "ytd_sales": -15, "ytd_sr": 80}, {"side": "top", "href": {"Family": "https://cstmarketupdate.netlify.app/reston_family_market_snapshot", "Luxury": "https://cstmarketupdate.netlify.app/reston_luxury_market_snapshot"}, "name": "Reston", "uc": 42, "p30": 37, "p14": 26, "success": 70, "n": 38, "pnd": 6, "ac": 10, "dom": 36, "sold": null, "past": [{"uc": 27, "dom": 32, "success": 70, "n": 34}, {"uc": 20, "dom": 33, "success": 72, "n": 36}, {"uc": 22, "dom": 34, "success": 71, "n": 37}], "strength": 4.1, "control": "Neutral", "lat": 38.9586, "lon": -77.357, "sub": false, "d30_inv": 65, "d30_sales": 7, "ytd_inv": 34, "ytd_sales": 26, "ytd_sr": 76}, {"side": "right", "href": {"Family": "https://cstmarketupdate.netlify.app/arlington_family_market_snapshot", "Luxury": "https://cstmarketupdate.netlify.app/arlington_luxury_market_snapshot"}, "name": "Arlington", "uc": 37, "p30": 41, "p14": 19, "success": 69, "n": 131, "pnd": 19, "ac": 29, "dom": 39, "sold": null, "past": [{"uc": 26, "dom": 36, "success": 72, "n": 149}, {"uc": 25, "dom": 37, "success": 71, "n": 140}, {"uc": 26, "dom": 38, "success": 70, "n": 138}], "strength": 3.7, "control": "Buyer\u2019s", "lat": 38.8816, "lon": -77.091, "sub": false, "d30_inv": 14, "d30_sales": -5, "ytd_inv": 3, "ytd_sales": 2, "ytd_sr": 75}, {"side": "bottom", "href": {"Family": "https://cstmarketupdate.netlify.app/falls_church_family_market_snapshot", "Luxury": "https://cstmarketupdate.netlify.app/falls_church_luxury_market_snapshot"}, "name": "Falls Church", "uc": 36, "p30": 41, "p14": 18, "success": 68, "n": 72, "pnd": 11, "ac": 15, "dom": 36, "sold": null, "past": [{"uc": 32, "dom": 35, "success": 70, "n": 79}, {"uc": 32, "dom": 34, "success": 68, "n": 81}, {"uc": 28, "dom": 35, "success": 65, "n": 76}], "strength": 3.7, "control": "Buyer\u2019s", "lat": 38.8823, "lon": -77.1531, "sub": false}, {"side": "top", "href": {"Family": "https://cstmarketupdate.netlify.app/leesburg_family_market_snapshot", "Luxury": "https://cstmarketupdate.netlify.app/leesburg_luxury_market_snapshot"}, "name": "Leesburg", "uc": 33, "p30": 38, "p14": 16, "success": 57, "n": 67, "pnd": 7, "ac": 15, "dom": 48, "sold": null, "past": [{"uc": 21, "dom": 42, "success": 65, "n": 69}, {"uc": 23, "dom": 44, "success": 64, "n": 76}, {"uc": 22, "dom": 46, "success": 63, "n": 68}], "strength": 2.2, "control": "Buyer\u2019s", "lat": 39.1157, "lon": -77.5636, "sub": false, "d30_inv": 10, "d30_sales": -26, "ytd_inv": 1, "ytd_sales": -9, "ytd_sr": 73}, {"side": "left", "href": {"Family": "https://cstmarketupdate.netlify.app/round_hill_family_market_snapshot", "Luxury": "https://cstmarketupdate.netlify.app/round_hill_luxury_market_snapshot"}, "name": "Round Hill", "uc": 33, "p30": 25, "p14": 10, "success": 55, "n": 21, "pnd": 3, "ac": 4, "dom": 59, "sold": null, "past": [{"uc": 28, "dom": 53, "success": 61, "n": 22}, {"uc": 27, "dom": 53, "success": 62, "n": 23}, {"uc": 24, "dom": 56, "success": 60, "n": 21}], "strength": 1.5, "control": "Buyer\u2019s", "lat": 39.1265, "lon": -77.7719, "sub": false, "d30_inv": 64, "d30_sales": 29, "ytd_inv": 36, "ytd_sales": 51, "ytd_sr": 75}, {"side": "top", "href": {"Family": "https://cstmarketupdate.netlify.app/virginia_run_market_snapshot", "Luxury": "https://cstmarketupdate.netlify.app/virginia_run_market_snapshot"}, "name": "Virginia Run", "uc": 33, "p30": 0, "p14": 0, "success": 71, "n": 3, "pnd": 0, "ac": 1, "dom": 29, "sold": null, "past": [null, null, null], "strength": 4.2, "control": "Buyer\u2019s", "lat": 38.8309, "lon": -77.4766, "sub": true, "d30_inv": 200, "d30_sales": 50}, {"side": "top", "href": {"Family": "https://cstmarketupdate.netlify.app/purcellville_family_market_snapshot", "Luxury": "https://cstmarketupdate.netlify.app/purcellville_luxury_market_snapshot"}, "name": "Purcellville", "uc": 31, "p30": 44, "p14": 6, "success": 79, "n": 32, "pnd": 3, "ac": 7, "dom": 44, "sold": null, "past": [{"uc": 21, "dom": 43, "success": 85, "n": 36}, {"uc": 21, "dom": 39, "success": 85, "n": 34}, {"uc": 27, "dom": 42, "success": 83, "n": 36}], "strength": 3.9, "control": "Buyer\u2019s", "lat": 39.1362, "lon": -77.7144, "sub": false, "d30_inv": 27, "d30_sales": -46, "ytd_inv": -10, "ytd_sales": -12, "ytd_sr": 78}, {"side": "top", "href": {"Family": "https://cstmarketupdate.netlify.app/mclean_family_market_snapshot", "Luxury": "https://cstmarketupdate.netlify.app/mclean_luxury_market_snapshot"}, "name": "McLean", "uc": 30, "p30": 19, "p14": 12, "success": 62, "n": 33, "pnd": 5, "ac": 5, "dom": 44, "sold": null, "past": [{"uc": 28, "dom": 43, "success": 58, "n": 38}, {"uc": 24, "dom": 40, "success": 61, "n": 37}, {"uc": 25, "dom": 43, "success": 64, "n": 33}], "strength": 2.7, "control": "Buyer\u2019s", "lat": 38.9483, "lon": -77.1775, "sub": false, "d30_inv": 44, "d30_sales": 20, "ytd_inv": 3, "ytd_sales": 9, "ytd_sr": 73}, {"side": "top", "href": {"Family": "https://cstmarketupdate.netlify.app/great_falls_family_market_snapshot", "Luxury": "https://cstmarketupdate.netlify.app/great_falls_luxury_market_snapshot"}, "name": "Great Falls", "uc": 29, "p30": 38, "p14": 10, "success": 55, "n": 21, "pnd": 2, "ac": 4, "dom": 50, "sold": null, "past": [{"uc": 14, "dom": 49, "success": 59, "n": 25}, {"uc": 26, "dom": 51, "success": 59, "n": 25}, {"uc": 27, "dom": 51, "success": 55, "n": 24}], "strength": 1.9, "control": "Buyer\u2019s", "lat": 39.0021, "lon": -77.2886, "sub": false, "d30_inv": 75, "d30_sales": 50, "ytd_inv": -12, "ytd_sales": -9, "ytd_sr": 75}, {"side": "top", "href": {"Family": "https://cstmarketupdate.netlify.app/sterling_family_market_snapshot", "Luxury": "https://cstmarketupdate.netlify.app/sterling_luxury_market_snapshot"}, "name": "Sterling", "uc": 26, "p30": 34, "p14": 11, "success": 73, "n": 57, "pnd": 5, "ac": 10, "dom": 31, "sold": null, "past": [{"uc": 37, "dom": 28, "success": 78, "n": 56}, {"uc": 33, "dom": 29, "success": 74, "n": 61}, {"uc": 22, "dom": 30, "success": 75, "n": 60}], "strength": 4.0, "control": "Buyer\u2019s", "lat": 39.0067, "lon": -77.4291, "sub": false}, {"side": "left", "href": {"Family": "https://cstmarketupdate.netlify.app/piedmont_market_snapshot", "Luxury": "https://cstmarketupdate.netlify.app/piedmont_market_snapshot"}, "name": "Piedmont", "uc": 25, "p30": 43, "p14": 17, "success": 71, "n": 12, "pnd": 1, "ac": 2, "dom": 43, "sold": null, "past": [null, null, null], "strength": 3.2, "control": "Buyer\u2019s", "lat": 38.8532, "lon": -77.62154, "sub": true, "d30_inv": 100, "d30_sales": 0, "ytd_inv": 27, "ytd_sales": 26, "ytd_sr": 76}, {"side": "left", "href": {"Family": "https://cstmarketupdate.netlify.app/haymarket_family_market_snapshot", "Luxury": "https://cstmarketupdate.netlify.app/haymarket_luxury_market_snapshot"}, "name": "Haymarket", "uc": 22, "p30": 21, "p14": 16, "success": 58, "n": 32, "pnd": 1, "ac": 6, "dom": 52, "sold": null, "past": [{"uc": 11, "dom": 46, "success": 63, "n": 33}, {"uc": 12, "dom": 47, "success": 61, "n": 37}, {"uc": 15, "dom": 49, "success": 60, "n": 36}], "strength": 1.7, "control": "Buyer\u2019s", "lat": 38.8121, "lon": -77.6369, "sub": false, "d30_inv": -38, "d30_sales": -27, "ytd_inv": -8, "ytd_sales": -11, "ytd_sr": 69}], "Luxury": [{"side": "left", "href": {"Family": "https://cstmarketupdate.netlify.app/willowsford_market_snapshot", "Luxury": "https://cstmarketupdate.netlify.app/willowsford_market_snapshot"}, "name": "Willowsford", "uc": 100, "p30": 50, "p14": 29, "success": 60, "n": 7, "pnd": 4, "ac": 3, "dom": 38, "sold": null, "past": [null, null, null], "strength": 5.2, "control": "Seller\u2019s", "lat": 38.911276, "lon": -77.581021, "sub": true, "d30_inv": -80, "d30_sales": -80, "ytd_inv": -21, "ytd_sales": 0, "ytd_sr": 83}, {"side": "left", "href": {"Family": "https://cstmarketupdate.netlify.app/aldie_family_market_snapshot", "Luxury": "https://cstmarketupdate.netlify.app/aldie_luxury_market_snapshot"}, "name": "Aldie", "uc": 56, "p30": 50, "p14": 0, "success": 77, "n": 9, "pnd": 4, "ac": 1, "dom": 42, "sold": null, "past": [{"uc": 52, "dom": 39, "success": 75, "n": 15}, {"uc": 57, "dom": 40, "success": 77, "n": 15}, {"uc": 60, "dom": 42, "success": 75, "n": 13}], "strength": 4.7, "control": "Neutral", "lat": 38.9748, "lon": -77.6422, "sub": false, "d30_inv": 30, "d30_sales": -33, "ytd_inv": 5, "ytd_sales": 16, "ytd_sr": 79}, {"side": "top", "href": {"Family": "https://cstmarketupdate.netlify.app/purcellville_family_market_snapshot", "Luxury": "https://cstmarketupdate.netlify.app/purcellville_luxury_market_snapshot"}, "name": "Purcellville", "uc": 54, "p30": 67, "p14": 23, "success": 67, "n": 13, "pnd": 2, "ac": 5, "dom": 68, "sold": null, "past": [{"uc": 19, "dom": 57, "success": 60, "n": 14}, {"uc": 26, "dom": 60, "success": 60, "n": 13}, {"uc": 37, "dom": 66, "success": 67, "n": 13}], "strength": 2.9, "control": "Neutral", "lat": 39.1362, "lon": -77.7144, "sub": false, "d30_inv": 0, "d30_sales": -33, "ytd_inv": -23, "ytd_sales": -25, "ytd_sr": 67}, {"side": "right", "href": {"Family": "https://cstmarketupdate.netlify.app/fairfax_city_family_market_snapshot", "Luxury": "https://cstmarketupdate.netlify.app/fairfax_city_luxury_market_snapshot"}, "name": "Fairfax", "uc": 53, "p30": 50, "p14": 7, "success": 44, "n": 15, "pnd": 4, "ac": 4, "dom": 49, "sold": null, "past": [{"uc": 35, "dom": 43, "success": 58, "n": 17}, {"uc": 41, "dom": 44, "success": 54, "n": 17}, {"uc": 42, "dom": 48, "success": 44, "n": 17}], "strength": 2.4, "control": "Neutral", "lat": 38.8082, "lon": -77.3064, "sub": false, "d30_inv": -18, "d30_sales": -33, "ytd_inv": 3, "ytd_sales": 11, "ytd_sr": 78}, {"side": "top", "href": {"Family": "https://cstmarketupdate.netlify.app/ashburn_family_market_snapshot", "Luxury": "https://cstmarketupdate.netlify.app/ashburn_luxury_market_snapshot"}, "name": "Ashburn", "uc": 52, "p30": 80, "p14": 14, "success": 50, "n": 21, "pnd": 3, "ac": 8, "dom": 67, "sold": null, "past": [{"uc": 35, "dom": 64, "success": 48, "n": 24}, {"uc": 29, "dom": 65, "success": 53, "n": 22}, {"uc": 36, "dom": 67, "success": 50, "n": 22}], "strength": 1.7, "control": "Neutral", "lat": 39.0437, "lon": -77.4875, "sub": false, "d30_inv": -13, "d30_sales": 0, "ytd_inv": 3, "ytd_sales": 9, "ytd_sr": 75}, {"side": "right", "href": {"Family": "https://cstmarketupdate.netlify.app/fairfax_station_family_market_snapshot", "Luxury": "https://cstmarketupdate.netlify.app/fairfax_station_luxury_market_snapshot"}, "name": "Fairfax Station", "uc": 50, "p30": 50, "p14": 25, "success": 64, "n": 8, "pnd": 2, "ac": 2, "dom": 55, "sold": null, "past": [{"uc": 22, "dom": 43, "success": 71, "n": 9}, {"uc": 38, "dom": 46, "success": 69, "n": 9}, {"uc": 27, "dom": 50, "success": 67, "n": 9}], "strength": 2.9, "control": "Neutral", "lat": 38.7572, "lon": -77.3161, "sub": false, "d30_inv": -44, "d30_sales": -100, "ytd_inv": -11, "ytd_sales": -11, "ytd_sr": 79}, {"side": "top", "href": {"Family": "https://cstmarketupdate.netlify.app/reston_family_market_snapshot", "Luxury": "https://cstmarketupdate.netlify.app/reston_luxury_market_snapshot"}, "name": "Reston", "uc": 50, "p30": null, "p14": 50, "success": 75, "n": 4, "pnd": 0, "ac": 0, "dom": 38, "sold": null, "past": [{"uc": 25, "dom": 35, "success": 71, "n": 4}, {"uc": 25, "dom": 38, "success": 71, "n": 4}, {"uc": 0, "dom": 39, "success": 75, "n": 3}], "strength": null, "control": "Neutral", "lat": 38.9586, "lon": -77.357, "sub": false, "d30_inv": 20, "d30_sales": 0, "ytd_inv": 12, "ytd_sales": 22, "ytd_sr": 78}, {"side": "left", "href": {"Family": "https://cstmarketupdate.netlify.app/round_hill_family_market_snapshot", "Luxury": "https://cstmarketupdate.netlify.app/round_hill_luxury_market_snapshot"}, "name": "Round Hill", "uc": 50, "p30": 100, "p14": 0, "success": null, "n": 4, "pnd": 0, "ac": 2, "dom": 119, "sold": null, "past": [{"uc": 28, "dom": 91, "success": 80, "n": 5}, {"uc": 42, "dom": 116, "success": 67, "n": 5}, {"uc": 35, "dom": 118, "success": 75, "n": 4}], "strength": 3.3, "control": "Neutral", "lat": 39.1265, "lon": -77.7719, "sub": false, "d30_inv": null, "d30_sales": -100, "ytd_inv": -14, "ytd_sales": 62, "ytd_sr": 88}, {"side": "right", "href": {"Family": "https://cstmarketupdate.netlify.app/oakton_family_market_snapshot", "Luxury": "https://cstmarketupdate.netlify.app/oakton_luxury_market_snapshot"}, "name": "Oakton", "uc": 40, "p30": 50, "p14": 20, "success": 69, "n": 10, "pnd": 3, "ac": 1, "dom": 88, "sold": null, "past": [{"uc": 26, "dom": 88, "success": 90, "n": 12}, {"uc": 26, "dom": 81, "success": 67, "n": 12}, {"uc": 28, "dom": 82, "success": 67, "n": 12}], "strength": 2.6, "control": "Neutral", "lat": 38.8527, "lon": -77.3011, "sub": false, "d30_inv": 100, "d30_sales": -67, "ytd_inv": -10, "ytd_sales": -20, "ytd_sr": 71}, {"side": "top", "href": {"Family": "https://cstmarketupdate.netlify.app/leesburg_family_market_snapshot", "Luxury": "https://cstmarketupdate.netlify.app/leesburg_luxury_market_snapshot"}, "name": "Leesburg", "uc": 36, "p30": 57, "p14": 9, "success": 53, "n": 47, "pnd": 3, "ac": 14, "dom": 64, "sold": null, "past": [{"uc": 24, "dom": 56, "success": 58, "n": 54}, {"uc": 26, "dom": 59, "success": 55, "n": 54}, {"uc": 27, "dom": 61, "success": 50, "n": 53}], "strength": 1.4, "control": "Buyer\u2019s", "lat": 39.1157, "lon": -77.5636, "sub": false, "d30_inv": 14, "d30_sales": -13, "ytd_inv": 6, "ytd_sales": -6, "ytd_sr": 64}, {"side": "bottom", "href": {"Family": "https://cstmarketupdate.netlify.app/falls_church_family_market_snapshot", "Luxury": "https://cstmarketupdate.netlify.app/falls_church_luxury_market_snapshot"}, "name": "Falls Church", "uc": 33, "p30": 25, "p14": 6, "success": 39, "n": 18, "pnd": 0, "ac": 6, "dom": 65, "sold": null, "past": [{"uc": 16, "dom": 60, "success": 55, "n": 26}, {"uc": 16, "dom": 60, "success": 52, "n": 27}, {"uc": 22, "dom": 64, "success": 42, "n": 22}], "strength": 1.1, "control": "Buyer\u2019s", "lat": 38.8823, "lon": -77.1531, "sub": false}, {"side": "top", "href": {"Family": "https://cstmarketupdate.netlify.app/sterling_family_market_snapshot", "Luxury": "https://cstmarketupdate.netlify.app/sterling_luxury_market_snapshot"}, "name": "Sterling", "uc": 33, "p30": 100, "p14": 33, "success": 33, "n": 3, "pnd": 0, "ac": 1, "dom": 51, "sold": null, "past": [{"uc": 0, "dom": 46, "success": 50, "n": 3}, {"uc": 0, "dom": 44, "success": 43, "n": 3}, {"uc": 23, "dom": 46, "success": 43, "n": 3}], "strength": 1.6, "control": "Buyer\u2019s", "lat": 39.0067, "lon": -77.4291, "sub": false}, {"side": "top", "href": {"Family": "https://cstmarketupdate.netlify.app/virginia_run_market_snapshot", "Luxury": "https://cstmarketupdate.netlify.app/virginia_run_market_snapshot"}, "name": "Virginia Run", "uc": 33, "p30": 0, "p14": 0, "success": 71, "n": 3, "pnd": 0, "ac": 1, "dom": 29, "sold": null, "past": [null, null, null], "strength": 4.2, "control": "Buyer\u2019s", "lat": 38.8309, "lon": -77.4766, "sub": true, "d30_inv": -50, "d30_sales": 0}, {"side": "left", "href": {"Family": "https://cstmarketupdate.netlify.app/chantilly_family_market_snapshot", "Luxury": "https://cstmarketupdate.netlify.app/chantilly_luxury_market_snapshot"}, "name": "Chantilly", "uc": 25, "p30": 67, "p14": 25, "success": 70, "n": 4, "pnd": 0, "ac": 1, "dom": 18, "sold": null, "past": [{"uc": 59, "dom": 19, "success": 64, "n": 7}, {"uc": 49, "dom": 17, "success": 68, "n": 7}, {"uc": 40, "dom": 17, "success": 67, "n": 6}], "strength": 4.5, "control": "Buyer\u2019s", "lat": 38.8943, "lon": -77.4311, "sub": false, "d30_inv": 100, "d30_sales": 20, "ytd_inv": 30, "ytd_sales": 23, "ytd_sr": 74}, {"side": "left", "href": {"Family": "https://cstmarketupdate.netlify.app/piedmont_market_snapshot", "Luxury": "https://cstmarketupdate.netlify.app/piedmont_market_snapshot"}, "name": "Piedmont", "uc": 25, "p30": 43, "p14": 17, "success": 71, "n": 12, "pnd": 1, "ac": 2, "dom": 43, "sold": null, "past": [null, null, null], "strength": 3.2, "control": "Buyer\u2019s", "lat": 38.8532, "lon": -77.62154, "sub": true, "d30_inv": null, "d30_sales": null, "ytd_inv": 50, "ytd_sales": 17, "ytd_sr": 67}, {"side": "left", "href": {"Family": "https://cstmarketupdate.netlify.app/haymarket_family_market_snapshot", "Luxury": "https://cstmarketupdate.netlify.app/haymarket_luxury_market_snapshot"}, "name": "Haymarket", "uc": 23, "p30": 25, "p14": 5, "success": 55, "n": 22, "pnd": 2, "ac": 3, "dom": 47, "sold": null, "past": [{"uc": 26, "dom": 41, "success": 58, "n": 27}, {"uc": 26, "dom": 43, "success": 58, "n": 26}, {"uc": 20, "dom": 47, "success": 53, "n": 25}], "strength": 1.8, "control": "Buyer\u2019s", "lat": 38.8121, "lon": -77.6369, "sub": false, "d30_inv": 78, "d30_sales": 50, "ytd_inv": 76, "ytd_sales": 32, "ytd_sr": 64}, {"side": "top", "href": {"Family": "https://cstmarketupdate.netlify.app/mclean_family_market_snapshot", "Luxury": "https://cstmarketupdate.netlify.app/mclean_luxury_market_snapshot"}, "name": "McLean", "uc": 23, "p30": 9, "p14": 7, "success": 47, "n": 56, "pnd": 5, "ac": 8, "dom": 87, "sold": null, "past": [{"uc": 17, "dom": 85, "success": 53, "n": 61}, {"uc": 14, "dom": 84, "success": 53, "n": 64}, {"uc": 16, "dom": 86, "success": 48, "n": 61}], "strength": 0.8, "control": "Buyer\u2019s", "lat": 38.9483, "lon": -77.1775, "sub": false, "d30_inv": -9, "d30_sales": -47, "ytd_inv": -4, "ytd_sales": 5, "ytd_sr": 61}, {"side": "top", "href": {"Family": "https://cstmarketupdate.netlify.app/great_falls_family_market_snapshot", "Luxury": "https://cstmarketupdate.netlify.app/great_falls_luxury_market_snapshot"}, "name": "Great Falls", "uc": 21, "p30": 60, "p14": 5, "success": 52, "n": 42, "pnd": 4, "ac": 5, "dom": 97, "sold": null, "past": [{"uc": 21, "dom": 87, "success": 49, "n": 48}, {"uc": 13, "dom": 90, "success": 54, "n": 42}, {"uc": 13, "dom": 95, "success": 52, "n": 42}], "strength": 0.8, "control": "Buyer\u2019s", "lat": 39.0021, "lon": -77.2886, "sub": false, "d30_inv": 9, "d30_sales": -11, "ytd_inv": 4, "ytd_sales": -10, "ytd_sr": 56}, {"side": "bottom", "href": {"Family": "https://cstmarketupdate.netlify.app/centreville_family_market_snapshot", "Luxury": "https://cstmarketupdate.netlify.app/centreville_luxury_market_snapshot"}, "name": "Centreville", "uc": 20, "p30": 0, "p14": 0, "success": 38, "n": 5, "pnd": 0, "ac": 1, "dom": 58, "sold": null, "past": [{"uc": 34, "dom": 49, "success": 33, "n": 8}, {"uc": 24, "dom": 52, "success": 42, "n": 7}, {"uc": 24, "dom": 54, "success": 42, "n": 7}], "strength": 0.8, "control": "Buyer\u2019s", "lat": 38.8403, "lon": -77.4289, "sub": false, "d30_inv": 50, "d30_sales": 200, "ytd_inv": 40, "ytd_sales": 4, "ytd_sr": 55}, {"side": "right", "href": {"Family": "https://cstmarketupdate.netlify.app/vienna_family_market_snapshot", "Luxury": "https://cstmarketupdate.netlify.app/vienna_luxury_market_snapshot"}, "name": "Vienna", "uc": 20, "p30": 25, "p14": 4, "success": 67, "n": 25, "pnd": 1, "ac": 4, "dom": 67, "sold": null, "past": [{"uc": 18, "dom": 60, "success": 69, "n": 26}, {"uc": 18, "dom": 64, "success": 69, "n": 26}, {"uc": 12, "dom": 66, "success": 68, "n": 26}], "strength": 1.8, "control": "Buyer\u2019s", "lat": 38.9012, "lon": -77.2653, "sub": false, "d30_inv": 17, "d30_sales": 56, "ytd_inv": -6, "ytd_sales": 4, "ytd_sr": 72}, {"side": "right", "href": {"Family": "https://cstmarketupdate.netlify.app/arlington_family_market_snapshot", "Luxury": "https://cstmarketupdate.netlify.app/arlington_luxury_market_snapshot"}, "name": "Arlington", "uc": 8, "p30": 25, "p14": 0, "success": 59, "n": 25, "pnd": 1, "ac": 1, "dom": 66, "sold": null, "past": [{"uc": 10, "dom": 60, "success": 64, "n": 28}, {"uc": 8, "dom": 60, "success": 65, "n": 31}, {"uc": 6, "dom": 65, "success": 59, "n": 28}], "strength": 0.9, "control": "Buyer\u2019s", "lat": 38.8816, "lon": -77.091, "sub": false, "d30_inv": 19, "d30_sales": 29, "ytd_inv": -4, "ytd_sales": -9, "ytd_sr": 63}]}, METRICS = [{"key": "uc", "tab": "% Under Contract", "unit": "%", "runit": "%", "head": "% of Homes Under Contract", "desc": "of listings under contract", "box": "of Current Inventory Under Contract", "why": "This is an opportunity for a buyer to get into the market, or to move up while sellers are still negotiating.", "bands": [[39, "red", "Weak", "under 40%"], [60, "yel", "Neutral", "40 to 60%"], [null, "grn", "Strong", "over 60%"]]}, {"runit": "%", "key": "p30", "tab": "30-Day", "unit": "%", "head": "Under Contract, Last 30 Days", "desc": "of homes listed in the last 30 days went under contract", "why": "The market still has buyer activity for homes that are priced right and prepared for today&rsquo;s buyer.", "bands": [[19, "red", "Weak", "under 20%"], [40, "yel", "Neutral", "20 to 40%"], [null, "grn", "Strong", "over 40%"]]}, {"runit": "%", "key": "p14", "tab": "14-Day", "unit": "%", "head": "14-Day Absorption Rate", "desc": "of all listings went under contract in the last 14 days", "why": "This is the first reading to turn, so it shows what the market is doing now rather than what it did last month.", "bands": [[9, "red", "Weak", "under 10%"], [20, "yel", "Neutral", "10 to 20%"], [null, "grn", "Strong", "over 20%"]]}, {"runit": "%", "key": "success", "tab": "Success Rate", "unit": "%", "head": "Success Rate", "desc": "of listings that ended, the share that sold", "why": "Pricing and preparation decide which side of that line a home lands on.", "bands": [[69, "red", "Weak", "under 70%"], [80, "yel", "Neutral", "70 to 80%"], [null, "grn", "Strong", "over 80%"]]}, {"key": "dom", "tab": "Days on Market", "unit": "", "runit": " days", "head": "Average Days on Market", "desc": "averaged over the fastest 80% of listings", "why": "Homes priced right move well inside that. The ones that are not are what stretch the average.", "bands": [[29, "grn", "Strong", "under 30 days"], [60, "yel", "Neutral", "30 to 60 days"], [null, "red", "Weak", "over 60 days"]], "inv": true}, {"key": "d30_inv", "tab": "30 Day Inv", "unit": "%", "runit": "%", "signed": true, "inv": true, "head": "30-Day Inventory", "desc": "change in inventory over the last 30 days \u2014 from the October 1, 2026 build", "why": "New competition arriving. Inventory building faster than sales is what moves a market toward the buyer.", "bands": [[-11, "grn", "Strong", "under -10%"], [10, "yel", "Neutral", "-10% to +10%"], [null, "red", "Weak", "over +10%"]], "stale": "October 1, 2026"}, {"key": "d30_sales", "tab": "30 Day Sales", "unit": "%", "runit": "%", "signed": true, "head": "30-Day Sales", "desc": "change in sales over the last 30 days \u2014 from the October 1, 2026 build", "why": "Whether buyers are actually transacting. Read it against inventory above: the gap between the two is the story.", "bands": [[-11, "red", "Weak", "under -10%"], [10, "yel", "Neutral", "-10% to +10%"], [null, "grn", "Strong", "over +10%"]], "stale": "October 1, 2026"}, {"key": "ytd_inv", "tab": "YTD Inv", "unit": "%", "runit": "%", "signed": true, "inv": true, "head": "Year-to-Date Inventory", "desc": "2026 inventory against 2025", "why": "A year of supply in one number. It says whether this is a normal season or a genuine shift in how much is for sale.", "bands": [[-11, "grn", "Strong", "under -10%"], [10, "yel", "Neutral", "-10% to +10%"], [null, "red", "Weak", "over +10%"]]}, {"key": "ytd_sales", "tab": "YTD Sales", "unit": "%", "runit": "%", "signed": true, "head": "Year-to-Date Sales", "desc": "2026 sales against 2025", "why": "Demand over the same year. Sales falling while inventory rises is the combination that resets prices.", "bands": [[-11, "red", "Weak", "under -10%"], [10, "yel", "Neutral", "-10% to +10%"], [null, "grn", "Strong", "over +10%"]]}, {"key": "ytd_sr", "tab": "YTD Success", "unit": "%", "runit": "%", "head": "Year-to-Date Success Rate", "desc": "of the homes listed this year, the share that sold", "why": "Of everything that came to market this year, how much actually sold. The widest view of a seller\u2019s odds.", "bands": [[69, "red", "Weak", "under 70%"], [80, "yel", "Neutral", "70 to 80%"], [null, "grn", "Strong", "over 80%"]]}], REGION = {"Family": {"uc": 34, "p14": 15, "success": 69, "dom": 43, "p30": 42, "d30_inv": 44, "d30_sales": 0, "ytd_inv": 0, "ytd_sales": -1, "ytd_sr": 78}, "Luxury": {"uc": 30, "p14": 8, "success": 55, "dom": 68, "p30": 42, "d30_inv": 14, "d30_sales": -12, "ytd_inv": 4, "ytd_sales": 2, "ytd_sr": 68}};
+  var DATA = {"Family": [{"side": "right", "href": {"Family": "https://cstmarketupdate.netlify.app/fairfax_station_family_market_snapshot", "Luxury": "https://cstmarketupdate.netlify.app/fairfax_station_luxury_market_snapshot"}, "name": "Fairfax Station", "uc": 83, "p30": 75, "p14": 17, "success": 73, "n": 12, "pnd": 3, "ac": 7, "dom": 20, "sold": null, "past": [], "strength": 6.5, "control": "Seller\u2019s", "lat": 38.7572, "lon": -77.3161, "sub": false, "ytd_inv": 2, "ytd_sales": 9, "ytd_sr": 86}, {"side": "right", "href": {"Family": "https://cstmarketupdate.netlify.app/oakton_family_market_snapshot", "Luxury": "https://cstmarketupdate.netlify.app/oakton_luxury_market_snapshot"}, "name": "Oakton", "uc": 67, "p30": 67, "p14": 17, "success": 92, "n": 12, "pnd": 3, "ac": 5, "dom": 38, "sold": null, "past": [], "strength": 6.3, "control": "Seller\u2019s", "lat": 38.8527, "lon": -77.3011, "sub": false, "ytd_inv": 11, "ytd_sales": 37, "ytd_sr": 95}, {"side": "bottom", "href": {"Family": "https://cstmarketupdate.netlify.app/aldie_family_market_snapshot", "Luxury": "https://cstmarketupdate.netlify.app/aldie_luxury_market_snapshot"}, "name": "Aldie", "uc": 53, "p30": 100, "p14": 27, "success": 68, "n": 15, "pnd": 4, "ac": 4, "dom": 58, "sold": null, "past": [], "strength": 3.1, "control": "Neutral", "lat": 38.9748, "lon": -77.6422, "sub": false, "ytd_inv": -18, "ytd_sales": -21, "ytd_sr": 73}, {"side": "right", "href": {"Family": "https://cstmarketupdate.netlify.app/fairfax_city_family_market_snapshot", "Luxury": "https://cstmarketupdate.netlify.app/fairfax_city_luxury_market_snapshot"}, "name": "Fairfax", "uc": 50, "p30": 64, "p14": 20, "success": 76, "n": 60, "pnd": 12, "ac": 18, "dom": 32, "sold": null, "past": [], "strength": 5.0, "control": "Neutral", "lat": 38.8082, "lon": -77.3064, "sub": false, "ytd_inv": -7, "ytd_sales": -2, "ytd_sr": 81}, {"side": "left", "href": {"Family": "https://cstmarketupdate.netlify.app/centreville_family_market_snapshot", "Luxury": "https://cstmarketupdate.netlify.app/centreville_luxury_market_snapshot"}, "name": "Centreville", "uc": 46, "p30": 50, "p14": 21, "success": 80, "n": 24, "pnd": 2, "ac": 9, "dom": 33, "sold": null, "past": [], "strength": 5.0, "control": "Neutral", "lat": 38.8403, "lon": -77.4289, "sub": false, "ytd_inv": -2, "ytd_sales": -7, "ytd_sr": 81}, {"side": "top", "href": {"Family": "https://cstmarketupdate.netlify.app/ashburn_family_market_snapshot", "Luxury": "https://cstmarketupdate.netlify.app/ashburn_luxury_market_snapshot"}, "name": "Ashburn", "uc": 42, "p30": 58, "p14": 16, "success": 70, "n": 31, "pnd": 6, "ac": 7, "dom": 28, "sold": null, "past": [], "strength": 4.5, "control": "Neutral", "lat": 39.0437, "lon": -77.4875, "sub": false, "ytd_inv": -7, "ytd_sales": -15, "ytd_sr": 80}, {"side": "bottom", "href": {"Family": "https://cstmarketupdate.netlify.app/springfield_family_market_snapshot", "Luxury": "https://cstmarketupdate.netlify.app/springfield_luxury_market_snapshot"}, "name": "Springfield", "uc": 42, "p30": 47, "p14": 18, "success": 67, "n": 72, "pnd": 7, "ac": 23, "dom": 34, "sold": null, "past": [], "strength": 4.0, "control": "Neutral", "lat": 38.7748, "lon": -77.2173, "sub": false}, {"side": "right", "href": {"Family": "https://cstmarketupdate.netlify.app/vienna_family_market_snapshot", "Luxury": "https://cstmarketupdate.netlify.app/vienna_luxury_market_snapshot"}, "name": "Vienna", "uc": 40, "p30": 50, "p14": 9, "success": 69, "n": 35, "pnd": 7, "ac": 7, "dom": 29, "sold": null, "past": [], "strength": 4.3, "control": "Neutral", "lat": 38.9012, "lon": -77.2653, "sub": false, "ytd_inv": 2, "ytd_sales": -4, "ytd_sr": 80}, {"side": "right", "href": {"Family": "https://cstmarketupdate.netlify.app/arlington_family_market_snapshot", "Luxury": "https://cstmarketupdate.netlify.app/arlington_luxury_market_snapshot"}, "name": "Arlington", "uc": 38, "p30": 43, "p14": 18, "success": 69, "n": 120, "pnd": 17, "ac": 29, "dom": 39, "sold": null, "past": [], "strength": 3.7, "control": "Buyer\u2019s", "lat": 38.8816, "lon": -77.091, "sub": false, "ytd_inv": 3, "ytd_sales": 2, "ytd_sr": 75}, {"side": "bottom", "href": {"Family": "https://cstmarketupdate.netlify.app/falls_church_family_market_snapshot", "Luxury": "https://cstmarketupdate.netlify.app/falls_church_luxury_market_snapshot"}, "name": "Falls Church", "uc": 36, "p30": 38, "p14": 18, "success": 68, "n": 72, "pnd": 9, "ac": 17, "dom": 36, "sold": null, "past": [], "strength": 3.7, "control": "Buyer\u2019s", "lat": 38.8823, "lon": -77.1531, "sub": false}, {"side": "left", "href": {"Family": "https://cstmarketupdate.netlify.app/chantilly_family_market_snapshot", "Luxury": "https://cstmarketupdate.netlify.app/chantilly_luxury_market_snapshot"}, "name": "Chantilly", "uc": 35, "p30": 57, "p14": 15, "success": 81, "n": 20, "pnd": 3, "ac": 4, "dom": 30, "sold": null, "past": [], "strength": 4.9, "control": "Buyer\u2019s", "lat": 38.8943, "lon": -77.4311, "sub": false, "ytd_inv": -8, "ytd_sales": -3, "ytd_sr": 85}, {"side": "top", "href": {"Family": "https://cstmarketupdate.netlify.app/leesburg_family_market_snapshot", "Luxury": "https://cstmarketupdate.netlify.app/leesburg_luxury_market_snapshot"}, "name": "Leesburg", "uc": 35, "p30": 41, "p14": 12, "success": 60, "n": 65, "pnd": 6, "ac": 17, "dom": 50, "sold": null, "past": [], "strength": 2.4, "control": "Buyer\u2019s", "lat": 39.1157, "lon": -77.5636, "sub": false, "ytd_inv": 1, "ytd_sales": -9, "ytd_sr": 73}, {"side": "top", "href": {"Family": "https://cstmarketupdate.netlify.app/reston_family_market_snapshot", "Luxury": "https://cstmarketupdate.netlify.app/reston_luxury_market_snapshot"}, "name": "Reston", "uc": 35, "p30": 33, "p14": 12, "success": 70, "n": 34, "pnd": 5, "ac": 7, "dom": 36, "sold": null, "past": [], "strength": 3.8, "control": "Buyer\u2019s", "lat": 38.9586, "lon": -77.357, "sub": false, "ytd_inv": 34, "ytd_sales": 26, "ytd_sr": 76}, {"side": "bottom", "href": {"Family": "https://cstmarketupdate.netlify.app/annandale_family_market_snapshot", "Luxury": "https://cstmarketupdate.netlify.app/annandale_luxury_market_snapshot"}, "name": "Annandale", "uc": 34, "p30": 45, "p14": 11, "success": 75, "n": 44, "pnd": 5, "ac": 10, "dom": 37, "sold": null, "past": [], "strength": 4.1, "control": "Buyer\u2019s", "lat": 38.8308, "lon": -77.2108, "sub": false}, {"side": "left", "href": {"Family": "https://cstmarketupdate.netlify.app/round_hill_family_market_snapshot", "Luxury": "https://cstmarketupdate.netlify.app/round_hill_luxury_market_snapshot"}, "name": "Round Hill", "uc": 32, "p30": 33, "p14": 5, "success": 60, "n": 22, "pnd": 3, "ac": 4, "dom": 57, "sold": null, "past": [], "strength": 1.9, "control": "Buyer\u2019s", "lat": 39.1265, "lon": -77.7719, "sub": false, "ytd_inv": 36, "ytd_sales": 51, "ytd_sr": 75}, {"side": "top", "href": {"Family": "https://cstmarketupdate.netlify.app/purcellville_family_market_snapshot", "Luxury": "https://cstmarketupdate.netlify.app/purcellville_luxury_market_snapshot"}, "name": "Purcellville", "uc": 30, "p30": 53, "p14": 6, "success": 79, "n": 33, "pnd": 5, "ac": 5, "dom": 42, "sold": null, "past": [], "strength": 3.9, "control": "Buyer\u2019s", "lat": 39.1362, "lon": -77.7144, "sub": false, "ytd_inv": -10, "ytd_sales": -12, "ytd_sr": 78}, {"side": "top", "href": {"Family": "https://cstmarketupdate.netlify.app/sterling_family_market_snapshot", "Luxury": "https://cstmarketupdate.netlify.app/sterling_luxury_market_snapshot"}, "name": "Sterling", "uc": 30, "p30": 37, "p14": 9, "success": 70, "n": 56, "pnd": 5, "ac": 12, "dom": 34, "sold": null, "past": [], "strength": 3.8, "control": "Buyer\u2019s", "lat": 39.0067, "lon": -77.4291, "sub": false}, {"side": "top", "href": {"Family": "https://cstmarketupdate.netlify.app/mclean_family_market_snapshot", "Luxury": "https://cstmarketupdate.netlify.app/mclean_luxury_market_snapshot"}, "name": "McLean", "uc": 29, "p30": 21, "p14": 10, "success": 61, "n": 31, "pnd": 3, "ac": 6, "dom": 45, "sold": null, "past": [], "strength": 2.5, "control": "Buyer\u2019s", "lat": 38.9483, "lon": -77.1775, "sub": false, "ytd_inv": 3, "ytd_sales": 9, "ytd_sr": 73}, {"side": "bottom", "href": {"Family": "https://cstmarketupdate.netlify.app/haymarket_family_market_snapshot", "Luxury": "https://cstmarketupdate.netlify.app/haymarket_luxury_market_snapshot"}, "name": "Haymarket", "uc": 27, "p30": 36, "p14": 13, "success": 57, "n": 30, "pnd": 1, "ac": 7, "dom": 55, "sold": null, "past": [], "strength": 1.6, "control": "Buyer\u2019s", "lat": 38.8121, "lon": -77.6369, "sub": false, "ytd_inv": -8, "ytd_sales": -11, "ytd_sr": 69}, {"side": "left", "href": {"Family": "https://cstmarketupdate.netlify.app/herndon_family_market_snapshot", "Luxury": "https://cstmarketupdate.netlify.app/herndon_luxury_market_snapshot"}, "name": "Herndon", "uc": 26, "p30": 30, "p14": 8, "success": 56, "n": 144, "pnd": 10, "ac": 27, "dom": 48, "sold": null, "past": [], "strength": 1.9, "control": "Buyer\u2019s", "lat": 38.9508, "lon": -77.3963, "sub": false}, {"side": "top", "href": {"Family": "https://cstmarketupdate.netlify.app/great_falls_family_market_snapshot", "Luxury": "https://cstmarketupdate.netlify.app/great_falls_luxury_market_snapshot"}, "name": "Great Falls", "uc": 25, "p30": 38, "p14": 0, "success": 48, "n": 20, "pnd": 2, "ac": 3, "dom": 51, "sold": null, "past": [], "strength": 1.3, "control": "Buyer\u2019s", "lat": 39.0021, "lon": -77.2886, "sub": false, "ytd_inv": -12, "ytd_sales": -9, "ytd_sr": 75}], "Luxury": [{"side": "left", "href": {"Family": "https://cstmarketupdate.netlify.app/round_hill_family_market_snapshot", "Luxury": "https://cstmarketupdate.netlify.app/round_hill_luxury_market_snapshot"}, "name": "Round Hill", "uc": 67, "p30": 100, "p14": 0, "success": null, "n": 3, "pnd": 0, "ac": 2, "dom": 141, "sold": null, "past": [], "strength": 2.2, "control": "Seller\u2019s", "lat": 39.1265, "lon": -77.7719, "sub": false, "ytd_inv": -14, "ytd_sales": 62, "ytd_sr": 88}, {"side": "bottom", "href": {"Family": "https://cstmarketupdate.netlify.app/annandale_family_market_snapshot", "Luxury": "https://cstmarketupdate.netlify.app/annandale_luxury_market_snapshot"}, "name": "Annandale", "uc": 60, "p30": 100, "p14": 20, "success": 86, "n": 5, "pnd": 1, "ac": 2, "dom": 59, "sold": null, "past": [], "strength": 4.5, "control": "Neutral", "lat": 38.8308, "lon": -77.2108, "sub": false}, {"side": "top", "href": {"Family": "https://cstmarketupdate.netlify.app/purcellville_family_market_snapshot", "Luxury": "https://cstmarketupdate.netlify.app/purcellville_luxury_market_snapshot"}, "name": "Purcellville", "uc": 58, "p30": 100, "p14": 8, "success": 62, "n": 12, "pnd": 2, "ac": 5, "dom": 70, "sold": null, "past": [], "strength": 2.7, "control": "Neutral", "lat": 39.1362, "lon": -77.7144, "sub": false, "ytd_inv": -23, "ytd_sales": -25, "ytd_sr": 67}, {"side": "bottom", "href": {"Family": "https://cstmarketupdate.netlify.app/aldie_family_market_snapshot", "Luxury": "https://cstmarketupdate.netlify.app/aldie_luxury_market_snapshot"}, "name": "Aldie", "uc": 56, "p30": 67, "p14": 11, "success": 75, "n": 9, "pnd": 4, "ac": 1, "dom": 42, "sold": null, "past": [], "strength": 4.5, "control": "Neutral", "lat": 38.9748, "lon": -77.6422, "sub": false, "ytd_inv": 5, "ytd_sales": 16, "ytd_sr": 79}, {"side": "top", "href": {"Family": "https://cstmarketupdate.netlify.app/ashburn_family_market_snapshot", "Luxury": "https://cstmarketupdate.netlify.app/ashburn_luxury_market_snapshot"}, "name": "Ashburn", "uc": 56, "p30": 100, "p14": 6, "success": 52, "n": 16, "pnd": 1, "ac": 8, "dom": 71, "sold": null, "past": [], "strength": 2.0, "control": "Neutral", "lat": 39.0437, "lon": -77.4875, "sub": false, "ytd_inv": 3, "ytd_sales": 9, "ytd_sr": 75}, {"side": "right", "href": {"Family": "https://cstmarketupdate.netlify.app/fairfax_city_family_market_snapshot", "Luxury": "https://cstmarketupdate.netlify.app/fairfax_city_luxury_market_snapshot"}, "name": "Fairfax", "uc": 53, "p30": 62, "p14": 13, "success": 44, "n": 15, "pnd": 4, "ac": 4, "dom": 48, "sold": null, "past": [], "strength": 2.4, "control": "Neutral", "lat": 38.8082, "lon": -77.3064, "sub": false, "ytd_inv": 3, "ytd_sales": 11, "ytd_sr": 78}, {"side": "right", "href": {"Family": "https://cstmarketupdate.netlify.app/fairfax_station_family_market_snapshot", "Luxury": "https://cstmarketupdate.netlify.app/fairfax_station_luxury_market_snapshot"}, "name": "Fairfax Station", "uc": 50, "p30": 50, "p14": 12, "success": 67, "n": 8, "pnd": 2, "ac": 2, "dom": 58, "sold": null, "past": [], "strength": 2.9, "control": "Neutral", "lat": 38.7572, "lon": -77.3161, "sub": false, "ytd_inv": -11, "ytd_sales": -11, "ytd_sr": 79}, {"side": "right", "href": {"Family": "https://cstmarketupdate.netlify.app/oakton_family_market_snapshot", "Luxury": "https://cstmarketupdate.netlify.app/oakton_luxury_market_snapshot"}, "name": "Oakton", "uc": 50, "p30": 50, "p14": 38, "success": 58, "n": 8, "pnd": 2, "ac": 2, "dom": 96, "sold": null, "past": [], "strength": 2.2, "control": "Neutral", "lat": 38.8527, "lon": -77.3011, "sub": false, "ytd_inv": -10, "ytd_sales": -20, "ytd_sr": 71}, {"side": "top", "href": {"Family": "https://cstmarketupdate.netlify.app/reston_family_market_snapshot", "Luxury": "https://cstmarketupdate.netlify.app/reston_luxury_market_snapshot"}, "name": "Reston", "uc": 50, "p30": null, "p14": 50, "success": 83, "n": 4, "pnd": 0, "ac": 0, "dom": 42, "sold": null, "past": [], "strength": null, "control": "Neutral", "lat": 38.9586, "lon": -77.357, "sub": false, "ytd_inv": 12, "ytd_sales": 22, "ytd_sr": 78}, {"side": "left", "href": {"Family": "https://cstmarketupdate.netlify.app/centreville_family_market_snapshot", "Luxury": "https://cstmarketupdate.netlify.app/centreville_luxury_market_snapshot"}, "name": "Centreville", "uc": 40, "p30": null, "p14": 20, "success": 36, "n": 5, "pnd": 0, "ac": 0, "dom": 66, "sold": null, "past": [], "strength": null, "control": "Neutral", "lat": 38.8403, "lon": -77.4289, "sub": false, "ytd_inv": 40, "ytd_sales": 4, "ytd_sr": 55}, {"side": "top", "href": {"Family": "https://cstmarketupdate.netlify.app/leesburg_family_market_snapshot", "Luxury": "https://cstmarketupdate.netlify.app/leesburg_luxury_market_snapshot"}, "name": "Leesburg", "uc": 34, "p30": 67, "p14": 9, "success": 52, "n": 44, "pnd": 5, "ac": 10, "dom": 65, "sold": null, "past": [], "strength": 1.3, "control": "Buyer\u2019s", "lat": 39.1157, "lon": -77.5636, "sub": false, "ytd_inv": 6, "ytd_sales": -6, "ytd_sr": 64}, {"side": "bottom", "href": {"Family": "https://cstmarketupdate.netlify.app/falls_church_family_market_snapshot", "Luxury": "https://cstmarketupdate.netlify.app/falls_church_luxury_market_snapshot"}, "name": "Falls Church", "uc": 33, "p30": 50, "p14": 6, "success": 37, "n": 18, "pnd": 1, "ac": 5, "dom": 67, "sold": null, "past": [], "strength": 1.1, "control": "Buyer\u2019s", "lat": 38.8823, "lon": -77.1531, "sub": false}, {"side": "left", "href": {"Family": "https://cstmarketupdate.netlify.app/herndon_family_market_snapshot", "Luxury": "https://cstmarketupdate.netlify.app/herndon_luxury_market_snapshot"}, "name": "Herndon", "uc": 33, "p30": 100, "p14": 0, "success": 58, "n": 3, "pnd": 0, "ac": 1, "dom": 32, "sold": null, "past": [], "strength": 3.2, "control": "Buyer\u2019s", "lat": 38.9508, "lon": -77.3963, "sub": false}, {"side": "top", "href": {"Family": "https://cstmarketupdate.netlify.app/sterling_family_market_snapshot", "Luxury": "https://cstmarketupdate.netlify.app/sterling_luxury_market_snapshot"}, "name": "Sterling", "uc": 33, "p30": 100, "p14": 0, "success": 29, "n": 3, "pnd": 0, "ac": 1, "dom": 47, "sold": null, "past": [], "strength": 1.8, "control": "Buyer\u2019s", "lat": 39.0067, "lon": -77.4291, "sub": false}, {"side": "left", "href": {"Family": "https://cstmarketupdate.netlify.app/chantilly_family_market_snapshot", "Luxury": "https://cstmarketupdate.netlify.app/chantilly_luxury_market_snapshot"}, "name": "Chantilly", "uc": 25, "p30": 50, "p14": 0, "success": 74, "n": 4, "pnd": 0, "ac": 1, "dom": 18, "sold": null, "past": [], "strength": 4.8, "control": "Buyer\u2019s", "lat": 38.8943, "lon": -77.4311, "sub": false, "ytd_inv": 30, "ytd_sales": 23, "ytd_sr": 74}, {"side": "bottom", "href": {"Family": "https://cstmarketupdate.netlify.app/haymarket_family_market_snapshot", "Luxury": "https://cstmarketupdate.netlify.app/haymarket_luxury_market_snapshot"}, "name": "Haymarket", "uc": 25, "p30": 38, "p14": 5, "success": 53, "n": 20, "pnd": 2, "ac": 3, "dom": 49, "sold": null, "past": [], "strength": 1.6, "control": "Buyer\u2019s", "lat": 38.8121, "lon": -77.6369, "sub": false, "ytd_inv": 76, "ytd_sales": 32, "ytd_sr": 64}, {"side": "top", "href": {"Family": "https://cstmarketupdate.netlify.app/great_falls_family_market_snapshot", "Luxury": "https://cstmarketupdate.netlify.app/great_falls_luxury_market_snapshot"}, "name": "Great Falls", "uc": 24, "p30": 100, "p14": 7, "success": 54, "n": 41, "pnd": 5, "ac": 5, "dom": 103, "sold": null, "past": [], "strength": 1.1, "control": "Buyer\u2019s", "lat": 39.0021, "lon": -77.2886, "sub": false, "ytd_inv": 4, "ytd_sales": -10, "ytd_sr": 56}, {"side": "right", "href": {"Family": "https://cstmarketupdate.netlify.app/vienna_family_market_snapshot", "Luxury": "https://cstmarketupdate.netlify.app/vienna_luxury_market_snapshot"}, "name": "Vienna", "uc": 23, "p30": 40, "p14": 9, "success": 62, "n": 22, "pnd": 2, "ac": 3, "dom": 72, "sold": null, "past": [], "strength": 1.6, "control": "Buyer\u2019s", "lat": 38.9012, "lon": -77.2653, "sub": false, "ytd_inv": -6, "ytd_sales": 4, "ytd_sr": 72}, {"side": "top", "href": {"Family": "https://cstmarketupdate.netlify.app/mclean_family_market_snapshot", "Luxury": "https://cstmarketupdate.netlify.app/mclean_luxury_market_snapshot"}, "name": "McLean", "uc": 22, "p30": 8, "p14": 10, "success": 50, "n": 51, "pnd": 6, "ac": 5, "dom": 92, "sold": null, "past": [], "strength": 0.7, "control": "Buyer\u2019s", "lat": 38.9483, "lon": -77.1775, "sub": false, "ytd_inv": -4, "ytd_sales": 5, "ytd_sr": 61}, {"side": "bottom", "href": {"Family": "https://cstmarketupdate.netlify.app/springfield_family_market_snapshot", "Luxury": "https://cstmarketupdate.netlify.app/springfield_luxury_market_snapshot"}, "name": "Springfield", "uc": 17, "p30": 0, "p14": 0, "success": 67, "n": 6, "pnd": 0, "ac": 1, "dom": 68, "sold": null, "past": [], "strength": 1.7, "control": "Buyer\u2019s", "lat": 38.7748, "lon": -77.2173, "sub": false}, {"side": "right", "href": {"Family": "https://cstmarketupdate.netlify.app/arlington_family_market_snapshot", "Luxury": "https://cstmarketupdate.netlify.app/arlington_luxury_market_snapshot"}, "name": "Arlington", "uc": 12, "p30": 33, "p14": 4, "success": 57, "n": 24, "pnd": 1, "ac": 2, "dom": 66, "sold": null, "past": [], "strength": 0.9, "control": "Buyer\u2019s", "lat": 38.8816, "lon": -77.091, "sub": false, "ytd_inv": -4, "ytd_sales": -9, "ytd_sr": 63}]}, METRICS = [{"key": "uc", "tab": "% Under Contract", "unit": "%", "runit": "%", "head": "% of Homes Under Contract", "desc": "of listings under contract", "box": "of Current Inventory Under Contract", "why": "This is an opportunity for a buyer to get into the market, or to move up while sellers are still negotiating.", "bands": [[39, "red", "Weak", "under 40%"], [60, "yel", "Neutral", "40 to 60%"], [null, "grn", "Strong", "over 60%"]]}, {"runit": "%", "key": "p30", "tab": "30-Day", "unit": "%", "head": "Under Contract, Last 30 Days", "desc": "of homes listed in the last 30 days went under contract", "why": "The market still has buyer activity for homes that are priced right and prepared for today&rsquo;s buyer.", "bands": [[19, "red", "Weak", "under 20%"], [40, "yel", "Neutral", "20 to 40%"], [null, "grn", "Strong", "over 40%"]]}, {"runit": "%", "key": "p14", "tab": "14-Day", "unit": "%", "head": "14-Day Absorption Rate", "desc": "of all listings went under contract in the last 14 days", "why": "This is the first reading to turn, so it shows what the market is doing now rather than what it did last month.", "bands": [[9, "red", "Weak", "under 10%"], [20, "yel", "Neutral", "10 to 20%"], [null, "grn", "Strong", "over 20%"]]}, {"runit": "%", "key": "success", "tab": "Success Rate", "unit": "%", "head": "Success Rate", "desc": "of listings that ended, the share that sold", "why": "Pricing and preparation decide which side of that line a home lands on.", "bands": [[69, "red", "Weak", "under 70%"], [80, "yel", "Neutral", "70 to 80%"], [null, "grn", "Strong", "over 80%"]]}, {"key": "dom", "tab": "Days on Market", "unit": "", "runit": " days", "head": "Average Days on Market", "desc": "averaged over the fastest 80% of listings", "why": "Homes priced right move well inside that. The ones that are not are what stretch the average.", "bands": [[29, "grn", "Strong", "under 30 days"], [60, "yel", "Neutral", "30 to 60 days"], [null, "red", "Weak", "over 60 days"]], "inv": true}, {"key": "d30_inv", "tab": "30 Day Inv", "unit": "%", "runit": "%", "signed": true, "inv": true, "head": "30-Day Inventory", "desc": "change in inventory over the last 30 days \u2014 from the an earlier build build", "why": "New competition arriving. Inventory building faster than sales is what moves a market toward the buyer.", "bands": [[-11, "grn", "Strong", "under -10%"], [10, "yel", "Neutral", "-10% to +10%"], [null, "red", "Weak", "over +10%"]], "stale": "an earlier build"}, {"key": "d30_sales", "tab": "30 Day Sales", "unit": "%", "runit": "%", "signed": true, "head": "30-Day Sales", "desc": "change in sales over the last 30 days \u2014 from the an earlier build build", "why": "Whether buyers are actually transacting. Read it against inventory above: the gap between the two is the story.", "bands": [[-11, "red", "Weak", "under -10%"], [10, "yel", "Neutral", "-10% to +10%"], [null, "grn", "Strong", "over +10%"]], "stale": "an earlier build"}, {"key": "ytd_inv", "tab": "YTD Inv", "unit": "%", "runit": "%", "signed": true, "inv": true, "head": "Year-to-Date Inventory", "desc": "2026 inventory against 2025", "why": "A year of supply in one number. It says whether this is a normal season or a genuine shift in how much is for sale.", "bands": [[-11, "grn", "Strong", "under -10%"], [10, "yel", "Neutral", "-10% to +10%"], [null, "red", "Weak", "over +10%"]]}, {"key": "ytd_sales", "tab": "YTD Sales", "unit": "%", "runit": "%", "signed": true, "head": "Year-to-Date Sales", "desc": "2026 sales against 2025", "why": "Demand over the same year. Sales falling while inventory rises is the combination that resets prices.", "bands": [[-11, "red", "Weak", "under -10%"], [10, "yel", "Neutral", "-10% to +10%"], [null, "grn", "Strong", "over +10%"]]}, {"key": "ytd_sr", "tab": "YTD Success", "unit": "%", "runit": "%", "head": "Year-to-Date Success Rate", "desc": "of the homes listed this year, the share that sold", "why": "Of everything that came to market this year, how much actually sold. The widest view of a seller\u2019s odds.", "bands": [[69, "red", "Weak", "under 70%"], [80, "yel", "Neutral", "70 to 80%"], [null, "grn", "Strong", "over 80%"]]}], REGION = {"Family": {"uc": 33, "p14": 12, "success": 67, "dom": 43, "p30": 43, "d30_inv": null, "d30_sales": null, "ytd_inv": 0, "ytd_sales": -1, "ytd_sr": 78}, "Luxury": {"uc": 32, "p14": 9, "success": 54, "dom": 70, "p30": 51, "d30_inv": null, "d30_sales": null, "ytd_inv": 4, "ytd_sales": 2, "ytd_sr": 68}};
   // One region payload per step of the timeline, this week's last.
-  var REGION_BY_WEEK = [{"Family": {"dom": 39, "p14": 13, "p30": 41, "success": 71, "uc": 33}, "Luxury": {"dom": 62, "p14": 11, "p30": 39, "success": 58, "uc": 29}}, {"Family": {"dom": 40, "p14": 13, "p30": 41, "success": 70, "uc": 33}, "Luxury": {"dom": 63, "p14": 11, "p30": 41, "success": 58, "uc": 29}}, {"Family": {"dom": 41, "p14": 13, "p30": 40, "success": 69, "uc": 32}, "Luxury": {"dom": 66, "p14": 8, "p30": 41, "success": 54, "uc": 29}}, {"Family": {"uc": 34, "p14": 15, "success": 69, "dom": 43, "p30": 42, "d30_inv": 44, "d30_sales": 0, "ytd_inv": 0, "ytd_sales": -1, "ytd_sr": 78}, "Luxury": {"uc": 30, "p14": 8, "success": 55, "dom": 68, "p30": 42, "d30_inv": 14, "d30_sales": -12, "ytd_inv": 4, "ytd_sales": 2, "ytd_sr": 68}}];
+  var REGION_BY_WEEK = [{"Family": {"uc": 33, "p14": 12, "success": 67, "dom": 43, "p30": 43, "d30_inv": null, "d30_sales": null, "ytd_inv": 0, "ytd_sales": -1, "ytd_sr": 78}, "Luxury": {"uc": 32, "p14": 9, "success": 54, "dom": 70, "p30": 51, "d30_inv": null, "d30_sales": null, "ytd_inv": 4, "ytd_sales": 2, "ytd_sr": 68}}];
 
   // The region figures for the week showing. A week that never
   // recorded a reading returns undefined for it, and the box that
@@ -2849,7 +2812,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
   // Every week the map can step through, oldest first, with this
   // week last. Casey, 14 Nov 2026: "if I have the Oct 22 MSS can you
   // add that?" - so this is three, not two.
-  var WEEKS = ["November 3", "November 11", "November 18", "November 25"];
+  var WEEKS = ["December 2"];
   // Which week is on the map: an index into a town's `past` array, or
   // WEEKS.length - 1 for this week's own figures.
   var atWeek = WEEKS.length - 1;
@@ -2862,7 +2825,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
     // dash, rather than borrowing a number from another week.
     return (r.past && r.past[atWeek]) || NODATA;
   }
-  var HEADS = {"Family": {"uc": "52% of the family markets are buyer&rsquo;s markets at this time", "p30": "42% of the homes listed in the last 30 days are already under contract", "p14": "15% of everything on the market went under contract in the last two weeks", "success": "69% of the family listings that ended sold, and 31% came off unsold", "dom": "The average family home that sells is finding its buyer in 43 days", "d30_inv": "The typical family market added 44% more inventory in the last 30 days", "d30_sales": "Sales held flat across the family markets", "ytd_inv": "Family inventory is level with last year", "ytd_sales": "Family sales are running 1% behind last year", "ytd_sr": "78% of the family homes listed this year have sold"}, "Luxury": {"uc": "57% of the luxury markets are buyer&rsquo;s markets at this time", "p30": "42% of the homes listed in the last 30 days are already under contract", "p14": "8% of everything on the market went under contract in the last two weeks", "success": "55% of the luxury listings that ended sold, and 45% came off unsold", "dom": "The average luxury home that sells is finding its buyer in 68 days", "d30_inv": "The typical luxury market added 14% more inventory in the last 30 days", "d30_sales": "Sales fell 12% in the typical luxury market over the last 30 days", "ytd_inv": "There is 4% more luxury inventory this year than last", "ytd_sales": "Luxury sales are running 2% ahead of last year", "ytd_sr": "68% of the luxury homes listed this year have sold"}};
+  var HEADS = {"Family": {"uc": "62% of the family markets are buyer&rsquo;s markets at this time", "p30": "43% of the homes listed in the last 30 days are already under contract", "p14": "12% of everything on the market went under contract in the last two weeks", "success": "67% of the family listings that ended sold, and 33% came off unsold", "dom": "The average family home that sells is finding its buyer in 43 days", "d30_inv": "Inventory held flat across the family markets", "d30_sales": "Sales held flat across the family markets", "ytd_inv": "Family inventory is level with last year", "ytd_sales": "Family sales are running 1% behind last year", "ytd_sr": "78% of the family homes listed this year have sold"}, "Luxury": {"uc": "52% of the luxury markets are buyer&rsquo;s markets at this time", "p30": "51% of the homes listed in the last 30 days are already under contract", "p14": "9% of everything on the market went under contract in the last two weeks", "success": "54% of the luxury listings that ended sold, and 46% came off unsold", "dom": "The average luxury home that sells is finding its buyer in 70 days", "d30_inv": "Inventory held flat across the luxury markets", "d30_sales": "Sales held flat across the luxury markets", "ytd_inv": "There is 4% more luxury inventory this year than last", "ytd_sales": "Luxury sales are running 2% ahead of last year", "ytd_sr": "68% of the luxury homes listed this year have sold"}};
   // The same flag the Roadmaps and the Pricing Reports use, drawn once
   // and tinted by the band class on its wrapper - currentColor, so the
   // cloth takes the colour and the pole stays its own grey.
@@ -2964,10 +2927,12 @@ svg.leaflet-image-layer.leaflet-interactive path {
              + ' style="width:' + d + 'px;height:' + d + 'px;font-size:'
              + (d > 44 ? 14 : 12) + 'px">' + shown + '</a>'}),
         riseOnHover:true, title:r.name});
-      var off = {bottom:[0, d/2 - 2], top:[0, -(d/2 - 2)],
-                 left:[-(d/2 + 3), 0], right:[d/2 + 3, 0]}[r.side];
       mk.bindTooltip(r.name, {permanent:true, direction:r.side,
-                              className:'pinlabel', offset:off});
+                              className:'pinlabel',
+                              offset:OFFSET(r.side, d)});
+      // declutter() needs the circle's diameter to work out where a
+      // label would sit on each side of it.
+      r.__d = d;
       // The playback tweens this marker in place rather than building
       // a new one, so it needs to be findable later.
       r.__mk = mk;
@@ -2993,6 +2958,124 @@ svg.leaflet-image-layer.leaflet-interactive path {
     });
 
     chrome();
+    // After the circles are on the map, not before: a label's box is
+    // only measurable once it has been drawn.
+    requestAnimationFrame(function(){ declutter(rows); });
+  }
+
+  function OFFSET(side, d){
+    return PLACES(d)[side].off;
+  }
+
+  // Eight places a name can sit, not four. Leaflet only knows four
+  // directions, so the corners are a direction plus a sideways nudge -
+  // which is enough, because the tooltip is anchored from the point
+  // the offset lands on. The four sides stay first in the order so a
+  // name only goes diagonal when no square side is clear.
+  function PLACES(d){
+    var r = d / 2, o = r - 2, w = r + 3;
+    return {
+      bottom:       {dir:'bottom', off:[0, o]},
+      top:          {dir:'top',    off:[0, -o]},
+      left:         {dir:'left',   off:[-w, 0]},
+      right:        {dir:'right',  off:[w, 0]},
+      bottomright:  {dir:'bottom', off:[r + 8, o - 2]},
+      bottomleft:   {dir:'bottom', off:[-(r + 8), o - 2]},
+      topright:     {dir:'top',    off:[r + 8, -(o - 2)]},
+      topleft:      {dir:'top',    off:[-(r + 8), -(o - 2)]}
+    };
+  }
+
+  // Move each town's name to whichever side of its circle is clearest.
+  //
+  // Casey, 3 Dec 2026: "we need to move city labels on the map so we
+  // can see them. Right now they are covered."
+  //
+  // The side was being chosen in Python from the coordinates - push
+  // each name away from its nearest neighbours - with a hand-written
+  // override for every pair that still collided. That works until the
+  // circles change size, which they do every week, because a circle
+  // scales with the market's inventory and a name sits outside it. It
+  // also cannot know how wide "Fairfax Station" renders. So Annandale
+  // and Springfield arrived last week and landed on top of Fairfax
+  // Station, and nothing in the build could see it.
+  //
+  // Overlap only exists in pixels, so it is settled in pixels, here,
+  // once the map has drawn: try each side, measure what the label
+  // would actually cover, and keep the side that covers least. The
+  // coordinate-based side stays as the first candidate, so a name that
+  // was already clear does not move.
+  function declutter(rows){
+
+    function area(a, b){
+      var w = Math.min(a.right, b.right) - Math.max(a.left, b.left);
+      var h = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top);
+      return (w > 0 && h > 0) ? w * h : 0;
+    }
+
+    var live = rows.filter(function(r){
+      return r.__mk && r.__mk.getTooltip() && r.__mk.getTooltip().getElement();
+    });
+    if (!live.length) return;
+
+    var items = live.map(function(r){
+      var tt = r.__mk.getTooltip();
+      var pin = r.__mk._icon.querySelector('.pin');
+      return {tt: tt, el: tt.getElement(), d: r.__d || 24,
+              first: r.side, at: null,
+              pin: (pin || r.__mk._icon).getBoundingClientRect()};
+    });
+
+    function put(it, side){
+      var P = PLACES(it.d)[side];
+      it.tt.options.direction = P.dir;
+      it.tt.options.offset = L.point(P.off);
+      it.tt.update();
+      it.at = side;
+      return it.el.getBoundingClientRect();
+    }
+
+    // Start each name where the coordinates said, so one that was
+    // already clear does not move, then settle the ones that are not.
+    items.forEach(function(it){
+      it.box = put(it, PLACES(it.d)[it.first] ? it.first : 'bottom');
+    });
+
+    // Biggest circles first: they have the fewest clear sides. Then
+    // two more passes, because placing greedily cannot see the names
+    // that come after it - Annandale and Springfield each landed in
+    // the only gap the other needed. A second look, with every name
+    // already down, lets the pair separate.
+    var order = items.slice().sort(function(a, b){ return b.d - a.d; });
+    for (var pass = 0; pass < 3; pass++){
+      var moved = 0;
+      order.forEach(function(it){
+        var best = null, least = Infinity;
+        SIDES_FROM(it.first).forEach(function(side){
+          var box = put(it, side), hit = 0;
+          items.forEach(function(o){
+            // A name over another name costs four times a name
+            // clipping the edge of a circle: the circle still reads
+            // under a letter or two, the other name does not. Given
+            // the choice the labels spread out and lean on circles.
+            hit += area(box, o.pin);
+            if (o !== it) hit += area(box, o.box) * 4;
+          });
+          if (hit < least - 0.5){ least = hit; best = side; }
+        });
+        var was = it.at;
+        it.box = put(it, best);
+        if (best !== was) moved++;
+      });
+      if (!moved) break;
+    }
+  }
+
+  function SIDES_FROM(first){
+    var all = ['bottom','top','left','right',
+               'bottomright','bottomleft','topright','topleft'];
+    if (all.indexOf(first) < 0) first = 'bottom';
+    return [first].concat(all.filter(function(x){ return x !== first; }));
   }
 
   // Everything around the circles: the caption, the headline,
@@ -3135,6 +3218,13 @@ svg.leaflet-image-layer.leaflet-interactive path {
     });
     tiles.addTo(map);
     layers[s] = L.layerGroup().addTo(map);
+    // Zooming moves the circles relative to each other, so a side that
+    // was clear at one zoom is not clear at the next. Re-settled after
+    // the move rather than during it: the boxes are only worth
+    // measuring once they have stopped.
+    map.on('zoomend moveend', function(){
+      if (DATA[s]) requestAnimationFrame(function(){ declutter(DATA[s]); });
+    });
     return map;
   }
 
@@ -3388,9 +3478,4 @@ svg.leaflet-image-layer.leaflet-interactive path {
   } catch (e) {}
 })();
 </script>
-<div class="mss-build-wrap"><style>/* mss-build */
-  .mss-build{display:block; margin-top:7px; font-family:Georgia,serif;
-     font-size:10px; letter-spacing:.18em; color:#C9BFAE;}
-  .mss-build-wrap{text-align:center; padding:0 0 14px;}
-  @media print{.mss-build,.mss-build-wrap{display:none;}}
-/* end mss-build */</style><span class="mss-build">BUILD 217b3b</span></div></body></html>
+</body></html>

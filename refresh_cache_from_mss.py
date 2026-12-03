@@ -18,7 +18,15 @@ def grab(t, pat):
 def parse(path):
     t = txt(path.read_text(encoding="utf-8", errors="ignore"))
     head = grab(t, r'Current Market Conditions (\w+ Control the [^.]*? Market|[^.]*? Market is Neutral)')
-    cap = grab(t, r"((?:BUYER|SELLER)[’']S MARKET[^0-9]*?FLAG|NEUTRAL MARKET[^0-9]*?FLAG|BALANCED MARKET)")
+    # The Dec 2026 MSS writes a new kind of headline ("Reston Family Homes:
+    # 70% of Listings Sell", "Realtors Are Failing to Find Buyers for 44% of
+    # Herndon Family Homes") followed by a "Realtors failed to find buyers"
+    # paragraph. Read that headline and paragraph when the old one is absent.
+    sub = None
+    if not head:
+        head = grab(t, r'Current Market Conditions (.+?) (?=Realtors failed to find buyers)')
+        sub = grab(t, r'(Realtors failed to find buyers.+?) (?=(?:STRONG |WEAK )?(?:BUYER|SELLER)[’\']S MARKET|NEUTRAL MARKET|BALANCED MARKET)')
+    cap = grab(t, r"((?:STRONG |WEAK )?(?:BUYER|SELLER)[’']S MARKET[^0-9]*?FLAG|NEUTRAL MARKET[^0-9]*?FLAG|BALANCED MARKET)")
     read = grab(t, r'FLAG (\d+% of the homes listed in the last 30 days went under contract[^.]*\.)')
     st = {
         "under_contract": grab(t, r'Total Homes Under Contract (\d+%)'),
@@ -27,10 +35,17 @@ def parse(path):
         "success_rate": grab(t, r'Sold or Withdrawn in the Last 90 Days.*?Success Rate (\d+%)'),
         "uc_14": grab(t, r'and (\d+%) of the listin\w* here went under contract in the last 14 days'),
     }
+    if not st.get("uc_30"):
+        st["uc_30"] = grab(t, r'(\d+%) of the homes listed in the last 30 days went under contract')
     ctl = None
     if head:
         ctl = "Buyer's" if head.startswith("Buyers") else "Seller's" if head.startswith("Sellers") else "Neutral"
+    # The new headlines do not name who is in control; the capsule does.
+    if cap and not (head or "").startswith(("Buyers", "Sellers")):
+        cu = cap.upper()
+        ctl = "Seller's" if "SELLER" in cu else "Buyer's" if "BUYER" in cu else "Neutral"
     st["control"] = ctl
+    st["_sub"] = sub
     asof = grab(t, r'AS OF ([A-Z]+ \d+, \d{4})') or grab(t, r'Week of ([A-Z][a-z]+ \d+, \d{4})')
     return {k: v for k, v in st.items() if v}, head, cap, read, asof
 
@@ -48,6 +63,7 @@ def main():
     pages += [(f, "TH_" + f.stem) for f in sorted((HERE / "mss_pages_townhome").glob("*_Market_Snapshot.html"))]
     for f, slug in pages:
         st, head, cap, read, asof = parse(f)
+        sub = st.pop("_sub", None)
         if not st.get("under_contract"):
             continue
         e = cache.setdefault(slug, {})
@@ -68,6 +84,14 @@ def main():
                           [[st["uc_14"], "Of all listings, under contract in 14 days"]] if st.get("uc_14") else [])
             if c.get("capsule"):
                 c["flags"] = 2 if "DOUBLE" in c["capsule"] else 1
+                cu = c["capsule"].upper()
+                col = "green" if "GREEN" in cu else "red" if "RED" in cu else "yellow" if "YELLOW" in cu else None
+                if col:
+                    c["flag_color"] = col
+                    c["flag_hex"] = {"green": "#1B9E4B", "red": "#B3261E", "yellow": "#F2C117"}[col]
+            if sub:
+                c["sub"] = sub
+                c.pop("headline_figure", None)
         e["refreshed_from"] = f"{f.parent.name} ({asof or 'Nov 11, 2026'})"
         n += 1
     cache_f.write_text(json.dumps(cache, indent=1))
