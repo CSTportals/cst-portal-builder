@@ -39,7 +39,7 @@ FOLD_ASSETS = ('<style>.mf-fold>summary{list-style:none;cursor:pointer;text-alig
     '.forEach(function(d){d.open=true;});});</script>\n')
 
 
-def _fold(h, h2_pattern, summary, heading=None):
+def _fold(h, h2_pattern, summary, heading=None, open_=False):
     """Keep the section's heading; put the rest of its wrap behind a link."""
     m = re.search(h2_pattern, h, re.S)
     if not m:
@@ -50,7 +50,7 @@ def _fold(h, h2_pattern, summary, heading=None):
         return h
     inner = h[m.end():wrap_end]
     head = heading or m.group(0)
-    return (h[:m.start()] + head + f'<details class="mf-fold"><summary>{summary}</summary>'
+    return (h[:m.start()] + head + f'<details class="mf-fold"{" open" if open_ else ""}><summary>{summary}</summary>'
             + inner + "</details>\n" + h[wrap_end:])
 
 
@@ -88,7 +88,9 @@ def slim(h, full_name, p=None):
     eng_t = ("Look under the hood at the Pricing Engine" if (p or {}).get("engine_fold_full")
              else "Show the CST Pricing Engine")
     h = _fold_div(h, '<div class="eng">', eng_t)
-    h = _fold(h, r'<h2 class="section-title" id="s-market-filter">.*?</h2>', "Show Current Market Conditions")
+    # Casey, 3 Dec 2026: "Market filter should default to open with
+    # headlines gauges, maps and listings."
+    h = _fold(h, r'<h2 class="section-title" id="s-market-filter">.*?</h2>', "Current Market Conditions", open_=True)
     # Casey, 2 Dec 2026: the heading stays "Lot Filter" (not "The Lot").
     h = _fold(h, r'<h2 class="section-title">Lot Filter</h2>', "Show the Lot Filter")
     h = _fold(h, r'<h2 class="section-title">Marketing</h2>', "Show the Marketing Strategy")

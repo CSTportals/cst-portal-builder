@@ -1747,11 +1747,14 @@ def build_local_snapshot(p, out, note=print, buyer_url=None):
     # market." Under three competing homes the posture reads the market
     # segment and the Current Market Conditions headline and gauges are left
     # off; the homes themselves still show.
-    if f.get("n", 0) < 3 and (cfg.get("conditions") or "").lower() != "local":
-        mk["hide_conditions"] = True
+    # Revised 3 Dec 2026: "If locale market provided in Pricing model has
+    # less than 4 homes defining the local market, then default to market
+    # segment like Herndon Family Market" -- the segment's own headline and
+    # gauges show, not this handful of homes.
+    if f.get("n", 0) < 4 and (cfg.get("conditions") or "").lower() != "local":
+        mk["segment_conditions"] = True
         note("Local Market Snapshot: only %d competing home(s) -- Current Market "
-             "Conditions headline and gauges left out; the posture reads the %s."
-             % (f.get("n", 0), p.get("market", {}).get("name") or "market segment"))
+             "Conditions use the %s." % (f.get("n", 0), p.get("market", {}).get("name") or "market segment"))
     elif (cfg.get("conditions") or "").lower() == "market":
         note("Local Market Snapshot: built as a page, but Current Market "
              "Conditions and the pricing posture read the %s instead of "

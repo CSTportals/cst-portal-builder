@@ -2028,6 +2028,11 @@ def market_conditions(market, three=False):
     # without a headline, which is the wrong trade: one missing line of prose
     # should not take down a property's whole Roadmap.
     head = c.get("headline") or ""
+    # Casey, 3 Dec 2026: Kingstream reads as "Herndon Family Market" while its
+    # figures come from the nearest weekly segment page ("segment_source").
+    _src = market.get("segment_source")
+    if head and _src and market.get("name"):
+        head = head.replace(_src, re.sub(r"\s+Market$", "", market["name"]))
     if not head:
         note(f'Market conditions for {market.get("name") or market.get("slug")}'
              ": no headline on the market page — the section renders without "
@@ -2112,12 +2117,7 @@ def market_block(market, compact=False):
         if not market.get("stats") and cached.get("stats"):
             market["stats"] = cached["stats"]
 
-    if market.get("hide_conditions"):
-        # Fewer than three competing homes (local_snapshot.py): no headline,
-        # no gauges -- the segment's read drives the strategy instead.
-        if compact:
-            return ""
-    elif market.get("conditions"):
+    if market.get("conditions"):
         # The MSS flag block replaces the old subhead line: it says the same
         # thing and more, and two reads of the market stacked is noise.
         _mc = market_conditions(market, three=True)
