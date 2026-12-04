@@ -584,22 +584,18 @@
    "The Neighborhood": [
     "Prime location within the Town of Vienna",
     "Walkable neighborhood with sidewalks",
-    "Close to Cardinal Hill Swim &amp; Racquet Club &mdash; membership can transfer with the sale of the house (10-year waiting list)"
+    "Moments from Cardinal Hill Swim &amp; Racquet Club &mdash; the membership transfers with the sale (10-year waiting list)",
+    "Westbriar Elementary, Kilmer Middle and Madison High"
    ],
    "Updates": [
-    "2026 &mdash; New hardwood flooring in the kitchen",
-    "2026 &mdash; Main-level hardwood floors refinished",
-    "2026 &mdash; Walkout basement drain sump pump inspected",
-    "2019 &mdash; Lowest-level basement carpet and laminate flooring",
+    "2026 &mdash; New kitchen hardwoods; main-level floors refinished; sump pump inspected",
+    "2019 &mdash; Lowest-level carpet and laminate flooring",
     "2016 &mdash; Foyer tile flooring",
     "2012 &mdash; Siding",
     "2010 &mdash; Recreation room and fourth bedroom laminate flooring",
-    "2009 &mdash; Water heater",
-    "2006 &mdash; Furnace",
-    "1998 &mdash; Windows",
-    "1998 &mdash; Screened-in porch, deck and brick patio",
-    "Roof &mdash; about 10 years old; inspected 11/26",
-    "Kitchen and appliances &mdash; about 12 years old"
+    "2009 &mdash; Water heater &middot; 2006 &mdash; Furnace",
+    "1998 &mdash; Windows; screened porch, deck and brick patio",
+    "Roof about 10 years old (inspected 11/26); kitchen and appliances about 12"
    ]
   },
   "schools": [
@@ -676,7 +672,42 @@
    "Natural light and skylights",
    "Cardinal Hill Swim and Racquet Club close by"
   ],
-  "description": "Ideally located within the Town of Vienna, this beautifully maintained home offers 4 bedrooms, 3 full baths, and 2,612 square feet on a desirable 0.29-acre corner lot with no HOA. The main level features an abundance of natural light, freshly refinished hardwood floors, and a spacious living room with a fireplace. The open gourmet kitchen showcases quartz countertops, stainless steel appliances, a gas cooktop, new hardwood flooring, and peninsula seating, flowing seamlessly into the dining area with access to an impressive 16&prime; x 16&prime; screened-in porch. Upstairs, the primary suite features a walk-in closet and private bath, alongside two additional bedrooms and a full hall bath. The walkout lower level offers a spacious family room with a stone fireplace and custom built-ins, a fourth bedroom, and a full bath. The finished basement features a recreation room with a built-in bar, laundry, and abundant storage space. Outdoor living shines with a screened-in porch featuring a vaulted wood ceiling, deck, brick patio, and spacious yard, ideal for relaxing and entertaining. Complete with an attached garage and a prime location in a walkable neighborhood with sidewalks, this home offers an exceptional opportunity to enjoy Town of Vienna living. Just moments from Cardinal Hill Swim &amp; Racquet Club, with the added benefit of a transferable club membership. Located in the Westbriar/Kilmer/Madison Pyramid."
+  "description": "Ideally located within the Town of Vienna, this beautifully maintained home offers 4 bedrooms, 3 full baths, and 2,612 square feet on a desirable 0.29-acre corner lot with no HOA. The main level features an abundance of natural light, freshly refinished hardwood floors, and a spacious living room with a fireplace. The open gourmet kitchen showcases quartz countertops, stainless steel appliances, a gas cooktop, new hardwood flooring, and peninsula seating, flowing seamlessly into the dining area with access to an impressive 16&prime; x 16&prime; screened-in porch. Upstairs, the primary suite features a walk-in closet and private bath, alongside two additional bedrooms and a full hall bath. The walkout lower level offers a spacious family room with a stone fireplace and custom built-ins, a fourth bedroom, and a full bath. The finished basement features a recreation room with a built-in bar, laundry, and abundant storage space. Outdoor living shines with a screened-in porch featuring a vaulted wood ceiling, deck, brick patio, and spacious yard, ideal for relaxing and entertaining. Complete with an attached garage and a prime location in a walkable neighborhood with sidewalks, this home offers an exceptional opportunity to enjoy Town of Vienna living. Just moments from Cardinal Hill Swim &amp; Racquet Club, with the added benefit of a transferable club membership. Located in the Westbriar/Kilmer/Madison Pyramid.",
+  "feature_hook": "Four Finished Levels. Corner Lot. Town of Vienna.",
+  "feature_headlines": [
+   {
+    "head": "Space",
+    "sub": [
+     "Four finished levels",
+     "4 bedrooms, 3 full baths",
+     "2,612 finished square feet"
+    ]
+   },
+   {
+    "head": "Kitchen",
+    "sub": [
+     "Open gourmet kitchen",
+     "Quartz, stainless and a gas cooktop",
+     "Peninsula seating into the dining area"
+    ]
+   },
+   {
+    "head": "Outdoor Living",
+    "sub": [
+     "16&prime; x 16&prime; screened porch, vaulted wood ceiling",
+     "Deck, brick patio and spacious yard",
+     "0.29-acre corner lot, no HOA"
+    ]
+   },
+   {
+    "head": "Location",
+    "sub": [
+     "Town of Vienna, walkable with sidewalks",
+     "Cardinal Hill Swim &amp; Racquet nearby",
+     "Westbriar &middot; Kilmer &middot; Madison"
+    ]
+   }
+  ]
  },
  "market_map": {
   "subject": [
