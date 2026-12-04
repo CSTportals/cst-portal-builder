@@ -215,6 +215,11 @@ def check_property(path):
         r.check(b.get("schools"), "no schools on the buyer portal", hard=False)
         # Casey, 2 Dec 2026: "Moving forward, buyer portals still need
         # amenities maps and The Lot info."
+        # Casey, 4 Dec 2026 -- BUYER_PORTAL_TEMPLATE.md
+        r.check(len(b.get("feature_headlines") or []) == 4,
+                "buyer portal should have four headlines (see BUYER_PORTAL_TEMPLATE.md)", hard=False)
+        r.check(isinstance(b.get("features"), dict) and len(b["features"]) == 2,
+                "Features & Updates should be two groups: Top Features | Updates & Improvements", hard=False)
         r.check(b.get("amenities") and b.get("locator_map"),
                 "buyer portal has no amenities list and neighborhood map")
         r.check(len(((b.get("lot") or {}).get("polygon")) or []) >= 3,

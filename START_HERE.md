@@ -18,6 +18,11 @@ every run — ignore it.
 Buyer Report PDF out of the seller folder, so the other order ships a stale
 one. `check_portal.py` catches it.
 
+## Buyer Portals
+
+Write every Buyer Portal to **BUYER_PORTAL_TEMPLATE.md** (four headlines,
+two balanced Features & Updates columns; master: 1000 Westwood, 4 Dec 2026).
+
 ## What is in here
 
 | | |

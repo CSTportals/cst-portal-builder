@@ -1,0 +1,321 @@
+{
+ "feature_headlines": [
+  {
+   "head": "Four Finished Levels, Four Bedrooms",
+   "sub": [
+    "Three full baths",
+    "2,612 finished square feet",
+    "Walkout lower level with stone fireplace",
+    "Basement rec room with built-in bar"
+   ]
+  },
+  {
+   "head": "Open Gourmet Kitchen",
+   "sub": [
+    "Quartz counters and peninsula seating",
+    "Stainless appliances and a gas cooktop",
+    "New hardwood flooring, 2026",
+    "Flows to the dining area and porch"
+   ]
+  },
+  {
+   "head": "Screened Porch Over the Patio",
+   "sub": [
+    "16&prime; x 16&prime; with a vaulted wood ceiling",
+    "Deck and brick patio",
+    "Spacious yard",
+    "Attached two-car garage"
+   ]
+  },
+  {
+   "head": "Town of Vienna Corner Lot, No HOA",
+   "sub": [
+    "0.29 acre on a walkable street with sidewalks",
+    "Cardinal Hill Swim &amp; Racquet, transferable membership",
+    "Westbriar &middot; Kilmer &middot; Madison"
+   ]
+  }
+ ],
+ "features": {
+  "Top Features": [
+   "Unique four finished levels in the Town of Vienna",
+   "4 bedrooms and 3 full baths, 2,612 finished square feet",
+   "Living room with fireplace, refinished hardwoods",
+   "Gourmet kitchen: quartz, stainless, gas cooktop",
+   "Primary suite with walk-in closet and private bath",
+   "Walkout family room with stone fireplace and built-ins",
+   "Lower-level fourth bedroom and full bath",
+   "Basement rec room with built-in bar and storage",
+   "16&prime; x 16&prime; screened porch, deck and brick patio",
+   "0.29-acre corner lot, two-car garage, no HOA"
+  ],
+  "Updates &amp; Improvements": [
+   "New kitchen hardwood flooring (2026)",
+   "Main-level hardwood floors refinished (2026)",
+   "Walkout basement sump pump inspected (2026)",
+   "Lowest-level carpet and laminate flooring (2019)",
+   "Foyer tile flooring (2016)",
+   "Siding (2012)",
+   "Recreation room and fourth bedroom laminate (2010)",
+   "Water heater (2009); furnace (2006)",
+   "Windows; screened porch, deck and patio (1998)",
+   "Roof about 10 years old, inspected 11/26"
+  ]
+ },
+ "facts": [
+  [
+   "4 / 3",
+   "Bedrooms / full baths"
+  ],
+  [
+   "1,485",
+   "Square feet above grade"
+  ],
+  [
+   "0.29",
+   "Acres"
+  ],
+  [
+   "Vienna",
+   "Town of Vienna"
+  ]
+ ],
+ "loves": [
+  "Location within the Town of Vienna",
+  "The schools",
+  "Walkable neighborhood with sidewalks",
+  "Screened porch, deck and outdoor living",
+  "Open gourmet kitchen with gas cooktop",
+  "Abundance of storage space",
+  "The basement bar",
+  "The corner lot",
+  "Natural light and skylights",
+  "Cardinal Hill Swim and Racquet Club close by"
+ ],
+ "utilities": [
+  [
+   "Heating",
+   "Natural gas furnace",
+   ""
+  ],
+  [
+   "Cooling",
+   "Electric air conditioning",
+   ""
+  ],
+  [
+   "Electric",
+   "Dominion Energy",
+   "866-366-4357"
+  ],
+  [
+   "Natural gas",
+   "Washington Gas",
+   "703-750-1000"
+  ],
+  [
+   "Water &amp; sewer",
+   "Town of Vienna (public)",
+   ""
+  ],
+  [
+   "Trash &amp; recycling",
+   "Town of Vienna",
+   ""
+  ],
+  [
+   "Internet &amp; TV",
+   "Verizon",
+   ""
+  ],
+  [
+   "Laundry",
+   "Basement level",
+   ""
+  ]
+ ],
+ "amenities": [
+  {
+   "title": "Getting Around",
+   "items": [
+    [
+     "Spring Hill Metro",
+     "Silver Line",
+     "4 min"
+    ],
+    [
+     "Vienna Metro",
+     "Orange Line",
+     "9 min"
+    ],
+    [
+     "Dulles International",
+     "IAD",
+     "25 min"
+    ],
+    [
+     "Reagan National",
+     "DCA",
+     "28 min"
+    ]
+   ]
+  },
+  {
+   "title": "Dining",
+   "items": [
+    [
+     "Cafe Renaissance",
+     "French, Glyndon St SE",
+     "4 min"
+    ],
+    [
+     "Evelyn Rose",
+     "Tasting menu, Church St NW",
+     "4 min"
+    ],
+    [
+     "The Maple Room",
+     "Steaks and seafood, Maple Ave W",
+     "6 min"
+    ],
+    [
+     "Vienna Inn",
+     "The 1960 town institution",
+     "4 min"
+    ]
+   ]
+  },
+  {
+   "title": "Shopping and Every Day",
+   "items": [
+    [
+     "Whole Foods, The Boro",
+     "Shops, dining and cinema",
+     "4 min"
+    ],
+    [
+     "Tysons Corner Center",
+     "Regional mall",
+     "5 min"
+    ],
+    [
+     "Giant Food",
+     "359 Maple Ave E",
+     "4 min"
+    ],
+    [
+     "Vienna Town Green",
+     "Concerts, markets and Viva Vienna",
+     "4 min"
+    ]
+   ]
+  },
+  {
+   "title": "Parks and Recreation",
+   "items": [
+    [
+     "Westwood Country Club",
+     "Golf, pool and dining",
+     "14 min walk"
+    ],
+    [
+     "Vienna Community Center",
+     "Courts, classes and town events",
+     "4 min"
+    ],
+    [
+     "Wolf Trap National Park",
+     "Filene Center concerts",
+     "5 min"
+    ]
+   ]
+  }
+ ],
+ "locator_map": {
+  "title": "The Neighborhood",
+  "lede": "Westwood Country Club is just down the street, Maple Avenue and the Town Green a short drive south, and Tysons and the Silver Line a few minutes east. The arrows point to everything past the edge of the map.",
+  "center": {
+   "lat": 38.9190391,
+   "lng": -77.253513,
+   "label": "1000 Westwood Dr NE"
+  },
+  "pins": [
+   {
+    "name": "Westwood Country Club",
+    "sub": "Golf, pool and dining",
+    "lat": 38.9111609,
+    "lng": -77.2538015
+   },
+   {
+    "name": "Vienna Town Green",
+    "sub": "Concerts, markets and Viva Vienna",
+    "lat": 38.902941,
+    "lng": -77.2641239
+   },
+   {
+    "name": "Vienna Community Center",
+    "sub": "Courts, classes and town events",
+    "lat": 38.9008267,
+    "lng": -77.2603307
+   },
+   {
+    "name": "Giant Food",
+    "sub": "359 Maple Ave E",
+    "lat": 38.9053633,
+    "lng": -77.2580414
+   },
+   {
+    "name": "Vienna Inn",
+    "sub": "The 1960 town institution",
+    "lat": 38.9022013,
+    "lng": -77.2647713
+   },
+   {
+    "name": "Spring Hill Metro",
+    "sub": "Silver Line",
+    "lat": 38.928776,
+    "lng": -77.241455
+   }
+  ],
+  "arrows": [
+   [
+    94.8,
+    [
+     "Tysons Corner Center",
+     "Shopping &middot; 5 min"
+    ]
+   ],
+   [
+    335.8,
+    [
+     "Wolf Trap",
+     "Filene Center &middot; 5 min"
+    ]
+   ],
+   [
+    199.6,
+    [
+     "Vienna Metro",
+     "Orange Line &middot; 9 min"
+    ]
+   ],
+   [
+    281.9,
+    [
+     "Dulles International",
+     "IAD &middot; 25 min"
+    ]
+   ]
+  ]
+ },
+ "schools": [
+  "Westbriar Elementary School",
+  "Kilmer Middle School",
+  "Madison High School"
+ ],
+ "school_ratings": {
+  "Westbriar Elementary School": 9,
+  "Kilmer Middle School": 9,
+  "Madison High School": 9
+ }
+}
