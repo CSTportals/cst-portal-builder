@@ -2385,7 +2385,9 @@ def build(p, out):
         # height as the groups allow (a heading counts as two rows), the
         # first group always heading the left column.
         _g = list(_feat.items())
-        _w = [len(items) + 2 for _, items in _g]
+        # weight by the lines each item takes (about 52 characters a line)
+        _w = [sum(max(1, -(-len(re.sub(r"&[a-z]+;|<[^>]+>", "x", str(i))) // 52)) for i in items) + 2
+              for _, items in _g]
         best = None
         for mask in range(1 << len(_g)):
             if _g and not mask & 1:
