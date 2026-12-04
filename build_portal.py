@@ -966,8 +966,9 @@ BR_PRINT_CSS = """
   @media print{
     .br-fcs{gap:12px 30px;} .br-fc{break-inside:avoid;}
     .br-fc h3{font-size:10.5px; margin-bottom:5px;}
-    .br-fc ul{font-size:11px; line-height:1.45;}
-    section.br-feats{padding:20px 0 14px !important; break-inside:avoid;}
+    .br-fc ul{font-size:11px; line-height:1.38;}
+    .br-fc li{margin-bottom:1px;}  /* 4 Dec 2026: Westwood's long Updates list */
+    section.br-feats{padding:16px 0 10px !important; break-inside:avoid;}
   }
   @media print{ .br-fhs{gap:20px 34px;} .br-fh{padding-top:12px; break-inside:avoid;}
     .br-fh h3{font-size:15.5px; margin-bottom:6px;}

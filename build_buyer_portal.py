@@ -2310,8 +2310,12 @@ def build(p, out):
             hl = ('<div class="hl">'
                   + "".join(f"<span>{h}</span>" for h in b["highlights"])
                   + "</div>")
+        # Casey, 4 Dec 2026 (Westwood): the listing description reads under
+        # the headline and highlights when there is one on file.
+        _ld = (f'<p class="lede" style="max-width:820px;margin:22px auto 0;text-align:left">'
+               f'{b["description"]}</p>' if b.get("description") else "")
         desc = (f'<section class="pitch"><div class="wrap">'
-                f'<p class="hook">{b["headline"]}</p>{hl}{builder}</div></section>\n')
+                f'<p class="hook">{b["headline"]}</p>{hl}{_ld}{builder}</div></section>\n')
     elif b.get("description"):
         note("Long-form description shown — no headline on file. Add \"headline\" and "
              "\"highlights\" to the buyer_portal block for the short version.")
