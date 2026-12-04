@@ -8958,6 +8958,13 @@ def build_reach_out_email(p, out):
     (out / f'{p["prefix"]}_Reach_Out_Email.html').write_text(html, encoding="utf-8")
     _write_eml(out, f'{p["prefix"]}_Reach_Out_Email', html, subj, p, to=cfg.get("to") or "")
 
+# Casey, 4 Dec 2026: first week leads the track record, starred, with the
+# reason underneath.
+_FIRST_WEEK_NOTE = ('<br><span style="font-style:italic">*The first-week buyer pool is the '
+                    'most aggressive because they are ready, willing, able and most likely '
+                    'to bid on the right home.</span>')
+
+
 def market_vs(p):
     """Casey, 3 Dec 2026: a team figure set beside the rest of the home's own
     market over the last 90 days (the MSS "Rest of" row). Returns a function
@@ -9067,8 +9074,8 @@ def seller_email_html(p):
 
 <p {T}>Our Seller Roadmap&trade; is the Gold Standard of Listing Strategies, with a proven track record of delivering:</p>
 <ul style="padding-left:22px;margin:0 0 14px;">
+{li("<b>*</b>Sell in the first week &mdash; 80%" + _vs("first 10") + _FIRST_WEEK_NOTE)}
 {li("Success rate &mdash; 97%" + _vs("success"))}
-{li("Sell in the first week &mdash; 80%" + _vs("first 10"))}
 {li("Sell over list price &mdash; 74%" + _vs("above list"))}
 {li("Sell without a home inspection contingency &mdash; 90%" + _vs("inspection"))}
 </ul>
@@ -9150,8 +9157,8 @@ def _pl_seller_email_html(p, v):
 <p {T}>There are two primary goals of every successful listing: prepare the home for today&rsquo;s buyer and attract the largest pool of qualified buyers.</p>
 <p {T}>Our Seller Roadmap&trade; is the Gold Standard of Listing Strategies, with a proven track record of delivering:</p>
 <ul style="padding-left:22px;margin:0 0 14px;">
+{li("<b>*</b>Sell in the first week &mdash; 80%" + _vs("first 10") + _FIRST_WEEK_NOTE)}
 {li("Success rate &mdash; 97%" + _vs("success"))}
-{li("Sell in the first week &mdash; 80%" + _vs("first 10"))}
 {li("Sell over list price &mdash; 74%" + _vs("above list"))}
 {li("Sell without a home inspection contingency &mdash; 90%" + _vs("inspection"))}
 </ul>
@@ -9294,8 +9301,8 @@ def recovery_withdraw_email_html(p):
 {note_html}<p {T}>{names},</p>
 <p {T}>Although our listing has not generated the results we had hoped for, I believe we have an opportunity to reposition your home and regain market momentum. Our Seller Roadmap&trade; is the Gold Standard of Listing Strategies, with a proven track record of delivering:</p>
 <ul style="padding-left:28px;margin:0 0 14px;">
+{li("<b>*</b>Sell in the first week &mdash; 80%" + _vs("first 10") + _FIRST_WEEK_NOTE)}
 {li("Success rate &mdash; 97%" + _vs("success"))}
-{li("Sell in the first week &mdash; 80%" + _vs("first 10"))}
 {li("Sell over list price &mdash; 74%" + _vs("above list"))}
 {li("Sell without a home inspection contingency &mdash; 90%" + _vs("inspection"))}
 </ul>
