@@ -2379,11 +2379,30 @@ def build(p, out):
             note('buyer_portal "features" was supplied as a plain list, so '
                  'it is shown under one "Top Features" heading. Use '
                  "{heading: [items]} to group it.")
-        blocks = "".join(
-            f'<div><h3>{h}</h3><ul>' + "".join(f"<li>{i}</li>" for i in items) + "</ul></div>"
-            for h, items in _feat.items())
+        # Casey, 4 Dec 2026: "The home, the neighborhood, updates and outdoor
+        # living sections should balance out with no empty major spaces."
+        # The groups are dealt into two stacked columns of as near equal
+        # height as the groups allow (a heading counts as two rows), the
+        # first group always heading the left column.
+        _g = list(_feat.items())
+        _w = [len(items) + 2 for _, items in _g]
+        best = None
+        for mask in range(1 << len(_g)):
+            if _g and not mask & 1:
+                continue
+            L = sum(w for i, w in enumerate(_w) if mask >> i & 1)
+            R = sum(_w) - L
+            if best is None or abs(L - R) < best[0]:
+                best = (abs(L - R), mask)
+        _mask = best[1] if best else 0
+        def _blk(h, items):
+            return (f'<div class="fgrp"><h3>{h}</h3><ul>' + "".join(f"<li>{i}</li>" for i in items)
+                    + "</ul></div>")
+        _left = "".join(_blk(h, it) for i, (h, it) in enumerate(_g) if _mask >> i & 1)
+        _right = "".join(_blk(h, it) for i, (h, it) in enumerate(_g) if not _mask >> i & 1)
         features = (f'<section><div class="wrap"><h2 class="st">Features &amp; Updates</h2>'
-                    f'<div class="two">{blocks}</div></div></section>\n')
+                    f'<div class="two"><div>{_left}</div><div>{_right}</div></div></div></section>\n'
+                    '<style>.two .fgrp + .fgrp{margin-top:26px}</style>\n')
 
     # ---- what the owners love + schools + details -----------------------
     loves = ""
