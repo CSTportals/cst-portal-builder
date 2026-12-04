@@ -3306,6 +3306,21 @@ def market_posture(p):
     # market update carries all four gauges, and this is the one the city
     # reports used not to supply.
     dom = m.get("avg_dom") or stats.get("avg_dom")
+    # Casey, 4 Dec 2026: "In order to be aggressive both % UC and momentum of
+    # %UC in last 30 days need to be green." Green is the CST band: 60%+ of
+    # homes under contract, 40%+ of the last 30 days' listings under
+    # contract. A seller's-market label alone no longer makes it aggressive.
+    def _pct(x):
+        try:
+            return float(str(x).replace("%", "").strip())
+        except (TypeError, ValueError):
+            return None
+    _uc, _u30 = _pct(stats.get("under_contract")), _pct(stats.get("uc_30"))
+    gated = False
+    if posture == "aggressive" and not (
+            _uc is not None and _uc >= CMI_SPECS["uc_total"]["green"]
+            and _u30 is not None and _u30 >= CMI_SPECS["uc_30"]["green"]):
+        posture, gated = "conservative", True
     # A Coming Soon price set on the worksheet decides the position: under
     # Customary Value is conservative, at or over it aggressive -- whatever
     # the market reads. (3 Dec 2026: Kingstream's $900,000 sits under its
@@ -3319,6 +3334,7 @@ def market_posture(p):
             team_set = True
         posture = _hand
     return {"posture": posture, "control": control, "name": m.get("name"), "team_set": team_set,
+            "gated": gated and not team_set,
             "under_contract": stats.get("under_contract"),
             "uc_30": stats.get("uc_30"), "uc_14": stats.get("uc_14"),
             # Casey, 18 Oct 2026: Success Rate opens the Summary's four.
@@ -5808,7 +5824,11 @@ def build_roadmap(p, s, out):
     _uc = _gauge_value(_mk.get("under_contract"))
     _post = _mk.get("posture")
     _mname = _mk.get("name") or "this market"
-    if _mk.get("team_set"):
+    if _mk.get("gated"):
+        _ps_read = (f"The {_mname} leans toward sellers, but only <b>{_mk.get('under_contract') or '&mdash;'}</b> of its homes are "
+                    f"under contract and <b>{_mk.get('uc_30') or '&mdash;'}</b> of the last 30 days&rsquo; listings went under contract. "
+                    f"An aggressive position needs both in the green (60% and 40%), so the strategy stays <b>conservative</b>.")
+    elif _mk.get("team_set"):
         _ps_read = (f"{'Sellers hold the advantage in' if 'seller' in (_mk.get('control') or '').lower() else 'Buyers control'} the {_mname}, "
                     f"and the CST Pricing Team has set a <b>{_post}</b> position for this home, "
                     f"pricing at the first threshold <b>{'under' if _post == 'conservative' else 'above'}</b> the authenticated values.")
