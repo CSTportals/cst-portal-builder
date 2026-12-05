@@ -237,6 +237,8 @@ D.pins.forEach(function(p){{pts.push([p.lat,p.lng]);
  items.push({{ll:[p.lat,p.lng],html:"<div class='rmm-pin' style='background:"+p.c+"'>"+p.n+"</div>",t:p.t,dir:p.dir,off:p.off,cls:'rmm-lab',z:0}});}});
 var mks=items.map(function(it){{return L.marker(it.ll,{{icon:L.divIcon({{className:'',html:it.html,iconSize:[24,24],iconAnchor:[12,12]}}),zIndexOffset:it.z}}).addTo(m);}});
 m.fitBounds(L.latLngBounds(pts),{{padding:[55,75]}});
+// Casey, 5 Dec 2026: the Current Market map was too tight -- zoom out a step.
+if('{kind}'!=='sold')m.setZoom(m.getZoom()-1,{{animate:false}});
 // Casey, 31 Oct 2026: labels must not cover each other. Each label tries its
 // preferred side, then the others, and keeps the first that is clear of every
 // placed label and pin (or the least-covered one).

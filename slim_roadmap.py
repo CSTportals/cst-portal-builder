@@ -54,7 +54,7 @@ def _fold(h, h2_pattern, summary, heading=None, open_=False):
             + inner + "</details>\n" + h[wrap_end:])
 
 
-def _fold_div(h, start_tag, summary):
+def _fold_div(h, start_tag, summary, open_=False):
     """Put one <div> element (balanced) behind a link."""
     i = h.find(start_tag)
     if i < 0:
@@ -64,9 +64,41 @@ def _fold_div(h, start_tag, summary):
         depth += -1 if m.group(0) == "</div>" else 1
         if depth == 0:
             j = i + m.end()
-            return (h[:i] + f'<details class="mf-fold"><summary>{summary}</summary>'
+            return (h[:i] + f'<details class="mf-fold"{" open" if open_ else ""}><summary>{summary}</summary>'
                     + h[i:j] + "</details>" + h[j:])
     return h
+
+
+def _rv(text):
+    # same look as build_portal.rv_act
+    return ('<p class="rv-act" style="text-align:center;font:italic 600 18px Georgia,serif;'
+            'color:#1F2A44;max-width:760px;margin:-6px auto 22px;padding:10px 16px;'
+            'border-top:2px solid #C9A24A;border-bottom:2px solid #C9A24A;">'
+            f'{text}</p>')
+
+
+def recovery(h):
+    """Casey, 5 Dec 2026: "take the recovery roadmap and make it different
+    from the regular road map ... Name it recovery road map." Each filter
+    opens with the review step it stands for. Applied to the Full Roadmap
+    too, so both pages read the same."""
+    if "<!--RECOVERY-->" in h:
+        return h
+    h = h.replace("Recovery Roadmap to Success", "Recovery Roadmap")
+    h = h.replace("Gold Standard Seller Roadmap", "Gold Standard Recovery Roadmap")
+    h = h.replace("Save your Seller Roadmap", "Save your Recovery Roadmap")
+    h = h.replace("CST Seller Roadmap", "CST Recovery Roadmap")
+    h = h.replace("&middot; Seller Roadmap &middot;", "&middot; Recovery Roadmap &middot;")
+    i = h.find('<div class="eng">')
+    if i >= 0:
+        h = h[:i] + _rv("Analyze current data with the CST Pricing Engine.") + h[i:]
+    m = re.search(r'<h2 class="section-title" id="s-market-filter">.*?</h2>(\s*<div class="glink-row".*?</div>)?', h, re.S)
+    if m:
+        h = h[:m.end()] + _rv("Review current market condition and momentum to determine when the home returns to the market.") + h[m.end():]
+    m = re.search(r'<h2 class="section-title">Lot Filter</h2>(\s*<div class="glink-row".*?</div>)?', h, re.S)
+    if m:
+        h = h[:m.end()] + _rv("Review any lot deficiencies.") + h[m.end():]
+    return h.replace("</body>", "<!--RECOVERY--></body>", 1)
 
 
 def slim(h, full_name, p=None):
@@ -87,12 +119,15 @@ def slim(h, full_name, p=None):
     #    Marketing and Negotiating Strategy are both drop downs".
     eng_t = ("Look under the hood at the Pricing Engine" if (p or {}).get("engine_fold_full")
              else "Show the CST Pricing Engine")
-    h = _fold_div(h, '<div class="eng">', eng_t)
+    rec = (p or {}).get("listing_status") == "recovery"
+    # Casey, 5 Dec 2026: on a Recovery Roadmap the engine, the lot and the
+    # market are all shown open.
+    h = _fold_div(h, '<div class="eng">', eng_t, open_=rec)
     # Casey, 3 Dec 2026: "Market filter should default to open with
     # headlines gauges, maps and listings."
     h = _fold(h, r'<h2 class="section-title" id="s-market-filter">.*?</h2>', "Current Market Conditions", open_=True)
     # Casey, 2 Dec 2026: the heading stays "Lot Filter" (not "The Lot").
-    h = _fold(h, r'<h2 class="section-title">Lot Filter</h2>', "Show the Lot Filter")
+    h = _fold(h, r'<h2 class="section-title">Lot Filter</h2>', "Show the Lot Filter", open_=rec)
     h = _fold(h, r'<h2 class="section-title">Marketing</h2>', "Show the Marketing Strategy")
     h = _fold(h, r'<h2 class="section-title">Negotiation</h2>', "Show the Negotiating Strategy")
     if "mf-fold" in h:
@@ -117,6 +152,8 @@ def apply(p, out):
         return None
     h = rm.read_text(encoding="utf-8")
     full = out / f"{pre}_Full_Roadmap.html"
+    if p.get("listing_status") == "recovery":
+        h = recovery(h)
     if "<!--SLIM-->" not in h:
         full.write_text(h, encoding="utf-8")
     s = slim(h, full.name, p)

@@ -584,6 +584,37 @@ RECOVERY_STEP = 50_000
 
 
 def _recovery_rule(current_list, customary, customary_list=None):
+    """The two relaunch prices after the Temporarily Off Market test.
+
+    Casey, 5 Dec 2026: "The Test is does anyone call when property has been
+    withdrawn 5% or $50,000 to next threshold is yes, 10% 100k to next
+    threshold if no with revised condition."
+
+      Someone calls (Fall Back): the list less 5% or $50,000, whichever is
+        more, then down to the buyer threshold at or below that.
+      No one calls (Rip Cord): the list less 10% or $100,000, whichever is
+        more, then down to the threshold -- relaunching with the revised
+        condition.
+    Every price sits UNDER_THRESHOLD under its threshold line. Replaces the
+    7 Nov $50K-step rule (kept as `_recovery_rule_nov7`).
+    """
+    gap = current_list - customary
+    base = {"gap": gap, "over_pct": (gap / customary * 100) if customary else 0,
+            "launch_line": None, "over_launch_pct": None, "ladder": False,
+            "warning": None}
+
+    def step(pct, floor, what):
+        cand = current_list - max(round(current_list * pct), floor)
+        line = grid_line_at_or_below(cand, increment_for(cand))
+        return line - UNDER_THRESHOLD, f"{what}, down to the {abbrev(line)} threshold"
+
+    soft, soft_basis = step(0.05, 50_000, "5% or $50K off the list")
+    hard, hard_basis = step(0.10, 100_000, "10% or $100K off the list")
+    return dict(base, soft=soft, soft_cut=current_list - soft, soft_basis=soft_basis,
+                hard=hard, hard_cut=current_list - hard, hard_basis=hard_basis)
+
+
+def _recovery_rule_nov7(current_list, customary, customary_list=None):
     """The two relaunch prices after the 14-day Temporarily Off Market test.
 
     Casey, 7 Nov 2026 (9311 Talisman, $2,099,900 -> $1.99 -> $1.95): "It is

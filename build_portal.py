@@ -532,6 +532,54 @@ def recovery_prices(p):
     return out
 
 
+def rv_act(text):
+    """Casey, 5 Dec 2026: on a Recovery Roadmap each filter opens with the
+    review step it stands for -- a gold-ruled action line under the heading."""
+    return ('<p class="rv-act" style="text-align:center;font:italic 600 18px Georgia,serif;'
+            'color:#1F2A44;max-width:760px;margin:-6px auto 22px;padding:10px 16px;'
+            'border-top:2px solid #C9A24A;border-bottom:2px solid #C9A24A;">'
+            f'{text}</p>')
+
+
+RECOVERY_CHECKLIST = (
+    ("Paint", "Fresh, neutral designer colors; touch up scuffs, trim and ceilings"),
+    ("Hardware", "Cabinet pulls, door handles and hinges in one current finish"),
+    ("Lighting", "Replace dated fixtures; bright, matching bulbs in every room"),
+    ("Landscape", "Edge, mulch, trim and plant; the curb is the first showing"),
+    ("Countertops", "Dated laminate or tile replaced or refinished"),
+    ("Flooring", "Refinish hardwoods; replace worn carpet"),
+    ("Kitchen &amp; baths", "Faucets, vanities, mirrors, caulk and grout"),
+    ("Clean &amp; declutter", "Deep clean, depersonalize, stage key rooms"),
+    ("Repairs", "Every item a buyer or inspector would flag"),
+)
+
+
+def recovery_condition_review(p):
+    """Casey, 5 Dec 2026: "VERY IMPORTANT! Look at Paint, Hardware, lighting,
+    landscape, counter tops etc." -- the condition walk-through and the buyer
+    comments, before the home goes back on the market."""
+    items = "".join(
+        f'<li><span class="rv-box">&#9744;</span><span><b>{k}</b><br><small>{v}</small></span></li>'
+        for k, v in RECOVERY_CHECKLIST)
+    return ('<div class="rv-cond">'
+            '<div class="rv-col"><h4>Condition Walk-Through</h4><ul class="rv-list">' + items + '</ul></div>'
+            '<div class="rv-col"><h4>Buyer &amp; Agent Comments</h4><ul class="rv-list rv-plain">'
+            '<li>Gather every showing comment and online feedback from the listing period.</li>'
+            '<li>List each objection: price, condition, layout, lot or location.</li>'
+            '<li>Fix what can be fixed before relaunch; price for what cannot.</li>'
+            '<li>Compare the objections with the comps above: what did the homes that sold have?</li>'
+            '<li>Relaunch with revised condition, new photography and the updated story.</li>'
+            '</ul></div></div>'
+            '<style>.rv-cond{display:grid;grid-template-columns:1.25fr 1fr;gap:26px;margin:0 0 30px}'
+            '.rv-col h4{font:700 13px Georgia,serif;letter-spacing:.14em;text-transform:uppercase;color:#8A6A2E;margin:0 0 10px;text-align:center}'
+            '.rv-list{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:1fr 1fr;gap:10px 18px}'
+            '.rv-list li{display:flex;gap:9px;align-items:flex-start;line-height:1.3}'
+            '.rv-list small{color:#5E5648;font-size:13px}'
+            '.rv-box{font-size:20px;line-height:1;color:#B8902F}'
+            '.rv-plain{grid-template-columns:1fr}.rv-plain li{display:list-item;list-style:disc;margin-left:1.1em}'
+            '@media(max-width:700px){.rv-cond,.rv-list{grid-template-columns:1fr}}</style>')
+
+
 def is_recovery(p):
     """A listing already on the market, being repriced to find its pool."""
     return p.get("listing_status") == "recovery" and bool(p.get("current_list"))
@@ -4907,6 +4955,7 @@ def build_roadmap(p, s, out):
         rm_comps_section = f"""<section>
   <div class="wrap">
     <h2 class="section-title">Appraisal-Quality Comparable Analysis</h2>
+{rv_act("Review pricing with current appraisal-quality comps.") if is_recovery(p) else ""}
     <p class="section-sub">{("Comparable analysis supports a value of " + money(p["values"]["customary_unadjusted"]) + " before improvements, and " + money(p["values"]["customary"]) + " with the upgrades.") if (p["values"].get("significant_upgrades") and p["values"].get("customary_unadjusted")) else ("Comparable analysis supports a value of " + money(p["values"]["customary_unadjusted"]) + ", adjusted " + ("down" if (p["values"].get("adjustment") or {}).get("amount", 0) > 0 else "up") + " to " + money(p["values"]["customary"]) + " for " + (p["values"].get("adjustment") or {}).get("reason", "the adjustment") + ".") if (p["values"].get("customary_unadjusted") and (p["values"].get("adjustment") or {}).get("reason") and "upgrade" not in p["values"]["adjustment"]["reason"]) else ("Comparable analysis supports a value of " + money(p["comps"]["subject_value"]) + " before improvements.") if p["comps"].get("subject_value") else ("Comparable analysis supports the authenticated Customary Value near " + abbrev(p["values"]["customary"]) + ".")}</p>
     <div class="table-wrap">
       <table>
@@ -5328,34 +5377,38 @@ def build_roadmap(p, s, out):
             # 4-step strategy from the recovery seller email, laid out the way
             # The Test and The Launch are on a standard Roadmap. Fall Back and
             # Rip Cord are the same two prices the email quotes.
+            # Casey, 5 Dec 2026: "CST Relaunch Strategy: Remove to Temp off
+            # status ... The Test is does anyone call when property has been
+            # withdrawn 5% or $50,000 to next threshold is yes, 10% 100k to
+            # next threshold if no with revised condition."
             recovery_block = f"""<section class="pred-sec">
   <div class="wrap">
-    <h2 class="test-head">The Test</h2>
-    <h2 class="section-title">Our 4-Step Recovery Strategy</h2>
-    <p class="section-sub">Test buyer interest, reposition the home at the right
-    price, and use our marketing tools to generate the strongest possible offer.</p>
+    <h2 class="test-head">Relaunch</h2>
+    <h2 class="section-title">CST Relaunch Strategy</h2>
+    <p class="section-sub">Remove the home to Temp Off status, review what the market
+    told us, and relaunch where the buyer pool is shopping.</p>
 
     <div class="needle-table">
       <div class="needle-cols three">
         <div class="needle-col">
-          <h4>1. Inspect Property and Review Comments</h4>
+          <h4>1. Remove to Temp Off Status</h4>
           <ul>
-            <li>Does the property need any updates that can make it more appealing to buyers?</li>
-            <li>See Moving the Needle above.</li>
+            <li>Take the home off the market in <b>Temporarily Off Market</b> status.</li>
+            <li>Days on market stop counting, and the listing stops going stale.</li>
           </ul>
         </div>
         <div class="needle-col">
-          <h4>2. Temporarily Off Market</h4>
+          <h4>2. Review</h4>
           <ul>
-            <li>Take the home TEMP Off Market.</li>
-            <li>Buyers and agents watching the listing may call to find out why.</li>
+            <li>Pricing with current appraisal-quality comps, condition and buyer comments, the lot and the market.</li>
+            <li>See the Condition Filter above.</li>
           </ul>
         </div>
         <div class="needle-col">
-          <h4>3. Test Buyer Interest</h4>
+          <h4>3. Relaunch</h4>
           <ul>
-            <li>If they call, we explain that the home will return at a lower price.</li>
-            <li>This may encourage buyers to make an offer before the reduction.</li>
+            <li>Return with revised condition, new photography and a price inside the buyer pool.</li>
+            <li>The Test below sets the price.</li>
           </ul>
         </div>
       </div>
@@ -5365,17 +5418,20 @@ def build_roadmap(p, s, out):
 
 <section class="pred-sec">
   <div class="wrap">
-    <h2 class="section-title">4. Adjust Price</h2>
-    <p class="section-sub"><b>Note:</b> Adjusting price does not mean a lower sales
+    <h2 class="section-title">The Test</h2>
+    <p class="section-sub"><b>Does anyone call when the property has been withdrawn?</b>
+    Buyers and agents watching the listing call to find out why. If they call, we explain
+    the home will return at a lower price &mdash; which may bring an offer before it does.</p>
+    <p class="section-sub" style="margin-top:-10px;"><b>Note:</b> Adjusting price does not mean a lower sales
     price, it means a larger buyer pool. Lower prices usually produce higher prices.</p>
 
     <div class="needle-table">
       <div class="needle-cols">
         <div class="needle-col">
-          <h4>If some buyers call &mdash; Fall Back Price</h4>
+          <h4>Yes, buyers call &mdash; Fall Back Price</h4>
           <ul>
-            <li>If we receive interest but no acceptable offer, we return to the market at
-            {money(_r["soft"])} to get exposure to a larger buyer pool.</li>
+            <li>At least 5% or $50,000, down to the next buyer threshold. Buyers are watching close to
+            this level; relaunch at {money(_r["soft"])} for a larger buyer pool.</li>
           </ul>
           <div class="price-card">
             <div class="rec-label">Fall Back Price</div>
@@ -5384,11 +5440,11 @@ def build_roadmap(p, s, out):
           </div>
         </div>
         <div class="needle-col">
-          <h4>If no one calls &mdash; Pull the Rip Cord</h4>
+          <h4>No one calls &mdash; Pull the Rip Cord</h4>
           <ul>
-            <li>This suggests our price is not close to the buyer pool. We go to
-            {money(_r["hard"])} to guarantee the largest buyer pool. Whatever buyers bid
-            is what the home is worth at this time.</li>
+            <li>At least 10% or $100,000, down to the next buyer threshold, relaunched with the revised
+            condition. Relaunch at {money(_r["hard"])} for the largest buyer pool &mdash;
+            whatever buyers bid is what the home is worth at this time.</li>
           </ul>
           <div class="price-card">
             <div class="rec-label">Rip Cord Price</div>
@@ -5654,12 +5710,19 @@ def build_roadmap(p, s, out):
         _steps = ("Sell in<br>First Week", "Sell Over<br>List", "No<br>Inspections")
         _where = _cst_std_where(p).replace(" homes currently listed in ", " home listings in ")
         _pct = _cst_std_pct(p)
+        # Casey, 5 Dec 2026: on a Recovery Roadmap the Standard band is the
+        # "Recovery Strategy: Remove, Review, Relaunch".
+        _rec = is_recovery(p)
+        if _rec:
+            _steps = ("Remove", "Review", "Relaunch")
         rm_facts = ('<div class="rm-band rm-steps rm-std"><div class="wrap">'
-                    '<div class="rm-std-h"><span class="ln"></span><span class="t">Our Standard</span><span class="ln"></span></div>'
+                    f'<div class="rm-std-h"><span class="ln"></span><span class="t">{"Recovery Strategy" if _rec else "Our Standard"}</span><span class="ln"></span></div>'
                     '<div class="rm-cols">'
                     + "".join(f'<div class="rm-col"><div class="v">{b}</div></div>' for b in _steps)
                     + "</div>"
-                    + (f'<div class="rm-std-f">{"Only " if _pct < 50 else ""}<b>{_pct}%</b> of {"" if "currently" in _where else "the current "}{_where} meet our Standard</div>'
+                    + ('<div class="rm-std-f">Remove the home to Temp Off status, review pricing, condition, lot and market, then relaunch to the buyer pool</div>'
+                       if _rec else
+                       f'<div class="rm-std-f">{"Only " if _pct < 50 else ""}<b>{_pct}%</b> of {"" if "currently" in _where else "the current "}{_where} meet our Standard</div>'
                        if p.get("competition") else "")
                     + "</div></div>"
                     "<style>.rm-std-h{display:flex;align-items:center;gap:18px;max-width:760px;margin:0 auto 18px}"
@@ -6205,6 +6268,7 @@ def build_roadmap(p, s, out):
 <section>
   <div class="wrap">
     <h2 class="section-title">Condition Filter</h2>
+{(rv_act("Review condition and buyer comments.") + recovery_condition_review(p)) if is_recovery(p) else ""}
     <p class="needle-lede">Strategic improvements return 7 times the investment.</p>
     <p class="section-sub" style="margin-top:-14px;">Buyers do not pay top dollar for dated or DIY homes.</p>
     <div class="needle-frame">
