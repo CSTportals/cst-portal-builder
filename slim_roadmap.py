@@ -89,6 +89,17 @@ def recovery(h):
     h = h.replace("Save your Seller Roadmap", "Save your Recovery Roadmap")
     h = h.replace("CST Seller Roadmap", "CST Recovery Roadmap")
     h = h.replace("&middot; Seller Roadmap &middot;", "&middot; Recovery Roadmap &middot;")
+    # Casey, 5 Dec 2026: "Need a reality check ... this should be where
+    # Success is a Strategy currently is. Move that under our track record."
+    h = h.replace('>Success is a Strategy, not a Price</p>',
+                  '><span style="display:block;font-size:.62em;letter-spacing:.24em;'
+                  'text-transform:uppercase;font-style:normal;color:#E9C77B;margin-bottom:6px;">'
+                  'Reality Check</span>Homes on the market over 30 days have a 4 times greater '
+                  'chance of being withdrawn</p>', 1)
+    h = h.replace('<p class="facts-note">Verified MLS Bright performance</p>',
+                  '<p class="facts-note">Verified MLS Bright performance</p>'
+                  '<p class="rv-tag" style="text-align:center;font:italic 700 28px \'Playfair Display\',Georgia,serif;'
+                  'color:#1F2A44;margin:18px auto 6px;">Success is a Strategy, not a Price</p>', 1)
     i = h.find('<div class="eng">')
     if i >= 0:
         h = h[:i] + _rv("Analyze current data with the CST Pricing Engine.") + h[i:]

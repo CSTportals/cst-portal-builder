@@ -4950,6 +4950,23 @@ def build_roadmap(p, s, out):
             "        <ul>\n"
             + "".join(f"          <li>{b}</li>\n" for b in bullets)
             + "        </ul>\n      </div>")
+    # Casey, 5 Dec 2026: on a Recovery Roadmap another layer under the
+    # Authenticated Values -- "Time on Market damages a home's value, new row,
+    # same boxes, each reduced 2.5%."
+    tom_cards = []
+    if is_recovery(p):
+        for label, stars, amount, style, bullets in tiers:
+            _n = re.sub(r"[^0-9]", "", re.sub(r"<[^>]+>", "", str(amount)).split("&")[0].split("–")[0])
+            if not _n:
+                continue
+            _v = int(_n); _r = int(round(_v * 0.975, -2)) if _v >= 100_000 else int(round(_v * 0.975))
+            label = re.sub(r"\bValue\b", "Price", label)
+            tom_cards.append(
+                f'      <div class="value-card tom-card"{style}>\n'
+                f'        <h3>{label}</h3>\n'
+                f'        <div class="value-stars">{stars}</div>\n'
+                f'        <div class="value-num">{money(_r)}</div>\n'
+                f'        <ul>\n          <li>{money(_v - _r)} (2.5%) lost to time on market.</li>\n        </ul>\n      </div>')
 
     if p["comps"]["rows"]:
         rm_comps_section = f"""<section>
@@ -5270,7 +5287,7 @@ def build_roadmap(p, s, out):
                     '<section class="bp-band">\n  <div class="wrap">\n'
                     '    <a class="bp-cta" href="' + _bp + '" target="_blank" '
                     'rel="noopener">\n'
-                    '      <span class="bp-cta-lbl">What Buyers And Their Agents See</span>\n'
+                    '      <span class="bp-cta-lbl">What Buyers And Their Agents NEED to See</span>\n'
                     '      <span class="bp-cta-sub">The same competition, the same '
                     "market, read from the buyer&rsquo;s side of the table.</span>\n"
                     '      <span class="bp-cta-go">Open the Buyer Portal &rarr;</span>\n'
@@ -5720,7 +5737,7 @@ def build_roadmap(p, s, out):
                     '<div class="rm-cols">'
                     + "".join(f'<div class="rm-col"><div class="v">{b}</div></div>' for b in _steps)
                     + "</div>"
-                    + ('<div class="rm-std-f">Remove the home to Temp Off status, review pricing, condition, lot and market, then relaunch to the buyer pool</div>'
+                    + ('<div class="rm-std-f">Remove the home to Temp Off status, review pricing, condition, lot and market, then relaunch to the correct buyer pool</div>'
                        if _rec else
                        f'<div class="rm-std-f">{"Only " if _pct < 50 else ""}<b>{_pct}%</b> of {"" if "currently" in _where else "the current "}{_where} meet our Standard</div>'
                        if p.get("competition") else "")
@@ -6170,7 +6187,10 @@ def build_roadmap(p, s, out):
     <div class="values-grid"{grid_style}>
 {chr(10).join(cards)}
     </div>
-{_sold_html}{net_proceeds_html(p, tiers)}{value_story_html(p)}  </div>
+{("    <h3 class=\"tom-h\" style=\"text-align:center;font:700 22px 'Playfair Display',Georgia,serif;color:#8C2F23;margin:30px auto 4px;\">Time on Market Damages a Home&rsquo;s Value</h3>\n"
+  "    <p class=\"section-sub\" style=\"margin-bottom:14px;\">Each Authenticated Value, reduced 2.5% for the time the home has already spent on the market.</p>\n"
+  f"    <div class=\"values-grid tom-grid\"{grid_style}>\n" + chr(10).join(tom_cards) + "\n    </div>\n"
+  "<style>.tom-card{border-color:#D9B3AC!important;background:#FBF4F2!important}.tom-card .value-num{color:#8C2F23!important}</style>\n") if tom_cards else ""}{_sold_html}{net_proceeds_html(p, tiers)}{value_story_html(p)}  </div>
 </section>"""
     pricing_section = f"""<section>
   <div class="wrap">
