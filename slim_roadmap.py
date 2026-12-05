@@ -94,7 +94,7 @@ def recovery(h):
     h = h.replace('>Success is a Strategy, not a Price</p>',
                   '><span style="display:block;font-size:.62em;letter-spacing:.24em;'
                   'text-transform:uppercase;font-style:normal;color:#E9C77B;margin-bottom:6px;">'
-                  'Reality Check</span>Homes on the market over 30 days have a 4 times greater '
+                  'Reality Check</span>Homes on the market over 30 days<br>have a 4 times greater '
                   'chance of being withdrawn</p>', 1)
     h = h.replace('<p class="facts-note">Verified MLS Bright performance</p>',
                   '<p class="facts-note">Verified MLS Bright performance</p>'

@@ -580,6 +580,24 @@ def recovery_condition_review(p):
             '@media(max-width:700px){.rv-cond,.rv-list{grid-template-columns:1fr}}</style>')
 
 
+TIME_ON_MARKET_CUT = 0.025
+
+
+def time_adjust(v):
+    """Casey, 5 Dec 2026: "Time on Market damages a homes value ... each
+    reduced 2.5%." Rounded to the $100."""
+    return int(round(v * (1 - TIME_ON_MARKET_CUT), -2)) if v >= 100_000 else int(round(v * (1 - TIME_ON_MARKET_CUT)))
+
+
+def time_adjusted_threshold(p):
+    """The Authenticated (Customary) Value adjusted for time, and the buyer
+    threshold at or below it. Casey, 5 Dec 2026: "$965,762 ... becomes
+    Authenticated Value adjusted (for time). $941 so $900 is threshold"."""
+    from pricing import grid_line_at_or_below, increment_for
+    adj = time_adjust(int(p["values"]["customary"]))
+    return adj, grid_line_at_or_below(adj, increment_for(adj))
+
+
 def is_recovery(p):
     """A listing already on the market, being repriced to find its pool."""
     return p.get("listing_status") == "recovery" and bool(p.get("current_list"))
@@ -4959,7 +4977,7 @@ def build_roadmap(p, s, out):
             _n = re.sub(r"[^0-9]", "", re.sub(r"<[^>]+>", "", str(amount)).split("&")[0].split("–")[0])
             if not _n:
                 continue
-            _v = int(_n); _r = int(round(_v * 0.975, -2)) if _v >= 100_000 else int(round(_v * 0.975))
+            _v = int(_n); _r = time_adjust(_v)
             label = re.sub(r"\bValue\b", "Price", label)
             tom_cards.append(
                 f'      <div class="value-card tom-card"{style}>\n'
@@ -5343,7 +5361,8 @@ def build_roadmap(p, s, out):
             # the pool is whatever the competing actives and the actual sales
             # say it is -- and that can sit a whole threshold below.
             _rec = p.get("recovery") or {}
-            _pool = _rec.get("buyer_pool") or s.closest_buyer_threshold
+            _pool = _rec.get("buyer_pool") or (time_adjusted_threshold(p)[1] if not s.has_upgrades
+                                               else s.closest_buyer_threshold)
             _pool_show = _rec.get("buyer_pool_label") or money(_pool)
             if _rec.get("buyer_pool"):
                 note(f"Roadmap: Buyer Threshold set to {money(_pool)} from the "
@@ -5877,6 +5896,17 @@ def build_roadmap(p, s, out):
     if _sf.get("safe_haven"):
         threshold_cols[-1] = "Closest Safe Haven"
         threshold_vals[-1] = money(_sf["safe_haven"])
+    # Casey, 5 Dec 2026: on a recovery the Authenticated Value is adjusted
+    # for time on market, and the threshold is read off the adjusted value.
+    if is_recovery(p) and not s.has_upgrades and not (p.get("recovery") or {}).get("buyer_pool"):
+        _ta, _tt = time_adjusted_threshold(p)
+        threshold_cols = ["Authenticated Value", "Adjusted for Time on Market", "Closest Buyer Threshold"]
+        threshold_vals = [money(p["values"]["customary"]), money(_ta), money(_tt)]
+        strategy_para = (
+            f"The {s.anchor_basis_label} of <b>{money(s.anchor_basis)}</b>, adjusted 2.5% "
+            f"for time on market, is <b>{money(_ta)}</b>. That adjusted value is the basis "
+            "for positioning, so the strategy begins at the first buyer threshold below "
+            f"it &mdash; the <b>{abbrev(_tt)} mark</b>.")
 
     # ---- The market the strategy is built on ---------------------------
     # Casey, 10 Oct 2026: name who holds control, then the three contract
