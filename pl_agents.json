@@ -112,5 +112,19 @@
     "website": "rotbartrealty.com",
     "logo": "assets/brands/rotbart/Rotbart_logo.png",
     "email": "sean@rotbartrealty.com"
+  },
+  "jamil_brothers": {
+    "name": "Saad Jamil",
+    "title": "REALTOR&reg;",
+    "team": "Jamil Brothers Realty Group",
+    "office": "Samson Properties",
+    "address": "14291 Park Meadow Dr, Suite 500, Chantilly, VA 20151",
+    "phone": "703-508-1860",
+    "email": "saad@thejamilbrothers.com",
+    "co_agent": {
+      "name": "Arslan Jamil",
+      "phone": "571-242-0301",
+      "email": "arslan@thejamilbrothers.com"
+    }
   }
 }

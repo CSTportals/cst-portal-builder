@@ -1,0 +1,816 @@
+{
+  "address": "4400 6th St S",
+  "city": "Arlington",
+  "state": "Virginia",
+  "state_abbr": "VA",
+  "zip": "22204",
+  "county": "Arlington County",
+  "congestion_fees": false,
+  "report_date": "Monday, December 7, 2026",
+  "prefix": "4400_6th_St",
+  "listing_url": "44006thSt.com",
+  "portal_url": "https://44006thst.netlify.app",
+  "include_tracker": true,
+  "listing_status": "recovery",
+  "property_type": "single family",
+  "private_label": "jamil_brothers",
+  "asset_dir": "assets/4400_6th_St",
+  "hero_photo": "4400_6th_St_front.jpg",
+  "photos": [
+    "4400_6th_St_front.jpg",
+    "4400_6th_St_living_dining.jpg",
+    "4400_6th_St_family_room.jpg",
+    "4400_6th_St_kitchen.jpg"
+  ],
+  "subject": {
+    "built": 1930,
+    "sf": 1896,
+    "lot": 7477,
+    "assessment": 831000
+  },
+  "values": {
+    "dated": 794795,
+    "customary": 883105,
+    "customary_list": null,
+    "premium": 953753,
+    "upgrades": 0,
+    "preview_override": 950000,
+    "coming_soon_override": 900000,
+    "fallback_override": 850000,
+    "deep_override": 800000,
+    "worksheet_note": "CST worksheet dated Monday, December 7, 2026 (4400 6th St S, Arlington). New listing prices as on the worksheet: Preview $950,000, Coming Soon $900,000, Fall Back $850,000, 0 Showings $800,000. RECOVERY: currently listed at $950,000 (39 DOM, MLS VAAR2079590); worksheet A Few Calls $900,000 (Fall Back), No Calls $850,000 (Rip Cord). Age & Size (5 sales) and Price Range (4 sales) averages from the worksheet; the Subdivision row was empty. 3726 12th St S lot and some active SF/lot/age figures were under the Draft watermark and are left blank."
+  },
+  "comps": {
+    "rows": [
+      [
+        "801 S Stafford St",
+        1980,
+        1984,
+        6551,
+        951700,
+        947148
+      ],
+      [
+        "113 N Columbus St",
+        1941,
+        2234,
+        5203,
+        885700,
+        934000
+      ],
+      [
+        "668 S Illinois St",
+        1959,
+        1312,
+        7532,
+        780600,
+        880000
+      ],
+      [
+        "204 S Abingdon St",
+        1941,
+        1376,
+        11902,
+        886100,
+        855000
+      ],
+      [
+        "3726 12th St S",
+        1966,
+        1840,
+        null,
+        787700,
+        820000
+      ]
+    ],
+    "customary": {
+      "801 S Stafford St": 1085121,
+      "113 N Columbus St": 877750,
+      "668 S Illinois St": 819484,
+      "204 S Abingdon St": 814994,
+      "3726 12th St S": 924968
+    },
+    "dom": {
+      "801 S Stafford St": 15,
+      "113 N Columbus St": 24,
+      "668 S Illinois St": 4,
+      "204 S Abingdon St": 17,
+      "3726 12th St S": 57
+    },
+    "list": {
+      "801 S Stafford St": 999000,
+      "113 N Columbus St": 959000,
+      "668 S Illinois St": 875000,
+      "204 S Abingdon St": 850000,
+      "3726 12th St S": 830000
+    },
+    "summary": [
+      [
+        "Age &amp; Size &mdash; 5 sales",
+        1947,
+        1897,
+        5675,
+        852220,
+        924200
+      ],
+      [
+        "Price Range &mdash; 4 sales",
+        1952,
+        1691,
+        6892,
+        835025,
+        872250
+      ]
+    ],
+    "summary_ppsf": {
+      "Age &amp; Size &mdash; 5 sales": {
+        "ppsf": 475
+      },
+      "Price Range &mdash; 4 sales": {
+        "ppsf": 456
+      }
+    },
+    "subject_value": 883105
+  },
+  "market": {
+    "name": "Arlington Family Market",
+    "slug": "Arlington_Family_Market_Snapshot",
+    "stats": null,
+    "absorption": null
+  },
+  "competition": [
+    {
+      "status": "Active",
+      "address": "112 N Wakefield St",
+      "dom": 59,
+      "built": 1941,
+      "sf": null,
+      "lot": null,
+      "assessment": 911500,
+      "list": 998000
+    },
+    {
+      "status": "Active",
+      "address": "3903 16th St S",
+      "dom": 40,
+      "built": 1938,
+      "sf": null,
+      "lot": 8283,
+      "assessment": 925700,
+      "list": 975000
+    },
+    {
+      "status": "Active",
+      "address": "4616 5th St S",
+      "dom": 36,
+      "built": null,
+      "sf": 2009,
+      "lot": 7380,
+      "assessment": 959000,
+      "list": 899000
+    },
+    {
+      "status": "Active",
+      "address": "4312 9th St S",
+      "dom": 4,
+      "built": 1935,
+      "sf": 1880,
+      "lot": 7950,
+      "assessment": 800300,
+      "list": 815000
+    },
+    {
+      "status": "Active",
+      "address": "1120 S Lincoln St",
+      "dom": 80,
+      "built": 2015,
+      "sf": 2527,
+      "lot": 1510,
+      "assessment": 1050300,
+      "list": 999900
+    },
+    {
+      "status": "Active",
+      "address": "4043 Columbia Pike",
+      "dom": 40,
+      "built": 2006,
+      "sf": 1666,
+      "lot": 1546,
+      "assessment": 768400,
+      "list": 845000
+    },
+    {
+      "status": "Active Under Contract",
+      "address": "4701 9th St S",
+      "dom": 139,
+      "built": 1961,
+      "sf": 1824,
+      "lot": 5000,
+      "assessment": 761900,
+      "list": 889987
+    },
+    {
+      "status": "Active Under Contract",
+      "address": "4700 8th Rd S",
+      "dom": 43,
+      "built": 1962,
+      "sf": 1287,
+      "lot": 7000,
+      "assessment": 854700,
+      "list": 825000
+    },
+    {
+      "status": "Temp Off",
+      "address": "5028 12th St S",
+      "dom": 83,
+      "built": 1946,
+      "sf": 2186,
+      "lot": 6502,
+      "assessment": 804400,
+      "list": 850000
+    },
+    {
+      "status": "Pending",
+      "address": "34 S Pershing Dr",
+      "dom": 60,
+      "built": 1939,
+      "sf": 1183,
+      "lot": 11200,
+      "assessment": 821600,
+      "list": 829000
+    },
+    {
+      "status": "Withdrawn",
+      "address": "4727 Arlington Blvd",
+      "dom": 30,
+      "built": 1941,
+      "sf": 1144,
+      "lot": 6000,
+      "assessment": 795100,
+      "list": 899900
+    },
+    {
+      "status": "Withdrawn",
+      "address": "4145 6th St S",
+      "dom": 62,
+      "built": 1950,
+      "sf": 1693,
+      "lot": 9260,
+      "assessment": 830000,
+      "list": 850000
+    }
+  ],
+  "notes": [],
+  "zillow_compare": true,
+  "agent": {
+    "lookup": "Saad Jamil",
+    "display": "Saad Jamil",
+    "phone": "703-508-1860",
+    "email": "saad@thejamilbrothers.com"
+  },
+  "market_map": {
+    "subject": [
+      38.86304113,
+      -77.10714475
+    ],
+    "subject_dir": "bottom",
+    "subject_dir_solds": "bottom",
+    "solds": [
+      {
+        "address": "801 S Stafford St",
+        "sale": 947148,
+        "list": 999000,
+        "orig_list": 999000,
+        "dom": 15,
+        "status": "Sold",
+        "lat": 38.861307,
+        "lng": -77.104008
+      },
+      {
+        "address": "113 N Columbus St",
+        "sale": 934000,
+        "list": 959000,
+        "orig_list": 959000,
+        "dom": 24,
+        "status": "Sold",
+        "lat": 38.867752,
+        "lng": -77.11832
+      },
+      {
+        "address": "668 S Illinois St",
+        "sale": 880000,
+        "list": 875000,
+        "orig_list": 875000,
+        "dom": 4,
+        "status": "Sold",
+        "lat": 38.858901,
+        "lng": -77.121891
+      },
+      {
+        "address": "204 S Abingdon St",
+        "sale": 855000,
+        "list": 850000,
+        "orig_list": 850000,
+        "dom": 17,
+        "status": "Sold",
+        "lat": 38.865881,
+        "lng": -77.112958
+      },
+      {
+        "address": "3726 12th St S",
+        "sale": 820000,
+        "list": 830000,
+        "orig_list": 830000,
+        "dom": 57,
+        "status": "Sold",
+        "lat": 38.858703,
+        "lng": -77.094815
+      }
+    ],
+    "listings": [
+      {
+        "address": "112 N Wakefield St",
+        "status": "Active",
+        "list": 998000,
+        "dom": 59,
+        "customary": 842805,
+        "lat": 38.868594,
+        "lng": -77.113779
+      },
+      {
+        "address": "3903 16th St S",
+        "status": "Active",
+        "list": 975000,
+        "dom": 40,
+        "customary": 842863,
+        "lat": 38.854626,
+        "lng": -77.095471
+      },
+      {
+        "address": "4616 5th St S",
+        "status": "Active",
+        "list": 899000,
+        "dom": 36,
+        "customary": 1177790,
+        "lat": 38.862957,
+        "lng": -77.112425
+      },
+      {
+        "address": "4312 9th St S",
+        "status": "Active",
+        "list": 815000,
+        "dom": 4,
+        "customary": 794605,
+        "lat": 38.860044,
+        "lng": -77.104724
+      },
+      {
+        "address": "1120 S Lincoln St",
+        "status": "Active",
+        "list": 999900,
+        "dom": 80,
+        "customary": 1296859,
+        "lat": 38.859814,
+        "lng": -77.092638
+      },
+      {
+        "address": "4043 Columbia Pike",
+        "status": "Active",
+        "list": 845000,
+        "dom": 40,
+        "customary": 1070066,
+        "lat": 38.859406,
+        "lng": -77.099348
+      },
+      {
+        "address": "4701 9th St S",
+        "status": "Active Under Contract",
+        "list": 889987,
+        "dom": 139,
+        "customary": 887667,
+        "lat": 38.858993,
+        "lng": -77.108475
+      },
+      {
+        "address": "4700 8th Rd S",
+        "status": "Active Under Contract",
+        "list": 825000,
+        "dom": 43,
+        "customary": 864886,
+        "lat": 38.859528,
+        "lng": -77.108738
+      },
+      {
+        "address": "5028 12th St S",
+        "status": "Temp Off",
+        "list": 850000,
+        "dom": 83,
+        "customary": 858182,
+        "lat": 38.852579,
+        "lng": -77.109699
+      },
+      {
+        "address": "34 S Pershing Dr",
+        "status": "Pending",
+        "list": 829000,
+        "dom": 60,
+        "customary": 743362,
+        "lat": 38.866653,
+        "lng": -77.11078
+      },
+      {
+        "address": "4727 Arlington Blvd",
+        "status": "Withdrawn",
+        "list": 899900,
+        "dom": 30,
+        "customary": 729774,
+        "lat": 38.867678,
+        "lng": -77.113686
+      },
+      {
+        "address": "4145 6th St S",
+        "status": "Withdrawn",
+        "list": 850000,
+        "dom": 62,
+        "customary": 862246,
+        "lat": 38.863642,
+        "lng": -77.105068
+      }
+    ]
+  },
+  "buyer_portal": {
+    "live": true,
+    "display_address": "4400 6th Street South",
+    "asset_dir": "assets/4400_6th_St/buyer",
+    "hero_photo": "4400_6th_St_front.jpg",
+    "pricing_pdf": "4400_6th_St_Buyer_Report.pdf",
+    "facts": [
+      [
+        "1930",
+        "Year built"
+      ],
+      [
+        "1,896",
+        "Above grade SF"
+      ],
+      [
+        "7,477",
+        "SF lot"
+      ],
+      [
+        "Barcroft",
+        "Arlington County"
+      ]
+    ],
+    "url": "https://buy6thst.netlify.app",
+    "deploy_to": "https://buy6thst.netlify.app",
+    "list_price": 950000,
+    "status_line": "For Sale",
+    "contacts": {
+      "names": "Saad Jamil &amp; Arslan Jamil",
+      "team": "Jamil Brothers Realty Group",
+      "lines": [
+        [
+          "Saad Jamil",
+          "703-508-1860",
+          "saad@thejamilbrothers.com"
+        ],
+        [
+          "Arslan Jamil",
+          "571-242-0301",
+          "arslan@thejamilbrothers.com"
+        ]
+      ],
+      "office": "Samson Properties"
+    },
+    "headline": "A 1930 Barcroft bungalow with an expanded upper level &mdash; three bedrooms, three baths, a second living room upstairs, and a private backyard with an in-ground pool and deck.",
+    "description": "Located in the desirable Barcroft neighborhood, 4400 6th Street South brings together distinctive architectural character, naturally connected living spaces, and an unexpectedly private backyard retreat. The home combines the charm of its original bungalow architecture with an expanded upper level. The main level features a welcoming living room, dining room, kitchen and family room. Upstairs are a spacious second living room, a primary bedroom with its own private bath, and two additional bedrooms that share a full hall bath. Behind the house lies a secluded backyard framed by mature trees and privacy fencing, with an in-ground swimming pool and a generous deck for outdoor dining and entertaining.",
+    "feature_headlines": [
+      {
+        "head": "1930 Bungalow, Expanded Upstairs",
+        "sub": [
+          "Original bungalow character",
+          "Expanded upper level",
+          "Three bedrooms, three baths",
+          "Hardwood floors and skylights"
+        ]
+      },
+      {
+        "head": "Living, Dining, Kitchen and Family Room",
+        "sub": [
+          "Welcoming living room",
+          "Separate dining room",
+          "Granite counters and stainless appliances",
+          "Family room with built-in shelving"
+        ]
+      },
+      {
+        "head": "Second Living Room and Owner&rsquo;s Suite",
+        "sub": [
+          "Spacious second living room upstairs",
+          "Primary bedroom with private bath",
+          "Two more bedrooms and a full hall bath"
+        ]
+      },
+      {
+        "head": "Private Backyard with an In-Ground Pool",
+        "sub": [
+          "Mature trees and privacy fencing",
+          "In-ground swimming pool",
+          "Generous deck for dining and entertaining",
+          "Barcroft, minutes to Columbia Pike"
+        ]
+      }
+    ],
+    "features": {
+      "Top Features": [
+        "Built 1930, original bungalow character",
+        "Expanded upper level",
+        "3 bedrooms and 3 baths",
+        "Hardwood floors on the main level",
+        "Skylights bring in natural light",
+        "Separate dining room",
+        "Kitchen with granite counters and an island",
+        "Cherry cabinetry, stainless appliances",
+        "Family room with built-in bookshelves",
+        "Second living room upstairs"
+      ],
+      "Outdoor Living &amp; Location": [
+        "Primary bedroom with private bath",
+        "Secluded backyard, mature trees",
+        "Privacy fencing around the yard",
+        "In-ground swimming pool",
+        "Generous deck for outdoor dining",
+        "Barcroft neighborhood, Alcova Heights",
+        "Minutes to Columbia Pike shops and dining",
+        "Barcroft Park and Four Mile Run Trail",
+        "W&amp;OD Trail close by",
+        "Ballston, the Pentagon and DCA nearby"
+      ]
+    },
+    "locator_map": {
+      "title": "The Neighborhood",
+      "lede": "Barcroft, between Arlington Boulevard and Columbia Pike, with Barcroft Park, the W&amp;OD Trail and the Pike&rsquo;s shops and restaurants a few minutes away. The arrows point to everything past the edge of the map.",
+      "center": {
+        "lat": 38.86304113,
+        "lng": -77.10714475,
+        "label": "4400 6th St S"
+      },
+      "pins": [
+        {
+          "name": "Barcroft Park",
+          "sub": "Fields and Four Mile Run Trail",
+          "lat": 38.8487929,
+          "lng": -77.1019917
+        },
+        {
+          "name": "W&amp;OD Trail",
+          "sub": "Regional bike and walking trail",
+          "lat": 38.856536,
+          "lng": -77.1097708
+        },
+        {
+          "name": "Lubber Run Park",
+          "sub": "Trails and playground",
+          "lat": 38.872963,
+          "lng": -77.1144909
+        },
+        {
+          "name": "Columbia Pike",
+          "sub": "Groceries and dining",
+          "lat": 38.8562353,
+          "lng": -77.1129854
+        },
+        {
+          "name": "The Broiler",
+          "sub": "Columbia Pike",
+          "lat": 38.860956,
+          "lng": -77.0941888
+        },
+        {
+          "name": "Harris Teeter",
+          "sub": "N Glebe Rd",
+          "lat": 38.8766131,
+          "lng": -77.1098521
+        }
+      ],
+      "arrows": [
+        [
+          350.0,
+          [
+            "Ballston",
+            "Metro and Ballston Quarter &middot; 1.33 mi"
+          ]
+        ],
+        [
+          143.0,
+          [
+            "Shirlington Village",
+            "Dining and shops &middot; 1.84 mi"
+          ]
+        ],
+        [
+          77.4,
+          [
+            "The Pentagon",
+            "2.8 mi"
+          ]
+        ],
+        [
+          102.8,
+          [
+            "Reagan National",
+            "DCA &middot; 3.69 mi"
+          ]
+        ],
+        [
+          57.8,
+          [
+            "Washington, DC",
+            "4.49 mi"
+          ]
+        ]
+      ]
+    },
+    "amenities_lede": "Columbia Pike&rsquo;s shops and restaurants close by, Barcroft Park and the W&amp;OD Trail for the outdoors, and Ballston, the Pentagon and Reagan National a short drive.",
+    "amenities": [
+      {
+        "title": "Getting Around",
+        "items": [
+          [
+            "Ballston Metro",
+            "Orange and Silver Lines",
+            1.33
+          ],
+          [
+            "Pentagon",
+            "Blue and Yellow Lines",
+            2.8
+          ],
+          [
+            "Pentagon City",
+            "Fashion Centre and Metro",
+            2.55
+          ],
+          [
+            "Reagan National",
+            "DCA",
+            3.69
+          ],
+          [
+            "Washington, DC",
+            "",
+            4.49
+          ]
+        ]
+      },
+      {
+        "title": "Dining",
+        "items": [
+          [
+            "The Broiler",
+            "Columbia Pike",
+            0.71
+          ],
+          [
+            "Bread &amp; Purpose",
+            "Caf&eacute;, Columbia Pike",
+            0.74
+          ],
+          [
+            "Thai Square",
+            "Columbia Pike",
+            0.89
+          ],
+          [
+            "Sabores Tapas Bar",
+            "Columbia Pike",
+            1.27
+          ],
+          [
+            "Shirlington Village",
+            "Restaurants and shops",
+            1.84
+          ],
+          [
+            "Ballston Quarter",
+            "Restaurants and shops",
+            1.22
+          ]
+        ]
+      },
+      {
+        "title": "Shopping and Every Day",
+        "items": [
+          [
+            "Megamart",
+            "Columbia Pike",
+            0.57
+          ],
+          [
+            "Giant Food",
+            "S Jefferson St",
+            1.1
+          ],
+          [
+            "Harris Teeter",
+            "N Glebe Rd",
+            0.95
+          ],
+          [
+            "Pentagon City",
+            "Fashion Centre",
+            2.55
+          ]
+        ]
+      },
+      {
+        "title": "Parks and Recreation",
+        "items": [
+          [
+            "W&amp;OD Trail",
+            "Regional trail",
+            0.47
+          ],
+          [
+            "Lubber Run Park",
+            "Trails and playground",
+            0.79
+          ],
+          [
+            "Barcroft Park",
+            "Fields and Four Mile Run Trail",
+            1.02
+          ],
+          [
+            "Shirlington Park",
+            "Dog park and trail",
+            1.52
+          ]
+        ]
+      }
+    ],
+    "utilities": [
+      [
+        "Electric",
+        "Dominion Energy",
+        "",
+        "confirm"
+      ],
+      [
+        "Gas",
+        "Washington Gas",
+        "",
+        "confirm"
+      ],
+      [
+        "Water &amp; sewer",
+        "Arlington County",
+        "",
+        "confirm"
+      ],
+      [
+        "Trash &amp; recycling",
+        "Arlington County",
+        "",
+        "confirm"
+      ],
+      [
+        "Internet &amp; TV",
+        "Verizon Fios or Comcast Xfinity",
+        "",
+        "confirm"
+      ]
+    ],
+    "utilities_source": "Typical Arlington County providers &mdash; confirm with the sellers.",
+    "gallery": [
+      [
+        "4400_6th_St_front.jpg",
+        "Front of the home"
+      ],
+      [
+        "4400_6th_St_living_dining.jpg",
+        "Living room open to the dining room"
+      ],
+      [
+        "4400_6th_St_family_room.jpg",
+        "Family room with skylight and built-in shelving"
+      ],
+      [
+        "4400_6th_St_kitchen.jpg",
+        "Kitchen with granite counters and stainless appliances"
+      ]
+    ]
+  },
+  "roadmap_title": "Gold Standard Seller Roadmap",
+  "current_list": 950000,
+  "days_on_market": 39,
+  "recovery": {
+    "exact": true
+  },
+  "listing_agent_name": "Saad",
+  "overrides": {
+    "recovery.soft": 900000,
+    "recovery.hard": 850000
+  }
+}
