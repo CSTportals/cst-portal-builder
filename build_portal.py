@@ -6717,7 +6717,7 @@ def build_buyer_report(p, s, out, stats=True, balance=False, cover=True, loves=0
         <tbody>
 {comp_rows([[addr, subj["built"], subj["sf"], subj["lot"], subj["assessment"], None]], cls="total-row")}
 {comp_rows(p["comps"]["rows"][:p.get("br_max_comps", 8)], p=p)}
-{comp_rows(p["comps"]["summary"], cls="total-row")}
+{comp_rows([r for r in p["comps"]["summary"] if r[5]], cls="total-row")}
         </tbody>
       </table>
     </div>
