@@ -5305,6 +5305,34 @@ def build_roadmap(p, s, out):
             _bp = _bpb.get("url") if _bpb.get("live") is True else None
             _bp_link = ""
             if _bp:
+                # Casey, 7 Dec 2026: "The buyer link should look like" the
+                # Buyer Portal's own hero -- the photo, the brand, the address
+                # and the price -- not a text button.
+                _plb = p.get("private_label") if isinstance(p.get("private_label"), dict) else {}
+                _brand = (_plb.get("team") or _plb.get("name")) if _plb else "The Casey Samson Team"
+                _hero = p.get("hero_photo") or ""
+                _addr = _bpb.get("display_address") or p["address"]
+                _price = _bpb.get("list_price") or p.get("current_list")
+                _bp_link = (
+                    "<!--SEC:cta-start-->\n"
+                    '<section class="bp-band" style="padding:50px 0;">\n  <div class="wrap">\n'
+                    '    <h2 class="section-title" style="margin-bottom:6px;">What Buyers And Their Agents NEED to See</h2>\n'
+                    '    <p class="section-sub">The same competition, the same market, read from the buyer&rsquo;s side of the table.</p>\n'
+                    f'    <a class="bp-hero-card" href="{_bp}" target="_blank" rel="noopener" style="display:block;position:relative;max-width:900px;margin:0 auto;'
+                    f'border-radius:12px;overflow:hidden;text-decoration:none;box-shadow:0 10px 30px rgba(0,0,0,.18);'
+                    f'background:#1F2A44 url(\'{_hero}\') center/cover no-repeat;">'
+                    '<span style="display:block;background:rgba(20,22,30,.48);padding:46px 24px 40px;text-align:center;">'
+                    '<img src="Gold_Standard_Logo.png" alt="" style="width:92px;height:auto;display:block;margin:0 auto 14px;">'
+                    f'<span style="display:block;font:700 28px/1.15 \'Playfair Display\',Georgia,serif;letter-spacing:.1em;text-transform:uppercase;color:#E9C77B;">{_brand}</span>'
+                    + ('<span style="display:block;font:700 16px Georgia,serif;letter-spacing:.3em;text-transform:uppercase;color:#E9C77B;margin-top:8px;">Powered by CST Pricing</span>' if _plb else "")
+                    + f'<span style="display:block;font:700 44px/1.15 \'Playfair Display\',Georgia,serif;color:#fff;margin-top:12px;">{_addr}</span>'
+                    f'<span style="display:block;font:italic 18px Georgia,serif;color:#F2EDE2;margin-top:6px;">{p.get("city", "")}, {p.get("state", "Virginia")}</span>'
+                    + (f'<span style="display:inline-block;font:700 30px \'Playfair Display\',Georgia,serif;color:#fff;border:1.5px solid #E9C77B;border-radius:6px;padding:10px 26px;margin-top:20px;background:rgba(40,40,40,.55);">{money(_price)}</span>' if _price else "")
+                    + '<span style="display:block;font:700 15px Georgia,serif;letter-spacing:.12em;text-transform:uppercase;color:#E9C77B;margin-top:22px;">Open the Buyer Portal &rarr;</span>'
+                    f'<span style="display:block;font:13px Georgia,serif;color:#E8E2D3;margin-top:4px;">{_bp.replace("https://", "")}</span>'
+                    "</span></a>\n  </div>\n</section>\n"
+                    "<!--SEC:cta-end-->\n")
+            elif False:   # the text button it replaced
                 _bp_link = (
                     "<!--SEC:cta-start-->\n"
                     '<section class="bp-band">\n  <div class="wrap">\n'
@@ -5710,6 +5738,22 @@ def build_roadmap(p, s, out):
     # (satellite, street names, house location plat, lot dimensions).
     import zillow_compare as _zc
     _zc_seller = _zc.seller_section(p)
+    # Casey, 7 Dec 2026: "in recovery get rid of comparison and bring in track
+    # record of sales over list like the Recovery email" -- closed with "List
+    # Price rarely Means Sales Price / 74% of CST Priced Listings sell over
+    # list price".
+    if is_recovery(p):
+        _ovt = over_list_table_html('style="display:none"', p)
+        _zc_seller = (
+            '<section class="ol-sec" style="padding:56px 0 40px;"><div class="wrap" style="max-width:900px;">'
+            '<h2 class="section-title" style="margin-bottom:6px;">List Price Rarely Means Sales Price</h2>'
+            '<p style="text-align:center;font:700 26px/1.3 \'Playfair Display\',Georgia,serif;color:#8A6A2E;margin:0 auto 26px;">'
+            '74% of CST Priced Listings Sell Over List Price</p>'
+            '<p style="text-align:center;font:700 13px Georgia,serif;letter-spacing:.18em;text-transform:uppercase;color:#1F2A44;margin:0 0 10px;">'
+            'CST Track Record &mdash; Sales Over List Price</p>'
+            + _ovt.replace('font-size:0.7em', 'font-size:15px')
+                  .replace('border-bottom:1px solid #ddd;"', 'border-bottom:1px solid #ddd;text-align:left;"') +
+            '</div></section>') if _ovt else ""
     rm_lot = ""
     _bpl = (p.get("buyer_portal") or {})
     # A Roadmap with no Buyer Portal of its own (the Sample) can carry the lot
