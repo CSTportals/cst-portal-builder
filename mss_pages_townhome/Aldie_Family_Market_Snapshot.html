@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
-<!-- CST-FP 2026-11-25 62dac7e0 (c) The Casey Samson Team LLC -->
+<!-- CST-FP 2026-12-02 bb450f21 (c) The Casey Samson Team LLC -->
 <head>
-<meta name="cst-fp" content="2026-11-25.62dac7e0">
+<meta name="cst-fp" content="2026-12-02.bb450f21">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Aldie Family Town Home Market Snapshot™ — The Casey Samson Team</title>
+<title>Aldie Family Town Homes Market Snapshot™ — The Casey Samson Team</title>
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Lora:ital,wght@0,400;0,500;0,600;1,400&display=swap');
   :root{
@@ -403,6 +403,8 @@
   @media (max-width:720px){  .city-gauges .cmi-group:first-child .cmi-n{font-size:34px;}}
   .city-gauges .cmi-row.n4{grid-template-columns:repeat(2,1fr); max-width:520px;}
   @media (max-width:560px){  .city-gauges .cmi-row.n4{grid-template-columns:1fr;}}
+  .city-gauges .gauge-concl{font-family:'Lora',Georgia,serif;  font-size:15px; line-height:1.55; text-align:center;  color:#4A4035; max-width:70ch; margin:16px auto 2px;  padding:13px 20px 0; border-top:1px solid rgba(190,160,100,.35);}
+  @media (max-width:640px){  .city-gauges .gauge-concl{font-size:13.5px; padding-top:11px;}}
   .city-gauges .gauge-head{font-family:'Lora',Georgia,serif; font-weight:600; font-size:19px; line-height:1.35; text-align:center; margin:12px auto 16px; max-width:62ch; color:var(--ink); display:flex; align-items:flex-start; justify-content:center; gap:9px;}
   .city-gauges .gauge-flag{flex:none; line-height:0; margin-top:4px;}
   .city-gauges .gauge-flag.red{color:#C62828;}
@@ -733,6 +735,15 @@
     font-size:13px; font-weight:700; letter-spacing:.11em;
     -webkit-print-color-adjust:exact; print-color-adjust:exact;}
   .lms-capwrap{text-align:center; margin-top:26px;}
+  /* Two capsules sit on one line where there is room and stack where
+     there is not; the gap is the margin the single one already had. */
+  .lms-capwrap .lms-cap{margin:0 5px 14px;}
+  .lms-split{max-width:640px; margin:-4px auto 10px; font-size:15px;
+    line-height:1.5; color:var(--ink,#2B2B2B);}
+  .lms-alarm{max-width:640px; margin:0 auto 12px; font-size:13px;
+    font-weight:700; letter-spacing:.06em; text-transform:uppercase;
+    color:#B3261E;}
+  .lms-alarm strong{font-weight:700;}
   .lms-cap .flagset{display:inline-flex; gap:2px;}
   .lms-cap.red{background:#FBE9E7; color:#B3261E;}
   .lms-cap.yellow{background:#F7EFD6; color:#8A6A2E;}
@@ -785,7 +796,19 @@
   @media (max-width:560px){
     .cmi-legend-lbl{font-size:9.5px; letter-spacing:.05em;}
   }
-  /* end cmi-css *//* seg-switch-css */
+  /* end cmi-css */
+
+  /* mss-flier-css */
+  .fl-row{margin:14px 0 0; padding-top:12px; border-top:1px solid
+    rgba(211,185,120,.45); text-align:center; font-size:12.5px;
+    letter-spacing:.04em;}
+  .fl-row a{color:var(--gold-deep,#8A6A2E); font-weight:700;
+    text-decoration:none; white-space:nowrap;}
+  .fl-row a:hover{text-decoration:underline;}
+  .fl-row .sep{opacity:.5; padding:0 8px;}
+  @media print{.fl-row{display:none;}}
+  /* end mss-flier-css */
+  /* seg-switch-css */
   .seg-switch{display:flex; gap:8px; justify-content:center;
     max-width:780px; margin:22px auto 0; padding:0 16px;}
   .seg-switch a{flex:1; max-width:220px; text-align:center;
@@ -858,6 +881,9 @@
   /* The week-over-week player. Pins move on opacity and scale only,
      so an unchanged pin is never repainted and never flickers. */
   .leaflet-marker-icon{transition:opacity .55s ease, transform .55s ease;}
+  .hm-std{margin:2px auto 12px; max-width:680px; text-align:center;
+    font:400 15px/1.5 'Playfair Display',Georgia,serif; color:var(--muted);}
+  .hm-std strong{color:#8A6A2E; font-weight:700;}
   .hm-when{display:flex; align-items:center; justify-content:center;
      gap:12px; margin:0 0 9px; font-size:12px; letter-spacing:.14em;
      text-transform:uppercase; color:var(--muted);}
@@ -906,6 +932,26 @@
   .hm-legend i.red{background:#C62828;}
   .hm-legend i.yel{background:#E8B931;}
   .hm-legend i.grn{background:#2E9B52;}
+  /* The details element keeps the full width of the section: shrinking
+     it to the button squeezed the rows behind it into two narrow
+     columns while the twelve above them had three wide ones. The
+     button is centred on its own instead. */
+  .hm-more{margin:14px 0 0;}
+  .hm-more > summary{list-style:none; cursor:pointer; display:block;
+    width:max-content; max-width:100%; margin:0 auto;
+    padding:8px 22px; border:1px solid rgba(165,129,59,.45);
+    border-radius:999px; background:rgba(255,253,247,.7);
+    font-family:'Playfair Display',Georgia,serif; font-size:13px;
+    font-weight:600; letter-spacing:.12em; text-transform:uppercase;
+    color:#8A6A2E; text-align:center;}
+  .hm-more > summary::-webkit-details-marker{display:none;}
+  .hm-more > summary:hover{background:#EADCBE;}
+  .hm-more .hm-more-shut{display:none;}
+  .hm-more[open] .hm-more-open{display:none;}
+  .hm-more[open] .hm-more-shut{display:inline;}
+  /* A row behind the button names a plain dot, so its marker is the
+     band colour with no number in it. */
+  .hm-num-plain{width:13px; height:13px; min-width:13px; align-self:center;}
   .hm-keys{display:flex; flex-wrap:wrap; gap:10px 14px; margin-top:15px;
     justify-content:center;}
   .hm-key{display:flex; gap:9px; align-items:flex-start;
@@ -928,18 +974,24 @@
     margin:0 auto 10px; max-width:64ch;}
   .hm-cap strong{color:var(--gold-deep);}
   /* end mss-homemap */
-
-  /* mss-flier-css */
-  .fl-row{margin:14px 0 0; padding-top:12px; border-top:1px solid
-    rgba(211,185,120,.45); text-align:center; font-size:12.5px;
-    letter-spacing:.04em;}
-  .fl-row a{color:var(--gold-deep,#8A6A2E); font-weight:700;
-    text-decoration:none; white-space:nowrap;}
-  .fl-row a:hover{text-decoration:underline;}
-  .fl-row .sep{opacity:.5; padding:0 8px;}
-  @media print{.fl-row{display:none;}}
-  /* end mss-flier-css */
-</style><style>/* mss-call-line */
+/*UC30*/
+.cmi-n.uc30-n{display:block; text-align:center; margin:6px auto 2px;
+  color:#8A6A2E; line-height:1.05;
+  font-size:clamp(30px,3.8vw,40px); padding:0 6px;}
+.cmi-card .cmi-d.uc30-d{text-align:center; font-weight:700;
+  letter-spacing:.06em; text-transform:uppercase; color:#6B5A3E;}
+/*/UC30*//*LMSNEWS*/
+.lms-head{font-size:clamp(21px,2.9vw,34px); line-height:1.16;}
+.lms-news{font-family:'Lora',Georgia,serif; font-size:15px;
+  line-height:1.55; color:#5C5244; max-width:620px;
+  margin:10px auto 0; text-align:center;}
+/*/LMSNEWS*//*CRUMBWEEK*/
+  .crumbbar{justify-content:flex-start;}
+  .crumb-week{margin-left:auto; padding-left:18px; white-space:nowrap;
+    font:600 11px/1.3 system-ui,sans-serif; letter-spacing:.1em;
+    text-transform:uppercase; color:#8A6A2E;}
+  @media (max-width:560px){ .crumb-week{display:none;} }
+/*/CRUMBWEEK*/</style><style>/* mss-call-line */
   .mss-call-line{text-align:center; font-family:'Playfair Display',Georgia,serif;
      font-size:17px; font-weight:700; color:#8A6B2F; margin:0 0 4px;}
   @media (max-width:560px){.mss-call-line{font-size:15px;}}
@@ -1615,19 +1667,78 @@ svg.leaflet-image-layer.leaflet-interactive path {
 //# sourceMappingURL=leaflet.js.map</script>
 <!-- end mss-homemap-leaflet -->
 </head>
-<body>
-
-<nav class="crumbbar"><a href="https://cstmarketupdate.netlify.app/#townhomes">&larr; Market Snapshot</a><span class="crumb-sep">&rsaquo;</span><a data-crumb="mid" href="https://cstmarketupdate.netlify.app/#townhomes">Aldie</a><span class="crumb-sep">&rsaquo;</span><span class="crumb-current">Family</span></nav>
+<body><style>/* mss-mh: the masthead, self-contained */
+.mss-mh{position:relative; overflow:hidden; text-align:center;
+  background:#FAF6EC; border-bottom:1px solid #E6DCC6;
+  padding:0 0 16px;}
+.mss-mh .mss-mh-art{position:absolute; inset:0; pointer-events:none;
+  z-index:0;}
+.mss-mh .mss-mh-scene{position:absolute; inset:0;
+  background:url("nova_header.jpg") center 46% / cover no-repeat;}
+.mss-mh .mss-mh-veil{position:absolute; inset:0;
+  background:
+    radial-gradient(60% 72% at 50% 44%,
+      rgba(250,246,236,.74) 0%, rgba(250,246,236,.30) 58%,
+      rgba(250,246,236,0) 100%),
+    linear-gradient(180deg, rgba(250,246,236,.30) 0%,
+      rgba(250,246,236,0) 26%, rgba(250,246,236,.62) 82%,
+      rgba(250,246,236,.96) 100%);}
+.mss-mh .mss-mh-in{position:relative; z-index:1;
+  max-width:900px; margin:0 auto; padding:14px 24px 0;}
+.mss-mh .mss-mh-team{display:flex; align-items:center;
+  justify-content:center; gap:16px; max-width:620px;
+  margin:0 auto 10px;}
+.mss-mh .mss-mh-team::before, .mss-mh .mss-mh-team::after{content:"";
+  flex:1 1 auto; height:1px;
+  background:linear-gradient(90deg,
+    rgba(165,129,59,0), rgba(165,129,59,.55));}
+.mss-mh .mss-mh-team::after{background:linear-gradient(90deg,
+  rgba(165,129,59,.55), rgba(165,129,59,0));}
+.mss-mh .mss-mh-team span{flex:none; font-size:12.5px; font-weight:700;
+  letter-spacing:.3em; text-transform:uppercase; color:#8A6A2E;
+  white-space:nowrap;}
+.mss-mh .mss-mh-title{font-family:'Playfair Display',Georgia,serif;
+  font-size:54px; font-weight:700; line-height:1.02;
+  letter-spacing:.015em; text-transform:uppercase; text-align:center;
+  margin:6px 0 0; color:#8A6A2E;
+  background:linear-gradient(177deg,#D9B869 0%,#A5813B 48%,#7C5E26 100%);
+  -webkit-background-clip:text; background-clip:text;}
+.mss-mh .mss-mh-title a{color:inherit; text-decoration:none;
+  background:inherit; -webkit-background-clip:text;
+  background-clip:text;}
+.mss-mh .mss-mh-title sup{font-size:.34em; font-weight:700;
+  letter-spacing:0; top:-.85em; margin-left:.06em;
+  -webkit-text-fill-color:#8A6A2E; color:#8A6A2E;}
+.mss-mh .mss-mh-tag{font-family:Georgia,serif; font-style:italic;
+  font-size:19px; color:#4A4034; margin:20px 0 0;}
+.mss-mh .mss-mh-week{display:inline-block; margin-top:20px;
+  padding:9px 30px; border-radius:999px;
+  background:linear-gradient(180deg,#A5813B,#7C5E26);
+  color:#FFFDF7; font-weight:700; font-size:15px; letter-spacing:.03em;
+  box-shadow:0 2px 7px rgba(90,66,20,.26); text-decoration:none;}
+@media(max-width:980px){
+  .mss-mh .mss-mh-title{font-size:42px;}
+  .mss-mh .mss-mh-team span{font-size:11px; letter-spacing:.22em;}
+  .mss-mh .mss-mh-tag{font-size:17px;}
+}
+@media(max-width:620px){
+  .mss-mh .mss-mh-title{font-size:30px; letter-spacing:.01em;}
+  .mss-mh .mss-mh-team{gap:10px;}
+  .mss-mh .mss-mh-team span{font-size:9.5px;}
+  .mss-mh .mss-mh-week{padding:7px 20px; font-size:13px;}
+  .mss-mh .mss-mh-art{display:none;}
+}
+@media print{.mss-mh .mss-mh-art{display:none;}}
+/* end mss-mh */</style><nav class="crumbbar"><a href="https://cstmarketupdate.netlify.app/#townhomes">&larr; Market Snapshot</a><span class="crumb-sep">&rsaquo;</span><a data-crumb="mid" href="https://cstmarketupdate.netlify.app/#keymarkets/Loudoun/Aldie">Aldie</a><span class="crumb-sep">&rsaquo;</span><span class="crumb-current">Family</span><span class="crumb-week">Week of December 2, 2026</span></nav>
 
 <!-- cmi-band -->
 <div class="lms-band"><div class="ch-art" aria-hidden="true"><div class="ch-scene"></div><div class="ch-veil"></div></div>
   <div class="lms-bandinner">
     <div class="lms-eyebrow"><span>CST Market Intelligence<em>&trade;</em></span></div>
-    <div class="lms-sub2">Current Market Conditions</div>
-    <h2 class="lms-head"><span class="lms-who">Buyers</span> Control the Aldie Family Town Home Market</h2>
-<div class="lms-capwrap"><div class="lms-cap red"><span class="flagset"><svg width="12" height="16" viewBox="0 0 21 27" aria-hidden="true" style="display:block"><rect x="1.5" y="0" width="1.8" height="27" rx=".9" fill="#5E5345"/><path d="M3.3 1.6 C8 0.2 13 3.4 18.6 1.8 L18.6 11.4 C13 13 8 9.8 3.3 11.2 Z" fill="#D42A21"/></svg></span><span>BUYER’S MARKET &mdash; RED FLAG</span></div></div>
-    <p class="lms-read">100% of the homes listed in the last 30 days went under contract, and 19% of the listings here went under contract in the last 14 days.</p>
-    <p class="lms-meta">ALDIE &middot; FAMILY TOWN HOMES &middot; AS OF NOVEMBER 25, 2026</p>
+    <div class="lms-sub2">Aldie Family Market</div>
+    <h2 class="lms-head">Momentum Has Stalled in Aldie Family Town Homes — Only 0 of the Last 7 Listings Went Under Contract</h2><p class="lms-news">The ground agrees: 56% of listings withdrew unsold &mdash; 18 of the last 32 &mdash; and 62% of the 16 town homes standing today have no contract &mdash; a buyer’s market. The ones that sell take 56 days.</p>
+<div class="lms-capwrap"><div class="lms-cap red"><span class="flagset"><svg width="12" height="16" viewBox="0 0 21 27" aria-hidden="true" style="display:block"><rect x="1.5" y="0" width="1.8" height="27" rx=".9" fill="#5E5345"/><path d="M3.3 1.6 C8 0.2 13 3.4 18.6 1.8 L18.6 11.4 C13 13 8 9.8 3.3 11.2 Z" fill="#D42A21"/></svg><svg width="12" height="16" viewBox="0 0 21 27" aria-hidden="true" style="display:block"><rect x="1.5" y="0" width="1.8" height="27" rx=".9" fill="#5E5345"/><path d="M3.3 1.6 C8 0.2 13 3.4 18.6 1.8 L18.6 11.4 C13 13 8 9.8 3.3 11.2 Z" fill="#D42A21"/></svg></span><span>CURRENT MARKET &mdash; DOUBLE RED FLAG</span></div></div>
+    <p class="lms-read">100% of the town homes listed in the last 30 days went under contract, and 27% of the listings here went under contract in the last 14 days.</p>
   </div>
 </div>
 <!-- seg-switch -->
@@ -1635,41 +1746,69 @@ svg.leaflet-image-layer.leaflet-interactive path {
 <!-- end seg-switch -->
 <!-- mss-city-gauges -->
 <section class="wrap city-gauges">
-<div class="cmi-wrap"><div class="cmi-group"><div class="cmi-glabel"><span class="cmi-gmark"></span><span class="cmi-gt">Sold or Withdrawn in the Last 90 Days</span></div><h2 class="gauge-head"><span class="gauge-flag red"><svg viewBox="0 0 21 27" width="14" height="18" aria-hidden="true" style="display:block"><rect x="1.5" y="0" width="1.8" height="27" rx=".9" fill="#5E5345"/><path d="M3.3 1.6 C8 0.2 13 3.4 18.6 1.8 L18.6 11.4 C13 13 8 9.8 3.3 11.2 Z" fill="currentColor"/></svg></span><span>Market is Neutral, with 56% selling and 44% withdrawing unsold, avg DOM 55 and SP is 99.4% of LP.</span></h2><div class="cmi-row n3"><div class="cmi-card cmi-nv"><div class="cmi-head"><svg class="cmi-ico" viewBox="0 0 18 18" aria-hidden="true"><path d="M9 1.9l5.9 2.4v4.4c0 3.4-2.4 6-5.9 7.4-3.5-1.4-5.9-4-5.9-7.4V4.3z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><path d="M6.4 8.9l1.9 1.9 3.5-3.6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="cmi-t">Success Rate</span></div><div class="cmi-n">56%</div><div class="cmi-d">15 sales, 12 withdrawn</div><div class="cmi-g"><div class="cmi-ptr"><i style="left:56%"><b>56%</b></i></div><div class="cmi-bar"><span class="g-fill" style="background:linear-gradient(90deg,#C62828 0%, #C62828 58%, #E8B931 62%, #E8B931 78%, #2E9B52 82%, #2E9B52 100%)"></span></div><div class="cmi-scale"><span class="e l">0%</span><span class="e r">100%</span><span style="left:60%">60%</span><span style="left:80%">80%</span></div></div></div><div class="cmi-card cmi-nv"><div class="cmi-head"><svg class="cmi-ico" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="6.8" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M9 4.8V9l3 1.9" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="cmi-t">Avg. Days on Market</span></div><div class="cmi-n">55</div><div class="cmi-d">Average days on market across every listing, last 90 days</div><div class="cmi-g"><div class="cmi-ptr"><i style="left:54.17%"><b>55</b></i></div><div class="cmi-bar"><span class="g-fill" style="background:linear-gradient(90deg,#C62828 0%, #C62828 48%, #E8B931 52%, #E8B931 73%, #2E9B52 77%, #2E9B52 100%)"></span></div><div class="cmi-scale"><span class="e l">120+</span><span class="e r">0</span><span style="left:50%">60</span><span style="left:75%">30</span></div></div></div><div class="cmi-card cmi-nv"><div class="cmi-head"><svg class="cmi-ico" viewBox="0 0 18 18" aria-hidden="true"><path d="M9 1.9l5.9 2.4v4.4c0 3.4-2.4 6-5.9 7.4-3.5-1.4-5.9-4-5.9-7.4V4.3z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><path d="M6.4 8.9l1.9 1.9 3.5-3.6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="cmi-t">Sale Price to List Price</span></div><div class="cmi-n">99.4%</div><div class="cmi-d">Of list price, closed sales, last 90 days</div><div class="cmi-g"><div class="cmi-ptr"><i style="left:54%"><b>99.4%</b></i></div><div class="cmi-bar"><span class="g-fill" style="background:linear-gradient(90deg,#C62828 0%, #C62828 38%, #E8B931 42%, #E8B931 58%, #2E9B52 62%, #2E9B52 100%)"></span></div><div class="cmi-scale"><span class="e l">94%</span><span class="e r">104%</span><span style="left:40%">98%</span><span style="left:60%">100%</span></div></div></div></div></div></div>
-<!-- end-group:sold-or-withdrawn-in-the-last-90-days -->
+<div class="cmi-wrap"><div class="cmi-group"><div class="cmi-glabel"><span class="cmi-gmark"></span><span class="cmi-gt">Current Market</span></div><h2 class="gauge-head"><span class="gauge-flag red"><svg viewBox="0 0 21 27" width="14" height="18" aria-hidden="true" style="display:block"><rect x="1.5" y="0" width="1.8" height="27" rx=".9" fill="#5E5345"/><path d="M3.3 1.6 C8 0.2 13 3.4 18.6 1.8 L18.6 11.4 C13 13 8 9.8 3.3 11.2 Z" fill="currentColor"/></svg><svg viewBox="0 0 21 27" width="14" height="18" aria-hidden="true" style="display:block"><rect x="1.5" y="0" width="1.8" height="27" rx=".9" fill="#5E5345"/><path d="M3.3 1.6 C8 0.2 13 3.4 18.6 1.8 L18.6 11.4 C13 13 8 9.8 3.3 11.2 Z" fill="currentColor"/></svg></span><span>Current Market is double red because 44% selling and 56% withdrawing unsold, 38% of the market under contract and avg DOM 56.</span></h2><div class="cmi-row n3"><div class="cmi-card cmi-nv"><div class="cmi-head"><svg class="cmi-ico" viewBox="0 0 18 18" aria-hidden="true"><path d="M9 1.9l5.9 2.4v4.4c0 3.4-2.4 6-5.9 7.4-3.5-1.4-5.9-4-5.9-7.4V4.3z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><path d="M6.4 8.9l1.9 1.9 3.5-3.6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="cmi-t">Success Rate</span></div><div class="cmi-n">44%</div><div class="cmi-d">14 sales, 18 withdrawn</div><div class="cmi-g"><div class="cmi-ptr"><i style="left:44%"><b>44%</b></i></div><div class="cmi-bar"><span class="g-fill" style="background:linear-gradient(90deg,#C62828 0%, #C62828 58%, #E8B931 62%, #E8B931 78%, #2E9B52 82%, #2E9B52 100%)"></span></div><div class="cmi-scale"><span class="e l">0%</span><span class="e r">100%</span><span style="left:60%">60%</span><span style="left:80%">80%</span></div></div></div><div class="cmi-card cmi-nv"><div class="cmi-head"><svg class="cmi-ico" viewBox="0 0 18 18" aria-hidden="true"><path d="M2.6 8.2L9 2.6l6.4 5.6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M4.4 9.4v6h9.2v-6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="cmi-t">Total Town Homes Under Contract</span></div><div class="cmi-n">38%</div><div class="cmi-d">6 out of 16 town homes under contract</div><div class="cmi-g"><div class="cmi-ptr"><i style="left:38%"><b>38%</b></i></div><div class="cmi-bar"><span class="g-fill" style="background:linear-gradient(90deg,#C62828 0%, #C62828 38%, #E8B931 42%, #E8B931 58%, #2E9B52 62%, #2E9B52 100%)"></span></div><div class="cmi-scale"><span class="e l">0%</span><span class="e r">100%</span><span style="left:40%">40%</span><span style="left:60%">60%</span></div></div></div><div class="cmi-card cmi-nv"><div class="cmi-head"><svg class="cmi-ico" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="6.8" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M9 4.8V9l3 1.9" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="cmi-t">Avg. Days on Market</span></div><div class="cmi-n">56</div><div class="cmi-d">Average days on market across every listing, last 90 days</div><div class="cmi-g"><div class="cmi-ptr"><i style="left:53.33%"><b>56</b></i></div><div class="cmi-bar"><span class="g-fill" style="background:linear-gradient(90deg,#C62828 0%, #C62828 48%, #E8B931 52%, #E8B931 73%, #2E9B52 77%, #2E9B52 100%)"></span></div><div class="cmi-scale"><span class="e l">120+</span><span class="e r">0</span><span style="left:50%">60</span><span style="left:75%">30</span></div></div></div></div></div></div>
+<!-- end-group:current-market -->
 <!-- mss-sold-map -->
 <section class="wrap hm-wrap">
   <div class="hm-head">Sold or Withdrawn in the Last 90 Days</div>
-    <div id="mss-sold-map-map" class="hm-map"></div>
-  <div class="hm-legend"><span><i class="red"></i>Came off unsold</span><span><i class="yel"></i>Sold after 11+ days</span><span><i class="grn"></i>Sold in the first 10 days</span></div>
-  <div class="hm-keys"><div class="hm-key" data-map="mss-sold-map-map" data-n="1"><span class="hm-num grn">1</span><div><div class="hm-addr">24861 Helms Ter</div><div class="hm-a">$699,999 &middot; 100% of list</div><div class="hm-b">3 days on market &middot; 2,414 sq ft</div></div></div><div class="hm-key" data-map="mss-sold-map-map" data-n="2"><span class="hm-num yel">2</span><div><div class="hm-addr">42119 Piebald Sq</div><div class="hm-a">$450,000 &middot; 97% of list</div><div class="hm-b">23 days on market &middot; 1,650 sq ft</div></div></div><div class="hm-key" data-map="mss-sold-map-map" data-n="3"><span class="hm-num yel">3</span><div><div class="hm-addr">42203 Shorecrest Ter</div><div class="hm-a">$524,270 &middot; 103% of list</div><div class="hm-b">18 days on market &middot; 2,208 sq ft</div></div></div><div class="hm-key" data-map="mss-sold-map-map" data-n="4"><span class="hm-num yel">4</span><div><div class="hm-addr">25151 Sweet Myrtle Sq</div><div class="hm-a">$685,000 &middot; 100% of list</div><div class="hm-b">72 days on market &middot; 2,478 sq ft</div></div></div><div class="hm-key" data-map="mss-sold-map-map" data-n="5"><span class="hm-num yel">5</span><div><div class="hm-addr">42245 Black Rock Ter</div><div class="hm-a">$390,000 &middot; 100% of list</div><div class="hm-b">62 days on market &middot; 1,266 sq ft</div></div></div><div class="hm-key" data-map="mss-sold-map-map" data-n="6"><span class="hm-num yel">6</span><div><div class="hm-addr">41794 Expectation Sq</div><div class="hm-a">$650,000 &middot; 100% of list</div><div class="hm-b">37 days on market &middot; 2,313 sq ft</div></div></div><div class="hm-key" data-map="mss-sold-map-map" data-n="7"><span class="hm-num yel">7</span><div><div class="hm-addr">24690 Byrne Meadow Sq</div><div class="hm-a">$445,000 &middot; 99% of list</div><div class="hm-b">149 days on market &middot; 1,638 sq ft</div></div></div><div class="hm-key" data-map="mss-sold-map-map" data-n="8"><span class="hm-num yel">8</span><div><div class="hm-addr">42217 Black Rock Ter</div><div class="hm-a">$430,000 &middot; 98% of list</div><div class="hm-b">33 days on market &middot; 1,870 sq ft</div></div></div><div class="hm-key" data-map="mss-sold-map-map" data-n="9"><span class="hm-num red">9</span><div><div class="hm-addr">24977 Coats Sq</div><div class="hm-a">$485,000 &middot; Withdrawn</div><div class="hm-b">69 days on market &middot; 1,592 sq ft</div></div></div><div class="hm-key" data-map="mss-sold-map-map" data-n="10"><span class="hm-num red">10</span><div><div class="hm-addr">42289 Onyx Ter</div><div class="hm-a">$415,000 &middot; Withdrawn</div><div class="hm-b">80 days on market &middot; 1,396 sq ft</div></div></div><div class="hm-key" data-map="mss-sold-map-map" data-n="11"><span class="hm-num red">11</span><div><div class="hm-addr">42277 Tackroom Ter</div><div class="hm-a">$484,900 &middot; Expired</div><div class="hm-b">50 days on market &middot; 1,650 sq ft</div></div></div><div class="hm-key" data-map="mss-sold-map-map" data-n="12"><span class="hm-num red">12</span><div><div class="hm-addr">24646 Jackalope Ter</div><div class="hm-a">$525,000 &middot; Cancelled</div><div class="hm-b">45 days on market &middot; 2,208 sq ft</div></div></div></div>
-  <p class="hm-note">Not on the map: 24546 Byrne Meadow Sq &mdash; no street match.</p>
-  <script>(window.__mss_maps=window.__mss_maps||[]).push({id:"mss-sold-map-map",pts:[{"lat":38.929581,"lon":-77.559289,"n":1,"cls":"grn","addr":"24861 Helms Ter","a":"$699,999 &middot; 100% of list","b":"3 days on market &middot; 2,414 sq ft","w":"s"},{"lat":38.9005,"lon":-77.547318,"n":2,"cls":"yel","addr":"42119 Piebald Sq","a":"$450,000 &middot; 97% of list","b":"23 days on market &middot; 1,650 sq ft","w":"n"},{"lat":38.936601,"lon":-77.543343,"n":3,"cls":"yel","addr":"42203 Shorecrest Ter","a":"$524,270 &middot; 103% of list","b":"18 days on market &middot; 2,208 sq ft","w":"s"},{"lat":38.922272,"lon":-77.557861,"n":4,"cls":"yel","addr":"25151 Sweet Myrtle Sq","a":"$685,000 &middot; 100% of list","b":"72 days on market &middot; 2,478 sq ft","w":"n"},{"lat":38.933527,"lon":-77.542184,"n":5,"cls":"yel","addr":"42245 Black Rock Ter","a":"$390,000 &middot; 100% of list","b":"62 days on market &middot; 1,266 sq ft","w":"s"},{"lat":38.91995,"lon":-77.558002,"n":6,"cls":"yel","addr":"41794 Expectation Sq","a":"$650,000 &middot; 100% of list","b":"37 days on market &middot; 2,313 sq ft","w":"s"},{"lat":38.934667,"lon":-77.542941,"n":7,"cls":"yel","addr":"24690 Byrne Meadow Sq","a":"$445,000 &middot; 99% of list","b":"149 days on market &middot; 1,638 sq ft","w":"s"},{"lat":38.933633,"lon":-77.542632,"n":8,"cls":"yel","addr":"42217 Black Rock Ter","a":"$430,000 &middot; 98% of list","b":"33 days on market &middot; 1,870 sq ft","w":"s"},{"lat":38.927462,"lon":-77.559454,"n":9,"cls":"red","addr":"24977 Coats Sq","a":"$485,000 &middot; Withdrawn","b":"69 days on market &middot; 1,592 sq ft","w":"s"},{"lat":38.932462,"lon":-77.541612,"n":10,"cls":"red","addr":"42289 Onyx Ter","a":"$415,000 &middot; Withdrawn","b":"80 days on market &middot; 1,396 sq ft","w":"s"},{"lat":38.899805,"lon":-77.546789,"n":11,"cls":"red","addr":"42277 Tackroom Ter","a":"$484,900 &middot; Expired","b":"50 days on market &middot; 1,650 sq ft","w":"s"},{"lat":38.935802,"lon":-77.542047,"n":12,"cls":"red","addr":"24646 Jackalope Ter","a":"$525,000 &middot; Cancelled","b":"45 days on market &middot; 2,208 sq ft","w":"s"},{"lat":38.93295,"lon":-77.555069,"n":0,"cls":"yel","addr":"41853 Cinnabar Sq","a":"$675,000 &middot; 99% of list","b":"51 days on market &middot; 2,466 sq ft","w":"s"},{"lat":38.936601,"lon":-77.543343,"n":0,"cls":"red","addr":"42203 Shorecrest Ter","a":"$514,000 &middot; Withdrawn","b":"21 days on market &middot; 2,208 sq ft","w":"s"},{"lat":38.936098,"lon":-77.550596,"n":0,"cls":"grn","addr":"24635 Rosebay Ter","a":"$510,000 &middot; 96% of list","b":"7 days on market &middot; 2,175 sq ft","w":"s"},{"lat":38.936544,"lon":-77.550004,"n":0,"cls":"yel","addr":"42023 Glade Creek Terrace Ter","a":"$495,000 &middot; 100% of list","b":"39 days on market &middot; 2,016 sq ft","w":"n"},{"lat":38.937195,"lon":-77.549835,"n":0,"cls":"red","addr":"24592 Rosebay Ter","a":"$489,990 &middot; Cancelled","b":"96 days on market &middot; 1,992 sq ft","w":"n"},{"lat":38.925688,"lon":-77.560054,"n":0,"cls":"yel","addr":"24827 Coats Sq","a":"$495,000 &middot; 99% of list","b":"15 days on market &middot; 1,592 sq ft","w":"n"},{"lat":38.937178,"lon":-77.550219,"n":0,"cls":"red","addr":"41963 Pickwick Mill Ter","a":"$565,000 &middot; Withdrawn","b":"114 days on market &middot; 2,216 sq ft","w":"n"},{"lat":38.933624,"lon":-77.542603,"n":0,"cls":"red","addr":"42219 Black Rock Ter","a":"$405,000 &middot; Expired","b":"52 days on market &middot; 1,266 sq ft","w":"n"},{"lat":38.936601,"lon":-77.543343,"n":0,"cls":"red","addr":"42203 Shorecrest Ter","a":"$514,000 &middot; Withdrawn","b":"43 days on market &middot; 2,208 sq ft","w":"s"},{"lat":38.900492,"lon":-77.547074,"n":0,"cls":"red","addr":"42143 Piebald Sq","a":"$474,900 &middot; Cancelled","b":"110 days on market &middot; 1,650 sq ft","w":"n"},{"lat":38.937909,"lon":-77.54871,"n":0,"cls":"red","addr":"24485 Amherst Forest Ter","a":"$535,000 &middot; Withdrawn","b":"47 days on market &middot; 1,992 sq ft","w":"n"},{"lat":38.935911,"lon":-77.546357,"n":0,"cls":"grn","addr":"24643 Kings Canyon Sq","a":"$689,990 &middot; 100% of list","b":"9 days on market &middot; 2,271 sq ft","w":"n"},{"lat":38.936056,"lon":-77.550613,"n":0,"cls":"yel","addr":"24653 Rosebay Ter","a":"$472,500 &middot; 98% of list","b":"24 days on market &middot; 2,100 sq ft","w":"n"},{"lat":38.933527,"lon":-77.542184,"n":0,"cls":"red","addr":"42245 Black Rock Ter","a":"$399,900 &middot; Expired","b":"74 days on market &middot; 1,266 sq ft","w":"s"}],play:1,hist:1});</script>
+  <p class="hm-cap">The 14 most recent of <strong>32</strong> &mdash; the gauges above count all 32.</p>  <p class="hm-std">Of the 32 town homes that came off the market, <strong>none</strong> met the CST Standard &mdash; sold in the first 10 days and over list price.</p>
+  <div id="mss-sold-map-map" class="hm-map"></div>
+  <div class="hm-legend"><span><i class="red"></i>Came off unsold</span><span><i class="yel"></i>Sold after 11+ days</span><span><i class="grn"></i>Meets CST Standard &mdash; sold in the first 10 days</span></div>
+  <div class="hm-keys"><div class="hm-key" data-map="mss-sold-map-map" data-n="1"><span class="hm-num yel">1</span><div><div class="hm-addr">42119 Piebald Sq</div><div class="hm-a">$450,000 &middot; 97% of list</div><div class="hm-b">23 days on market &middot; 1,650 sq ft</div></div></div><div class="hm-key" data-map="mss-sold-map-map" data-n="2"><span class="hm-num yel">2</span><div><div class="hm-addr">42203 Shorecrest Ter</div><div class="hm-a">$524,270 &middot; 103% of list</div><div class="hm-b">18 days on market &middot; 2,208 sq ft</div></div></div><div class="hm-key" data-map="mss-sold-map-map" data-n="3"><span class="hm-num yel">3</span><div><div class="hm-addr">25151 Sweet Myrtle Sq</div><div class="hm-a">$685,000 &middot; 100% of list</div><div class="hm-b">72 days on market &middot; 2,478 sq ft</div></div></div><div class="hm-key" data-map="mss-sold-map-map" data-n="4"><span class="hm-num yel">4</span><div><div class="hm-addr">42245 Black Rock Ter</div><div class="hm-a">$390,000 &middot; 100% of list</div><div class="hm-b">62 days on market &middot; 1,266 sq ft</div></div></div><div class="hm-key" data-map="mss-sold-map-map" data-n="5"><span class="hm-num yel">5</span><div><div class="hm-addr">41794 Expectation Sq</div><div class="hm-a">$650,000 &middot; 100% of list</div><div class="hm-b">37 days on market &middot; 2,313 sq ft</div></div></div><div class="hm-key" data-map="mss-sold-map-map" data-n="6"><span class="hm-num yel">6</span><div><div class="hm-addr">24690 Byrne Meadow Sq</div><div class="hm-a">$445,000 &middot; 99% of list</div><div class="hm-b">149 days on market &middot; 1,638 sq ft</div></div></div><div class="hm-key" data-map="mss-sold-map-map" data-n="7"><span class="hm-num red">7</span><div><div class="hm-addr">24650 Caribou Sq</div><div class="hm-a">$520,000 &middot; Expired</div><div class="hm-b">131 days on market &middot; 2,208 sq ft</div></div></div><div class="hm-key" data-map="mss-sold-map-map" data-n="8"><span class="hm-num red">8</span><div><div class="hm-addr">42045 Berkley Hill Ter</div><div class="hm-a">$585,000 &middot; Expired</div><div class="hm-b">33 days on market &middot; 2,216 sq ft</div></div></div><div class="hm-key" data-map="mss-sold-map-map" data-n="9"><span class="hm-num red">9</span><div><div class="hm-addr">41794 Expectation Sq</div><div class="hm-a">$660,000 &middot; Expired</div><div class="hm-b">28 days on market &middot; 2,313 sq ft</div></div></div><div class="hm-key" data-map="mss-sold-map-map" data-n="10"><span class="hm-num red">10</span><div><div class="hm-addr">42223 Terrazzo Ter</div><div class="hm-a">$469,900 &middot; Expired</div><div class="hm-b">61 days on market &middot; 1,870 sq ft</div></div></div><div class="hm-key" data-map="mss-sold-map-map" data-n="11"><span class="hm-num red">11</span><div><div class="hm-addr">42128 Fremont Preserve Sq</div><div class="hm-a">$635,000 &middot; Expired</div><div class="hm-b">1 day on market &middot; 2,287 sq ft</div></div></div><div class="hm-key" data-map="mss-sold-map-map" data-n="12"><span class="hm-num red">12</span><div><div class="hm-addr">41768 McMonagle Sq</div><div class="hm-a">$624,900 &middot; Expired</div><div class="hm-b">124 days on market &middot; 1,938 sq ft</div></div></div><div class="hm-key" data-map="mss-sold-map-map" data-n="13"><span class="hm-num red">13</span><div><div class="hm-addr">24592 Rosebay Ter</div><div class="hm-a">$479,990 &middot; Withdrawn</div><div class="hm-b">58 days on market &middot; 1,992 sq ft</div></div></div><div class="hm-key" data-map="mss-sold-map-map" data-n="14"><span class="hm-num red">14</span><div><div class="hm-addr">24977 Coats Sq</div><div class="hm-a">$485,000 &middot; Withdrawn</div><div class="hm-b">69 days on market &middot; 1,592 sq ft</div></div></div></div>
+  
+  
+  <script>(window.__mss_maps=window.__mss_maps||[]).push({id:"mss-sold-map-map",pts:[{"lat":38.9005,"lon":-77.547318,"n":1,"cls":"yel","addr":"42119 Piebald Sq","a":"$450,000 &middot; 97% of list","b":"23 days on market &middot; 1,650 sq ft","w":"s"},{"lat":38.936601,"lon":-77.543343,"n":2,"cls":"yel","addr":"42203 Shorecrest Ter","a":"$524,270 &middot; 103% of list","b":"18 days on market &middot; 2,208 sq ft","w":"s"},{"lat":38.922272,"lon":-77.557861,"n":3,"cls":"yel","addr":"25151 Sweet Myrtle Sq","a":"$685,000 &middot; 100% of list","b":"72 days on market &middot; 2,478 sq ft","w":"s"},{"lat":38.933527,"lon":-77.542184,"n":4,"cls":"yel","addr":"42245 Black Rock Ter","a":"$390,000 &middot; 100% of list","b":"62 days on market &middot; 1,266 sq ft","w":"s"},{"lat":38.91995,"lon":-77.558002,"n":5,"cls":"yel","addr":"41794 Expectation Sq","a":"$650,000 &middot; 100% of list","b":"37 days on market &middot; 2,313 sq ft","w":"s"},{"lat":38.934667,"lon":-77.542941,"n":6,"cls":"yel","addr":"24690 Byrne Meadow Sq","a":"$445,000 &middot; 99% of list","b":"149 days on market &middot; 1,638 sq ft","w":"s"},{"lat":38.93616,"lon":-77.543577,"n":7,"cls":"red","addr":"24650 Caribou Sq","a":"$520,000 &middot; Expired","b":"131 days on market &middot; 2,208 sq ft","w":"s"},{"lat":38.937776,"lon":-77.549043,"n":8,"cls":"red","addr":"42045 Berkley Hill Ter","a":"$585,000 &middot; Expired","b":"33 days on market &middot; 2,216 sq ft","w":"s"},{"lat":38.91995,"lon":-77.558002,"n":9,"cls":"red","addr":"41794 Expectation Sq","a":"$660,000 &middot; Expired","b":"28 days on market &middot; 2,313 sq ft","w":"s"},{"lat":38.932763,"lon":-77.542134,"n":10,"cls":"red","addr":"42223 Terrazzo Ter","a":"$469,900 &middot; Expired","b":"61 days on market &middot; 1,870 sq ft","w":"s"},{"lat":38.934651,"lon":-77.54605,"n":11,"cls":"red","addr":"42128 Fremont Preserve Sq","a":"$635,000 &middot; Expired","b":"1 day on market &middot; 2,287 sq ft","w":"s"},{"lat":38.924587,"lon":-77.560043,"n":12,"cls":"red","addr":"41768 McMonagle Sq","a":"$624,900 &middot; Expired","b":"124 days on market &middot; 1,938 sq ft","w":"s"},{"lat":38.937195,"lon":-77.549835,"n":13,"cls":"red","addr":"24592 Rosebay Ter","a":"$479,990 &middot; Withdrawn","b":"58 days on market &middot; 1,992 sq ft","w":"s"},{"lat":38.927462,"lon":-77.559454,"n":14,"cls":"red","addr":"24977 Coats Sq","a":"$485,000 &middot; Withdrawn","b":"69 days on market &middot; 1,592 sq ft","w":"s"}],play:1,hist:0});</script>
 </section>
 <!-- end mss-sold-map -->
-<div class="cmi-wrap"><div class="cmi-group"><div class="cmi-glabel"><span class="cmi-gmark"></span><span class="cmi-gt">Current Market Conditions</span></div><h2 class="gauge-head"><span class="gauge-flag red"><svg viewBox="0 0 21 27" width="14" height="18" aria-hidden="true" style="display:block"><rect x="1.5" y="0" width="1.8" height="27" rx=".9" fill="#5E5345"/><path d="M3.3 1.6 C8 0.2 13 3.4 18.6 1.8 L18.6 11.4 C13 13 8 9.8 3.3 11.2 Z" fill="currentColor"/></svg></span><span>Momentum is Buyer controlled, with 26% of the market under contract, 20% of the last 30 days&rsquo; listings have gone under contract and avg DOM 56.</span></h2><div class="cmi-row n3"><div class="cmi-card cmi-nv"><div class="cmi-head"><svg class="cmi-ico" viewBox="0 0 18 18" aria-hidden="true"><path d="M2.6 8.2L9 2.6l6.4 5.6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M4.4 9.4v6h9.2v-6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="cmi-t">Total Homes Under Contract</span></div><div class="cmi-n">26%</div><div class="cmi-d">5 out of 19 homes under contract</div><div class="cmi-g"><div class="cmi-ptr"><i style="left:26%"><b>26%</b></i></div><div class="cmi-bar"><span class="g-fill" style="background:linear-gradient(90deg,#C62828 0%, #C62828 38%, #E8B931 42%, #E8B931 58%, #2E9B52 62%, #2E9B52 100%)"></span></div><div class="cmi-scale"><span class="e l">0%</span><span class="e r">100%</span><span style="left:40%">40%</span><span style="left:60%">60%</span></div></div></div><div class="cmi-card cmi-nv"><div class="cmi-head"><svg class="cmi-ico" viewBox="0 0 18 18" aria-hidden="true"><rect x="2.4" y="3.2" width="13.2" height="11.6" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M2.4 7h13.2M6 1.6v3M12 1.6v3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg><span class="cmi-t">Under Contract (Last 30 Days)</span></div><div class="cmi-n">20%</div><div class="cmi-d">Of homes listed in the last 30 days went under contract</div><div class="cmi-g"><div class="cmi-ptr"><i style="left:28.57%"><b>20%</b></i></div><div class="cmi-bar"><span class="g-fill" style="background:linear-gradient(90deg,#C62828 0%, #C62828 33.71%, #E8B931 37.71%, #E8B931 55.14%, #2E9B52 59.14%, #2E9B52 100%)"></span></div><div class="cmi-scale"><span class="e l">0%</span><span class="e r">70%+</span><span style="left:35.71%">25%</span><span style="left:57.14%">40%</span></div></div></div><div class="cmi-card cmi-nv"><div class="cmi-head"><svg class="cmi-ico" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="6.8" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M9 4.8V9l3 1.9" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="cmi-t">Days on Market, Active &amp; Under Contract</span></div><div class="cmi-n">56</div><div class="cmi-d">Days the homes still on the market have been listed</div><div class="cmi-g"><div class="cmi-ptr"><i style="left:53.33%"><b>56</b></i></div><div class="cmi-bar"><span class="g-fill" style="background:linear-gradient(90deg,#C62828 0%, #C62828 48%, #E8B931 52%, #E8B931 73%, #2E9B52 77%, #2E9B52 100%)"></span></div><div class="cmi-scale"><span class="e l">120+</span><span class="e r">0</span><span style="left:50%">60</span><span style="left:75%">30</span></div></div></div></div></div></div>
-<!-- end-group:current-market-conditions -->
+<div class="cmi-wrap"><div class="cmi-group"><div class="cmi-glabel"><span class="cmi-gmark"></span><span class="cmi-gt">Momentum</span></div><h2 class="gauge-head"><span class="gauge-flag red"><svg viewBox="0 0 21 27" width="14" height="18" aria-hidden="true" style="display:block"><rect x="1.5" y="0" width="1.8" height="27" rx=".9" fill="#5E5345"/><path d="M3.3 1.6 C8 0.2 13 3.4 18.6 1.8 L18.6 11.4 C13 13 8 9.8 3.3 11.2 Z" fill="currentColor"/></svg></span><span>Momentum is red because 0% of the last 30 days&rsquo; listings went under contract.</span></h2><div class="cmi-row n3"><div class="cmi-card cmi-nv"><div class="cmi-head"><svg class="cmi-ico" viewBox="0 0 18 18" aria-hidden="true"><rect x="2.4" y="3.2" width="13.2" height="11.6" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M2.4 7h13.2M6 1.6v3M12 1.6v3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg><span class="cmi-t">% Listed in Last 30 Days</span></div><div class="cmi-n uc30-n">0%</div><div class="cmi-d uc30-d">0 of 7 Went UC</div><div class="cmi-g"><div class="cmi-ptr"><i style="left:3%"><b>0%</b></i></div><div class="cmi-bar"><span class="g-fill" style="background:linear-gradient(90deg,#C62828 0%, #C62828 33.71%, #E8B931 37.71%, #E8B931 55.14%, #2E9B52 59.14%, #2E9B52 100%)"></span></div><div class="cmi-scale"><span class="e l">0%</span><span class="e r">70%+</span><span style="left:35.71%">25%</span><span style="left:57.14%">40%</span></div></div></div><div class="cmi-card cmi-nv"><div class="cmi-head"><svg class="cmi-ico" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="6.8" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M9 4.8V9l3 1.9" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="cmi-t">Avg. DOM, Under Contract</span></div><div class="cmi-n">49</div><div class="cmi-d">6 under contract, less the 2 longest</div><div class="cmi-g"><div class="cmi-ptr"><i style="left:59.17%"><b>49</b></i></div><div class="cmi-bar"><span class="g-fill" style="background:linear-gradient(90deg,#C62828 0%, #C62828 48%, #E8B931 52%, #E8B931 73%, #2E9B52 77%, #2E9B52 100%)"></span></div><div class="cmi-scale"><span class="e l">120+</span><span class="e r">0</span><span style="left:50%">60</span><span style="left:75%">30</span></div></div></div><div class="cmi-card cmi-nv"><div class="cmi-head"><svg class="cmi-ico" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="6.8" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M9 4.8V9l3 1.9" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="cmi-t">Avg. DOM, Still Active</span></div><div class="cmi-n">32</div><div class="cmi-d">10 still on the market, less the 2 longest</div><div class="cmi-g"><div class="cmi-ptr"><i style="left:73.33%"><b>32</b></i></div><div class="cmi-bar"><span class="g-fill" style="background:linear-gradient(90deg,#C62828 0%, #C62828 48%, #E8B931 52%, #E8B931 73%, #2E9B52 77%, #2E9B52 100%)"></span></div><div class="cmi-scale"><span class="e l">120+</span><span class="e r">0</span><span style="left:50%">60</span><span style="left:75%">30</span></div></div></div></div></div></div>
+<p class="gauge-concl">Look for the current market to continue.</p>
+<!-- end-group:momentum -->
 <!-- mss-uc-map -->
 <section class="wrap hm-wrap">
   <div class="hm-head">Active and Under Contract</div>
-    <div id="mss-uc-map-map" class="hm-map"></div>
-  <div class="hm-legend"><span><i class="red"></i>Active, no contract</span><span><i class="yel"></i>Contingent or 30+ days</span><span><i class="grn"></i>Pending in 30 days or less</span></div>
-  <div class="hm-keys"><div class="hm-key" data-map="mss-uc-map-map" data-n="1"><span class="hm-num yel">1</span><div><div class="hm-addr">25011 Coats Sq</div><div class="hm-a">$618,000 &middot; Contingent</div><div class="hm-b">77 days to contract &middot; 1,980 sq ft</div></div></div><div class="hm-key" data-map="mss-uc-map-map" data-n="2"><span class="hm-num yel">2</span><div><div class="hm-addr">41750 McDivitt Ter</div><div class="hm-a">$714,900 &middot; Contingent</div><div class="hm-b">22 days to contract &middot; 2,402 sq ft</div></div></div><div class="hm-key" data-map="mss-uc-map-map" data-n="3"><span class="hm-num yel">3</span><div><div class="hm-addr">41516 Quarter Mane Ter</div><div class="hm-a">$649,888 &middot; Contingent</div><div class="hm-b">41 days to contract &middot; 2,028 sq ft</div></div></div><div class="hm-key" data-map="mss-uc-map-map" data-n="4"><span class="hm-num yel">4</span><div><div class="hm-addr">41983 White Mills Ter</div><div class="hm-a">$475,000 &middot; Contingent</div><div class="hm-b">106 days to contract &middot; 2,000 sq ft</div></div></div><div class="hm-key" data-map="mss-uc-map-map" data-n="5"><span class="hm-num yel">5</span><div><div class="hm-addr">42284 Tackroom Ter</div><div class="hm-a">$420,000 &middot; Pending</div><div class="hm-b">67 days to contract &middot; 1,438 sq ft</div></div></div><div class="hm-key" data-map="mss-uc-map-map" data-n="6"><span class="hm-num red">6</span><div><div class="hm-addr">41627 Epping Green Sq</div><div class="hm-a">$599,900 &middot; Active</div><div class="hm-b">5 days on market &middot; 2,020 sq ft</div></div></div><div class="hm-key" data-map="mss-uc-map-map" data-n="7"><span class="hm-num red">7</span><div><div class="hm-addr">24753 Stone Station Ter #110</div><div class="hm-a">$500,000 &middot; Active</div><div class="hm-b">6 days on market &middot; 2,078 sq ft</div></div></div><div class="hm-key" data-map="mss-uc-map-map" data-n="8"><span class="hm-num red">8</span><div><div class="hm-addr">24745 Stone Station Ter</div><div class="hm-a">$514,927 &middot; Active</div><div class="hm-b">10 days on market &middot; 1,870 sq ft</div></div></div><div class="hm-key" data-map="mss-uc-map-map" data-n="9"><span class="hm-num red">9</span><div><div class="hm-addr">41804 Inspiration Ter</div><div class="hm-a">$475,000 &middot; Active</div><div class="hm-b">13 days on market &middot; 1,678 sq ft</div></div></div><div class="hm-key" data-map="mss-uc-map-map" data-n="10"><span class="hm-num red">10</span><div><div class="hm-addr">41941 Blue Flag Ter</div><div class="hm-a">$440,000 &middot; Active</div><div class="hm-b">15 days on market &middot; 1,472 sq ft</div></div></div><div class="hm-key" data-map="mss-uc-map-map" data-n="11"><span class="hm-num red">11</span><div><div class="hm-addr">42211 Canary Grass Sq #3B1</div><div class="hm-a">$495,000 &middot; Active</div><div class="hm-b">25 days on market &middot; 1,875 sq ft</div></div></div><div class="hm-key" data-map="mss-uc-map-map" data-n="12"><span class="hm-num red">12</span><div><div class="hm-addr">24857 Coats Sq</div><div class="hm-a">$572,000 &middot; Active</div><div class="hm-b">41 days on market &middot; 1,980 sq ft</div></div></div></div>
+    <p class="hm-std">Of the 16 town homes listed, <strong>none</strong> meet the CST Standard &mdash; under contract in the first 10 days with no contingencies.</p>
+  <div id="mss-uc-map-map" class="hm-map"></div>
+  <div class="hm-legend"><span><i class="red"></i>Active, no contract</span><span><i class="yel"></i>Contingent or 10+ days</span><span><i class="grn"></i>Meets CST Standard &mdash; pending in less than 10 days</span></div>
+  <div class="hm-keys"><div class="hm-key" data-map="mss-uc-map-map" data-n="1"><span class="hm-num yel">1</span><div><div class="hm-addr">41748 Cynthia Ter</div><div class="hm-a">$550,000 &middot; Contingent</div><div class="hm-b">65 days to contract &middot; 1,754 sq ft</div></div></div><div class="hm-key" data-map="mss-uc-map-map" data-n="2"><span class="hm-num yel">2</span><div><div class="hm-addr">25011 Coats Sq</div><div class="hm-a">$618,000 &middot; Contingent</div><div class="hm-b">77 days to contract &middot; 1,980 sq ft</div></div></div><div class="hm-key" data-map="mss-uc-map-map" data-n="3"><span class="hm-num yel">3</span><div><div class="hm-addr">41750 McDivitt Ter</div><div class="hm-a">$714,900 &middot; Contingent</div><div class="hm-b">22 days to contract &middot; 2,402 sq ft</div></div></div><div class="hm-key" data-map="mss-uc-map-map" data-n="4"><span class="hm-num yel">4</span><div><div class="hm-addr">41516 Quarter Mane Ter</div><div class="hm-a">$649,888 &middot; Contingent</div><div class="hm-b">41 days to contract &middot; 2,028 sq ft</div></div></div><div class="hm-key" data-map="mss-uc-map-map" data-n="5"><span class="hm-num yel">5</span><div><div class="hm-addr">41983 White Mills Ter</div><div class="hm-a">$475,000 &middot; Contingent</div><div class="hm-b">106 days to contract &middot; 2,000 sq ft</div></div></div><div class="hm-key" data-map="mss-uc-map-map" data-n="6"><span class="hm-num yel">6</span><div><div class="hm-addr">42284 Tackroom Ter</div><div class="hm-a">$420,000 &middot; Pending</div><div class="hm-b">67 days to contract &middot; 1,438 sq ft</div></div></div><div class="hm-key" data-map="mss-uc-map-map" data-n="7"><span class="hm-num red">7</span><div><div class="hm-addr">41627 Epping Green Sq</div><div class="hm-a">$599,900 &middot; Active</div><div class="hm-b">12 days on market &middot; 2,020 sq ft</div></div></div><div class="hm-key" data-map="mss-uc-map-map" data-n="8"><span class="hm-num red">8</span><div><div class="hm-addr">24753 Stone Station Ter #110</div><div class="hm-a">$500,000 &middot; Active</div><div class="hm-b">13 days on market &middot; 2,078 sq ft</div></div></div><div class="hm-key" data-map="mss-uc-map-map" data-n="9"><span class="hm-num red">9</span><div><div class="hm-addr">24745 Stone Station Ter</div><div class="hm-a">$497,927 &middot; Active</div><div class="hm-b">17 days on market &middot; 1,870 sq ft</div></div></div><div class="hm-key" data-map="mss-uc-map-map" data-n="10"><span class="hm-num red">10</span><div><div class="hm-addr">41804 Inspiration Ter</div><div class="hm-a">$475,000 &middot; Active</div><div class="hm-b">20 days on market &middot; 1,678 sq ft</div></div></div><div class="hm-key" data-map="mss-uc-map-map" data-n="11"><span class="hm-num red">11</span><div><div class="hm-addr">41941 Blue Flag Ter</div><div class="hm-a">$430,000 &middot; Active</div><div class="hm-b">22 days on market &middot; 1,472 sq ft</div></div></div><div class="hm-key" data-map="mss-uc-map-map" data-n="12"><span class="hm-num red">12</span><div><div class="hm-addr">42211 Canary Grass Sq #3B1</div><div class="hm-a">$495,000 &middot; Active</div><div class="hm-b">32 days on market &middot; 1,875 sq ft</div></div></div><div class="hm-key" data-map="mss-uc-map-map" data-n="13"><span class="hm-num red">13</span><div><div class="hm-addr">24857 Coats Sq</div><div class="hm-a">$549,990 &middot; Active</div><div class="hm-b">48 days on market &middot; 1,980 sq ft</div></div></div><div class="hm-key" data-map="mss-uc-map-map" data-n="14"><span class="hm-num red">14</span><div><div class="hm-addr">25421 Peaceful Ter</div><div class="hm-a">$749,000 &middot; Active</div><div class="hm-b">91 days on market &middot; 2,198 sq ft</div></div></div><div class="hm-key" data-map="mss-uc-map-map" data-n="15"><span class="hm-num red">15</span><div><div class="hm-addr">24537 Glenville Grove Ter</div><div class="hm-a">$559,950 &middot; Active</div><div class="hm-b">111 days on market &middot; 2,264 sq ft</div></div></div><div class="hm-key" data-map="mss-uc-map-map" data-n="16"><span class="hm-num red">16</span><div><div class="hm-addr">24498 Amherst Forest Ter</div><div class="hm-a">$549,900 &middot; Active</div><div class="hm-b">161 days on market &middot; 2,264 sq ft</div></div></div></div>
   
-  <script>(window.__mss_maps=window.__mss_maps||[]).push({id:"mss-uc-map-map",pts:[{"lat":38.925282,"lon":-77.560165,"n":1,"cls":"yel","addr":"25011 Coats Sq","a":"$618,000 &middot; Contingent","b":"77 days to contract &middot; 1,980 sq ft","w":"n"},{"lat":38.92901,"lon":-77.559466,"n":2,"cls":"yel","addr":"41750 McDivitt Ter","a":"$714,900 &middot; Contingent","b":"22 days to contract &middot; 2,402 sq ft","w":"s"},{"lat":38.908095,"lon":-77.567952,"n":3,"cls":"yel","addr":"41516 Quarter Mane Ter","a":"$649,888 &middot; Contingent","b":"41 days to contract &middot; 2,028 sq ft","w":"n"},{"lat":38.937785,"lon":-77.550239,"n":4,"cls":"yel","addr":"41983 White Mills Ter","a":"$475,000 &middot; Contingent","b":"106 days to contract &middot; 2,000 sq ft","w":"n"},{"lat":38.899917,"lon":-77.54671,"n":5,"cls":"yel","addr":"42284 Tackroom Ter","a":"$420,000 &middot; Pending","b":"67 days to contract &middot; 1,438 sq ft","w":"n"},{"lat":38.922686,"lon":-77.564014,"n":6,"cls":"red","addr":"41627 Epping Green Sq","a":"$599,900 &middot; Active","b":"5 days on market &middot; 2,020 sq ft","w":"n"},{"lat":38.933283,"lon":-77.543692,"n":7,"cls":"red","addr":"24753 Stone Station Ter #110","a":"$500,000 &middot; Active","b":"6 days on market &middot; 2,078 sq ft","w":"n"},{"lat":38.933371,"lon":-77.543645,"n":8,"cls":"red","addr":"24745 Stone Station Ter","a":"$514,927 &middot; Active","b":"10 days on market &middot; 1,870 sq ft","w":"s"},{"lat":38.917542,"lon":-77.557739,"n":9,"cls":"red","addr":"41804 Inspiration Ter","a":"$475,000 &middot; Active","b":"13 days on market &middot; 1,678 sq ft","w":"s"},{"lat":38.934497,"lon":-77.55067,"n":10,"cls":"red","addr":"41941 Blue Flag Ter","a":"$440,000 &middot; Active","b":"15 days on market &middot; 1,472 sq ft","w":"s"},{"lat":38.935767,"lon":-77.54389,"n":11,"cls":"red","addr":"42211 Canary Grass Sq #3B1","a":"$495,000 &middot; Active","b":"25 days on market &middot; 1,875 sq ft","w":"s"},{"lat":38.926305,"lon":-77.559841,"n":12,"cls":"red","addr":"24857 Coats Sq","a":"$572,000 &middot; Active","b":"41 days on market &middot; 1,980 sq ft","w":"s"},{"lat":38.937195,"lon":-77.549835,"n":0,"cls":"red","addr":"24592 Rosebay Ter","a":"$479,990 &middot; Active","b":"56 days on market &middot; 1,992 sq ft","w":"n"},{"lat":38.932763,"lon":-77.542134,"n":0,"cls":"red","addr":"42223 Terrazzo Ter","a":"$469,900 &middot; Active","b":"61 days on market &middot; 1,870 sq ft","w":"n"},{"lat":38.911274,"lon":-77.560501,"n":0,"cls":"red","addr":"41748 Cynthia Ter","a":"$550,000 &middot; Active","b":"62 days on market &middot; 1,754 sq ft","w":"n"},{"lat":38.914817,"lon":-77.558812,"n":0,"cls":"red","addr":"25421 Peaceful Ter","a":"$749,000 &middot; Active","b":"84 days on market &middot; 2,198 sq ft","w":"n"},{"lat":38.938011,"lon":-77.549171,"n":0,"cls":"red","addr":"24537 Glenville Grove Ter","a":"$559,950 &middot; Active","b":"104 days on market &middot; 2,264 sq ft","w":"n"},{"lat":38.924587,"lon":-77.560043,"n":0,"cls":"red","addr":"41768 McMonagle Sq","a":"$624,900 &middot; Active","b":"119 days on market &middot; 1,938 sq ft","w":"n"},{"lat":38.937784,"lon":-77.548606,"n":0,"cls":"red","addr":"24498 Amherst Forest Ter","a":"$549,900 &middot; Active","b":"154 days on market &middot; 2,264 sq ft","w":"n"},{"lat":38.9005,"lon":-77.547318,"n":0,"cls":"yel","addr":"42119 Piebald Sq","a":"On the map last week","b":"","w":"g"},{"lat":38.936601,"lon":-77.543343,"n":0,"cls":"yel","addr":"42203 Shorecrest Ter","a":"On the map last week","b":"","w":"g"}],home:[38.9748,-77.6422],play:1,hist:1});</script>
+  
+  <script>(window.__mss_maps=window.__mss_maps||[]).push({id:"mss-uc-map-map",pts:[{"lat":38.911274,"lon":-77.560501,"n":1,"cls":"yel","addr":"41748 Cynthia Ter","a":"$550,000 &middot; Contingent","b":"65 days to contract &middot; 1,754 sq ft","w":"s"},{"lat":38.925282,"lon":-77.560165,"n":2,"cls":"yel","addr":"25011 Coats Sq","a":"$618,000 &middot; Contingent","b":"77 days to contract &middot; 1,980 sq ft","w":"s"},{"lat":38.92901,"lon":-77.559466,"n":3,"cls":"yel","addr":"41750 McDivitt Ter","a":"$714,900 &middot; Contingent","b":"22 days to contract &middot; 2,402 sq ft","w":"s"},{"lat":38.908095,"lon":-77.567952,"n":4,"cls":"yel","addr":"41516 Quarter Mane Ter","a":"$649,888 &middot; Contingent","b":"41 days to contract &middot; 2,028 sq ft","w":"s"},{"lat":38.937785,"lon":-77.550239,"n":5,"cls":"yel","addr":"41983 White Mills Ter","a":"$475,000 &middot; Contingent","b":"106 days to contract &middot; 2,000 sq ft","w":"s"},{"lat":38.899917,"lon":-77.54671,"n":6,"cls":"yel","addr":"42284 Tackroom Ter","a":"$420,000 &middot; Pending","b":"67 days to contract &middot; 1,438 sq ft","w":"s"},{"lat":38.922686,"lon":-77.564014,"n":7,"cls":"red","addr":"41627 Epping Green Sq","a":"$599,900 &middot; Active","b":"12 days on market &middot; 2,020 sq ft","w":"s"},{"lat":38.933283,"lon":-77.543692,"n":8,"cls":"red","addr":"24753 Stone Station Ter #110","a":"$500,000 &middot; Active","b":"13 days on market &middot; 2,078 sq ft","w":"s"},{"lat":38.933371,"lon":-77.543645,"n":9,"cls":"red","addr":"24745 Stone Station Ter","a":"$497,927 &middot; Active","b":"17 days on market &middot; 1,870 sq ft","w":"s"},{"lat":38.917542,"lon":-77.557739,"n":10,"cls":"red","addr":"41804 Inspiration Ter","a":"$475,000 &middot; Active","b":"20 days on market &middot; 1,678 sq ft","w":"s"},{"lat":38.934497,"lon":-77.55067,"n":11,"cls":"red","addr":"41941 Blue Flag Ter","a":"$430,000 &middot; Active","b":"22 days on market &middot; 1,472 sq ft","w":"s"},{"lat":38.935767,"lon":-77.54389,"n":12,"cls":"red","addr":"42211 Canary Grass Sq #3B1","a":"$495,000 &middot; Active","b":"32 days on market &middot; 1,875 sq ft","w":"s"},{"lat":38.926305,"lon":-77.559841,"n":13,"cls":"red","addr":"24857 Coats Sq","a":"$549,990 &middot; Active","b":"48 days on market &middot; 1,980 sq ft","w":"s"},{"lat":38.914817,"lon":-77.558812,"n":14,"cls":"red","addr":"25421 Peaceful Ter","a":"$749,000 &middot; Active","b":"91 days on market &middot; 2,198 sq ft","w":"s"},{"lat":38.938011,"lon":-77.549171,"n":15,"cls":"red","addr":"24537 Glenville Grove Ter","a":"$559,950 &middot; Active","b":"111 days on market &middot; 2,264 sq ft","w":"s"},{"lat":38.937784,"lon":-77.548606,"n":16,"cls":"red","addr":"24498 Amherst Forest Ter","a":"$549,900 &middot; Active","b":"161 days on market &middot; 2,264 sq ft","w":"s"}],home:[38.9748,-77.6422],play:1,hist:0});</script>
 </section>
 <!-- end mss-uc-map -->
-<!-- mss-closed-sales {"cs_above": "13%", "cs_fast": "20%", "cs_fast_all": "11%", "cs_lp": "99.4%"} -->
+<!-- mss-closed-sales {"cs_above": "14%", "cs_fast": "21%", "cs_fast_all": "9%", "cs_lp": "99.4%"} -->
 <div class="cmi-legend"><div class="cmi-legend-bar"></div><div class="cmi-legend-ends"><span class="red">Buyers</span><span class="mid">Neutral</span><span class="grn">Sellers</span></div></div>
 </section>
 <!-- end mss-city-gauges --><!-- end cmi-band -->
 <footer>
   <div class="wrap">
-    <!--CSTF--><div class="cstf"><p class="cstf-head">Market Conditions Change. Winning Strategies Don&rsquo;t.<em>&trade;</em></p><div class="cstf-card"><p class="cstf-title">The Casey Samson Team Advantage!</p><div class="cstf-row"><div class="cstf-c"><span class="n">$22.9M</span><span class="l">CST Town Home Volume</span></div><div class="cstf-c"><span class="n">100%</span><span class="l">Success rate</span></div><div class="cstf-c"><span class="n">9</span><span class="l">Avg days on market</span></div><div class="cstf-c"><span class="n">102.8%</span><span class="l">Of original list price</span></div><div class="cstf-c"><span class="n">86%</span><span class="l">% Sold in first 10 days</span></div><div class="cstf-c"><span class="n">89%</span><span class="l">Sold above list price</span></div></div><div class="cstf-row mkt"><div class="cstf-c lab">Rest of Aldie Family Town Home Market</div><div class="cstf-c"><span class="n">56%</span><span class="l">Success rate</span></div><div class="cstf-c"><span class="n">55</span><span class="l">Avg days on market</span></div><div class="cstf-c"><span class="n">99.4%</span><span class="l">Of list price</span></div><div class="cstf-c"><span class="n">11%</span><span class="l">% Sold in first 10 days</span></div><div class="cstf-c"><span class="n">13%</span><span class="l">Sold above list price</span></div></div></div><a class="cstf-one" href="https://samplesellerportal.netlify.app" target="_blank" rel="noopener">Seller Roadmaps&trade; are the Key to Success</a></div><style>
+    <!--CSTF--><div class="cstf"><div class="cstf-rm"><div class="cstf-rm-top"><i></i><svg class="cstf-rm-roof" viewBox="0 0 64 26" aria-hidden="true"><path d="M4 24 L32 3 L60 24" fill="none" stroke="#A5813B" stroke-width="2.2" stroke-linejoin="round"/><rect x="27.4" y="15.4" width="3.6" height="3.6" fill="#A5813B"/><rect x="33" y="15.4" width="3.6" height="3.6" fill="#A5813B"/><rect x="27.4" y="20.4" width="3.6" height="3.6" fill="#A5813B"/><rect x="33" y="20.4" width="3.6" height="3.6" fill="#A5813B"/></svg><i></i></div><p class="cstf-rm-k">Markets Change. Winning Strategies Don&rsquo;t.</p><p class="cstf-rm-lede">Our Seller Roadmaps have helped hundreds of sellers successfully navigate changing markets and maximize the return on their town homes.</p><a class="cstf-rm-pic" href="https://samplesellerportal.netlify.app" target="_blank" rel="noopener"><img src="/roadmap_cover.jpg" width="760" height="579" loading="lazy" decoding="async" alt="The Casey Samson Team Gold Standard Seller Roadmap"></a><p class="cstf-rm-cap">The Casey Samson Team &mdash; Gold Standard Seller Roadmap<em>&trade;</em></p><a class="cstf-one" href="https://samplesellerportal.netlify.app" target="_blank" rel="noopener">Explore the Gold Standard Seller Roadmap <span aria-hidden="true">&rarr;</span></a></div><div class="cstf-card"><p class="cstf-title">The Casey Samson Team Advantage!</p><div class="cstf-row"><div class="cstf-c"><span class="n">$22.9M</span><span class="l">CST Town Home Volume</span></div><div class="cstf-c"><span class="n">100%</span><span class="l">Success rate</span></div><div class="cstf-c"><span class="n">9</span><span class="l">Avg days on market</span></div><div class="cstf-c"><span class="n">102.8%</span><span class="l">Of original list price</span></div><div class="cstf-c"><span class="n">86%</span><span class="l">% Sold in first 10 days</span></div><div class="cstf-c"><span class="n">89%</span><span class="l">Sold above list price</span></div></div><div class="cstf-row mkt"><div class="cstf-c lab">Rest of Aldie Family Town Home Market</div><div class="cstf-c"><span class="n">44%</span><span class="l">Success rate</span></div><div class="cstf-c"><span class="n">56</span><span class="l">Avg days on market</span></div><div class="cstf-c"><span class="n">99.4%</span><span class="l">Of list price</span></div><div class="cstf-c"><span class="n">9%</span><span class="l">% Sold in first 10 days</span></div><div class="cstf-c"><span class="n">14%</span><span class="l">Sold above list price</span></div></div></div></div><style>
 .cstf{max-width:980px;margin:0 auto 18px;padding:16px 18px 14px;background:#fff;border:1px solid #D8C58F;border-radius:12px;text-align:center;}
 .cstf-head{font-family:'Playfair Display',Georgia,serif;font-size:clamp(18px,2.2vw,23px);font-weight:700;color:#1C1A16;margin:0 0 10px;}
 .cstf-head em{font-style:normal;font-size:.6em;vertical-align:super;}
 .cstf-card{border:1px solid #E6DCC3;border-radius:8px;padding:8px 6px;margin:0 0 12px;}
+.cstf-rm{position:relative;overflow:hidden;text-align:center;margin:16px 0 4px;padding:22px 26px 26px;border:1px solid rgba(165,129,59,.55);border-radius:4px;background:#FCF8F0;}
+.cstf-rm::before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(104deg,rgba(255,255,255,.9) 0 16%,rgba(248,240,226,0) 34%),linear-gradient(255deg,rgba(255,255,255,.85) 0 14%,rgba(248,240,226,0) 36%),radial-gradient(120% 80% at 50% 0,rgba(255,255,255,.75),rgba(255,255,255,0) 60%);}
+.cstf-rm > *{position:relative;}
+.cstf-rm-top{display:flex;align-items:center;justify-content:center;gap:14px;margin:0 auto 10px;max-width:760px;}
+.cstf-rm-top i{flex:1 1 auto;height:1px;background:rgba(165,129,59,.65);max-width:300px;}
+svg.cstf-rm-roof{flex:none;width:58px;height:24px;display:block;}
+.cstf-rm-k{font-family:'Playfair Display',Georgia,serif;font-size:clamp(16px,2vw,22px);font-weight:700;color:#1A1713;margin:0 0 6px;}
+.cstf-rm-lede{font-family:'Lora',Georgia,serif;font-size:clamp(14px,1.5vw,16.5px);line-height:1.6;max-width:680px;margin:0 auto 16px;color:#5C5244;}
+.cstf-rm-pic{display:block;width:min(100%,460px);margin:0 auto;border-radius:6px;overflow:hidden;box-shadow:0 4px 16px rgba(60,44,16,.22);}
+.cstf-rm-pic img{display:block;width:100%;height:auto;}
+.cstf-rm-pic:hover{box-shadow:0 6px 22px rgba(60,44,16,.34);}
+.cstf-rm-cap{font-family:'Playfair Display',Georgia,serif;font-size:clamp(14px,1.7vw,18px);font-weight:700;color:#8A6A2E;margin:12px 0 0;}
+.cstf-rm-cap em{font-style:normal;font-size:.55em;vertical-align:super;}
+.cstf-rm-w{font-family:'Playfair Display',Georgia,serif;font-size:clamp(34px,5.6vw,58px);font-weight:700;line-height:1.04;margin:0 0 4px;color:#9E7A2E;background:linear-gradient(176deg,#E0BF6A 4%,#C9A24A 34%,#9E7A2E 72%,#7C5E26 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;}
+.cstf-rm-w em{font-style:normal;font-size:.3em;vertical-align:super;-webkit-text-fill-color:#A5813B;color:#A5813B;}
+.cstf-rm-g{display:flex;align-items:center;justify-content:center;gap:16px;margin:2px auto 10px;max-width:860px;}
+.cstf-rm-g i{flex:1 1 auto;height:1px;background:rgba(165,129,59,.55);max-width:150px;}
+.cstf-rm-g span{flex:none;font-family:'Playfair Display',Georgia,serif;font-style:italic;font-weight:700;font-size:clamp(18px,2.9vw,31px);color:#B08A32;}
+.cstf-rm-g{margin-bottom:18px;}
+/* The two lines under the tagline came out 27 Nov 2026. Casey:
+   "we mention strategy on 5 lines" - the band alone said it four
+   times in six lines, and the two that went were the two that only
+   restated what the headline and the tagline already say. */
 .cstf-title{font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:#8A6A22;margin:0 0 6px;padding-bottom:6px;border-bottom:1px solid #E6DCC3;}
 /* Six columns, and the market name takes the first one on its own.
    Casey, 9 Nov 2026: "The stats need to line up one over the same
@@ -1693,6 +1832,10 @@ a.cstf-box{display:block;background:#1B2236;border-radius:6px;padding:9px 10px;t
 a.cstf-box:hover{background:#26304B;}
 a.cstf-one{display:block;margin:14px auto 0;max-width:720px;padding:15px 18px;text-align:center;background:#1B2236;border-radius:8px;text-decoration:none;font-family:'Playfair Display',Georgia,serif;font-size:16px;font-weight:700;color:#E2C37A;}
 a.cstf-one:hover{background:#26304B;}
+/* Inside the Roadmap block the button is the gold one from Casey's
+   screenshot - sized to its words, not a navy bar across the page. */
+.cstf-rm a.cstf-one{display:inline-block;margin:16px 0 0;max-width:none;padding:14px 42px;border-radius:9px;color:#FFFDF7;font-size:clamp(16px,2.1vw,24px);background:linear-gradient(180deg,#C9A24A 0%,#A5813B 52%,#8A6A2E 100%);box-shadow:0 3px 10px rgba(124,94,38,.34),inset 0 1px 0 rgba(255,255,255,.35);}
+.cstf-rm a.cstf-one:hover{background:linear-gradient(180deg,#D4AF4F 0%,#A5813B 52%,#7C5E26 100%);}
 @media (max-width:760px){.cstf-row{grid-template-columns:repeat(2,1fr);}.cstf-c.lab{grid-column:span 2;justify-content:center;padding-left:0;}.cstf-boxes{grid-template-columns:1fr;}}
 @media print{.cstf{break-inside:avoid;}}
 </style><!--/CSTF-->
@@ -1701,14 +1844,14 @@ a.cstf-one:hover{background:#26304B;}
      font-size:10px; letter-spacing:.18em; color:#C9BFAE;}
   .mss-build-wrap{text-align:center; padding:0 0 14px;}
   @media print{.mss-build,.mss-build-wrap{display:none;}}
-/* end mss-build */</style><span class="mss-build">BUILD 217b3b</span><div class="produced">Produced by The Eways Team</div>
+/* end mss-build */</style><span class="mss-build">BUILD f6d2a0</span><div class="produced">Produced by The Eways Team</div>
     <div class="mss-call-line">To find out what your home is really worth, call Ferris&hellip;</div>
     <div class="contact-line">Ferris Eways<span class="sep">|</span>410-245-6167<span class="sep">|</span><a href="mailto:Feways01@yahoo.com">Feways01@yahoo.com</a></div>
-    <div class="copy">© 2026 The Casey Samson Team LLC. All Rights Reserved.​‌‌​​​‌​‌‌​‌‌​‌​‌‌​​​‌‌‌‌‌‌​​​​​</div>
-  </div><!-- mss-flier-link --><div class="fl-row">Printable two-page flier: <a href="https://cstmarketupdate.netlify.app/th_aldie_family_flier">Aldie Family Town Homes</a><span class="sep">&middot;</span><a href="https://cstmarketupdate.netlify.app/th_aldie_luxury_flier">Aldie Luxury Town Homes</a></div><!-- end mss-flier-link --></footer>
+    <div class="copy">© 2026 The Casey Samson Team LLC. All Rights Reserved.‌​‌‌‌​‌‌​‌​​​‌​‌​​​​‌‌‌‌​​‌​​​​‌</div>
+  </div><!-- mss-flier-link --><div class="fl-row">Printable two-page flier: <a href="https://cstmarketupdate.netlify.app/aldie_family_flier">Aldie Family Town Homes</a><span class="sep">&middot;</span><a href="https://cstmarketupdate.netlify.app/aldie_luxury_flier">Aldie Luxury Town Homes</a></div><!-- end mss-flier-link --></footer>
 <script>/* mss-homemap-js */
 (function(){
-  var LAST_WEEK = 'November 23', THIS_WEEK = 'November 25';
+  var LAST_WEEK = '', THIS_WEEK = 'December 2';
 
 /* hm-declutter */
   function hmDeclutter(map, pts){
@@ -1786,7 +1929,7 @@ a.cstf-one:hover{background:#26304B;}
     if (!el) return;
     // setView before any layer is added. Leaflet dies with "Cannot read
     // properties of undefined" otherwise - the portal hit this too.
-    var map = L.map(id, {scrollWheelZoom:false}).setView(
+    var map = L.map(id, {scrollWheelZoom:false, zoomSnap:0.25}).setView(
       pts.length ? [pts[0].lat, pts[0].lon] : home, pts.length ? 13 : 12);
     L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom:19, attribution:'&copy; OpenStreetMap contributors', subdomains:'abc'}).addTo(map);
     var b = [];
@@ -1818,7 +1961,7 @@ a.cstf-one:hover{background:#26304B;}
     });
     // Nothing to fit to on an empty market - the setView above already
     // framed the town, and fitBounds on an empty array throws.
-    if (b.length) map.fitBounds(b, {padding:[46,46], maxZoom:15});
+    if (b.length) map.fitBounds(b, {padding:[22,22], maxZoom:16});
     map.__b = b;
     link(id);
     replay(id, map, pts, hist, canPlay);
@@ -1846,7 +1989,11 @@ a.cstf-one:hover{background:#26304B;}
     var wrap = host.parentNode;
     var bar = document.createElement('div');
     bar.className = 'hm-when';
-    wrap.insertBefore(bar, host);
+    // Above the CST Standard line, so the line reads under the date -
+    // which is where Casey asked for it. Without this the bar lands
+    // straight onto the map and the line sits over the date instead.
+    var std = wrap.querySelector('.hm-std');
+    wrap.insertBefore(bar, std || host);
 
     if (!moved.length){
       bar.innerHTML = '<span class="hm-when-l">' + THIS_WEEK + '</span>';
@@ -1970,7 +2117,7 @@ a.cstf-one:hover{background:#26304B;}
           drawn.forEach(function(mp){
             mp.invalidateSize();
             if (mp.__b && mp.__b.length)
-              mp.fitBounds(mp.__b, {padding:[46,46], maxZoom:15});
+              mp.fitBounds(mp.__b, {padding:[22,22], maxZoom:16});
           });
         }, 60);
       });

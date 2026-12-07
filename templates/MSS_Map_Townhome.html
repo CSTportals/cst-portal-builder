@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
-<!-- CST-FP 2026-11-23 e03cf330 (c) The Casey Samson Team LLC -->
+<!-- CST-FP 2026-12-02 b9222bcf (c) The Casey Samson Team LLC -->
 <head>
-<meta name="cst-fp" content="2026-11-23.e03cf330">
+<meta name="cst-fp" content="2026-12-02.b9222bcf">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Under Contract by Town &mdash; Under Contract by Town &mdash; The Casey Samson Team</title>
@@ -403,6 +403,8 @@
   @media (max-width:720px){  .city-gauges .cmi-group:first-child .cmi-n{font-size:34px;}}
   .city-gauges .cmi-row.n4{grid-template-columns:repeat(2,1fr); max-width:520px;}
   @media (max-width:560px){  .city-gauges .cmi-row.n4{grid-template-columns:1fr;}}
+  .city-gauges .gauge-concl{font-family:'Lora',Georgia,serif;  font-size:15px; line-height:1.55; text-align:center;  color:#4A4035; max-width:70ch; margin:16px auto 2px;  padding:13px 20px 0; border-top:1px solid rgba(190,160,100,.35);}
+  @media (max-width:640px){  .city-gauges .gauge-concl{font-size:13.5px; padding-top:11px;}}
   .city-gauges .gauge-head{font-family:'Lora',Georgia,serif; font-weight:600; font-size:19px; line-height:1.35; text-align:center; margin:12px auto 16px; max-width:62ch; color:var(--ink); display:flex; align-items:flex-start; justify-content:center; gap:9px;}
   .city-gauges .gauge-flag{flex:none; line-height:0; margin-top:4px;}
   .city-gauges .gauge-flag.red{color:#C62828;}
@@ -685,11 +687,17 @@
   @media (max-width:760px){ .lms-photo{display:none;} }
 
   /* The Market Intelligence masthead: kicker, verdict capsule, headline. */
-  .lms-eyebrow{font-family:'Playfair Display',Georgia,serif; font-size:13px;
+  /* Casey, 27 Nov 2026: "More space between CST Market Intelligence
+     (make it larger), Large space between red flag headline." The
+     kicker names the whole instrument, so at 13px it was reading as
+     a caption on the line below it rather than as the banner over
+     the band. Larger, with room above and below, and the flag pushed
+     well clear of the headline it verdicts. */
+  .lms-eyebrow{font-family:'Playfair Display',Georgia,serif; font-size:18px;
     font-weight:700; letter-spacing:.3em; text-transform:uppercase;
-    color:var(--gold-deep); text-align:center; margin-bottom:5px;
-    display:flex; align-items:center; justify-content:center; gap:16px;}
-  .lms-eyebrow:before, .lms-eyebrow:after{content:""; height:1px; width:66px;
+    color:var(--gold-deep); text-align:center; margin:10px 0 20px;
+    display:flex; align-items:center; justify-content:center; gap:20px;}
+  .lms-eyebrow:before, .lms-eyebrow:after{content:""; height:1px; width:76px;
     background:var(--gold-line);}
   .lms-sub2{font-size:12.5px; font-weight:700; letter-spacing:.22em;
     text-transform:uppercase; color:var(--muted); margin-bottom:12px;}
@@ -726,7 +734,16 @@
     padding:7px 20px; border-radius:22px; margin:0 auto 14px;
     font-size:13px; font-weight:700; letter-spacing:.11em;
     -webkit-print-color-adjust:exact; print-color-adjust:exact;}
-  .lms-capwrap{text-align:center;}
+  .lms-capwrap{text-align:center; margin-top:26px;}
+  /* Two capsules sit on one line where there is room and stack where
+     there is not; the gap is the margin the single one already had. */
+  .lms-capwrap .lms-cap{margin:0 5px 14px;}
+  .lms-split{max-width:640px; margin:-4px auto 10px; font-size:15px;
+    line-height:1.5; color:var(--ink,#2B2B2B);}
+  .lms-alarm{max-width:640px; margin:0 auto 12px; font-size:13px;
+    font-weight:700; letter-spacing:.06em; text-transform:uppercase;
+    color:#B3261E;}
+  .lms-alarm strong{font-weight:700;}
   .lms-cap .flagset{display:inline-flex; gap:2px;}
   .lms-cap.red{background:#FBE9E7; color:#B3261E;}
   .lms-cap.yellow{background:#F7EFD6; color:#8A6A2E;}
@@ -743,7 +760,10 @@
   .lms-cmi .cmi-wrap .cmi-row{max-width:none;}
   @media (max-width:980px){ .lms-cmi .cmi-wrap{grid-template-columns:1fr;
     max-width:560px; gap:18px;} }
-  @media (max-width:640px){ .lms-eyebrow{letter-spacing:.2em; font-size:11px;}
+  @media (max-width:640px){ .lms-eyebrow{letter-spacing:.2em; font-size:14px;
+      gap:12px; margin:6px 0 16px;}
+    .lms-eyebrow:before, .lms-eyebrow:after{width:38px;}
+    .lms-capwrap{margin-top:20px;}
     .lms-cap{font-size:11px; letter-spacing:.07em; padding:6px 14px;} }
 
   @media (max-width:560px){
@@ -788,7 +808,24 @@
   .fl-row .sep{opacity:.5; padding:0 8px;}
   @media print{.fl-row{display:none;}}
   /* end mss-flier-css */
-  /* seg-switch-css */
+/*UC30*/
+.cmi-n.uc30-n{display:block; text-align:center; margin:6px auto 2px;
+  color:#8A6A2E; line-height:1.05;
+  font-size:clamp(30px,3.8vw,40px); padding:0 6px;}
+.cmi-card .cmi-d.uc30-d{text-align:center; font-weight:700;
+  letter-spacing:.06em; text-transform:uppercase; color:#6B5A3E;}
+/*/UC30*//*LMSNEWS*/
+.lms-head{font-size:clamp(21px,2.9vw,34px); line-height:1.16;}
+.lms-news{font-family:'Lora',Georgia,serif; font-size:15px;
+  line-height:1.55; color:#5C5244; max-width:620px;
+  margin:10px auto 0; text-align:center;}
+/*/LMSNEWS*//*CRUMBWEEK*/
+  .crumbbar{justify-content:flex-start;}
+  .crumb-week{margin-left:auto; padding-left:18px; white-space:nowrap;
+    font:600 11px/1.3 system-ui,sans-serif; letter-spacing:.1em;
+    text-transform:uppercase; color:#8A6A2E;}
+  @media (max-width:560px){ .crumb-week{display:none;} }
+/*/CRUMBWEEK*/  /* seg-switch-css */
   .seg-switch{display:flex; gap:8px; justify-content:center;
     max-width:780px; margin:22px auto 0; padding:0 16px;}
   .seg-switch a{flex:1; max-width:220px; text-align:center;
@@ -861,6 +898,9 @@
   /* The week-over-week player. Pins move on opacity and scale only,
      so an unchanged pin is never repainted and never flickers. */
   .leaflet-marker-icon{transition:opacity .55s ease, transform .55s ease;}
+  .hm-std{margin:2px auto 12px; max-width:680px; text-align:center;
+    font:400 15px/1.5 'Playfair Display',Georgia,serif; color:var(--muted);}
+  .hm-std strong{color:#8A6A2E; font-weight:700;}
   .hm-when{display:flex; align-items:center; justify-content:center;
      gap:12px; margin:0 0 9px; font-size:12px; letter-spacing:.14em;
      text-transform:uppercase; color:var(--muted);}
@@ -909,6 +949,26 @@
   .hm-legend i.red{background:#C62828;}
   .hm-legend i.yel{background:#E8B931;}
   .hm-legend i.grn{background:#2E9B52;}
+  /* The details element keeps the full width of the section: shrinking
+     it to the button squeezed the rows behind it into two narrow
+     columns while the twelve above them had three wide ones. The
+     button is centred on its own instead. */
+  .hm-more{margin:14px 0 0;}
+  .hm-more > summary{list-style:none; cursor:pointer; display:block;
+    width:max-content; max-width:100%; margin:0 auto;
+    padding:8px 22px; border:1px solid rgba(165,129,59,.45);
+    border-radius:999px; background:rgba(255,253,247,.7);
+    font-family:'Playfair Display',Georgia,serif; font-size:13px;
+    font-weight:600; letter-spacing:.12em; text-transform:uppercase;
+    color:#8A6A2E; text-align:center;}
+  .hm-more > summary::-webkit-details-marker{display:none;}
+  .hm-more > summary:hover{background:#EADCBE;}
+  .hm-more .hm-more-shut{display:none;}
+  .hm-more[open] .hm-more-open{display:none;}
+  .hm-more[open] .hm-more-shut{display:inline;}
+  /* A row behind the button names a plain dot, so its marker is the
+     band colour with no number in it. */
+  .hm-num-plain{width:13px; height:13px; min-width:13px; align-self:center;}
   .hm-keys{display:flex; flex-wrap:wrap; gap:10px 14px; margin-top:15px;
     justify-content:center;}
   .hm-key{display:flex; gap:9px; align-items:flex-start;
@@ -933,18 +993,95 @@
   /* end mss-homemap */
 
   .umap-wrap{max-width:1060px; margin:0 auto; padding:0 20px;}
+
+  /* Everything that explains or drives the map sits UNDER it.
+     Casey, 27 Nov 2026, with a screenshot of the stack above the map
+     - the three group tabs, the three view pills and the red-flag
+     headline: "To busy, move under map."
+
+     Above the map now: the brand line, Family / Luxury, and the week
+     strip. Below it: the headline, the reason line, the key, the
+     note, and the controls.
+
+     Done with flex order rather than by moving the markup, because
+     the group bar and the view pills are ONE set shared by both
+     segment panels and the script binds to them globally - moving
+     them inside a panel would mean two copies of every control and
+     two of every handler. Order changes what the reader sees and
+     leaves the script's view of the page exactly as it was. */
+  /* Casey, 27 Nov 2026: "Family/luxury then headlines then map",
+     and the track record last.
+
+     An unlisted child of a flex container gets order 0, which puts it
+     BEFORE everything given an order - so the first version of this,
+     which named the strategy banner by the wrong class, swept the
+     team's track record from the foot of the page to the top of it.
+     Both containers therefore start by sending everything to the
+     back, and only the pieces named below come forward. Forgetting
+     one now costs a late position, not a page the reader meets
+     upside down. */
+  .umap-wrap{display:flex; flex-direction:column;}
+  /* Casey, 3 Dec 2026, on the Navigator menu going missing: the two
+     labels over the segment and metric rows went with it. They are
+     numbered into the same sequence rather than left to fall in the
+     catch-all, so each sits directly over the row it names. */
+  .umap-wrap > *{order:9;}
+  .umap-wrap > .umap-brand{order:1;}
+  .umap-wrap > .umap-lab-seg{order:2;}
+  .umap-wrap > .umap-tabs{order:3;}
+  .umap-wrap > [data-panel]{order:4;}
+  .umap-wrap > .umap-lab-metric{order:5;}
+  .umap-wrap > .umap-groups, .umap-wrap > .umap-metrics{order:6;}
+  .umap-wrap > .umap-matrix{order:7;}
+  /* apply_cst_footer replaces the strategy block with its own card,
+     so name both: .umap-strategy before that pass has run, .cstf
+     after it. Casey, 27 Nov 2026: "Move our track record to bottom." */
+  .umap-wrap > .umap-strategy, .umap-wrap > .cstf{order:8;}
+  .umap-wrap > [data-panel]{display:flex; flex-direction:column;}
+  /* A flex display would override the hidden attribute, and the
+     panel that is not on screen would appear under the one that is. */
+  .umap-wrap > [data-panel][hidden]{display:none;}
+  [data-panel] > *{order:10;}
+  [data-panel] > .umap-head{order:1;}
+  [data-panel] > .umap-why{order:2;}
+  [data-panel] > .umap-momentum{order:3;}
+  [data-panel] > .umap-when{order:4;}
+  [data-panel] > .umap-stage{order:5;}
+  [data-panel] > .umap-offline{order:6;}
+  [data-panel] > .umap-key{order:7;}
+  [data-panel] > .umap-note{order:8;}
+  [data-panel] > .table-wrap{order:9;}
+  [data-panel] > .umap-head{margin:4px 0 3px;}
+  .umap-wrap > .umap-groups{margin-top:22px;}
+  .umap-wrap > .umap-strategy, .umap-wrap > .cstf{margin-top:26px;}
   .umap-brand{text-align:center; margin:0 0 7px;}
-  .umap-tabs{display:flex; justify-content:center; gap:14px; margin:0 0 18px;
-    font-size:11.5px; font-weight:700; letter-spacing:.17em;
-    text-transform:uppercase;}
-  .umap-tabs button{font:inherit; letter-spacing:inherit; cursor:pointer;
-    background:none; border:none; border-bottom:1px solid transparent;
-    color:var(--muted); padding:4px 2px;}
-  .umap-tabs button[aria-selected="true"]{color:var(--gold-deep);
-    border-bottom-color:var(--gold-line);}
+  .umap-lab{text-align:center; margin:0 0 6px;
+    font:700 11px/1.3 system-ui,sans-serif; letter-spacing:.16em;
+    text-transform:uppercase; color:#9A8156;}
+  /* Casey, 4 Dec 2026: "Family homes and Luxury homes need to be
+     pills on Main page like other options."
+     Segment was the one row of the four that was not: State and
+     Property Type above it are pills and Market Metric below it is,
+     so two underlined words in the middle read as a caption rather
+     than a control, and people were not finding the Luxury side of
+     the market. These are the same pills, to the same measurements as
+     add_nav_switch writes for the two rows above. */
+  .umap-tabs{display:flex; justify-content:center; flex-wrap:wrap;
+    gap:8px; margin:0 0 18px;}
+  .umap-tabs button{cursor:pointer; text-align:center; padding:8px 20px;
+    border:1px solid rgba(165,129,59,.45); border-radius:999px;
+    background:rgba(255,253,247,.7);
+    font-family:'Playfair Display',Georgia,serif; font-size:14px;
+    font-weight:600; letter-spacing:.12em; line-height:1.3;
+    text-transform:uppercase; color:#8A6A2E; white-space:nowrap;}
+  .umap-tabs button[aria-selected="true"]{
+    background:linear-gradient(180deg,#A5813B,#7C5E26); color:#FFFDF7;
+    border-color:#7C5E26;}
+  @media (max-width:620px){
+    .umap-tabs button{font-size:12px; letter-spacing:.08em;
+      padding:7px 13px;} }
   /* The view switch sits under the segment switch: segment first, then
-     which reading to show on it. Pills rather than underlines, so the
-     two rows never read as one list. */
+     which reading to show on it. */
   .umap-metrics{display:flex; justify-content:center; flex-wrap:wrap;
     gap:8px; margin:0 0 8px;}
   .umap-metrics button{font:inherit; cursor:pointer; font-size:11px;
@@ -1095,6 +1232,15 @@
      height:1px; background:#DCCFB4;}
   @media (max-width:560px){
     .umap-momentum span{font-size:12.5px; letter-spacing:.18em;}}
+  /* The cell's own name, level with the date it belongs to. Left
+     cell of the same three-up row, so the date stays centred. */
+  .umap-cell{justify-self:start; font-family:var(--sans);
+    font-size:11.5px; letter-spacing:.14em; text-transform:uppercase;
+    color:var(--gold-deep); white-space:nowrap; align-self:center;}
+  /* Alone on its row it centres; beside a date it sits left. After
+     .umap-cell, or the start rule above would win on source order. */
+  .umap-cell.umap-cell-only{justify-self:center; grid-column:1 / -1;}
+  @media (max-width:560px){ .umap-cell{display:none;} }
   .umap-wk{font:inherit; font-size:19px; letter-spacing:.1em;
      text-transform:uppercase; font-weight:700; color:#B4A88F;
      background:none; border:0; padding:2px 4px; cursor:pointer;
@@ -1104,6 +1250,60 @@
      border-bottom:2px solid #8A6B2F;}
   .umap-when-sep{color:#DCCFB4; margin:0 6px;}
   @media print{.umap-when{display:none;}}
+  /* One group, so its bar is a single button that does nothing. */
+  .umap-groups{display:none;}
+  .umap-matrix{display:none; overflow:auto; margin:4px 0 18px;
+    max-height:min(70vh, 760px);
+    border:1px solid var(--gold-line); border-radius:10px;}
+  .umap-matrix table{width:100%; border-collapse:collapse;
+    background:var(--card); font-size:14px;}
+  .umap-matrix th{font:700 10.5px/1.3 system-ui,sans-serif;
+    letter-spacing:.14em; text-transform:uppercase; color:var(--muted);
+    padding:10px 12px; text-align:right; white-space:nowrap;
+    border-bottom:1px solid var(--gold-line);}
+  .umap-matrix th:first-child, .umap-matrix td:first-child{
+    text-align:left;}
+  .umap-matrix td{padding:9px 12px; text-align:right;
+    border-bottom:1px solid rgba(165,129,59,.16);}
+  .umap-matrix td a{color:var(--ink); text-decoration:none;
+    border-bottom:1px solid var(--gold-line);}
+  .umap-mk-of{display:block; font-size:10.5px; color:var(--muted);
+    white-space:nowrap;}
+  .umap-mk-v{display:inline-block; min-width:48px; padding:3px 8px;
+    border-radius:5px; font-weight:700;}
+  .umap-mk-v.red{background:#FBE9E7; color:#B3261E;}
+  .umap-mk-v.yel{background:#FBF2D8; color:#9A7A0C;}
+  .umap-mk-v.grn{background:#E8F5EC; color:#16823E;}
+  /* The line that says whose market this is, and the way to the other
+     one. It sits inside the table's own box because that is where the
+     reader is looking by the time they need it. */
+  .umap-mx-head{display:flex; align-items:center; gap:8px;
+    flex-wrap:wrap; padding:0 2px 10px;}
+  .umap-mx-seg{font-family:var(--serif); font-size:17px;
+    font-weight:700; color:var(--ink); letter-spacing:.01em;}
+  .umap-mx-dot{color:var(--gold-line);}
+  .umap-mx-what{font-size:12px; letter-spacing:.09em;
+    text-transform:uppercase; color:var(--muted);}
+  .umap-mx-swap{margin-left:auto; cursor:pointer;
+    font-family:var(--sans); font-size:11.5px; letter-spacing:.08em;
+    text-transform:uppercase; color:var(--gold-deep);
+    background:transparent; border:1px solid var(--gold-line);
+    border-radius:999px; padding:6px 14px; transition:background .15s;}
+  .umap-mx-swap:hover{background:rgba(165,129,59,.1);}
+  @media (max-width:520px){
+    .umap-mx-swap{margin-left:0; width:100%;}
+  }
+  /* The totals line. Set apart by a rule above it and by weight, so a
+     reader never mistakes the segment's own figure for a market's. */
+  .umap-matrix tr.umap-mk-all td{border-top:2px solid var(--gold-line);
+    border-bottom:none; font-weight:700;
+    background:rgba(165,129,59,.05);}
+  .umap-matrix tr.umap-mk-all td:first-child{letter-spacing:.04em;
+    text-transform:uppercase; font-size:12px; color:var(--muted);}
+  .umap-flagcell{font-weight:700;}
+  .umap-flagcell.red{color:#D42A21;}
+  .umap-flagcell.yel{color:#F2C117;}
+  .umap-flagcell.grn{color:#1B9E4B;}
   .umap-map{height:clamp(540px, calc(100vh - 477px), 860px);
     border:1px solid var(--gold-line);
     border-radius:10px; background:var(--card);}
@@ -2596,76 +2796,82 @@ svg.leaflet-image-layer.leaflet-interactive path {
   <section><div class="umap-wrap">
     <div class="eyebrow umap-brand">CST Market
       Intelligence<em>&trade;</em></div>
+    <div class="umap-lab umap-lab-seg">Market Segment</div>
     <div class="umap-tabs" role="tablist">
       <button data-seg="Family" aria-selected="false">Family Town Homes</button>
       <button data-seg="Luxury" aria-selected="true">Luxury Town Homes</button>
     </div>
+    <div class="umap-lab umap-lab-metric">Market Metric</div>
     <div class="umap-groups" role="tablist">
-        <button data-group="0" aria-selected="true">Current Market Conditions</button>
-        <button data-group="1" aria-selected="false">Momentum</button>
-        <button data-group="2" aria-selected="false">Year to Date</button>
+        <button data-group="0" aria-selected="true">Market Metric</button>
     </div>
     <div class="umap-metrics" data-group="0" role="tablist">
-        <button data-metric="uc" aria-selected="true">% Under Contract</button>
-        <button data-metric="dom" aria-selected="false">Days on Market</button>
-        <button data-metric="success" aria-selected="false">Success Rate</button>
-    </div>
-    <div class="umap-metrics" data-group="1" hidden role="tablist">
-        <button data-metric="p30" aria-selected="false">30-Day</button>
-        <button data-metric="p14" aria-selected="false">14-Day</button>
-    </div>
-    <div class="umap-metrics" data-group="2" hidden role="tablist">
-        <button data-metric="ytd_inv" aria-selected="false">YTD Inv</button>
-        <button data-metric="ytd_sales" aria-selected="false">YTD Sales</button>
-        <button data-metric="ytd_sr" aria-selected="false">YTD Success</button>
+        <button data-metric="mkt" aria-selected="false">Current Market</button>
+        <button data-metric="mom" aria-selected="false">Market Momentum</button>
     </div>
 
+<!-- Casey, 4 Dec 2026: "Take The market metric of Current market and
+     Momentum and place under the map!" - so the two pills and the
+     table they open sit below the map, not above it, and the map is
+     what the page opens on. A sibling of the map rather than a child
+     of its frame: inside the frame the table rendered behind a map
+     that fills it, and nothing appeared. -->
+<div id="mss-matrix" class="umap-matrix"></div>
 
     <div data-panel="Family">
       <h2 class="umap-head"><span class="umap-flag"></span><span
-        class="umap-headtext">% of Homes Under Contract</span></h2>
+        class="umap-headtext">% of Town Homes Under Contract</span></h2>
       <p class="umap-why"></p>
-      <div class="umap-momentum"><span>Market Momentum</span></div>
+      <!-- The "MARKET MOMENTUM" rule that sat here is gone, 27 Nov
+           2026: four dates and a button marked Momentum do not need a
+           heading telling the reader they are about momentum, and it
+           was the third place that word appeared inside sixty pixels.
+           One row of page back for nothing lost. -->
       <div class="umap-when"></div>
       <div class="umap-stage">
         <div id="map-Family" class="umap-map"></div>
-        <div class="umap-title">% of Homes Under Contract</div>
+        <div class="umap-title">% of Town Homes Under Contract</div>
         <div class="umap-avg"></div>
         <div class="umap-avg umap-avg-p30"></div>
       </div>
       <p class="umap-offline" hidden>Basemap unavailable &mdash; the towns
         and figures are unaffected</p>
       <div class="umap-key"></div>
-      <p class="umap-note">Family homes &middot; 16 markets
-        &middot; 27% under contract region-wide &middot;
+      <p class="umap-note">Family town homes &middot; 16 markets
+        &middot; 30% under contract region-wide &middot;
         click a town for its full figures</p>
     </div>
     <div data-panel="Luxury">
       <h2 class="umap-head"><span class="umap-flag"></span><span
-        class="umap-headtext">% of Homes Under Contract</span></h2>
+        class="umap-headtext">% of Town Homes Under Contract</span></h2>
       <p class="umap-why"></p>
-      <div class="umap-momentum"><span>Market Momentum</span></div>
+      <!-- The "MARKET MOMENTUM" rule that sat here is gone, 27 Nov
+           2026: four dates and a button marked Momentum do not need a
+           heading telling the reader they are about momentum, and it
+           was the third place that word appeared inside sixty pixels.
+           One row of page back for nothing lost. -->
       <div class="umap-when"></div>
       <div class="umap-stage">
         <div id="map-Luxury" class="umap-map"></div>
-        <div class="umap-title">% of Homes Under Contract</div>
+        <div class="umap-title">% of Town Homes Under Contract</div>
         <div class="umap-avg"></div>
         <div class="umap-avg umap-avg-p30"></div>
       </div>
       <p class="umap-offline" hidden>Basemap unavailable &mdash; the towns
         and figures are unaffected</p>
       <div class="umap-key"></div>
-      <p class="umap-note">Luxury homes &middot; 15 markets
-        &middot; 25% under contract region-wide &middot;
+      <p class="umap-note">Luxury town homes &middot; 15 markets
+        &middot; 29% under contract region-wide &middot;
         click a town for its full figures</p>
     </div>
 
   </div></section>
   <script>
 (function(){
-  var DATA = {"Family": [{"side": "left", "href": {"Family": "https://csttownhomes.netlify.app/round_hill_family_market_snapshot", "Luxury": "https://csttownhomes.netlify.app/round_hill_luxury_market_snapshot"}, "name": "Round Hill", "uc": 100, "p30": 100, "p14": 33, "success": null, "n": 3, "pnd": 0, "ac": 3, "dom": 30, "sold": null, "past": [], "strength": 8.3, "control": "Seller\u2019s", "lat": 39.1265, "lon": -77.7719, "sub": false, "d30_inv": 64, "d30_sales": 29, "ytd_inv": 39, "ytd_sales": 53, "ytd_sr": 76}, {"side": "right", "href": {"Family": "https://csttownhomes.netlify.app/oakton_family_market_snapshot", "Luxury": "https://csttownhomes.netlify.app/oakton_luxury_market_snapshot"}, "name": "Oakton", "uc": 50, "p30": 75, "p14": 17, "success": 88, "n": 6, "pnd": 1, "ac": 2, "dom": 24, "sold": null, "past": [], "strength": 6.2, "control": "Neutral", "lat": 38.8527, "lon": -77.3011, "sub": false, "d30_inv": 71, "d30_sales": 175, "ytd_inv": 14, "ytd_sales": 41, "ytd_sr": 94}, {"side": "right", "href": {"Family": "https://csttownhomes.netlify.app/vienna_family_market_snapshot", "Luxury": "https://csttownhomes.netlify.app/vienna_luxury_market_snapshot"}, "name": "Vienna", "uc": 48, "p30": 80, "p14": 26, "success": 72, "n": 27, "pnd": 3, "ac": 10, "dom": 36, "sold": null, "past": [], "strength": 4.4, "control": "Neutral", "lat": 38.9012, "lon": -77.2653, "sub": false, "d30_inv": 28, "d30_sales": -10, "ytd_inv": 0, "ytd_sales": -5, "ytd_sr": 80}, {"side": "top", "href": {"Family": "https://csttownhomes.netlify.app/reston_family_market_snapshot", "Luxury": "https://csttownhomes.netlify.app/reston_luxury_market_snapshot"}, "name": "Reston", "uc": 34, "p30": 31, "p14": 15, "success": 67, "n": 80, "pnd": 9, "ac": 18, "dom": 34, "sold": null, "past": [], "strength": 3.7, "control": "Buyer\u2019s", "lat": 38.9586, "lon": -77.357, "sub": false, "d30_inv": 65, "d30_sales": 7, "ytd_inv": 35, "ytd_sales": 28, "ytd_sr": 77}, {"side": "bottom", "href": {"Family": "https://csttownhomes.netlify.app/aldie_family_market_snapshot", "Luxury": "https://csttownhomes.netlify.app/aldie_luxury_market_snapshot"}, "name": "Aldie", "uc": 32, "p30": 43, "p14": 9, "success": 52, "n": 22, "pnd": 1, "ac": 6, "dom": 56, "sold": null, "past": [], "strength": 1.4, "control": "Buyer\u2019s", "lat": 38.9748, "lon": -77.6422, "sub": false, "d30_inv": -38, "d30_sales": -75, "ytd_inv": -17, "ytd_sales": -20, "ytd_sr": 71}, {"side": "top", "href": {"Family": "https://csttownhomes.netlify.app/ashburn_family_market_snapshot", "Luxury": "https://csttownhomes.netlify.app/ashburn_luxury_market_snapshot"}, "name": "Ashburn", "uc": 29, "p30": 33, "p14": 15, "success": 49, "n": 84, "pnd": 11, "ac": 13, "dom": 39, "sold": null, "past": [], "strength": 2.1, "control": "Buyer\u2019s", "lat": 39.0437, "lon": -77.4875, "sub": false, "d30_inv": 59, "d30_sales": -7, "ytd_inv": -8, "ytd_sales": -15, "ytd_sr": 79}, {"side": "right", "href": {"Family": "https://csttownhomes.netlify.app/sterling_family_market_snapshot", "Luxury": "https://csttownhomes.netlify.app/sterling_luxury_market_snapshot"}, "name": "Sterling", "uc": 28, "p30": 33, "p14": 9, "success": 49, "n": 85, "pnd": 7, "ac": 17, "dom": 40, "sold": null, "past": [], "strength": 2.0, "control": "Buyer\u2019s", "lat": 39.0067, "lon": -77.4291, "sub": false}, {"side": "right", "href": {"Family": "https://csttownhomes.netlify.app/arlington_family_market_snapshot", "Luxury": "https://csttownhomes.netlify.app/arlington_luxury_market_snapshot"}, "name": "Arlington", "uc": 27, "p30": 48, "p14": 11, "success": 62, "n": 71, "pnd": 4, "ac": 15, "dom": 40, "sold": null, "past": [], "strength": 2.8, "control": "Buyer\u2019s", "lat": 38.8816, "lon": -77.091, "sub": false, "d30_inv": 14, "d30_sales": -5, "ytd_inv": 2, "ytd_sales": 5, "ytd_sr": 75}, {"side": "bottom", "href": {"Family": "https://csttownhomes.netlify.app/centreville_family_market_snapshot", "Luxury": "https://csttownhomes.netlify.app/centreville_luxury_market_snapshot"}, "name": "Centreville", "uc": 26, "p30": 37, "p14": 11, "success": 72, "n": 72, "pnd": 4, "ac": 15, "dom": 31, "sold": null, "past": [], "strength": 3.9, "control": "Buyer\u2019s", "lat": 38.8403, "lon": -77.4289, "sub": false, "d30_inv": -4, "d30_sales": -25, "ytd_inv": -4, "ytd_sales": -5, "ytd_sr": 80}, {"side": "left", "href": {"Family": "https://csttownhomes.netlify.app/chantilly_family_market_snapshot", "Luxury": "https://csttownhomes.netlify.app/chantilly_luxury_market_snapshot"}, "name": "Chantilly", "uc": 25, "p30": 25, "p14": 9, "success": 56, "n": 44, "pnd": 2, "ac": 9, "dom": 44, "sold": null, "past": [], "strength": 2.1, "control": "Buyer\u2019s", "lat": 38.8943, "lon": -77.4311, "sub": false, "d30_inv": 47, "d30_sales": 12, "ytd_inv": -8, "ytd_sales": -7, "ytd_sr": 83}, {"side": "top", "href": {"Family": "https://csttownhomes.netlify.app/leesburg_family_market_snapshot", "Luxury": "https://csttownhomes.netlify.app/leesburg_luxury_market_snapshot"}, "name": "Leesburg", "uc": 24, "p30": 36, "p14": 7, "success": 49, "n": 54, "pnd": 1, "ac": 12, "dom": 37, "sold": null, "past": [], "strength": 2.1, "control": "Buyer\u2019s", "lat": 39.1157, "lon": -77.5636, "sub": false, "d30_inv": 10, "d30_sales": -26, "ytd_inv": 3, "ytd_sales": -6, "ytd_sr": 74}, {"side": "right", "href": {"Family": "https://csttownhomes.netlify.app/fairfax_city_family_market_snapshot", "Luxury": "https://csttownhomes.netlify.app/fairfax_city_luxury_market_snapshot"}, "name": "Fairfax", "uc": 23, "p30": 40, "p14": 11, "success": 52, "n": 87, "pnd": 7, "ac": 13, "dom": 38, "sold": null, "past": [], "strength": 2.1, "control": "Buyer\u2019s", "lat": 38.8082, "lon": -77.3064, "sub": false, "d30_inv": 15, "d30_sales": 0, "ytd_inv": -5, "ytd_sales": -1, "ytd_sr": 80}, {"side": "bottom", "href": {"Family": "https://csttownhomes.netlify.app/falls_church_family_market_snapshot", "Luxury": "https://csttownhomes.netlify.app/falls_church_luxury_market_snapshot"}, "name": "Falls Church", "uc": 23, "p30": 43, "p14": 14, "success": 64, "n": 44, "pnd": 1, "ac": 9, "dom": 44, "sold": null, "past": [], "strength": 2.6, "control": "Buyer\u2019s", "lat": 38.8823, "lon": -77.1531, "sub": false}, {"side": "bottom", "href": {"Family": "https://csttownhomes.netlify.app/haymarket_family_market_snapshot", "Luxury": "https://csttownhomes.netlify.app/haymarket_luxury_market_snapshot"}, "name": "Haymarket", "uc": 18, "p30": 33, "p14": 12, "success": 59, "n": 17, "pnd": 2, "ac": 1, "dom": 43, "sold": null, "past": [], "strength": 2.1, "control": "Buyer\u2019s", "lat": 38.8121, "lon": -77.6369, "sub": false, "d30_inv": -38, "d30_sales": -27, "ytd_inv": -3, "ytd_sales": -10, "ytd_sr": 68}, {"side": "top", "href": {"Family": "https://csttownhomes.netlify.app/mclean_family_market_snapshot", "Luxury": "https://csttownhomes.netlify.app/mclean_luxury_market_snapshot"}, "name": "McLean", "uc": 11, "p30": 0, "p14": 6, "success": 55, "n": 18, "pnd": 1, "ac": 1, "dom": 36, "sold": null, "past": [], "strength": 2.0, "control": "Buyer\u2019s", "lat": 38.9483, "lon": -77.1775, "sub": false, "d30_inv": 44, "d30_sales": 20, "ytd_inv": 1, "ytd_sales": 9, "ytd_sr": 73}, {"side": "top", "href": {"Family": "https://csttownhomes.netlify.app/purcellville_family_market_snapshot", "Luxury": "https://csttownhomes.netlify.app/purcellville_luxury_market_snapshot"}, "name": "Purcellville", "uc": 0, "p30": 0, "p14": 0, "success": 62, "n": 2, "pnd": 0, "ac": 0, "dom": 39, "sold": null, "past": [], "strength": 2.0, "control": "Buyer\u2019s", "lat": 39.1362, "lon": -77.7144, "sub": false, "d30_inv": 27, "d30_sales": -46, "ytd_inv": -13, "ytd_sales": -12, "ytd_sr": 79}], "Luxury": [{"side": "bottom", "href": {"Family": "https://csttownhomes.netlify.app/centreville_family_market_snapshot", "Luxury": "https://csttownhomes.netlify.app/centreville_luxury_market_snapshot"}, "name": "Centreville", "uc": 100, "p30": 100, "p14": 0, "success": null, "n": 1, "pnd": 0, "ac": 1, "dom": 17, "sold": null, "past": [], "strength": 9.1, "control": "Seller\u2019s", "lat": 38.8403, "lon": -77.4289, "sub": false, "d30_inv": 50, "d30_sales": 200, "ytd_inv": 44, "ytd_sales": 4, "ytd_sr": 55}, {"side": "left", "href": {"Family": "https://csttownhomes.netlify.app/chantilly_family_market_snapshot", "Luxury": "https://csttownhomes.netlify.app/chantilly_luxury_market_snapshot"}, "name": "Chantilly", "uc": 60, "p30": 50, "p14": 20, "success": 67, "n": 5, "pnd": 2, "ac": 1, "dom": 44, "sold": null, "past": [], "strength": 4.0, "control": "Neutral", "lat": 38.8943, "lon": -77.4311, "sub": false, "d30_inv": 100, "d30_sales": 20, "ytd_inv": 31, "ytd_sales": 23, "ytd_sr": 74}, {"side": "top", "href": {"Family": "https://csttownhomes.netlify.app/reston_family_market_snapshot", "Luxury": "https://csttownhomes.netlify.app/reston_luxury_market_snapshot"}, "name": "Reston", "uc": 40, "p30": 50, "p14": 20, "success": 40, "n": 5, "pnd": 1, "ac": 1, "dom": 24, "sold": null, "past": [], "strength": 3.3, "control": "Neutral", "lat": 38.9586, "lon": -77.357, "sub": false, "d30_inv": 20, "d30_sales": 0, "ytd_inv": 16, "ytd_sales": 27, "ytd_sr": 78}, {"side": "top", "href": {"Family": "https://csttownhomes.netlify.app/purcellville_family_market_snapshot", "Luxury": "https://csttownhomes.netlify.app/purcellville_luxury_market_snapshot"}, "name": "Purcellville", "uc": 33, "p30": 50, "p14": 0, "success": 40, "n": 3, "pnd": 0, "ac": 1, "dom": 50, "sold": null, "past": [], "strength": 1.7, "control": "Buyer\u2019s", "lat": 39.1362, "lon": -77.7144, "sub": false, "d30_inv": 0, "d30_sales": -33, "ytd_inv": -18, "ytd_sales": -33, "ytd_sr": 59}, {"side": "top", "href": {"Family": "https://csttownhomes.netlify.app/leesburg_family_market_snapshot", "Luxury": "https://csttownhomes.netlify.app/leesburg_luxury_market_snapshot"}, "name": "Leesburg", "uc": 31, "p30": 31, "p14": 13, "success": 57, "n": 39, "pnd": 1, "ac": 11, "dom": 47, "sold": null, "past": [], "strength": 2.2, "control": "Buyer\u2019s", "lat": 39.1157, "lon": -77.5636, "sub": false, "d30_inv": 14, "d30_sales": -13, "ytd_inv": 4, "ytd_sales": -8, "ytd_sr": 62}, {"side": "right", "href": {"Family": "https://csttownhomes.netlify.app/arlington_family_market_snapshot", "Luxury": "https://csttownhomes.netlify.app/arlington_luxury_market_snapshot"}, "name": "Arlington", "uc": 29, "p30": 50, "p14": 14, "success": 40, "n": 7, "pnd": 1, "ac": 1, "dom": 35, "sold": null, "past": [], "strength": 2.4, "control": "Buyer\u2019s", "lat": 38.8816, "lon": -77.091, "sub": false, "d30_inv": 19, "d30_sales": 29, "ytd_inv": -4, "ytd_sales": -7, "ytd_sr": 65}, {"side": "top", "href": {"Family": "https://csttownhomes.netlify.app/mclean_family_market_snapshot", "Luxury": "https://csttownhomes.netlify.app/mclean_luxury_market_snapshot"}, "name": "McLean", "uc": 25, "p30": 50, "p14": 12, "success": null, "n": 8, "pnd": 1, "ac": 1, "dom": 12, "sold": null, "past": [], "strength": 6.8, "control": "Buyer\u2019s", "lat": 38.9483, "lon": -77.1775, "sub": false, "d30_inv": -9, "d30_sales": -47, "ytd_inv": -6, "ytd_sales": 3, "ytd_sr": 62}, {"side": "top", "href": {"Family": "https://csttownhomes.netlify.app/ashburn_family_market_snapshot", "Luxury": "https://csttownhomes.netlify.app/ashburn_luxury_market_snapshot"}, "name": "Ashburn", "uc": 23, "p30": 29, "p14": 15, "success": 55, "n": 47, "pnd": 2, "ac": 9, "dom": 44, "sold": null, "past": [], "strength": 2.0, "control": "Buyer\u2019s", "lat": 39.0437, "lon": -77.4875, "sub": false, "d30_inv": -13, "d30_sales": 0, "ytd_inv": 2, "ytd_sales": 8, "ytd_sr": 74}, {"side": "right", "href": {"Family": "https://csttownhomes.netlify.app/sterling_family_market_snapshot", "Luxury": "https://csttownhomes.netlify.app/sterling_luxury_market_snapshot"}, "name": "Sterling", "uc": 23, "p30": 20, "p14": 8, "success": 60, "n": 13, "pnd": 0, "ac": 3, "dom": 34, "sold": null, "past": [], "strength": 2.9, "control": "Buyer\u2019s", "lat": 39.0067, "lon": -77.4291, "sub": false}, {"side": "right", "href": {"Family": "https://csttownhomes.netlify.app/fairfax_city_family_market_snapshot", "Luxury": "https://csttownhomes.netlify.app/fairfax_city_luxury_market_snapshot"}, "name": "Fairfax", "uc": 14, "p30": 25, "p14": 0, "success": 70, "n": 14, "pnd": 1, "ac": 1, "dom": 42, "sold": null, "past": [], "strength": 2.8, "control": "Buyer\u2019s", "lat": 38.8082, "lon": -77.3064, "sub": false, "d30_inv": -18, "d30_sales": -33, "ytd_inv": 4, "ytd_sales": 8, "ytd_sr": 75}, {"side": "bottom", "href": {"Family": "https://csttownhomes.netlify.app/aldie_family_market_snapshot", "Luxury": "https://csttownhomes.netlify.app/aldie_luxury_market_snapshot"}, "name": "Aldie", "uc": 9, "p30": 0, "p14": 0, "success": 54, "n": 11, "pnd": 0, "ac": 1, "dom": 39, "sold": null, "past": [], "strength": 1.7, "control": "Buyer\u2019s", "lat": 38.9748, "lon": -77.6422, "sub": false, "d30_inv": 30, "d30_sales": -33, "ytd_inv": 10, "ytd_sales": 19, "ytd_sr": 78}, {"side": "bottom", "href": {"Family": "https://csttownhomes.netlify.app/falls_church_family_market_snapshot", "Luxury": "https://csttownhomes.netlify.app/falls_church_luxury_market_snapshot"}, "name": "Falls Church", "uc": 0, "p30": 100, "p14": 0, "success": 60, "n": 2, "pnd": 0, "ac": 0, "dom": 111, "sold": null, "past": [], "strength": 0.7, "control": "Buyer\u2019s", "lat": 38.8823, "lon": -77.1531, "sub": false}, {"side": "bottom", "href": {"Family": "https://csttownhomes.netlify.app/haymarket_family_market_snapshot", "Luxury": "https://csttownhomes.netlify.app/haymarket_luxury_market_snapshot"}, "name": "Haymarket", "uc": 0, "p30": null, "p14": 0, "success": null, "n": 2, "pnd": 0, "ac": 0, "dom": 56, "sold": null, "past": [], "strength": null, "control": "Buyer\u2019s", "lat": 38.8121, "lon": -77.6369, "sub": false, "d30_inv": 78, "d30_sales": 50, "ytd_inv": 79, "ytd_sales": 36, "ytd_sr": 62}, {"side": "right", "href": {"Family": "https://csttownhomes.netlify.app/oakton_family_market_snapshot", "Luxury": "https://csttownhomes.netlify.app/oakton_luxury_market_snapshot"}, "name": "Oakton", "uc": 0, "p30": 0, "p14": 0, "success": null, "n": 1, "pnd": 0, "ac": 0, "dom": null, "sold": null, "past": [], "strength": null, "control": "Buyer\u2019s", "lat": 38.8527, "lon": -77.3011, "sub": false, "d30_inv": 100, "d30_sales": -67, "ytd_inv": -9, "ytd_sales": -19, "ytd_sr": 70}, {"side": "right", "href": {"Family": "https://csttownhomes.netlify.app/vienna_family_market_snapshot", "Luxury": "https://csttownhomes.netlify.app/vienna_luxury_market_snapshot"}, "name": "Vienna", "uc": 0, "p30": 0, "p14": 0, "success": 40, "n": 4, "pnd": 0, "ac": 0, "dom": 59, "sold": null, "past": [], "strength": 0.1, "control": "Buyer\u2019s", "lat": 38.9012, "lon": -77.2653, "sub": false, "d30_inv": 17, "d30_sales": 56, "ytd_inv": -5, "ytd_sales": 4, "ytd_sr": 71}]}, METRICS = [{"key": "uc", "tab": "% Under Contract", "unit": "%", "runit": "%", "head": "% of Homes Under Contract", "desc": "of listings under contract", "box": "of Current Inventory Under Contract", "why": "This is an opportunity for a buyer to get into the market, or to move up while sellers are still negotiating.", "bands": [[39, "red", "Weak", "under 40%"], [60, "yel", "Neutral", "40 to 60%"], [null, "grn", "Strong", "over 60%"]]}, {"runit": "%", "key": "p30", "tab": "30-Day", "unit": "%", "head": "Under Contract, Last 30 Days", "desc": "of homes listed in the last 30 days went under contract", "why": "The market still has buyer activity for homes that are priced right and prepared for today&rsquo;s buyer.", "bands": [[19, "red", "Weak", "under 20%"], [40, "yel", "Neutral", "20 to 40%"], [null, "grn", "Strong", "over 40%"]]}, {"runit": "%", "key": "p14", "tab": "14-Day", "unit": "%", "head": "14-Day Absorption Rate", "desc": "of all listings went under contract in the last 14 days", "why": "This is the first reading to turn, so it shows what the market is doing now rather than what it did last month.", "bands": [[9, "red", "Weak", "under 10%"], [20, "yel", "Neutral", "10 to 20%"], [null, "grn", "Strong", "over 20%"]]}, {"runit": "%", "key": "success", "tab": "Success Rate", "unit": "%", "head": "Success Rate", "desc": "of listings that ended, the share that sold", "why": "Pricing and preparation decide which side of that line a home lands on.", "bands": [[69, "red", "Weak", "under 70%"], [80, "yel", "Neutral", "70 to 80%"], [null, "grn", "Strong", "over 80%"]]}, {"key": "dom", "tab": "Days on Market", "unit": "", "runit": " days", "head": "Average Days on Market", "desc": "averaged over the fastest 80% of listings", "why": "Homes priced right move well inside that. The ones that are not are what stretch the average.", "bands": [[29, "grn", "Strong", "under 30 days"], [60, "yel", "Neutral", "30 to 60 days"], [null, "red", "Weak", "over 60 days"]], "inv": true}, {"key": "d30_inv", "tab": "30 Day Inv", "unit": "%", "runit": "%", "signed": true, "inv": true, "head": "30-Day Inventory", "desc": "change in inventory over the last 30 days \u2014 from the October 1, 2026 build", "why": "New competition arriving. Inventory building faster than sales is what moves a market toward the buyer.", "bands": [[-11, "grn", "Strong", "under -10%"], [10, "yel", "Neutral", "-10% to +10%"], [null, "red", "Weak", "over +10%"]], "stale": "October 1, 2026"}, {"key": "d30_sales", "tab": "30 Day Sales", "unit": "%", "runit": "%", "signed": true, "head": "30-Day Sales", "desc": "change in sales over the last 30 days \u2014 from the October 1, 2026 build", "why": "Whether buyers are actually transacting. Read it against inventory above: the gap between the two is the story.", "bands": [[-11, "red", "Weak", "under -10%"], [10, "yel", "Neutral", "-10% to +10%"], [null, "grn", "Strong", "over +10%"]], "stale": "October 1, 2026"}, {"key": "ytd_inv", "tab": "YTD Inv", "unit": "%", "runit": "%", "signed": true, "inv": true, "head": "Year-to-Date Inventory", "desc": "2026 inventory against 2025", "why": "A year of supply in one number. It says whether this is a normal season or a genuine shift in how much is for sale.", "bands": [[-11, "grn", "Strong", "under -10%"], [10, "yel", "Neutral", "-10% to +10%"], [null, "red", "Weak", "over +10%"]]}, {"key": "ytd_sales", "tab": "YTD Sales", "unit": "%", "runit": "%", "signed": true, "head": "Year-to-Date Sales", "desc": "2026 sales against 2025", "why": "Demand over the same year. Sales falling while inventory rises is the combination that resets prices.", "bands": [[-11, "red", "Weak", "under -10%"], [10, "yel", "Neutral", "-10% to +10%"], [null, "grn", "Strong", "over +10%"]]}, {"key": "ytd_sr", "tab": "YTD Success", "unit": "%", "runit": "%", "head": "Year-to-Date Success Rate", "desc": "of the homes listed this year, the share that sold", "why": "Of everything that came to market this year, how much actually sold. The widest view of a seller\u2019s odds.", "bands": [[69, "red", "Weak", "under 70%"], [80, "yel", "Neutral", "70 to 80%"], [null, "grn", "Strong", "over 80%"]]}], REGION = {"Family": {"uc": 27, "p14": 12, "success": 59, "dom": 38, "p30": 37, "d30_inv": 28, "d30_sales": -6, "ytd_inv": 0, "ytd_sales": 0, "ytd_sr": 77}, "Luxury": {"uc": 25, "p14": 10, "success": 57, "dom": 44, "p30": 29, "d30_inv": 19, "d30_sales": 0, "ytd_inv": 5, "ytd_sales": 3, "ytd_sr": 67}};
+  var DATA = {"Family": [{"side": "left", "href": {"Family": "https://cstmarketupdate.netlify.app/th_round_hill_family_market_snapshot", "Luxury": ""}, "name": "Round Hill", "uc": 100, "p30": null, "p14": 0, "success": null, "mkt": null, "mom": null, "nuc": 2, "ucn": 2, "nsold": 4, "ended": 4, "listed": null, "w30": null, "wcont": null, "pcont": null, "n": 2, "pnd": 0, "ac": 0, "dom": 45, "sold": null, "past": [], "strength": null, "control": "Seller\u2019s", "lat": 39.1265, "lon": -77.7719, "sub": false}, {"side": "right", "href": {"Family": "https://cstmarketupdate.netlify.app/th_oakton_family_market_snapshot", "Luxury": "https://cstmarketupdate.netlify.app/th_oakton_luxury_market_snapshot"}, "name": "Oakton", "uc": 50, "p30": null, "p14": 0, "success": 81, "mkt": 1, "mom": null, "nuc": 2, "ucn": 4, "nsold": 13, "ended": 16, "listed": null, "w30": null, "wcont": null, "pcont": null, "n": 4, "pnd": 0, "ac": 0, "dom": 31, "sold": null, "past": [], "strength": null, "control": "Neutral", "lat": 38.8527, "lon": -77.3011, "sub": false}, {"side": "right", "href": {"Family": "https://cstmarketupdate.netlify.app/th_vienna_family_market_snapshot", "Luxury": "https://cstmarketupdate.netlify.app/th_vienna_luxury_market_snapshot"}, "name": "Vienna", "uc": 45, "p30": 50, "p14": 10, "success": 70, "mkt": 0, "mom": null, "nuc": 9, "ucn": 20, "nsold": 31, "ended": 44, "listed": 4, "w30": 2, "wcont": 1, "pcont": 50, "n": 20, "pnd": 1, "ac": 8, "dom": 50, "sold": null, "past": [], "strength": 3.4, "control": "Neutral", "lat": 38.9012, "lon": -77.2653, "sub": false}, {"side": "bottom", "href": {"Family": "https://cstmarketupdate.netlify.app/th_aldie_family_market_snapshot", "Luxury": "https://cstmarketupdate.netlify.app/th_aldie_luxury_market_snapshot"}, "name": "Aldie", "uc": 38, "p30": 0, "p14": 19, "success": 44, "mkt": -2, "mom": -1, "nuc": 6, "ucn": 16, "nsold": 14, "ended": 32, "listed": 7, "w30": 0, "wcont": 0, "pcont": null, "n": 16, "pnd": 1, "ac": 5, "dom": 56, "sold": null, "past": [], "strength": 1.5, "control": "Buyer\u2019s", "lat": 38.9748, "lon": -77.6422, "sub": false}, {"side": "top", "href": {"Family": "https://cstmarketupdate.netlify.app/th_reston_family_market_snapshot", "Luxury": "https://cstmarketupdate.netlify.app/th_reston_luxury_market_snapshot"}, "name": "Reston", "uc": 38, "p30": 25, "p14": 11, "success": 65, "mkt": -2, "mom": -1, "nuc": 27, "ucn": 72, "nsold": 69, "ended": 106, "listed": 20, "w30": 5, "wcont": 3, "pcont": 60, "n": 72, "pnd": 6, "ac": 21, "dom": 44, "sold": null, "past": [], "strength": 3.2, "control": "Buyer\u2019s", "lat": 38.9586, "lon": -77.357, "sub": false}, {"side": "bottom", "href": {"Family": "https://cstmarketupdate.netlify.app/th_centreville_family_market_snapshot", "Luxury": "https://cstmarketupdate.netlify.app/th_centreville_luxury_market_snapshot"}, "name": "Centreville", "uc": 34, "p30": 29, "p14": 13, "success": 71, "mkt": -1, "mom": -1, "nuc": 23, "ucn": 68, "nsold": 69, "ended": 97, "listed": 28, "w30": 8, "wcont": 5, "pcont": 62, "n": 68, "pnd": 6, "ac": 17, "dom": 39, "sold": null, "past": [], "strength": 3.7, "control": "Buyer\u2019s", "lat": 38.8403, "lon": -77.4289, "sub": false}, {"side": "right", "href": {"Family": "https://cstmarketupdate.netlify.app/th_arlington_family_market_snapshot", "Luxury": "https://cstmarketupdate.netlify.app/th_arlington_luxury_market_snapshot"}, "name": "Arlington", "uc": 32, "p30": 35, "p14": 14, "success": 62, "mkt": -2, "mom": 0, "nuc": 21, "ucn": 66, "nsold": 69, "ended": 111, "listed": 17, "w30": 6, "wcont": 3, "pcont": 50, "n": 66, "pnd": 5, "ac": 16, "dom": 47, "sold": null, "past": [], "strength": 2.6, "control": "Buyer\u2019s", "lat": 38.8816, "lon": -77.091, "sub": false}, {"side": "bottom", "href": {"Family": "https://cstmarketupdate.netlify.app/th_falls_church_family_market_snapshot", "Luxury": "https://cstmarketupdate.netlify.app/th_falls_church_luxury_market_snapshot"}, "name": "Falls Church", "uc": 31, "p30": 50, "p14": 12, "success": 63, "mkt": -2, "mom": 3, "nuc": 13, "ucn": 42, "nsold": 33, "ended": 52, "listed": 10, "w30": 5, "wcont": 4, "pcont": 80, "n": 42, "pnd": 2, "ac": 11, "dom": 54, "sold": null, "past": [], "strength": 2.2, "control": "Buyer\u2019s", "lat": 38.8823, "lon": -77.1531, "sub": false}, {"side": "bottom", "href": {"Family": "https://cstmarketupdate.netlify.app/th_haymarket_family_market_snapshot", "Luxury": "https://cstmarketupdate.netlify.app/th_haymarket_luxury_market_snapshot"}, "name": "Haymarket", "uc": 31, "p30": 0, "p14": 12, "success": 53, "mkt": -2, "mom": null, "nuc": 5, "ucn": 16, "nsold": 17, "ended": 32, "listed": 4, "w30": 0, "wcont": 0, "pcont": null, "n": 16, "pnd": 3, "ac": 2, "dom": 50, "sold": null, "past": [], "strength": 1.8, "control": "Buyer\u2019s", "lat": 38.8121, "lon": -77.6369, "sub": false}, {"side": "right", "href": {"Family": "https://cstmarketupdate.netlify.app/th_sterling_family_market_snapshot", "Luxury": "https://cstmarketupdate.netlify.app/th_sterling_luxury_market_snapshot"}, "name": "Sterling", "uc": 31, "p30": 30, "p14": 11, "success": 48, "mkt": -2, "mom": 0, "nuc": 22, "ucn": 71, "nsold": 65, "ended": 136, "listed": 30, "w30": 9, "wcont": 5, "pcont": 56, "n": 71, "pnd": 7, "ac": 15, "dom": 46, "sold": null, "past": [], "strength": 1.8, "control": "Buyer\u2019s", "lat": 39.0067, "lon": -77.4291, "sub": false}, {"side": "top", "href": {"Family": "https://cstmarketupdate.netlify.app/th_ashburn_family_market_snapshot", "Luxury": "https://cstmarketupdate.netlify.app/th_ashburn_luxury_market_snapshot"}, "name": "Ashburn", "uc": 27, "p30": 34, "p14": 10, "success": 50, "mkt": -2, "mom": 0, "nuc": 21, "ucn": 78, "nsold": 57, "ended": 114, "listed": 35, "w30": 12, "wcont": 7, "pcont": 58, "n": 78, "pnd": 10, "ac": 11, "dom": 43, "sold": null, "past": [], "strength": 1.8, "control": "Buyer\u2019s", "lat": 39.0437, "lon": -77.4875, "sub": false}, {"side": "right", "href": {"Family": "https://cstmarketupdate.netlify.app/th_fairfax_city_family_market_snapshot", "Luxury": "https://cstmarketupdate.netlify.app/th_fairfax_city_luxury_market_snapshot"}, "name": "Fairfax", "uc": 27, "p30": 35, "p14": 7, "success": 50, "mkt": -2, "mom": 0, "nuc": 22, "ucn": 81, "nsold": 72, "ended": 145, "listed": 23, "w30": 8, "wcont": 5, "pcont": 62, "n": 81, "pnd": 7, "ac": 15, "dom": 55, "sold": null, "past": [], "strength": 1.2, "control": "Buyer\u2019s", "lat": 38.8082, "lon": -77.3064, "sub": false}, {"side": "top", "href": {"Family": "https://cstmarketupdate.netlify.app/th_leesburg_family_market_snapshot", "Luxury": "https://cstmarketupdate.netlify.app/th_leesburg_luxury_market_snapshot"}, "name": "Leesburg", "uc": 23, "p30": 29, "p14": 14, "success": 49, "mkt": -2, "mom": -1, "nuc": 10, "ucn": 43, "nsold": 36, "ended": 74, "listed": 14, "w30": 4, "wcont": 3, "pcont": 75, "n": 43, "pnd": 2, "ac": 8, "dom": 44, "sold": null, "past": [], "strength": 1.7, "control": "Buyer\u2019s", "lat": 39.1157, "lon": -77.5636, "sub": false}, {"side": "left", "href": {"Family": "https://cstmarketupdate.netlify.app/th_chantilly_family_market_snapshot", "Luxury": "https://cstmarketupdate.netlify.app/th_chantilly_luxury_market_snapshot"}, "name": "Chantilly", "uc": 21, "p30": 20, "p14": 10, "success": 54, "mkt": -2, "mom": -1, "nuc": 8, "ucn": 39, "nsold": 38, "ended": 70, "listed": 15, "w30": 3, "wcont": 1, "pcont": 33, "n": 39, "pnd": 2, "ac": 6, "dom": 52, "sold": null, "past": [], "strength": 1.4, "control": "Buyer\u2019s", "lat": 38.8943, "lon": -77.4311, "sub": false}, {"side": "top", "href": {"Family": "https://cstmarketupdate.netlify.app/th_mclean_family_market_snapshot", "Luxury": "https://cstmarketupdate.netlify.app/th_mclean_luxury_market_snapshot"}, "name": "McLean", "uc": 12, "p30": 0, "p14": 6, "success": 50, "mkt": -2, "mom": -1, "nuc": 2, "ucn": 16, "nsold": 10, "ended": 20, "listed": 5, "w30": 0, "wcont": 0, "pcont": null, "n": 16, "pnd": 0, "ac": 2, "dom": 59, "sold": null, "past": [], "strength": 0.5, "control": "Buyer\u2019s", "lat": 38.9483, "lon": -77.1775, "sub": false}, {"side": "top", "href": {"Family": "https://cstmarketupdate.netlify.app/th_purcellville_family_market_snapshot", "Luxury": "https://cstmarketupdate.netlify.app/th_purcellville_luxury_market_snapshot"}, "name": "Purcellville", "uc": 0, "p30": 0, "p14": 0, "success": 57, "mkt": -1, "mom": null, "nuc": 0, "ucn": 2, "nsold": 4, "ended": 7, "listed": 1, "w30": 0, "wcont": 0, "pcont": null, "n": 2, "pnd": 0, "ac": 0, "dom": 42, "sold": null, "past": [], "strength": 1.5, "control": "Buyer\u2019s", "lat": 39.1362, "lon": -77.7144, "sub": false}], "Luxury": [{"side": "bottom", "href": {"Family": "https://cstmarketupdate.netlify.app/th_centreville_family_market_snapshot", "Luxury": "https://cstmarketupdate.netlify.app/th_centreville_luxury_market_snapshot"}, "name": "Centreville", "uc": 100, "p30": null, "p14": 0, "success": null, "mkt": null, "mom": null, "nuc": 1, "ucn": 1, "nsold": 1, "ended": 1, "listed": null, "w30": null, "wcont": null, "pcont": null, "n": 1, "pnd": 0, "ac": 0, "dom": 18, "sold": null, "past": [], "strength": null, "control": "Seller\u2019s", "lat": 38.8403, "lon": -77.4289, "sub": false}, {"side": "left", "href": {"Family": "https://cstmarketupdate.netlify.app/th_chantilly_family_market_snapshot", "Luxury": "https://cstmarketupdate.netlify.app/th_chantilly_luxury_market_snapshot"}, "name": "Chantilly", "uc": 60, "p30": 67, "p14": 0, "success": 71, "mkt": 1, "mom": null, "nuc": 3, "ucn": 5, "nsold": 10, "ended": 14, "listed": 3, "w30": 2, "wcont": 0, "pcont": 0, "n": 5, "pnd": 2, "ac": 1, "dom": 43, "sold": null, "past": [], "strength": 4.3, "control": "Neutral", "lat": 38.8943, "lon": -77.4311, "sub": false}, {"side": "right", "href": {"Family": "https://cstmarketupdate.netlify.app/th_sterling_family_market_snapshot", "Luxury": "https://cstmarketupdate.netlify.app/th_sterling_luxury_market_snapshot"}, "name": "Sterling", "uc": 50, "p30": 0, "p14": 25, "success": 56, "mkt": -1, "mom": null, "nuc": 6, "ucn": 12, "nsold": 9, "ended": 16, "listed": 1, "w30": 0, "wcont": 0, "pcont": null, "n": 12, "pnd": 0, "ac": 6, "dom": 44, "sold": null, "past": [], "strength": 3.0, "control": "Neutral", "lat": 39.0067, "lon": -77.4291, "sub": false}, {"side": "right", "href": {"Family": "https://cstmarketupdate.netlify.app/th_arlington_family_market_snapshot", "Luxury": "https://cstmarketupdate.netlify.app/th_arlington_luxury_market_snapshot"}, "name": "Arlington", "uc": 43, "p30": 100, "p14": 29, "success": 33, "mkt": -1, "mom": null, "nuc": 3, "ucn": 7, "nsold": 3, "ended": 9, "listed": 1, "w30": 1, "wcont": 1, "pcont": 100, "n": 7, "pnd": 1, "ac": 2, "dom": 50, "sold": null, "past": [], "strength": 2.0, "control": "Neutral", "lat": 38.8816, "lon": -77.091, "sub": false}, {"side": "top", "href": {"Family": "https://cstmarketupdate.netlify.app/th_leesburg_family_market_snapshot", "Luxury": "https://cstmarketupdate.netlify.app/th_leesburg_luxury_market_snapshot"}, "name": "Leesburg", "uc": 35, "p30": 22, "p14": 11, "success": 52, "mkt": -2, "mom": -1, "nuc": 13, "ucn": 37, "nsold": 23, "ended": 44, "listed": 9, "w30": 2, "wcont": 2, "pcont": 100, "n": 37, "pnd": 0, "ac": 13, "dom": 55, "sold": null, "past": [], "strength": 1.6, "control": "Buyer\u2019s", "lat": 39.1157, "lon": -77.5636, "sub": false}, {"side": "top", "href": {"Family": "https://cstmarketupdate.netlify.app/th_reston_family_market_snapshot", "Luxury": "https://cstmarketupdate.netlify.app/th_reston_luxury_market_snapshot"}, "name": "Reston", "uc": 33, "p30": 0, "p14": 0, "success": 50, "mkt": -1, "mom": null, "nuc": 1, "ucn": 3, "nsold": 3, "ended": 6, "listed": 1, "w30": 0, "wcont": 0, "pcont": null, "n": 3, "pnd": 1, "ac": 0, "dom": 40, "sold": null, "past": [], "strength": 2.2, "control": "Buyer\u2019s", "lat": 38.9586, "lon": -77.357, "sub": false}, {"side": "top", "href": {"Family": "https://cstmarketupdate.netlify.app/th_ashburn_family_market_snapshot", "Luxury": "https://cstmarketupdate.netlify.app/th_ashburn_luxury_market_snapshot"}, "name": "Ashburn", "uc": 31, "p30": 18, "p14": 11, "success": 53, "mkt": -2, "mom": -1, "nuc": 14, "ucn": 45, "nsold": 41, "ended": 78, "listed": 11, "w30": 2, "wcont": 2, "pcont": 100, "n": 45, "pnd": 4, "ac": 10, "dom": 49, "sold": null, "past": [], "strength": 1.8, "control": "Buyer\u2019s", "lat": 39.0437, "lon": -77.4875, "sub": false}, {"side": "top", "href": {"Family": "https://cstmarketupdate.netlify.app/th_mclean_family_market_snapshot", "Luxury": "https://cstmarketupdate.netlify.app/th_mclean_luxury_market_snapshot"}, "name": "McLean", "uc": 17, "p30": 50, "p14": 0, "success": 80, "mkt": 0, "mom": null, "nuc": 1, "ucn": 6, "nsold": 4, "ended": 5, "listed": 2, "w30": 1, "wcont": 0, "pcont": 0, "n": 6, "pnd": 1, "ac": 0, "dom": 104, "sold": null, "past": [], "strength": 2.6, "control": "Buyer\u2019s", "lat": 38.9483, "lon": -77.1775, "sub": false}, {"side": "bottom", "href": {"Family": "https://cstmarketupdate.netlify.app/th_aldie_family_market_snapshot", "Luxury": "https://cstmarketupdate.netlify.app/th_aldie_luxury_market_snapshot"}, "name": "Aldie", "uc": 15, "p30": 17, "p14": 15, "success": 52, "mkt": -2, "mom": -1, "nuc": 2, "ucn": 13, "nsold": 12, "ended": 23, "listed": 6, "w30": 1, "wcont": 1, "pcont": 100, "n": 13, "pnd": 0, "ac": 2, "dom": 34, "sold": null, "past": [], "strength": 2.1, "control": "Buyer\u2019s", "lat": 38.9748, "lon": -77.6422, "sub": false}, {"side": "right", "href": {"Family": "https://cstmarketupdate.netlify.app/th_fairfax_city_family_market_snapshot", "Luxury": "https://cstmarketupdate.netlify.app/th_fairfax_city_luxury_market_snapshot"}, "name": "Fairfax", "uc": 0, "p30": 25, "p14": 0, "success": 75, "mkt": -1, "mom": null, "nuc": 0, "ucn": 12, "nsold": 15, "ended": 20, "listed": 4, "w30": 1, "wcont": 0, "pcont": 0, "n": 12, "pnd": 0, "ac": 0, "dom": 56, "sold": null, "past": [], "strength": 1.9, "control": "Buyer\u2019s", "lat": 38.8082, "lon": -77.3064, "sub": false}, {"side": "bottom", "href": {"Family": "https://cstmarketupdate.netlify.app/th_falls_church_family_market_snapshot", "Luxury": "https://cstmarketupdate.netlify.app/th_falls_church_luxury_market_snapshot"}, "name": "Falls Church", "uc": 0, "p30": null, "p14": 0, "success": 50, "mkt": -1, "mom": null, "nuc": 0, "ucn": 1, "nsold": 3, "ended": 6, "listed": null, "w30": null, "wcont": null, "pcont": null, "n": 1, "pnd": 0, "ac": 0, "dom": 125, "sold": null, "past": [], "strength": null, "control": "Buyer\u2019s", "lat": 38.8823, "lon": -77.1531, "sub": false}, {"side": "bottom", "href": {"Family": "https://cstmarketupdate.netlify.app/th_haymarket_family_market_snapshot", "Luxury": "https://cstmarketupdate.netlify.app/th_haymarket_luxury_market_snapshot"}, "name": "Haymarket", "uc": 0, "p30": 0, "p14": 0, "success": null, "mkt": null, "mom": null, "nuc": 0, "ucn": 2, "nsold": 2, "ended": 3, "listed": 1, "w30": 0, "wcont": 0, "pcont": null, "n": 2, "pnd": 0, "ac": 0, "dom": 48, "sold": null, "past": [], "strength": 1.8, "control": "Buyer\u2019s", "lat": 38.8121, "lon": -77.6369, "sub": false}, {"side": "right", "href": {"Family": "https://cstmarketupdate.netlify.app/th_oakton_family_market_snapshot", "Luxury": "https://cstmarketupdate.netlify.app/th_oakton_luxury_market_snapshot"}, "name": "Oakton", "uc": 0, "p30": null, "p14": 0, "success": null, "mkt": null, "mom": null, "nuc": 0, "ucn": 1, "nsold": 0, "ended": 0, "listed": null, "w30": null, "wcont": null, "pcont": null, "n": 1, "pnd": 0, "ac": 0, "dom": 41, "sold": null, "past": [], "strength": null, "control": "Buyer\u2019s", "lat": 38.8527, "lon": -77.3011, "sub": false}, {"side": "top", "href": {"Family": "https://cstmarketupdate.netlify.app/th_purcellville_family_market_snapshot", "Luxury": "https://cstmarketupdate.netlify.app/th_purcellville_luxury_market_snapshot"}, "name": "Purcellville", "uc": 0, "p30": 0, "p14": 0, "success": 50, "mkt": -1, "mom": null, "nuc": 0, "ucn": 2, "nsold": 3, "ended": 6, "listed": 1, "w30": 0, "wcont": 0, "pcont": null, "n": 2, "pnd": 0, "ac": 0, "dom": 43, "sold": null, "past": [], "strength": 0.9, "control": "Buyer\u2019s", "lat": 39.1362, "lon": -77.7144, "sub": false}, {"side": "right", "href": {"Family": "https://cstmarketupdate.netlify.app/th_vienna_family_market_snapshot", "Luxury": "https://cstmarketupdate.netlify.app/th_vienna_luxury_market_snapshot"}, "name": "Vienna", "uc": 0, "p30": 0, "p14": 0, "success": 20, "mkt": -1, "mom": null, "nuc": 0, "ucn": 4, "nsold": 1, "ended": 5, "listed": 2, "w30": 0, "wcont": 0, "pcont": null, "n": 4, "pnd": 0, "ac": 0, "dom": 57, "sold": null, "past": [], "strength": 0.2, "control": "Buyer\u2019s", "lat": 38.9012, "lon": -77.2653, "sub": false}]}, METRICS = [{"key": "mkt", "tab": "Current Market", "unit": "", "runit": "", "head": "Current Market", "box": "Current Market", "desc": "the flag for success rate and % under contract", "why": "How finished listings turned out, and how much of what is standing is spoken for.", "bands": [[-0.5, "red", "Red", "one or two red flags"], [0.5, "yel", "Yellow", "a yellow flag"], [null, "grn", "Green", "one or two green flags"]], "flag": true}, {"key": "mom", "tab": "Market Momentum", "unit": "", "runit": "", "head": "Market Momentum", "box": "Market Momentum", "desc": "the flag for the last 30 days", "why": "Of the last 30 days&rsquo; listings, how many went under contract and how many of those contracts are contingent.", "bands": [[-0.5, "red", "Red", "one or two red flags"], [0.5, "yel", "Yellow", "a yellow flag"], [null, "grn", "Green", "one or two green flags"]], "flag": true}, {"key": "uc", "tab": "% Under Contract", "unit": "%", "runit": "%", "head": "% of Homes Under Contract", "desc": "of listings under contract", "box": "of Current Inventory Under Contract", "why": "This is an opportunity for a buyer to get into the market, or to move up while sellers are still negotiating.", "bands": [[39, "red", "Weak", "under 40%"], [60, "yel", "Neutral", "40 to 60%"], [null, "grn", "Strong", "over 60%"]]}, {"runit": "%", "key": "p30", "tab": "30-Day", "unit": "%", "head": "Under Contract, Last 30 Days", "desc": "of homes listed in the last 30 days went under contract", "why": "The market still has buyer activity for homes that are priced right and prepared for today&rsquo;s buyer.", "bands": [[29, "red", "Weak", "under 30%"], [40, "yel", "Neutral", "30 to 40%"], [null, "grn", "Strong", "over 40%"]]}, {"runit": "%", "key": "p14", "tab": "14-Day", "unit": "%", "head": "14-Day Absorption Rate", "desc": "of all listings went under contract in the last 14 days", "why": "This is the first reading to turn, so it shows what the market is doing now rather than what it did last month.", "bands": [[9, "red", "Weak", "under 10%"], [20, "yel", "Neutral", "10 to 20%"], [null, "grn", "Strong", "over 20%"]]}, {"runit": "%", "key": "success", "tab": "Success Rate", "unit": "%", "head": "Success Rate", "desc": "of listings that ended, the share that sold", "why": "Pricing and preparation decide which side of that line a home lands on.", "bands": [[69, "red", "Weak", "under 70%"], [80, "yel", "Neutral", "70 to 80%"], [null, "grn", "Strong", "over 80%"]]}, {"key": "dom", "tab": "Days on Market", "unit": "", "runit": " days", "head": "Average Days on Market", "desc": "averaged over the fastest 80% of listings", "why": "Homes priced right move well inside that. The ones that are not are what stretch the average.", "bands": [[29, "grn", "Strong", "under 30 days"], [60, "yel", "Neutral", "30 to 60 days"], [null, "red", "Weak", "over 60 days"]], "inv": true}, {"key": "d30_inv", "tab": "30 Day Inv", "unit": "%", "runit": "%", "signed": true, "inv": true, "head": "30-Day Inventory", "desc": "change in inventory over the last 30 days \u2014 from the an earlier build build", "why": "New competition arriving. Inventory building faster than sales is what moves a market toward the buyer.", "bands": [[-11, "grn", "Strong", "under -10%"], [10, "yel", "Neutral", "-10% to +10%"], [null, "red", "Weak", "over +10%"]], "stale": "an earlier build"}, {"key": "d30_sales", "tab": "30 Day Sales", "unit": "%", "runit": "%", "signed": true, "head": "30-Day Sales", "desc": "change in sales over the last 30 days \u2014 from the an earlier build build", "why": "Whether buyers are actually transacting. Read it against inventory above: the gap between the two is the story.", "bands": [[-11, "red", "Weak", "under -10%"], [10, "yel", "Neutral", "-10% to +10%"], [null, "grn", "Strong", "over +10%"]], "stale": "an earlier build"}, {"key": "ytd_inv", "tab": "YTD Inv", "unit": "%", "runit": "%", "signed": true, "inv": true, "head": "Year-to-Date Inventory", "desc": "2026 inventory against 2025", "why": "A year of supply in one number. It says whether this is a normal season or a genuine shift in how much is for sale.", "bands": [[-11, "grn", "Strong", "under -10%"], [10, "yel", "Neutral", "-10% to +10%"], [null, "red", "Weak", "over +10%"]]}, {"key": "ytd_sales", "tab": "YTD Sales", "unit": "%", "runit": "%", "signed": true, "head": "Year-to-Date Sales", "desc": "2026 sales against 2025", "why": "Demand over the same year. Sales falling while inventory rises is the combination that resets prices.", "bands": [[-11, "red", "Weak", "under -10%"], [10, "yel", "Neutral", "-10% to +10%"], [null, "grn", "Strong", "over +10%"]]}, {"key": "ytd_sr", "tab": "YTD Success", "unit": "%", "runit": "%", "head": "Year-to-Date Success Rate", "desc": "of the homes listed this year, the share that sold", "why": "Of everything that came to market this year, how much actually sold. The widest view of a seller\u2019s odds.", "bands": [[69, "red", "Weak", "under 70%"], [80, "yel", "Neutral", "70 to 80%"], [null, "grn", "Strong", "over 80%"]]}], REGION = {"Family": {"uc": 30, "p14": 11, "success": 57, "dom": 48, "p30": 29, "d30_inv": null, "d30_sales": null, "ytd_inv": null, "ytd_sales": null, "ytd_sr": null}, "Luxury": {"uc": 29, "p14": 11, "success": 55, "dom": 52, "p30": 24, "d30_inv": null, "d30_sales": null, "ytd_inv": null, "ytd_sales": null, "ytd_sr": null}};
+  var MROW = {"Family": {"success": [601, 1060, 57], "uc": [193, 636, 30], "p30": [62, 213, 29], "pcont": [37, 62, 60], "dom": [null, null, 47], "n": 16, "mkt": -2, "mom": -1}, "Luxury": {"success": [130, 236, 55], "uc": [44, 151, 29], "p30": [10, 42, 24], "pcont": [6, 10, 60], "dom": [null, null, 52], "n": 15, "mkt": -2, "mom": -1}};
   // One region payload per step of the timeline, this week's last.
-  var REGION_BY_WEEK = [{"Family": {"uc": 27, "p14": 12, "success": 59, "dom": 38, "p30": 37, "d30_inv": 28, "d30_sales": -6, "ytd_inv": 0, "ytd_sales": 0, "ytd_sr": 77}, "Luxury": {"uc": 25, "p14": 10, "success": 57, "dom": 44, "p30": 29, "d30_inv": 19, "d30_sales": 0, "ytd_inv": 5, "ytd_sales": 3, "ytd_sr": 67}}];
+  var REGION_BY_WEEK = [{"Family": {"uc": 30, "p14": 11, "success": 57, "dom": 48, "p30": 29, "d30_inv": null, "d30_sales": null, "ytd_inv": null, "ytd_sales": null, "ytd_sr": null}, "Luxury": {"uc": 29, "p14": 11, "success": 55, "dom": 52, "p30": 24, "d30_inv": null, "d30_sales": null, "ytd_inv": null, "ytd_sales": null, "ytd_sr": null}}];
 
   // The region figures for the week showing. A week that never
   // recorded a reading returns undefined for it, and the box that
@@ -2720,13 +2926,17 @@ svg.leaflet-image-layer.leaflet-interactive path {
   }
 
   function regionNow(sg){
+    // An older week with no figures of its own must read as missing,
+    // not borrow this week's. Falling back to REGION is what made
+    // 11 and 18 November show 25 November's numbers.
+    if (atWeek >= WEEKS.length - 1) return REGION[sg];
     var r = REGION_BY_WEEK[atWeek];
-    return (r && r[sg]) ? r[sg] : REGION[sg];
+    return (r && r[sg]) ? r[sg] : NODATA;
   }
   // Every week the map can step through, oldest first, with this
   // week last. Casey, 14 Nov 2026: "if I have the Oct 22 MSS can you
   // add that?" - so this is three, not two.
-  var WEEKS = ["November 23"];
+  var WEEKS = ["December 2"];
   // Which week is on the map: an index into a town's `past` array, or
   // WEEKS.length - 1 for this week's own figures.
   var atWeek = WEEKS.length - 1;
@@ -2739,7 +2949,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
     // dash, rather than borrowing a number from another week.
     return (r.past && r.past[atWeek]) || NODATA;
   }
-  var HEADS = {"Family": {"uc": "81% of the family markets are buyer&rsquo;s markets at this time", "p30": "37% of the homes listed in the last 30 days are already under contract", "p14": "12% of everything on the market went under contract in the last two weeks", "success": "59% of the family listings that ended sold, and 41% came off unsold", "dom": "The average family home that sells is finding its buyer in 38 days", "d30_inv": "The typical family market added 28% more inventory in the last 30 days", "d30_sales": "Sales fell 6% in the typical family market over the last 30 days", "ytd_inv": "Family inventory is level with last year", "ytd_sales": "Family sales are level with last year", "ytd_sr": "77% of the family homes listed this year have sold"}, "Luxury": {"uc": "80% of the luxury markets are buyer&rsquo;s markets at this time", "p30": "29% of the homes listed in the last 30 days are already under contract", "p14": "10% of everything on the market went under contract in the last two weeks", "success": "57% of the luxury listings that ended sold, and 43% came off unsold", "dom": "The average luxury home that sells is finding its buyer in 44 days", "d30_inv": "The typical luxury market added 19% more inventory in the last 30 days", "d30_sales": "Sales held flat across the luxury markets", "ytd_inv": "There is 5% more luxury inventory this year than last", "ytd_sales": "Luxury sales are running 3% ahead of last year", "ytd_sr": "67% of the luxury homes listed this year have sold"}};
+  var HEADS = {"Family": {"uc": "81% of the family markets are buyer&rsquo;s markets at this time", "p30": "Momentum has stalled across these 16 family markets &mdash; 29% of the town homes listed in the last 30 days are already under contract", "_sub": "The ground agrees: 43% of family listings withdrew unsold, and 70% of what is standing today has no contract &mdash; a buyer&rsquo;s market.", "p14": "11% of everything on the market went under contract in the last two weeks", "success": "57% of the family listings that ended sold, and 43% came off unsold", "dom": "The average family home that sells is finding its buyer in 48 days", "d30_inv": "Inventory held flat across the family markets", "d30_sales": "Sales held flat across the family markets", "ytd_inv": "Family inventory is level with last year", "ytd_sales": "Family sales are level with last year", "ytd_sr": "No year-to-date figure on file"}, "Luxury": {"uc": "73% of the luxury markets are buyer&rsquo;s markets at this time", "p30": "Momentum has stalled across these 15 luxury markets &mdash; 24% of the town homes listed in the last 30 days are already under contract", "_sub": "The ground agrees: 45% of luxury listings withdrew unsold, and 71% of what is standing today has no contract &mdash; a buyer&rsquo;s market.", "p14": "11% of everything on the market went under contract in the last two weeks", "success": "55% of the luxury listings that ended sold, and 45% came off unsold", "dom": "The average luxury home that sells is finding its buyer in 52 days", "d30_inv": "Inventory held flat across the luxury markets", "d30_sales": "Sales held flat across the luxury markets", "ytd_inv": "Luxury inventory is level with last year", "ytd_sales": "Luxury sales are level with last year", "ytd_sr": "No year-to-date figure on file"}};
   // The same flag the Roadmaps and the Pricing Reports use, drawn once
   // and tinted by the band class on its wrapper - currentColor, so the
   // cloth takes the colour and the pole stays its own grey.
@@ -2748,7 +2958,19 @@ svg.leaflet-image-layer.leaflet-interactive path {
     + '<rect x="1.5" y="0" width="1.8" height="27" rx=".9" fill="#5E5345"/>'
     + '<path d="M3.3 1.6 C8 0.2 13 3.4 18.6 1.8 L18.6 11.4'
     + ' C13 13 8 9.8 3.3 11.2 Z" fill="currentColor"/></svg>';
-  var maps = {}, layers = {}, seg = 'Family', metric = 'uc';
+  // Casey, 4 Dec 2026: "Neither are selected as default." The map
+  // draws % under contract as it always did; the two Market Metric
+  // pills below it open a table of every market, and until one is
+  // pressed there is no table and neither pill is lit.
+  // The map opens on the thirty-day read, not on standing inventory.
+  // Casey, 5 Dec 2026: "Change the defaulting values in the map from
+  // % uc to % UC over last 30 days." It is the reading the whole page
+  // now leads on - the headline, the flag ladder and the first line
+  // of the front page are all momentum - so the map a reader sees
+  // first should be the same question, not the share of everything
+  // standing that happens to be spoken for.
+  var maps = {}, layers = {}, seg = 'Family', metric = 'p30';
+  var matrix = null;
 
   function levelAvgs(seg){
     // Casey, 6 Nov 2026: "the top of the two of both boxes need to be
@@ -2812,7 +3034,141 @@ svg.leaflet-image-layer.leaflet-interactive path {
     return Math.max(30, Math.round(30 + 24 * Math.sqrt(n / nmax)));
   }
 
+  // Casey, 4 Dec 2026: the two Market Metric views are tables, not
+  // paintings of the map. Every market for this segment, its flag,
+  // and the readings that flag is made of - the same table the Market
+  // Summary prints, on the Navigator, which is what he asked the
+  // Navigator to become.
+  var MATRIX = {
+    mkt: {title: 'Current Market',
+          cols: [['success', 'Success Rate', 'ended'],
+                 ['uc', '% UC', 'ucn'],
+                 ['dom', 'Avg. DOM', null]], flag: 'mkt'},
+    mom: {title: 'Market Momentum',
+          cols: [['p30', '30 Day UC', 'listed'],
+                 ['pcont', '% Contingent', 'w30']], flag: 'mom'}
+  };
+  var NUM = {success: 'nsold', uc: 'nuc', p30: 'w30',
+             pcont: 'wcont'};
+  var MBAND = {success: [70, 80, 0], uc: [40, 60, 0], dom: [30, 60, 1],
+               p30: [25, 40, 0], pcont: [40, 70, 1]};
+
+  function mcls(k, v){
+    if (v === null || v === undefined) return '';
+    var b = MBAND[k];
+    if (!b) return '';
+    var out = v < b[0] ? 'red' : (v > b[1] ? 'grn' : 'yel');
+    return b[2] ? (out === 'red' ? 'grn' : out === 'grn' ? 'red' : out)
+                : out;
+  }
+
+  function drawMatrix(){
+    var host = document.getElementById('mss-matrix');
+    if (!host) return;
+    var cfg = MATRIX[matrix];
+    if (!cfg){
+      host.style.display = 'none';
+      host.innerHTML = '';
+      return;
+    }
+    host.style.display = 'block';
+    var rows = DATA[seg].slice().sort(function(a, b){
+      var k = cfg.cols[0][0], x = a[k], y = b[k];
+      if (x === null || x === undefined) return 1;
+      if (y === null || y === undefined) return -1;
+      return k === 'dom' || k === 'pcont' ? x - y : y - x;
+    });
+    var head = '<tr><th>Market</th><th>Flag</th>'
+      + cfg.cols.map(function(c){ return '<th>' + c[1] + '</th>'; }).join('')
+      + '</tr>';
+    var body = rows.map(function(r){
+      var f = r[cfg.flag];
+      var fc = f === null || f === undefined ? ''
+             : (f < 0 ? 'red' : f > 0 ? 'grn' : 'yel');
+      // (Math.abs(f) || 1) + 1, not Math.abs(f) || (1 + 1): + binds
+      // tighter than ||, so every double flag drew one.
+      var fl = f === null || f === undefined ? '&mdash;'
+             : new Array((Math.abs(f) || 1) + 1).join('⚑');
+      var tds = cfg.cols.map(function(c){
+        var v = r[c[0]];
+        var den = c[2] ? r[c[2]] : null;
+        var num = NUM[c[0]] ? r[NUM[c[0]]] : null;
+        var of = (den !== null && den !== undefined
+                  && num !== null && num !== undefined)
+                 ? '<span class="umap-mk-of">' + num + ' out of ' + den
+                   + '</span>' : '';
+        var txt = (v === null || v === undefined) ? '—'
+                  : (c[0] === 'dom' ? v : v + '%');
+        return '<td>' + of + '<span class="umap-mk-v ' + mcls(c[0], v)
+               + '">' + txt + '</span></td>';
+      }).join('');
+      var nm = r.href && r.href[seg]
+             ? '<a href="' + r.href[seg] + '">' + r.name + '</a>' : r.name;
+      return '<tr><td>' + nm + '</td><td class="umap-flagcell ' + fc
+             + '">' + fl + '</td>' + tds + '</tr>';
+    }).join('');
+    // The foot of every column: the whole segment, Casey - 4 Dec 2026,
+    // "on the bottom of each metric you averaged them. That was
+    // preferred." It is the rate over all the markets' own counts, not
+    // the mean of their percentages: Arlington lists 229 homes against
+    // Round Hill's 25, and a straight mean would let the two weigh the
+    // same. That is the rule the region figures have always used.
+    var mr = MROW[seg] || {};
+    var ftds = cfg.cols.map(function(c){
+      var e = mr[c[0]];
+      if (!e) return '<td><span class="umap-mk-v">—</span></td>';
+      var of = (e[0] === null || e[1] === null) ? ''
+             : '<span class="umap-mk-of">' + e[0] + ' out of ' + e[1]
+               + '</span>';
+      var txt = (e[2] === null || e[2] === undefined) ? '—'
+              : (c[0] === 'dom' ? e[2] : e[2] + '%');
+      return '<td>' + of + '<span class="umap-mk-v ' + mcls(c[0], e[2])
+             + '">' + txt + '</span></td>';
+    }).join('');
+    var af = mr[cfg.flag];
+    var afc = af === null || af === undefined ? ''
+            : (af < 0 ? 'red' : af > 0 ? 'grn' : 'yel');
+    var afl = af === null || af === undefined ? '&mdash;'
+            : new Array((Math.abs(af) || 1) + 1).join('⚑');
+    // Named with its count. Two Virginia markets sit outside the map's
+    // frame and so outside this table, and the region box under the
+    // map counts them - so a bare "all markets" here would be a third
+    // of a point adrift of that box with nothing to explain it. The
+    // number says exactly what was added up.
+    var foot = '<tr class="umap-mk-all"><td>All ' + (mr.n || rows.length)
+             + ' ' + seg.toLowerCase()
+             + ' markets</td><td class="umap-flagcell ' + afc + '">'
+             + afl + '</td>' + ftds + '</tr>';
+    // WHOSE MARKET IS THIS, AND HOW DO I SEE THE OTHER ONE.
+    //
+    // Casey, 4 Dec 2026: "When you activate market Metric Current
+    // Market or Market Momentum add a layer of Family or luxury so
+    // people know what they are looking at and how to navigate to the
+    // other market." The segment pills are at the top of the page and
+    // the table opens below the map, so by the time a reader is
+    // reading rows the only thing telling them whether these are
+    // family homes or luxury ones has scrolled off. The switch here
+    // calls the same show() the pills do, so the map, the table and
+    // the pills never disagree about which segment is open.
+    var other = seg === 'Family' ? 'Luxury' : 'Family';
+    var bar = '<div class="umap-mx-head">'
+            + '<span class="umap-mx-seg">' + seg + ' Homes</span>'
+            + '<span class="umap-mx-dot">&middot;</span>'
+            + '<span class="umap-mx-what">' + cfg.title + '</span>'
+            + '<button type="button" class="umap-mx-swap" data-seg="'
+            + other + '">See ' + other + ' Homes</button></div>';
+    host.innerHTML = bar + '<table>' + head + body + foot + '</table>';
+    var sw = host.querySelector('.umap-mx-swap');
+    if (sw) sw.addEventListener('click', function(){
+      show(this.dataset.seg);
+      // Keep the table where the reader was, rather than letting the
+      // redraw send them back up the page.
+      host.scrollIntoView({block: 'nearest'});
+    });
+  }
+
   function paint(){
+    drawMatrix();
     var m = spec(metric), rows = DATA[seg];
     // The scale stays on this week's inventory for every step, so a
     // circle growing between weeks means the market grew, not that the
@@ -2826,7 +3182,12 @@ svg.leaflet-image-layer.leaflet-interactive path {
       // footprint so the map does not reflow between weeks.
       var d = size(src.n === null ? r.n : (src.n || r.n), nmax);
       var c = cls(v, m);
+      // On a flag view the value is a score, -2 to +2, and printing
+      // it on the pin tells a reader nothing. The colour carries which
+      // flag it is; the number says how many, so a red pin reading 2
+      // is a double red. Casey, 4 Dec 2026.
       var shown = (v === null || v === undefined) ? '—'
+                : m.flag ? String(Math.abs(v) || 1)
                 : ((m.signed && v > 0 ? '+' : '') + v + m.unit);
       var mk = L.marker([r.lat, r.lon], {
         // A fixed box with the circle centred inside it: when the
@@ -2835,16 +3196,28 @@ svg.leaflet-image-layer.leaflet-interactive path {
         // appear to drift while its inventory changes.
         icon: L.divIcon({className:'umap-pinbox', iconSize:[BOX,BOX],
           iconAnchor:[BOX/2,BOX/2],
-          html:'<a class="pin ' + c + '" href="' + r.href[seg]
+          // A market whose page was pruned for want of data still
+          // belongs on the map - it has a reading - but it has nowhere
+          // to send you. Those pins are drawn as a span, so a click
+          // does nothing instead of landing on a 404. Casey, 3 Dec
+          // 2026, on auditing: the sweep that catches dead anchors
+          // could not see these, because they live in this JSON.
+          html:(r.href[seg]
+             ? '<a class="pin ' + c + '" href="' + r.href[seg]
              + '" target="_blank" rel="noopener"'
              + ' title="' + r.name + ' - open the market page"'
+             : '<span class="pin ' + c + '"'
+             + ' title="' + r.name + '"')
              + ' style="width:' + d + 'px;height:' + d + 'px;font-size:'
-             + (d > 44 ? 14 : 12) + 'px">' + shown + '</a>'}),
+             + (d > 44 ? 14 : 12) + 'px">' + shown
+             + (r.href[seg] ? '</a>' : '</span>')}),
         riseOnHover:true, title:r.name});
-      var off = {bottom:[0, d/2 - 2], top:[0, -(d/2 - 2)],
-                 left:[-(d/2 + 3), 0], right:[d/2 + 3, 0]}[r.side];
       mk.bindTooltip(r.name, {permanent:true, direction:r.side,
-                              className:'pinlabel', offset:off});
+                              className:'pinlabel',
+                              offset:OFFSET(r.side, d)});
+      // declutter() needs the circle's diameter to work out where a
+      // label would sit on each side of it.
+      r.__d = d;
       // The playback tweens this marker in place rather than building
       // a new one, so it needs to be findable later.
       r.__mk = mk;
@@ -2864,12 +3237,131 @@ svg.leaflet-image-layer.leaflet-interactive path {
       mk.on('click', function(e){
         if (e.originalEvent && (e.originalEvent.metaKey
             || e.originalEvent.ctrlKey || e.originalEvent.shiftKey)) return;
+        if (!r.href[seg]) return;        // pruned market, nowhere to go
         window.open(r.href[seg], '_blank', 'noopener');
       });
       mk.addTo(layers[seg]);
     });
 
     chrome();
+    // After the circles are on the map, not before: a label's box is
+    // only measurable once it has been drawn.
+    requestAnimationFrame(function(){ declutter(rows); });
+  }
+
+  function OFFSET(side, d){
+    return PLACES(d)[side].off;
+  }
+
+  // Eight places a name can sit, not four. Leaflet only knows four
+  // directions, so the corners are a direction plus a sideways nudge -
+  // which is enough, because the tooltip is anchored from the point
+  // the offset lands on. The four sides stay first in the order so a
+  // name only goes diagonal when no square side is clear.
+  function PLACES(d){
+    var r = d / 2, o = r - 2, w = r + 3;
+    return {
+      bottom:       {dir:'bottom', off:[0, o]},
+      top:          {dir:'top',    off:[0, -o]},
+      left:         {dir:'left',   off:[-w, 0]},
+      right:        {dir:'right',  off:[w, 0]},
+      bottomright:  {dir:'bottom', off:[r + 8, o - 2]},
+      bottomleft:   {dir:'bottom', off:[-(r + 8), o - 2]},
+      topright:     {dir:'top',    off:[r + 8, -(o - 2)]},
+      topleft:      {dir:'top',    off:[-(r + 8), -(o - 2)]}
+    };
+  }
+
+  // Move each town's name to whichever side of its circle is clearest.
+  //
+  // Casey, 3 Dec 2026: "we need to move city labels on the map so we
+  // can see them. Right now they are covered."
+  //
+  // The side was being chosen in Python from the coordinates - push
+  // each name away from its nearest neighbours - with a hand-written
+  // override for every pair that still collided. That works until the
+  // circles change size, which they do every week, because a circle
+  // scales with the market's inventory and a name sits outside it. It
+  // also cannot know how wide "Fairfax Station" renders. So Annandale
+  // and Springfield arrived last week and landed on top of Fairfax
+  // Station, and nothing in the build could see it.
+  //
+  // Overlap only exists in pixels, so it is settled in pixels, here,
+  // once the map has drawn: try each side, measure what the label
+  // would actually cover, and keep the side that covers least. The
+  // coordinate-based side stays as the first candidate, so a name that
+  // was already clear does not move.
+  function declutter(rows){
+
+    function area(a, b){
+      var w = Math.min(a.right, b.right) - Math.max(a.left, b.left);
+      var h = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top);
+      return (w > 0 && h > 0) ? w * h : 0;
+    }
+
+    var live = rows.filter(function(r){
+      return r.__mk && r.__mk.getTooltip() && r.__mk.getTooltip().getElement();
+    });
+    if (!live.length) return;
+
+    var items = live.map(function(r){
+      var tt = r.__mk.getTooltip();
+      var pin = r.__mk._icon.querySelector('.pin');
+      return {tt: tt, el: tt.getElement(), d: r.__d || 24,
+              first: r.side, at: null,
+              pin: (pin || r.__mk._icon).getBoundingClientRect()};
+    });
+
+    function put(it, side){
+      var P = PLACES(it.d)[side];
+      it.tt.options.direction = P.dir;
+      it.tt.options.offset = L.point(P.off);
+      it.tt.update();
+      it.at = side;
+      return it.el.getBoundingClientRect();
+    }
+
+    // Start each name where the coordinates said, so one that was
+    // already clear does not move, then settle the ones that are not.
+    items.forEach(function(it){
+      it.box = put(it, PLACES(it.d)[it.first] ? it.first : 'bottom');
+    });
+
+    // Biggest circles first: they have the fewest clear sides. Then
+    // two more passes, because placing greedily cannot see the names
+    // that come after it - Annandale and Springfield each landed in
+    // the only gap the other needed. A second look, with every name
+    // already down, lets the pair separate.
+    var order = items.slice().sort(function(a, b){ return b.d - a.d; });
+    for (var pass = 0; pass < 3; pass++){
+      var moved = 0;
+      order.forEach(function(it){
+        var best = null, least = Infinity;
+        SIDES_FROM(it.first).forEach(function(side){
+          var box = put(it, side), hit = 0;
+          items.forEach(function(o){
+            // A name over another name costs four times a name
+            // clipping the edge of a circle: the circle still reads
+            // under a letter or two, the other name does not. Given
+            // the choice the labels spread out and lean on circles.
+            hit += area(box, o.pin);
+            if (o !== it) hit += area(box, o.box) * 4;
+          });
+          if (hit < least - 0.5){ least = hit; best = side; }
+        });
+        var was = it.at;
+        it.box = put(it, best);
+        if (best !== was) moved++;
+      });
+      if (!moved) break;
+    }
+  }
+
+  function SIDES_FROM(first){
+    var all = ['bottom','top','left','right',
+               'bottomright','bottomleft','topright','topleft'];
+    if (all.indexOf(first) < 0) first = 'bottom';
+    return [first].concat(all.filter(function(x){ return x !== first; }));
   }
 
   // Everything around the circles: the caption, the headline,
@@ -2918,6 +3410,24 @@ svg.leaflet-image-layer.leaflet-interactive path {
         // band word and the market count came off. The coloured edge
         // still carries the band, and the key under the map says what
         // the colours mean.
+        // A flag view has no regional percentage to average - the
+        // readings behind it are two different scales - so the box
+        // counts the markets instead: how many of the ones on the map
+        // are flying red. Casey, 4 Dec 2026.
+        if (m.flag) {
+          var red = 0, all = 0;
+          rows.forEach(function(r){
+            var x = r[m.key];
+            if (x === null || x === undefined) return;
+            all++; if (x < 0) red++;
+          });
+          e.className = 'umap-avg ' + (red * 2 > all ? 'red'
+                                       : red ? 'yel' : 'grn');
+          e.innerHTML =
+            '<div class="umap-avg-n">' + red + ' of ' + all + '</div>'
+            + '<div class="umap-avg-s">markets flying a red flag</div>';
+          return;
+        }
         e.className = 'umap-avg ' + rc;
         e.innerHTML =
           '<div class="umap-avg-n">'
@@ -2963,11 +3473,28 @@ svg.leaflet-image-layer.leaflet-interactive path {
     // measured rather than sized in the stylesheet)
     // innerHTML, like the headline above it: the copy carries typographic
     // entities and textContent printed "today&rsquo;s buyer" literally.
+    // THE SUB HEADLINE IS THE CURRENT MARKET, ON EVERY TAB. Casey,
+    // 7 Dec 2026: "The subhead lines every where, should be on
+    // Current conditions." Each metric used to explain itself here,
+    // which made the line a caption for the tab rather than a
+    // reading of the market. The per-metric sentence is still the
+    // fallback for a panel with no figures to report.
+    var sub = (HEADS[seg] || {})._sub || m.why;
     document.querySelectorAll('[data-panel="' + seg + '"] .umap-why')
-      .forEach(function(e){ e.innerHTML = m.why; });
+      .forEach(function(e){ e.innerHTML = sub; });
     document.querySelectorAll('[data-panel="' + seg + '"] .umap-note')
       .forEach(function(e){
-        var reg = REGION[seg][metric];
+        // The figure has to be the one the table's foot prints, or
+        // the page contradicts itself in two lines: the cache's
+        // segment average covers the whole pull, including the two
+        // Virginia markets held off this map, and read 33% beside a
+        // totals row that read 36% - both captioned "these 21 towns".
+        // Where the totals row has a figure for this view, it is the
+        // figure, because it is the one that matches the count in the
+        // sentence. Casey, 4 Dec 2026.
+        var mrow = (MROW[seg] || {})[metric === 'uc' ? 'uc' : metric];
+        var reg = (mrow && mrow[2] !== null && mrow[2] !== undefined)
+                ? mrow[2] : REGION[seg][metric];
         // The figure is the segment average from the cache, which does
         // not include the three sub-markets - their homes are already
         // counted inside Aldie, Haymarket and Centreville. So the count
@@ -3012,6 +3539,13 @@ svg.leaflet-image-layer.leaflet-interactive path {
     });
     tiles.addTo(map);
     layers[s] = L.layerGroup().addTo(map);
+    // Zooming moves the circles relative to each other, so a side that
+    // was clear at one zoom is not clear at the next. Re-settled after
+    // the move rather than during it: the boxes are only worth
+    // measuring once they have stopped.
+    map.on('zoomend moveend', function(){
+      if (DATA[s]) requestAnimationFrame(function(){ declutter(DATA[s]); });
+    });
     return map;
   }
 
@@ -3034,6 +3568,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
     document.querySelectorAll('[data-panel]').forEach(function(p){
       p.hidden = p.dataset.panel !== seg; });
     if (!maps[seg]) maps[seg] = build(seg);
+    drawMatrix();
     atWeek = WEEKS.length - 1;
     paint();
     setBar();
@@ -3050,7 +3585,11 @@ svg.leaflet-image-layer.leaflet-interactive path {
   // the number counts, the diameter grows or shrinks and the colour
   // crosses over, all on the same clock. Only the figures move - a
   // town never jumps position, so the eye can follow one circle.
-  var HOLD = 6000, MORPH = 900;
+  // Casey, 26 Nov 2026: "3 second spread". The date changes when the
+  // morph to that week begins, so a week is on screen for HOLD+MORPH
+  // and these two have to add up to the three seconds - a 3000 hold
+  // would put 3.9s between dates.
+  var MORPH = 900, HOLD = 3000 - MORPH;
 
   function hasPrior(){
     return (DATA[seg] || []).some(function(r){
@@ -3092,8 +3631,14 @@ svg.leaflet-image-layer.leaflet-interactive path {
     if (have.length < 2){
       // Nothing to step through: the date alone, still centred, and no
       // Replay offered for a sequence that does not exist.
-      el.innerHTML = '<span></span><span class="umap-when-l">'
-        + WEEKS[WEEKS.length - 1] + '</span><span></span>';
+      // NO DATE. Casey, 7 Dec 2026: "then headlines, subheadlines no
+      // date." The masthead already carries "Week of December 2,
+      // 2026" at the top of the page, so a second date between the
+      // sub headline and the map said nothing twice. With one week
+      // on file this row is not a control either - it is a caption -
+      // so what is left of it is the cell's own name.
+      el.innerHTML = '<span class="umap-cell umap-cell-only">'
+        + 'Virginia Town Homes</span>';
       return;
     }
     var html = [];
@@ -3102,12 +3647,17 @@ svg.leaflet-image-layer.leaflet-interactive path {
       html.push('<button type="button" class="umap-wk" data-i="' + i + '">'
                 + WEEKS[i] + '</button>');
     });
-    // Three cells: an empty one, the dates, the Replay. The dates stay
-    // centred under the title whatever width the button takes.
-    el.innerHTML = '<span></span><span class="umap-when-dates">'
+    // Three cells: an empty one, the dates, the Momentum button. The
+    // dates stay centred under the title whatever width it takes.
+    // Casey, 26 Nov 2026: "change name on bottom to Momentum and it
+    // starts the rotation" - the map now sits on the current week
+    // until this is pressed, so the word has to say what it does
+    // rather than offer to repeat something nobody watched.
+    el.innerHTML = '<span class="umap-cell">Virginia Town Homes</span>'
+      + '<span class="umap-when-dates">'
       + html.join('') + '</span>'
       + '<span class="umap-when-rep">'
-      + '<button type="button" class="umap-replay">Replay</button></span>';
+      + '<button type="button" class="umap-replay">Momentum</button></span>';
     el.querySelectorAll('.umap-wk').forEach(function(b){
       b.addEventListener('click', function(){
         goTo(parseInt(b.dataset.i, 10)); });
@@ -3214,27 +3764,31 @@ svg.leaflet-image-layer.leaflet-interactive path {
   document.querySelectorAll('.umap-when-b').forEach(function(b){
     b.addEventListener('click', playWeek); });
 
-  if ('IntersectionObserver' in window){
-    var seenMap = false;
-    var io = new IntersectionObserver(function(es){
-      es.forEach(function(e){
-        if (e.isIntersecting && !seenMap){
-          seenMap = true; io.disconnect(); setTimeout(playWeek, 300);
-        }
-      });
-    }, {threshold: .25});
-    document.querySelectorAll('.umap-map').forEach(function(m){
-      io.observe(m); });
-  }
+  // The map used to start playing the moment it scrolled into view,
+  // which left it standing on the oldest week whenever the reader
+  // looked away - and the oldest week is the one figure on the page
+  // that is not current. Casey, 26 Nov 2026: "Default to current week
+  // ... and it starts the rotation." So nothing plays by itself: the
+  // map opens on this week and the Momentum button runs the sequence
+  // when the reader asks for it.
 
   document.querySelectorAll('.umap-tabs button').forEach(function(b){
     b.addEventListener('click', function(){ show(b.dataset.seg); }); });
+  // The two Market Metric pills open a table of every market under
+  // the map - they no longer change what the map draws. Pressing the
+  // pill that is already open closes it again, which is the only way
+  // back to no table once one is showing.
   document.querySelectorAll('.umap-metrics button').forEach(function(b){
-    b.addEventListener('click', function(){ metric = b.dataset.metric;
-      atWeek = WEEKS.length - 1; paint(); setBar(); }); });
-  // Choosing a group opens its views and moves the map to the first of
-  // them, so the page always shows a reading rather than an empty frame
-  // waiting for a second click.
+    b.addEventListener('click', function(){
+      matrix = (matrix === b.dataset.metric) ? null : b.dataset.metric;
+      document.querySelectorAll('.umap-metrics button').forEach(
+        function(x){ x.setAttribute('aria-selected',
+          String(x.dataset.metric === matrix)); });
+      drawMatrix();
+    }); });
+  // One group now, so the bar above the pills has nothing to switch
+  // between and is not drawn; the handler stays for a build that adds
+  // a second group back.
   document.querySelectorAll('.umap-groups button').forEach(function(b){
     b.addEventListener('click', function(){
       var g = b.dataset.group;
@@ -3242,9 +3796,6 @@ svg.leaflet-image-layer.leaflet-interactive path {
         x.setAttribute('aria-selected', String(x.dataset.group === g)); });
       document.querySelectorAll('.umap-metrics').forEach(function(r){
         r.hidden = r.dataset.group !== g; });
-      var first = document.querySelector(
-        '.umap-metrics[data-group="' + g + '"] button');
-      if (first) { metric = first.dataset.metric; paint(); }
     }); });
   // Casey, 3 Nov 2026: "Also default map to Luxury." The tab markup
   // carries the same default, so the page is not drawn with Family
@@ -3262,9 +3813,4 @@ svg.leaflet-image-layer.leaflet-interactive path {
   } catch (e) {}
 })();
 </script>
-<div class="mss-build-wrap"><style>/* mss-build */
-  .mss-build{display:block; margin-top:7px; font-family:Georgia,serif;
-     font-size:10px; letter-spacing:.18em; color:#C9BFAE;}
-  .mss-build-wrap{text-align:center; padding:0 0 14px;}
-  @media print{.mss-build,.mss-build-wrap{display:none;}}
-/* end mss-build */</style><span class="mss-build">BUILD f48230</span></div></body></html>
+</body></html>

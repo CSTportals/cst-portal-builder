@@ -15,8 +15,45 @@ def grab(t, pat):
     m = re.search(pat, t)
     return m.group(1) if m else None
 
+def parse_lms(raw):
+    """The 7 Dec 2026 MSS package ("MSS_Dec2-37"): a CST Market Intelligence
+    band -- h2.lms-head, p.lms-news, two capsules (CURRENT MARKET flag and
+    MOMENTUM), p.lms-read -- and gauge cards "Success Rate 69% 159 sales",
+    "Total (Town) Homes Under Contract 38%", "Avg. Days on Market 39",
+    "% Listed in Last 30 Days 42%"."""
+    import html as _h
+    def one(cls):
+        m = re.search(r'<(?:h2|p|div)[^>]*class="[^"]*\b' + cls + r'\b[^"]*"[^>]*>(.*?)</(?:h2|p|div)>', raw, re.S)
+        return txt(m.group(1)).strip() if m else None
+    head, sub, read = one("lms-head"), one("lms-news"), one("lms-read")
+    caps = [(c, txt(b).strip()) for c, b in re.findall(
+        r'<div class="lms-cap (\w+)">(.*?)</div>', raw, re.S)]
+    cap = caps[0][1] if caps else None
+    t = txt(raw)
+    st = {
+        "under_contract": grab(t, r'Total (?:Town )?Homes Under Contract (\d+%)'),
+        "uc_30": grab(t, r'% Listed in Last 30 Days (\d+%)') or grab(t, r'(\d+%) of the homes listed in the last 30 days went under contract'),
+        "avg_dom": grab(t, r'Avg\. Days on Market (\d+)'),
+        "success_rate": grab(t, r'Success Rate (\d+%) \d+ sales'),
+        "uc_14": grab(t, r'and (\d+%) of the listin\w* here went under contract in the last 14 days'),
+    }
+    low = (sub or "").lower().replace("’", "'")
+    ctl = ("Buyer's" if "buyer's market" in low else "Seller's" if "seller's market" in low
+           else "Neutral" if ("neutral" in low or "balanced" in low) else None)
+    if not ctl and caps:
+        ctl = {"red": "Buyer's", "green": "Seller's", "yellow": "Neutral"}.get(caps[0][0])
+    st["control"] = ctl
+    st["_sub"] = sub
+    st["_momentum"] = caps[1][1] if len(caps) > 1 else None
+    asof = grab(t, r'Week of ([A-Z][a-z]+ \d+, \d{4})')
+    return {k: v for k, v in st.items() if v}, head, cap, read, asof
+
+
 def parse(path):
-    t = txt(path.read_text(encoding="utf-8", errors="ignore"))
+    _raw = path.read_text(encoding="utf-8", errors="ignore")
+    if 'class="lms-head"' in _raw:
+        return parse_lms(_raw)
+    t = txt(_raw)
     head = grab(t, r'Current Market Conditions (\w+ Control the [^.]*? Market|[^.]*? Market is Neutral)')
     # The Dec 2026 MSS writes a new kind of headline ("Reston Family Homes:
     # 70% of Listings Sell", "Realtors Are Failing to Find Buyers for 44% of
@@ -64,6 +101,7 @@ def main():
     for f, slug in pages:
         st, head, cap, read, asof = parse(f)
         sub = st.pop("_sub", None)
+        mom = st.pop("_momentum", None)
         if not st.get("under_contract"):
             continue
         e = cache.setdefault(slug, {})
@@ -89,6 +127,8 @@ def main():
                 if col:
                     c["flag_color"] = col
                     c["flag_hex"] = {"green": "#1B9E4B", "red": "#B3261E", "yellow": "#F2C117"}[col]
+            if mom:
+                c["momentum"] = mom
             if sub:
                 c["sub"] = sub
                 c.pop("headline_figure", None)

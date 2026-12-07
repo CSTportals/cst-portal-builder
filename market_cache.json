@@ -4,17 +4,17 @@
    "market": "Aldie",
    "uc_30": "100%",
    "under_contract": "53%",
-   "avg_dom": "74",
+   "avg_dom": "58",
    "uc_14": "27%",
    "success_rate": "68%",
-   "control": "Seller's"
+   "control": "Neutral"
   },
   "conditions": {
-   "flags": 2,
-   "flag_color": "green",
-   "flag_hex": "#1B9E4B",
+   "flags": 1,
+   "flag_color": "red",
+   "flag_hex": "#B3261E",
    "headline": "Realtors Are Failing to Find Buyers for 32% of Aldie Family Homes",
-   "sub": "Realtors failed to find buyers for 32% of listings \u2014 6 of the last 19 came off the market unsold. 47% of the 15 homes on the market today are still sitting, and the ones that sell take 58 days.",
+   "sub": "32% of listings withdrew unsold \u2014 6 of the last 19 \u2014 and 47% of the 15 homes standing today have no contract \u2014 a neutral market. The ones that sell take 58 days.",
    "stats": [
     [
      "68%",
@@ -25,7 +25,7 @@
      "Under contract"
     ],
     [
-     "74",
+     "58",
      "Days on market, active and pending"
     ],
     [
@@ -37,7 +37,7 @@
      "Of all listings, under contract in 14 days"
     ]
    ],
-   "capsule": "STRONG SELLER\u2019S MARKET \u2014 DOUBLE GREEN FLAG",
+   "capsule": "CURRENT MARKET \u2014 RED FLAG",
    "read": "100% of the homes listed in the last 30 days went under contract, and 27% of the listings here went under contract in the last 14 days.",
    "meta": "ALDIE \u00b7 FAMILY HOMES \u00b7 AS OF December 2, 2026",
    "update": "34% of Aldie family listings are under contract and the homes on the market have been listed an average of 46 days. 40% of the homes listed over the last 30 days went under contract, and 30% went under contract in the last 14 days.",
@@ -54,19 +54,19 @@
  "Centreville_Family_Market_Snapshot": {
   "stats": {
    "market": "Centreville",
-   "uc_30": "50%",
+   "uc_30": "58%",
    "under_contract": "46%",
-   "avg_dom": "41",
+   "avg_dom": "33",
    "uc_14": "21%",
    "success_rate": "80%",
-   "control": "Seller's"
+   "control": "Neutral"
   },
   "conditions": {
-   "flags": 2,
+   "flags": 1,
    "flag_color": "green",
    "flag_hex": "#1B9E4B",
-   "headline": "Centreville Family Home Sellers Get the Green Light \u2014 50% of the Last 30 Days Went Under Contract",
-   "sub": "Realtors failed to find buyers for 20% of listings \u2014 10 of the last 51 came off the market unsold. 54% of the 24 homes on the market today are still sitting, and the ones that sell take 33 days, and 50% of the last 30 days\u2019 listings went under contract against 46% of all inventory \u2014 homes here either go under contract early or they sit.",
+   "headline": "Momentum Is Red Hot in Centreville Family Homes \u2014 7 of the Last 12 Listings Went Under Contract",
+   "sub": "20% of listings withdrew unsold \u2014 10 of the last 51 \u2014 and 54% of the 24 homes standing today have no contract \u2014 a neutral market. The ones that sell take 33 days.",
    "stats": [
     [
      "80%",
@@ -77,11 +77,11 @@
      "Under contract"
     ],
     [
-     "41",
+     "33",
      "Days on market, active and pending"
     ],
     [
-     "50%",
+     "58%",
      "Under contract on homes listed 30 days"
     ],
     [
@@ -89,15 +89,15 @@
      "Of all listings, under contract in 14 days"
     ]
    ],
-   "capsule": "STRONG SELLER\u2019S MARKET \u2014 DOUBLE GREEN FLAG",
-   "read": "50% of the homes listed in the last 30 days went under contract, and 21% of the listings here went under contract in the last 14 days.",
+   "capsule": "CURRENT MARKET \u2014 GREEN FLAG",
+   "read": "58% of the homes listed in the last 30 days went under contract, and 21% of the listings here went under contract in the last 14 days.",
    "meta": "CENTREVILLE \u00b7 FAMILY HOMES \u00b7 AS OF December 2, 2026",
    "update": "34% of Centreville family listings are under contract and the homes on the market have been listed an average of 24 days. 54% of the homes listed over the last 30 days went under contract, and 16% went under contract in the last 14 days.",
    "strength": "5.4",
-   "momentum": null
+   "momentum": "MOMENTUM \u2014 RED HOT"
   },
   "absorption": null,
-  "headline": "Centreville Family Home Sellers Get the Green Light \u2014 50% of the Last 30 Days Went Under Contract",
+  "headline": "Momentum Is Red Hot in Centreville Family Homes \u2014 7 of the Last 12 Listings Went Under Contract",
   "subheadline": "34% of Centreville family listings are under contract and the homes on the market have been listed an average of 24 days. 54% of the homes listed over the last 30 days went under contract, and 16% went under contract in the last 14 days.",
   "keystats": "Neutral Market",
   "week_of": "As of October 12, 2026",
@@ -108,7 +108,7 @@
    "market": "McLean",
    "uc_30": "8%",
    "under_contract": "22%",
-   "avg_dom": "101",
+   "avg_dom": "92",
    "uc_14": "10%",
    "success_rate": "50%",
    "control": "Buyer's"
@@ -117,8 +117,8 @@
    "flags": 2,
    "flag_color": "red",
    "flag_hex": "#B3261E",
-   "headline": "Realtors Are Failing to Find Buyers for 50% of McLean Luxury Homes",
-   "sub": "Realtors failed to find buyers for 50% of listings \u2014 32 of the last 64 came off the market unsold. 78% of the 51 homes on the market today are still sitting, and the ones that sell take 92 days.",
+   "headline": "Momentum Has Stalled in McLean Luxury Homes \u2014 Only 1 of the Last 12 Listings Went Under Contract",
+   "sub": "The ground agrees: 50% of listings withdrew unsold \u2014 32 of the last 64 \u2014 and 78% of the 51 homes standing today have no contract \u2014 a buyer\u2019s market. The ones that sell take 92 days.",
    "stats": [
     [
      "50%",
@@ -129,7 +129,7 @@
      "Under contract"
     ],
     [
-     "101",
+     "92",
      "Days on market, active and pending"
     ],
     [
@@ -141,15 +141,15 @@
      "Of all listings, under contract in 14 days"
     ]
    ],
-   "capsule": "STRONG BUYER\u2019S MARKET \u2014 DOUBLE RED FLAG",
+   "capsule": "CURRENT MARKET \u2014 DOUBLE RED FLAG",
    "read": "8% of the homes listed in the last 30 days went under contract, and 10% of the listings here went under contract in the last 14 days.",
    "meta": "MCLEAN \u00b7 LUXURY HOMES \u00b7 AS OF December 2, 2026",
    "update": "14% of McLean luxury listings are under contract and the homes on the market have been listed an average of 47 days. 13% of the homes listed over the last 30 days went under contract, and 1% went under contract in the last 14 days.",
    "strength": "1.4",
-   "momentum": null
+   "momentum": "MOMENTUM \u2014 RED FLAG"
   },
   "absorption": null,
-  "headline": "Realtors Are Failing to Find Buyers for 50% of McLean Luxury Homes",
+  "headline": "Momentum Has Stalled in McLean Luxury Homes \u2014 Only 1 of the Last 12 Listings Went Under Contract",
   "subheadline": "14% of McLean luxury listings are under contract and the homes on the market have been listed an average of 47 days. 13% of the homes listed over the last 30 days went under contract, and 1% went under contract in the last 14 days.",
   "keystats": "Buyer's Market",
   "week_of": "As of October 12, 2026",
@@ -160,17 +160,17 @@
    "market": "Vienna",
    "uc_30": "50%",
    "under_contract": "40%",
-   "avg_dom": "48",
+   "avg_dom": "29",
    "uc_14": "9%",
    "success_rate": "69%",
-   "control": "Seller's"
+   "control": "Neutral"
   },
   "conditions": {
-   "flags": 2,
-   "flag_color": "green",
-   "flag_hex": "#1B9E4B",
-   "headline": "Good Listings Are Selling in Vienna Family Homes \u2014 8 of the Last 16 Listings Went Under Contract",
-   "sub": "Realtors failed to find buyers for 31% of listings \u2014 33 of the last 105 came off the market unsold. 60% of the 35 homes on the market today are still sitting, and the ones that sell take 29 days, and 50% of the last 30 days\u2019 listings went under contract against 40% of all inventory \u2014 homes here either go under contract early or they sit.",
+   "flags": 1,
+   "flag_color": "red",
+   "flag_hex": "#B3261E",
+   "headline": "Momentum Is Red Hot in Vienna Family Homes \u2014 8 of the Last 16 Listings Went Under Contract",
+   "sub": "31% of listings withdrew unsold \u2014 33 of the last 105 \u2014 and 60% of the 35 homes standing today have no contract \u2014 a neutral market. The ones that sell take 29 days.",
    "stats": [
     [
      "69%",
@@ -181,7 +181,7 @@
      "Under contract"
     ],
     [
-     "48",
+     "29",
      "Days on market, active and pending"
     ],
     [
@@ -193,15 +193,15 @@
      "Of all listings, under contract in 14 days"
     ]
    ],
-   "capsule": "STRONG SELLER\u2019S MARKET \u2014 DOUBLE GREEN FLAG",
+   "capsule": "CURRENT MARKET \u2014 RED FLAG",
    "read": "50% of the homes listed in the last 30 days went under contract, and 9% of the listings here went under contract in the last 14 days.",
    "meta": "VIENNA \u00b7 FAMILY HOMES \u00b7 AS OF December 2, 2026",
    "update": "29% of Vienna family listings are under contract and the homes on the market have been listed an average of 15 days. 36% of the homes listed over the last 30 days went under contract, and 11% went under contract in the last 14 days.",
    "strength": "5.3",
-   "momentum": null
+   "momentum": "MOMENTUM \u2014 RED HOT"
   },
   "absorption": null,
-  "headline": "Good Listings Are Selling in Vienna Family Homes \u2014 8 of the Last 16 Listings Went Under Contract",
+  "headline": "Momentum Is Red Hot in Vienna Family Homes \u2014 8 of the Last 16 Listings Went Under Contract",
   "subheadline": "29% of Vienna family listings are under contract and the homes on the market have been listed an average of 15 days. 36% of the homes listed over the last 30 days went under contract, and 11% went under contract in the last 14 days.",
   "keystats": "Neutral Market",
   "week_of": "As of October 12, 2026",
@@ -210,19 +210,19 @@
  "Vienna_Luxury_Market_Snapshot": {
   "stats": {
    "market": "Vienna",
-   "uc_30": "40%",
+   "uc_30": "50%",
    "under_contract": "23%",
-   "avg_dom": "105",
+   "avg_dom": "72",
    "uc_14": "9%",
    "success_rate": "62%",
-   "control": "Seller's"
+   "control": "Buyer's"
   },
   "conditions": {
    "flags": 2,
-   "flag_color": "green",
-   "flag_hex": "#1B9E4B",
-   "headline": "Good Listings Are Selling in Vienna Luxury Homes \u2014 2 of the Last 5 Listings Went Under Contract",
-   "sub": "Realtors failed to find buyers for 38% of listings \u2014 17 of the last 45 came off the market unsold. 77% of the 22 homes on the market today are still sitting, and the ones that sell take 72 days, and 40% of the last 30 days\u2019 listings went under contract against 23% of all inventory \u2014 homes here either go under contract early or they sit.",
+   "flag_color": "red",
+   "flag_hex": "#B3261E",
+   "headline": "Momentum Is Red Hot in Vienna Luxury Homes \u2014 3 of the Last 6 Listings Went Under Contract",
+   "sub": "Despite strong momentum, 38% of listings withdrew unsold \u2014 17 of the last 45 \u2014 and 77% of the 22 homes standing today have no contract \u2014 a buyer\u2019s market. The ones that sell take 72 days.",
    "stats": [
     [
      "62%",
@@ -233,11 +233,11 @@
      "Under contract"
     ],
     [
-     "105",
+     "72",
      "Days on market, active and pending"
     ],
     [
-     "40%",
+     "50%",
      "Under contract on homes listed 30 days"
     ],
     [
@@ -245,15 +245,15 @@
      "Of all listings, under contract in 14 days"
     ]
    ],
-   "capsule": "STRONG SELLER\u2019S MARKET \u2014 DOUBLE GREEN FLAG",
-   "read": "40% of the homes listed in the last 30 days went under contract, and 9% of the listings here went under contract in the last 14 days.",
+   "capsule": "CURRENT MARKET \u2014 DOUBLE RED FLAG",
+   "read": "50% of the homes listed in the last 30 days went under contract, and 9% of the listings here went under contract in the last 14 days.",
    "meta": "VIENNA \u00b7 LUXURY HOMES \u00b7 AS OF December 2, 2026",
    "update": "25% of Vienna luxury listings are under contract and the homes on the market have been listed an average of 42 days. 40% of the homes listed over the last 30 days went under contract, and 7% went under contract in the last 14 days.",
    "strength": "2.6",
-   "momentum": null
+   "momentum": "MOMENTUM \u2014 RED HOT"
   },
   "absorption": null,
-  "headline": "Good Listings Are Selling in Vienna Luxury Homes \u2014 2 of the Last 5 Listings Went Under Contract",
+  "headline": "Momentum Is Red Hot in Vienna Luxury Homes \u2014 3 of the Last 6 Listings Went Under Contract",
   "subheadline": "25% of Vienna luxury listings are under contract and the homes on the market have been listed an average of 42 days. 40% of the homes listed over the last 30 days went under contract, and 7% went under contract in the last 14 days.",
   "keystats": "Buyer's Market",
   "week_of": "As of October 12, 2026",
@@ -262,18 +262,18 @@
  "Fairfax_City_Luxury_Market_Snapshot": {
   "stats": {
    "market": "Fairfax",
-   "uc_30": "62%",
+   "uc_30": "40%",
    "under_contract": "53%",
-   "avg_dom": "65",
+   "avg_dom": "48",
    "uc_14": "13%",
    "success_rate": "44%",
-   "control": "Seller's"
+   "control": "Buyer's"
   },
   "conditions": {
-   "flags": 2,
-   "flag_color": "green",
-   "flag_hex": "#1B9E4B",
-   "headline": "Sellers Control the Fairfax Luxury Market",
+   "flags": 1,
+   "flag_color": "red",
+   "flag_hex": "#B3261E",
+   "headline": "Buyers Control the Fairfax Luxury Market",
    "headline_figure": "20%",
    "sub": "20% of Fairfax luxury listings are under contract and the homes on the market have been listed an average of 24 days. 44% of the homes listed over the last 30 days went under contract, and 5% went under contract in the last 14 days.",
    "stats": [
@@ -286,11 +286,11 @@
      "Under contract"
     ],
     [
-     "65",
+     "48",
      "Days on market, active and pending"
     ],
     [
-     "62%",
+     "40%",
      "Under contract on homes listed 30 days"
     ],
     [
@@ -298,15 +298,15 @@
      "Of all listings, under contract in 14 days"
     ]
    ],
-   "capsule": "STRONG SELLER\u2019S MARKET \u2014 DOUBLE GREEN FLAG",
-   "read": "62% of the homes listed in the last 30 days went under contract, and 13% of the listings here went under contract in the last 14 days.",
+   "capsule": "CURRENT MARKET \u2014 RED FLAG",
+   "read": "40% of the homes listed in the last 30 days went under contract, and 13% of the listings here went under contract in the last 14 days.",
    "meta": "FAIRFAX \u00b7 LUXURY HOMES \u00b7 AS OF December 2, 2026",
    "update": "20% of Fairfax luxury listings are under contract and the homes on the market have been listed an average of 24 days. 44% of the homes listed over the last 30 days went under contract, and 5% went under contract in the last 14 days.",
    "strength": "4.0",
-   "momentum": null
+   "momentum": "MOMENTUM \u2014 VERY ACTIVE"
   },
   "absorption": null,
-  "headline": "Sellers Control the Fairfax Luxury Market",
+  "headline": "Buyers Control the Fairfax Luxury Market",
   "subheadline": "20% of Fairfax luxury listings are under contract and the homes on the market have been listed an average of 24 days. 44% of the homes listed over the last 30 days went under contract, and 5% went under contract in the last 14 days.",
   "keystats": "Neutral Market",
   "week_of": "As of October 12, 2026",
@@ -315,19 +315,19 @@
  "Reston_Family_Market_Snapshot": {
   "stats": {
    "market": "Reston",
-   "uc_30": "33%",
+   "uc_30": "25%",
    "under_contract": "35%",
-   "avg_dom": "41",
+   "avg_dom": "36",
    "uc_14": "12%",
    "success_rate": "70%",
-   "control": "Seller's"
+   "control": "Buyer's"
   },
   "conditions": {
    "flags": 1,
-   "flag_color": "green",
-   "flag_hex": "#1B9E4B",
-   "headline": "Reston Family Homes: 70% of Listings Sell",
-   "sub": "Realtors failed to find buyers for 30% of listings \u2014 16 of the last 53 came off the market unsold. 65% of the 34 homes on the market today are still sitting, and the ones that sell take 36 days.",
+   "flag_color": "red",
+   "flag_hex": "#B3261E",
+   "headline": "Momentum Has Stalled in Reston Family Homes \u2014 Only 4 of the Last 16 Listings Went Under Contract",
+   "sub": "The ground agrees: 30% of listings withdrew unsold \u2014 16 of the last 53 \u2014 and 65% of the 34 homes standing today have no contract \u2014 a buyer\u2019s market. The ones that sell take 36 days.",
    "stats": [
     [
      "70%",
@@ -338,11 +338,11 @@
      "Under contract"
     ],
     [
-     "41",
+     "36",
      "Days on market, active and pending"
     ],
     [
-     "33%",
+     "25%",
      "Under contract on homes listed 30 days"
     ],
     [
@@ -350,15 +350,15 @@
      "Of all listings, under contract in 14 days"
     ]
    ],
-   "capsule": "SELLER\u2019S MARKET \u2014 GREEN FLAG",
-   "read": "33% of the homes listed in the last 30 days went under contract, and 12% of the listings here went under contract in the last 14 days.",
+   "capsule": "CURRENT MARKET \u2014 RED FLAG",
+   "read": "25% of the homes listed in the last 30 days went under contract, and 12% of the listings here went under contract in the last 14 days.",
    "meta": "RESTON \u00b7 FAMILY HOMES \u00b7 AS OF December 2, 2026",
    "update": "30% of Reston family listings are under contract and the homes on the market have been listed an average of 18 days. 45% of the homes listed over the last 30 days went under contract, and 11% went under contract in the last 14 days.",
    "strength": "4.8",
-   "momentum": null
+   "momentum": "MOMENTUM \u2014 RED FLAG"
   },
   "absorption": null,
-  "headline": "Reston Family Homes: 70% of Listings Sell",
+  "headline": "Momentum Has Stalled in Reston Family Homes \u2014 Only 4 of the Last 16 Listings Went Under Contract",
   "subheadline": "30% of Reston family listings are under contract and the homes on the market have been listed an average of 18 days. 45% of the homes listed over the last 30 days went under contract, and 11% went under contract in the last 14 days.",
   "keystats": "Neutral Market",
   "week_of": "As of October 12, 2026",
@@ -409,19 +409,19 @@
  "Leesburg_Luxury_Market_Snapshot": {
   "stats": {
    "market": "Leesburg",
-   "uc_30": "67%",
+   "uc_30": "60%",
    "under_contract": "34%",
-   "avg_dom": "82",
+   "avg_dom": "65",
    "uc_14": "9%",
    "success_rate": "52%",
-   "control": "Seller's"
+   "control": "Buyer's"
   },
   "conditions": {
    "flags": 2,
-   "flag_color": "green",
-   "flag_hex": "#1B9E4B",
-   "headline": "Good Listings Are Selling in Leesburg Luxury Homes \u2014 8 of the Last 12 Listings Went Under Contract",
-   "sub": "Realtors failed to find buyers for 48% of listings \u2014 30 of the last 62 came off the market unsold. 66% of the 44 homes on the market today are still sitting, and the ones that sell take 65 days, and 67% of the last 30 days\u2019 listings went under contract against 34% of all inventory \u2014 homes here either go under contract early or they sit.",
+   "flag_color": "red",
+   "flag_hex": "#B3261E",
+   "headline": "Momentum Is Red Hot in Leesburg Luxury Homes \u2014 6 of the Last 10 Listings Went Under Contract",
+   "sub": "Despite strong momentum, 48% of listings withdrew unsold \u2014 30 of the last 62 \u2014 and 66% of the 44 homes standing today have no contract \u2014 a buyer\u2019s market. The ones that sell take 65 days.",
    "stats": [
     [
      "52%",
@@ -432,11 +432,11 @@
      "Under contract"
     ],
     [
-     "82",
+     "65",
      "Days on market, active and pending"
     ],
     [
-     "67%",
+     "60%",
      "Under contract on homes listed 30 days"
     ],
     [
@@ -444,15 +444,15 @@
      "Of all listings, under contract in 14 days"
     ]
    ],
-   "capsule": "STRONG SELLER\u2019S MARKET \u2014 DOUBLE GREEN FLAG",
-   "read": "67% of the homes listed in the last 30 days went under contract, and 9% of the listings here went under contract in the last 14 days.",
+   "capsule": "CURRENT MARKET \u2014 DOUBLE RED FLAG",
+   "read": "60% of the homes listed in the last 30 days went under contract, and 9% of the listings here went under contract in the last 14 days.",
    "meta": "LEESBURG \u00b7 LUXURY HOMES \u00b7 AS OF December 2, 2026",
    "update": "21% of Leesburg* luxury listings are under contract and the homes on the market have been listed an average of 36 days. 29% of the homes listed over the last 30 days went under contract, and 7% went under contract in the last 14 days.",
    "strength": "3.0",
-   "momentum": null
+   "momentum": "MOMENTUM \u2014 RED HOT"
   },
   "absorption": null,
-  "headline": "Good Listings Are Selling in Leesburg Luxury Homes \u2014 8 of the Last 12 Listings Went Under Contract",
+  "headline": "Momentum Is Red Hot in Leesburg Luxury Homes \u2014 6 of the Last 10 Listings Went Under Contract",
   "subheadline": "21% of Leesburg* luxury listings are under contract and the homes on the market have been listed an average of 36 days. 29% of the homes listed over the last 30 days went under contract, and 7% went under contract in the last 14 days.",
   "keystats": "Buyer's Market",
   "week_of": "As of October 12, 2026",
@@ -461,19 +461,19 @@
  "Oakton_Luxury_Market_Snapshot": {
   "stats": {
    "market": "Oakton",
-   "uc_30": "50%",
+   "uc_30": "67%",
    "under_contract": "50%",
-   "avg_dom": "140",
+   "avg_dom": "96",
    "uc_14": "38%",
    "success_rate": "58%",
-   "control": "Seller's"
+   "control": "Neutral"
   },
   "conditions": {
-   "flags": 2,
-   "flag_color": "green",
-   "flag_hex": "#1B9E4B",
+   "flags": 1,
+   "flag_color": "red",
+   "flag_hex": "#B3261E",
    "headline": "Realtors Are Failing to Find Buyers for 42% of Oakton Luxury Homes",
-   "sub": "Realtors failed to find buyers for 42% of listings \u2014 5 of the last 12 came off the market unsold. 50% of the 8 homes on the market today are still sitting, and the ones that sell take 96 days.",
+   "sub": "42% of listings withdrew unsold \u2014 5 of the last 12 \u2014 and 50% of the 8 homes standing today have no contract \u2014 a neutral market. The ones that sell take 96 days.",
    "stats": [
     [
      "58%",
@@ -484,11 +484,11 @@
      "Under contract"
     ],
     [
-     "140",
+     "96",
      "Days on market, active and pending"
     ],
     [
-     "50%",
+     "67%",
      "Under contract on homes listed 30 days"
     ],
     [
@@ -496,8 +496,8 @@
      "Of all listings, under contract in 14 days"
     ]
    ],
-   "capsule": "STRONG SELLER\u2019S MARKET \u2014 DOUBLE GREEN FLAG",
-   "read": "50% of the homes listed in the last 30 days went under contract, and 38% of the listings here went under contract in the last 14 days.",
+   "capsule": "CURRENT MARKET \u2014 RED FLAG",
+   "read": "67% of the homes listed in the last 30 days went under contract, and 38% of the listings here went under contract in the last 14 days.",
    "meta": "OAKTON \u00b7 LUXURY HOMES \u00b7 AS OF December 2, 2026",
    "update": "18% of Oakton luxury listings are under contract and the homes on the market have been listed an average of 51 days. 33% of the homes listed over the last 30 days went under contract, and 15% went under contract in the last 14 days.",
    "strength": "2.2",
@@ -520,7 +520,7 @@
    "success_rate": "54%",
    "control": "Buyer's",
    "uc_30": "100%",
-   "avg_dom": "123"
+   "avg_dom": "103"
   },
   "absorption": {
    "rate": "7%",
@@ -533,7 +533,7 @@
   "week_of": "Week of October 1, 2026",
   "conditions": {
    "headline": "Realtors Are Failing to Find Buyers for 46% of Great Falls Luxury Homes",
-   "capsule": "BUYER\u2019S MARKET \u2014 RED FLAG",
+   "capsule": "CURRENT MARKET \u2014 DOUBLE RED FLAG",
    "read": "100% of the homes listed in the last 30 days went under contract, and 7% of the listings here went under contract in the last 14 days.",
    "meta": "AS OF December 2, 2026",
    "stats": [
@@ -546,7 +546,7 @@
      "Under contract"
     ],
     [
-     "123",
+     "103",
      "Days on market, active and pending"
     ],
     [
@@ -558,10 +558,10 @@
      "Of all listings, under contract in 14 days"
     ]
    ],
-   "flags": 1,
+   "flags": 2,
    "flag_color": "red",
    "flag_hex": "#B3261E",
-   "sub": "Realtors failed to find buyers for 46% of listings \u2014 17 of the last 37 came off the market unsold. 76% of the 41 homes on the market today are still sitting, and the ones that sell take 103 days."
+   "sub": "46% of listings withdrew unsold \u2014 17 of the last 37 \u2014 and 76% of the 41 homes standing today have no contract \u2014 a buyer\u2019s market. The ones that sell take 103 days."
   },
   "refreshed_from": "mss_pages (December 2, 2026)"
  },
@@ -570,45 +570,44 @@
    "market": "Centreville",
    "uc_30": "0%",
    "under_contract": "40%",
-   "avg_dom": "107",
+   "avg_dom": "66",
    "uc_14": "0%",
    "success_rate": "36%",
-   "control": "Buyer's"
+   "control": "Neutral"
   },
   "conditions": {
-   "flags": 2,
+   "flags": 1,
    "flag_color": "red",
-   "flag_hex": "#D42A21",
-   "headline": "Buyers Control the Centreville Luxury Market",
-   "headline_figure": "34%",
-   "sub": "34% of Centreville luxury listings are under contract and the homes on the market have been listed an average of 19 days. 33% of the homes listed over the last 30 days went under contract, and none went under contract in the last 14 days.",
+   "flag_hex": "#B3261E",
+   "headline": "Realtors Are Failing to Find Buyers for 64% of Centreville Luxury Homes",
+   "sub": "64% of listings withdrew unsold \u2014 7 of the last 11 \u2014 and 60% of the 5 homes standing today have no contract \u2014 a neutral market. The ones that sell take 66 days.",
    "stats": [
     [
-     "38%",
+     "36%",
      "Success rate"
     ],
     [
-     "20%",
+     "40%",
      "Under contract"
     ],
     [
-     "102",
+     "66",
      "Days on market, active and pending"
     ],
     [
-     "0%",
+     "",
      "Under contract on homes listed 30 days"
     ]
    ],
-   "capsule": "BUYER\u2019S MARKET \u2014 DOUBLE RED FLAG",
+   "capsule": "CURRENT MARKET \u2014 RED FLAG",
    "read": "0% of the homes listed in the last 30 days went under contract, and none of the listings here went under contract in the last 14 days.",
-   "meta": "CENTREVILLE \u00b7 LUXURY HOMES \u00b7 AS OF NOVEMBER 25, 2026",
+   "meta": "CENTREVILLE \u00b7 LUXURY HOMES \u00b7 AS OF December 2, 2026",
    "update": "34% of Centreville luxury listings are under contract and the homes on the market have been listed an average of 19 days. 33% of the homes listed over the last 30 days went under contract, and none went under contract in the last 14 days.",
    "strength": "3.4",
    "momentum": null
   },
   "absorption": null,
-  "headline": "Buyers Control the Centreville Luxury Market",
+  "headline": "Realtors Are Failing to Find Buyers for 64% of Centreville Luxury Homes",
   "subheadline": "34% of Centreville luxury listings are under contract and the homes on the market have been listed an average of 19 days. 33% of the homes listed over the last 30 days went under contract, and none went under contract in the last 14 days.",
   "keystats": "Neutral Market",
   "week_of": "As of October 12, 2026",
@@ -617,19 +616,19 @@
  "Winchester_Family_Market_Snapshot": {
   "stats": {
    "market": "Winchester",
-   "uc_30": "32%",
+   "uc_30": "26%",
    "under_contract": "25%",
-   "avg_dom": "71",
+   "avg_dom": "65",
    "uc_14": "7%",
    "success_rate": "61%",
-   "control": "Seller's"
+   "control": "Buyer's"
   },
   "conditions": {
-   "flags": 1,
-   "flag_color": "green",
-   "flag_hex": "#1B9E4B",
-   "headline": "Realtors Are Failing to Find Buyers for 39% of Winchester Family Homes",
-   "sub": "Realtors failed to find buyers for 39% of listings \u2014 96 of the last 249 came off the market unsold. 75% of the 242 homes on the market today are still sitting, and the ones that sell take 65 days, and 32% of the last 30 days\u2019 listings went under contract against 25% of all inventory \u2014 homes here either go under contract early or they sit.",
+   "flags": 2,
+   "flag_color": "red",
+   "flag_hex": "#B3261E",
+   "headline": "Momentum Has Stalled in Winchester Family Homes \u2014 Only 19 of the Last 73 Listings Went Under Contract",
+   "sub": "The ground agrees: 39% of listings withdrew unsold \u2014 96 of the last 249 \u2014 and 75% of the 242 homes standing today have no contract \u2014 a buyer\u2019s market. The ones that sell take 65 days.",
    "stats": [
     [
      "61%",
@@ -640,11 +639,11 @@
      "Under contract"
     ],
     [
-     "71",
+     "65",
      "Days on market, active and pending"
     ],
     [
-     "32%",
+     "26%",
      "Under contract on homes listed 30 days"
     ],
     [
@@ -652,15 +651,15 @@
      "Of all listings, under contract in 14 days"
     ]
    ],
-   "capsule": "SELLER\u2019S MARKET \u2014 GREEN FLAG",
-   "read": "32% of the homes listed in the last 30 days went under contract, and 7% of the listings here went under contract in the last 14 days.",
+   "capsule": "CURRENT MARKET \u2014 DOUBLE RED FLAG",
+   "read": "26% of the homes listed in the last 30 days went under contract, and 7% of the listings here went under contract in the last 14 days.",
    "meta": "WINCHESTER \u00b7 FAMILY HOMES \u00b7 AS OF December 2, 2026",
    "update": "17% of Winchester family listings are under contract and the homes on the market have been listed an average of 38 days. 29% of the homes listed over the last 30 days went under contract, and 10% went under contract in the last 14 days.",
    "strength": "2.9",
-   "momentum": null
+   "momentum": "MOMENTUM \u2014 RED FLAG"
   },
   "absorption": null,
-  "headline": "Realtors Are Failing to Find Buyers for 39% of Winchester Family Homes",
+  "headline": "Momentum Has Stalled in Winchester Family Homes \u2014 Only 19 of the Last 73 Listings Went Under Contract",
   "subheadline": "17% of Winchester family listings are under contract and the homes on the market have been listed an average of 38 days. 29% of the homes listed over the last 30 days went under contract, and 10% went under contract in the last 14 days.",
   "keystats": "Buyer's Market",
   "week_of": "As of October 12, 2026",
@@ -669,19 +668,19 @@
  "Haymarket_Luxury_Market_Snapshot": {
   "stats": {
    "market": "Haymarket",
-   "uc_30": "38%",
+   "uc_30": "17%",
    "under_contract": "25%",
-   "avg_dom": "68",
+   "avg_dom": "49",
    "uc_14": "5%",
    "success_rate": "53%",
-   "control": "Seller's"
+   "control": "Buyer's"
   },
   "conditions": {
-   "flags": 1,
-   "flag_color": "green",
-   "flag_hex": "#1B9E4B",
-   "headline": "Realtors Are Failing to Find Buyers for 47% of Haymarket Luxury Homes",
-   "sub": "Realtors failed to find buyers for 47% of listings \u2014 15 of the last 32 came off the market unsold. 75% of the 20 homes on the market today are still sitting, and the ones that sell take 49 days, and 38% of the last 30 days\u2019 listings went under contract against 25% of all inventory \u2014 homes here either go under contract early or they sit.",
+   "flags": 2,
+   "flag_color": "red",
+   "flag_hex": "#B3261E",
+   "headline": "Momentum Has Stalled in Haymarket Luxury Homes \u2014 Only 1 of the Last 6 Listings Went Under Contract",
+   "sub": "The ground agrees: 47% of listings withdrew unsold \u2014 15 of the last 32 \u2014 and 75% of the 20 homes standing today have no contract \u2014 a buyer\u2019s market. The ones that sell take 49 days.",
    "stats": [
     [
      "53%",
@@ -692,11 +691,11 @@
      "Under contract"
     ],
     [
-     "68",
+     "49",
      "Days on market, active and pending"
     ],
     [
-     "38%",
+     "17%",
      "Under contract on homes listed 30 days"
     ],
     [
@@ -704,15 +703,15 @@
      "Of all listings, under contract in 14 days"
     ]
    ],
-   "capsule": "SELLER\u2019S MARKET \u2014 GREEN FLAG",
-   "read": "38% of the homes listed in the last 30 days went under contract, and 5% of the listings here went under contract in the last 14 days.",
+   "capsule": "CURRENT MARKET \u2014 DOUBLE RED FLAG",
+   "read": "17% of the homes listed in the last 30 days went under contract, and 5% of the listings here went under contract in the last 14 days.",
    "meta": "HAYMARKET \u00b7 LUXURY HOMES \u00b7 AS OF December 2, 2026",
    "update": "24% of Haymarket luxury listings are under contract and the homes on the market have been listed an average of 33 days. 45% of the homes listed over the last 30 days went under contract, and 15% went under contract in the last 14 days.",
    "strength": "2.8",
-   "momentum": null
+   "momentum": "MOMENTUM \u2014 RED FLAG"
   },
   "absorption": null,
-  "headline": "Realtors Are Failing to Find Buyers for 47% of Haymarket Luxury Homes",
+  "headline": "Momentum Has Stalled in Haymarket Luxury Homes \u2014 Only 1 of the Last 6 Listings Went Under Contract",
   "subheadline": "24% of Haymarket luxury listings are under contract and the homes on the market have been listed an average of 33 days. 45% of the homes listed over the last 30 days went under contract, and 15% went under contract in the last 14 days.",
   "keystats": "Buyer's Market",
   "week_of": "As of October 12, 2026",
@@ -721,19 +720,19 @@
  "Haymarket_Family_Market_Snapshot": {
   "stats": {
    "market": "Haymarket",
-   "uc_30": "36%",
+   "uc_30": "42%",
    "under_contract": "27%",
-   "avg_dom": "72",
+   "avg_dom": "55",
    "uc_14": "13%",
    "success_rate": "57%",
-   "control": "Seller's"
+   "control": "Buyer's"
   },
   "conditions": {
-   "flags": 1,
-   "flag_color": "green",
-   "flag_hex": "#1B9E4B",
-   "headline": "Realtors Are Failing to Find Buyers for 43% of Haymarket Family Homes",
-   "sub": "Realtors failed to find buyers for 43% of listings \u2014 23 of the last 54 came off the market unsold. 73% of the 30 homes on the market today are still sitting, and the ones that sell take 55 days, and 36% of the last 30 days\u2019 listings went under contract against 27% of all inventory \u2014 homes here either go under contract early or they sit.",
+   "flags": 2,
+   "flag_color": "red",
+   "flag_hex": "#B3261E",
+   "headline": "Momentum Is Very Active in Haymarket Family Homes \u2014 5 of the Last 12 Listings Went Under Contract",
+   "sub": "Despite strong momentum, 43% of listings withdrew unsold \u2014 23 of the last 54 \u2014 and 73% of the 30 homes standing today have no contract \u2014 a buyer\u2019s market. The ones that sell take 55 days.",
    "stats": [
     [
      "57%",
@@ -744,11 +743,11 @@
      "Under contract"
     ],
     [
-     "72",
+     "55",
      "Days on market, active and pending"
     ],
     [
-     "36%",
+     "42%",
      "Under contract on homes listed 30 days"
     ],
     [
@@ -756,15 +755,15 @@
      "Of all listings, under contract in 14 days"
     ]
    ],
-   "capsule": "SELLER\u2019S MARKET \u2014 GREEN FLAG",
-   "read": "36% of the homes listed in the last 30 days went under contract, and 13% of the listings here went under contract in the last 14 days.",
+   "capsule": "CURRENT MARKET \u2014 DOUBLE RED FLAG",
+   "read": "42% of the homes listed in the last 30 days went under contract, and 13% of the listings here went under contract in the last 14 days.",
    "meta": "HAYMARKET \u00b7 FAMILY HOMES \u00b7 AS OF December 2, 2026",
    "update": "14% of Haymarket family listings are under contract and the homes on the market have been listed an average of 32 days. 39% of the homes listed over the last 30 days went under contract, and 3% went under contract in the last 14 days.",
    "strength": "3.2",
-   "momentum": null
+   "momentum": "MOMENTUM \u2014 VERY ACTIVE"
   },
   "absorption": null,
-  "headline": "Realtors Are Failing to Find Buyers for 43% of Haymarket Family Homes",
+  "headline": "Momentum Is Very Active in Haymarket Family Homes \u2014 5 of the Last 12 Listings Went Under Contract",
   "subheadline": "14% of Haymarket family listings are under contract and the homes on the market have been listed an average of 32 days. 39% of the homes listed over the last 30 days went under contract, and 3% went under contract in the last 14 days.",
   "keystats": "Buyer's Market",
   "week_of": "As of October 12, 2026",
@@ -775,17 +774,17 @@
    "market": "Aldie",
    "uc_30": "67%",
    "under_contract": "56%",
-   "avg_dom": "65",
+   "avg_dom": "42",
    "uc_14": "11%",
    "success_rate": "75%",
-   "control": "Seller's"
+   "control": "Neutral"
   },
   "conditions": {
-   "flags": 2,
-   "flag_color": "green",
-   "flag_hex": "#1B9E4B",
+   "flags": 1,
+   "flag_color": "yellow",
+   "flag_hex": "#F2C117",
    "headline": "Aldie Luxury Homes: 75% of Listings Sell",
-   "sub": "Realtors failed to find buyers for 25% of listings \u2014 7 of the last 28 came off the market unsold. 44% of the 9 homes on the market today are still sitting, and the ones that sell take 42 days.",
+   "sub": "25% of listings withdrew unsold \u2014 7 of the last 28 \u2014 and 44% of the 9 homes standing today have no contract \u2014 a neutral market. The ones that sell take 42 days.",
    "stats": [
     [
      "75%",
@@ -796,7 +795,7 @@
      "Under contract"
     ],
     [
-     "65",
+     "42",
      "Days on market, active and pending"
     ],
     [
@@ -808,7 +807,7 @@
      "Of all listings, under contract in 14 days"
     ]
    ],
-   "capsule": "STRONG SELLER\u2019S MARKET \u2014 DOUBLE GREEN FLAG",
+   "capsule": "CURRENT MARKET \u2014 YELLOW FLAG",
    "read": "67% of the homes listed in the last 30 days went under contract, and 11% of the listings here went under contract in the last 14 days.",
    "meta": "ALDIE \u00b7 LUXURY HOMES \u00b7 AS OF December 2, 2026",
    "update": "42% of Aldie luxury listings are under contract and the homes on the market have been listed an average of 25 days. 75% of the homes listed over the last 30 days went under contract, and 33% went under contract in the last 14 days.",
@@ -825,19 +824,19 @@
  "Leesburg_Family_Market_Snapshot": {
   "stats": {
    "market": "Leesburg",
-   "uc_30": "41%",
+   "uc_30": "43%",
    "under_contract": "35%",
-   "avg_dom": "57",
+   "avg_dom": "50",
    "uc_14": "12%",
    "success_rate": "60%",
-   "control": "Seller's"
+   "control": "Buyer's"
   },
   "conditions": {
    "flags": 2,
-   "flag_color": "green",
-   "flag_hex": "#1B9E4B",
-   "headline": "Good Listings Are Selling in Leesburg Family Homes \u2014 9 of the Last 22 Listings Went Under Contract",
-   "sub": "Realtors failed to find buyers for 40% of listings \u2014 33 of the last 82 came off the market unsold. 65% of the 65 homes on the market today are still sitting, and the ones that sell take 50 days, and 41% of the last 30 days\u2019 listings went under contract against 35% of all inventory \u2014 homes here either go under contract early or they sit.",
+   "flag_color": "red",
+   "flag_hex": "#B3261E",
+   "headline": "Momentum Is Very Active in Leesburg Family Homes \u2014 10 of the Last 23 Listings Went Under Contract",
+   "sub": "Despite strong momentum, 40% of listings withdrew unsold \u2014 33 of the last 82 \u2014 and 65% of the 65 homes standing today have no contract \u2014 a buyer\u2019s market. The ones that sell take 50 days.",
    "stats": [
     [
      "60%",
@@ -848,11 +847,11 @@
      "Under contract"
     ],
     [
-     "57",
+     "50",
      "Days on market, active and pending"
     ],
     [
-     "41%",
+     "43%",
      "Under contract on homes listed 30 days"
     ],
     [
@@ -860,15 +859,15 @@
      "Of all listings, under contract in 14 days"
     ]
    ],
-   "capsule": "STRONG SELLER\u2019S MARKET \u2014 DOUBLE GREEN FLAG",
-   "read": "41% of the homes listed in the last 30 days went under contract, and 12% of the listings here went under contract in the last 14 days.",
+   "capsule": "CURRENT MARKET \u2014 DOUBLE RED FLAG",
+   "read": "43% of the homes listed in the last 30 days went under contract, and 12% of the listings here went under contract in the last 14 days.",
    "meta": "LEESBURG \u00b7 FAMILY HOMES \u00b7 AS OF December 2, 2026",
    "update": "20% of Leesburg* family listings are under contract and the homes on the market have been listed an average of 25 days. 28% of the homes listed over the last 30 days went under contract, and 12% went under contract in the last 14 days.",
    "strength": "3.8",
-   "momentum": null
+   "momentum": "MOMENTUM \u2014 VERY ACTIVE"
   },
   "absorption": null,
-  "headline": "Good Listings Are Selling in Leesburg Family Homes \u2014 9 of the Last 22 Listings Went Under Contract",
+  "headline": "Momentum Is Very Active in Leesburg Family Homes \u2014 10 of the Last 23 Listings Went Under Contract",
   "subheadline": "20% of Leesburg* family listings are under contract and the homes on the market have been listed an average of 25 days. 28% of the homes listed over the last 30 days went under contract, and 12% went under contract in the last 14 days.",
   "keystats": "Buyer's Market",
   "week_of": "As of October 12, 2026",
@@ -879,7 +878,7 @@
    "under_contract": "53%",
    "uc_30": "100%",
    "avg_dom": "74",
-   "success_rate": "68%"
+   "success_rate": "73%"
   },
   "refreshed_from": "mss_pages (December 2, 2026)"
  },
@@ -944,18 +943,18 @@
  "Arlington_Family_Market_Snapshot": {
   "stats": {
    "under_contract": "38%",
-   "uc_30": "43%",
-   "avg_dom": "55",
+   "uc_30": "42%",
+   "avg_dom": "39",
    "success_rate": "69%",
    "uc_14": "18%",
-   "control": "Seller's"
+   "control": "Buyer's"
   },
   "refreshed_from": "mss_pages (December 2, 2026)",
-  "headline": "Good Listings Are Selling in Arlington Family Homes \u2014 22 of the Last 51 Listings Went Under Contract",
+  "headline": "Momentum Is Very Active in Arlington Family Homes \u2014 21 of the Last 50 Listings Went Under Contract",
   "conditions": {
-   "headline": "Good Listings Are Selling in Arlington Family Homes \u2014 22 of the Last 51 Listings Went Under Contract",
-   "capsule": "STRONG SELLER\u2019S MARKET \u2014 DOUBLE GREEN FLAG",
-   "read": "43% of the homes listed in the last 30 days went under contract, and 18% of the listings here went under contract in the last 14 days.",
+   "headline": "Momentum Is Very Active in Arlington Family Homes \u2014 21 of the Last 50 Listings Went Under Contract",
+   "capsule": "CURRENT MARKET \u2014 DOUBLE RED FLAG",
+   "read": "42% of the homes listed in the last 30 days went under contract, and 18% of the listings here went under contract in the last 14 days.",
    "meta": "AS OF December 2, 2026",
    "stats": [
     [
@@ -967,11 +966,11 @@
      "Under contract"
     ],
     [
-     "55",
+     "39",
      "Days on market, active and pending"
     ],
     [
-     "43%",
+     "42%",
      "Under contract on homes listed 30 days"
     ],
     [
@@ -980,25 +979,26 @@
     ]
    ],
    "flags": 2,
-   "flag_color": "green",
-   "flag_hex": "#1B9E4B",
-   "sub": "Realtors failed to find buyers for 31% of listings \u2014 70 of the last 229 came off the market unsold. 62% of the 120 homes on the market today are still sitting, and the ones that sell take 39 days, and 43% of the last 30 days\u2019 listings went under contract against 38% of all inventory \u2014 homes here either go under contract early or they sit."
+   "flag_color": "red",
+   "flag_hex": "#B3261E",
+   "sub": "Despite strong momentum, 31% of listings withdrew unsold \u2014 70 of the last 229 \u2014 and 62% of the 120 homes standing today have no contract \u2014 a buyer\u2019s market. The ones that sell take 39 days.",
+   "momentum": "MOMENTUM \u2014 VERY ACTIVE"
   }
  },
  "Arlington_Luxury_Market_Snapshot": {
   "stats": {
    "under_contract": "12%",
-   "uc_30": "33%",
-   "avg_dom": "71",
+   "uc_30": "14%",
+   "avg_dom": "66",
    "success_rate": "57%",
    "uc_14": "4%",
-   "control": "Seller's"
+   "control": "Buyer's"
   },
-  "headline": "Realtors Are Failing to Find Buyers for 43% of Arlington Luxury Homes",
+  "headline": "Momentum Has Stalled in Arlington Luxury Homes \u2014 Only 1 of the Last 7 Listings Went Under Contract",
   "conditions": {
-   "headline": "Realtors Are Failing to Find Buyers for 43% of Arlington Luxury Homes",
-   "capsule": "SELLER\u2019S MARKET \u2014 GREEN FLAG",
-   "read": "33% of the homes listed in the last 30 days went under contract, and 4% of the listings here went under contract in the last 14 days.",
+   "headline": "Momentum Has Stalled in Arlington Luxury Homes \u2014 Only 1 of the Last 7 Listings Went Under Contract",
+   "capsule": "CURRENT MARKET \u2014 DOUBLE RED FLAG",
+   "read": "14% of the homes listed in the last 30 days went under contract, and 4% of the listings here went under contract in the last 14 days.",
    "meta": "AS OF December 2, 2026",
    "stats": [
     [
@@ -1010,11 +1010,11 @@
      "Under contract"
     ],
     [
-     "71",
+     "66",
      "Days on market, active and pending"
     ],
     [
-     "33%",
+     "14%",
      "Under contract on homes listed 30 days"
     ],
     [
@@ -1022,10 +1022,11 @@
      "Of all listings, under contract in 14 days"
     ]
    ],
-   "flags": 1,
-   "flag_color": "green",
-   "flag_hex": "#1B9E4B",
-   "sub": "Realtors failed to find buyers for 43% of listings \u2014 16 of the last 37 came off the market unsold. 88% of the 24 homes on the market today are still sitting, and the ones that sell take 66 days, and 33% of the last 30 days\u2019 listings went under contract against 12% of all inventory \u2014 homes here either go under contract early or they sit."
+   "flags": 2,
+   "flag_color": "red",
+   "flag_hex": "#B3261E",
+   "sub": "The ground agrees: 43% of listings withdrew unsold \u2014 16 of the last 37 \u2014 and 88% of the 24 homes standing today have no contract \u2014 a buyer\u2019s market. The ones that sell take 66 days.",
+   "momentum": "MOMENTUM \u2014 RED FLAG"
   },
   "refreshed_from": "mss_pages (December 2, 2026)"
  },
@@ -1034,7 +1035,7 @@
    "under_contract": "38%",
    "uc_30": "41%",
    "avg_dom": "55",
-   "success_rate": "69%"
+   "success_rate": "75%"
   },
   "refreshed_from": "mss_pages (December 2, 2026)"
  },
@@ -1082,18 +1083,18 @@
  "Ashburn_Family_Market_Snapshot": {
   "stats": {
    "under_contract": "42%",
-   "uc_30": "58%",
-   "avg_dom": "41",
+   "uc_30": "53%",
+   "avg_dom": "28",
    "success_rate": "70%",
    "uc_14": "16%",
-   "control": "Seller's"
+   "control": "Neutral"
   },
   "refreshed_from": "mss_pages (December 2, 2026)",
-  "headline": "Ashburn Family Home Sellers Get the Green Light \u2014 58% of the Last 30 Days Went Under Contract",
+  "headline": "Momentum Is Red Hot in Ashburn Family Homes \u2014 9 of the Last 17 Listings Went Under Contract",
   "conditions": {
-   "headline": "Ashburn Family Home Sellers Get the Green Light \u2014 58% of the Last 30 Days Went Under Contract",
-   "capsule": "STRONG SELLER\u2019S MARKET \u2014 DOUBLE GREEN FLAG",
-   "read": "58% of the homes listed in the last 30 days went under contract, and 16% of the listings here went under contract in the last 14 days.",
+   "headline": "Momentum Is Red Hot in Ashburn Family Homes \u2014 9 of the Last 17 Listings Went Under Contract",
+   "capsule": "CURRENT MARKET \u2014 YELLOW FLAG",
+   "read": "53% of the homes listed in the last 30 days went under contract, and 16% of the listings here went under contract in the last 14 days.",
    "meta": "AS OF December 2, 2026",
    "stats": [
     [
@@ -1105,11 +1106,11 @@
      "Under contract"
     ],
     [
-     "41",
+     "28",
      "Days on market, active and pending"
     ],
     [
-     "58%",
+     "53%",
      "Under contract on homes listed 30 days"
     ],
     [
@@ -1117,25 +1118,26 @@
      "Of all listings, under contract in 14 days"
     ]
    ],
-   "flags": 2,
-   "flag_color": "green",
-   "flag_hex": "#1B9E4B",
-   "sub": "Realtors failed to find buyers for 30% of listings \u2014 23 of the last 76 came off the market unsold. 58% of the 31 homes on the market today are still sitting, and the ones that sell take 28 days, and 58% of the last 30 days\u2019 listings went under contract against 42% of all inventory \u2014 homes here either go under contract early or they sit."
+   "flags": 1,
+   "flag_color": "yellow",
+   "flag_hex": "#F2C117",
+   "sub": "30% of listings withdrew unsold \u2014 23 of the last 76 \u2014 and 58% of the 31 homes standing today have no contract \u2014 a neutral market. The ones that sell take 28 days.",
+   "momentum": "MOMENTUM \u2014 RED HOT"
   }
  },
  "Ashburn_Luxury_Market_Snapshot": {
   "stats": {
    "under_contract": "56%",
    "uc_30": "100%",
-   "avg_dom": "82",
+   "avg_dom": "71",
    "success_rate": "52%",
    "uc_14": "6%",
-   "control": "Seller's"
+   "control": "Neutral"
   },
   "headline": "Realtors Are Failing to Find Buyers for 48% of Ashburn Luxury Homes",
   "conditions": {
    "headline": "Realtors Are Failing to Find Buyers for 48% of Ashburn Luxury Homes",
-   "capsule": "STRONG SELLER\u2019S MARKET \u2014 DOUBLE GREEN FLAG",
+   "capsule": "CURRENT MARKET \u2014 RED FLAG",
    "read": "100% of the homes listed in the last 30 days went under contract, and 6% of the listings here went under contract in the last 14 days.",
    "meta": "AS OF December 2, 2026",
    "stats": [
@@ -1148,7 +1150,7 @@
      "Under contract"
     ],
     [
-     "82",
+     "71",
      "Days on market, active and pending"
     ],
     [
@@ -1160,10 +1162,10 @@
      "Of all listings, under contract in 14 days"
     ]
    ],
-   "flags": 2,
-   "flag_color": "green",
-   "flag_hex": "#1B9E4B",
-   "sub": "Realtors failed to find buyers for 48% of listings \u2014 16 of the last 33 came off the market unsold. 44% of the 16 homes on the market today are still sitting, and the ones that sell take 71 days."
+   "flags": 1,
+   "flag_color": "red",
+   "flag_hex": "#B3261E",
+   "sub": "48% of listings withdrew unsold \u2014 16 of the last 33 \u2014 and 44% of the 16 homes standing today have no contract \u2014 a neutral market. The ones that sell take 71 days."
   },
   "refreshed_from": "mss_pages (December 2, 2026)"
  },
@@ -1172,7 +1174,7 @@
    "under_contract": "42%",
    "uc_30": "56%",
    "avg_dom": "41",
-   "success_rate": "70%"
+   "success_rate": "80%"
   },
   "refreshed_from": "mss_pages (December 2, 2026)"
  },
@@ -1181,25 +1183,25 @@
    "under_contract": "46%",
    "uc_30": "47%",
    "avg_dom": "41",
-   "success_rate": "80%"
+   "success_rate": "81%"
   },
   "refreshed_from": "mss_pages (December 2, 2026)"
  },
  "Chantilly_Family_Market_Snapshot": {
   "stats": {
    "under_contract": "35%",
-   "uc_30": "57%",
-   "avg_dom": "39",
+   "uc_30": "50%",
+   "avg_dom": "30",
    "success_rate": "81%",
    "uc_14": "15%",
-   "control": "Seller's"
+   "control": "Buyer's"
   },
   "refreshed_from": "mss_pages (December 2, 2026)",
-  "headline": "Chantilly Family Home Sellers Get the Green Light \u2014 57% of the Last 30 Days Went Under Contract",
+  "headline": "Momentum Is Red Hot in Chantilly Family Homes \u2014 3 of the Last 6 Listings Went Under Contract",
   "conditions": {
-   "headline": "Chantilly Family Home Sellers Get the Green Light \u2014 57% of the Last 30 Days Went Under Contract",
-   "capsule": "STRONG SELLER\u2019S MARKET \u2014 DOUBLE GREEN FLAG",
-   "read": "57% of the homes listed in the last 30 days went under contract, and 15% of the listings here went under contract in the last 14 days.",
+   "headline": "Momentum Is Red Hot in Chantilly Family Homes \u2014 3 of the Last 6 Listings Went Under Contract",
+   "capsule": "CURRENT MARKET \u2014 YELLOW FLAG",
+   "read": "50% of the homes listed in the last 30 days went under contract, and 15% of the listings here went under contract in the last 14 days.",
    "meta": "AS OF December 2, 2026",
    "stats": [
     [
@@ -1211,11 +1213,11 @@
      "Under contract"
     ],
     [
-     "39",
+     "30",
      "Days on market, active and pending"
     ],
     [
-     "57%",
+     "50%",
      "Under contract on homes listed 30 days"
     ],
     [
@@ -1223,26 +1225,27 @@
      "Of all listings, under contract in 14 days"
     ]
    ],
-   "flags": 2,
-   "flag_color": "green",
-   "flag_hex": "#1B9E4B",
-   "sub": "Realtors failed to find buyers for 19% of listings \u2014 9 of the last 47 came off the market unsold. 65% of the 20 homes on the market today are still sitting, and the ones that sell take 30 days, and 57% of the last 30 days\u2019 listings went under contract against 35% of all inventory \u2014 homes here either go under contract early or they sit."
+   "flags": 1,
+   "flag_color": "yellow",
+   "flag_hex": "#F2C117",
+   "sub": "Despite strong momentum, 19% of listings withdrew unsold \u2014 9 of the last 47 \u2014 and 65% of the 20 homes standing today have no contract \u2014 a buyer\u2019s market. The ones that sell take 30 days.",
+   "momentum": "MOMENTUM \u2014 RED HOT"
   }
  },
  "Chantilly_Luxury_Market_Snapshot": {
   "stats": {
    "under_contract": "25%",
-   "uc_30": "50%",
-   "avg_dom": "29",
+   "uc_30": "33%",
+   "avg_dom": "18",
    "success_rate": "74%",
    "uc_14": "25%",
-   "control": "Neutral"
+   "control": "Buyer's"
   },
   "headline": "Chantilly Luxury Homes: 74% of Listings Sell",
   "conditions": {
    "headline": "Chantilly Luxury Homes: 74% of Listings Sell",
-   "capsule": "NEUTRAL MARKET \u2014 YELLOW FLAG",
-   "read": "50% of the homes listed in the last 30 days went under contract, and none of the listings here went under contract in the last 14 days.",
+   "capsule": "CURRENT MARKET \u2014 YELLOW FLAG",
+   "read": "33% of the homes listed in the last 30 days went under contract, and none of the listings here went under contract in the last 14 days.",
    "meta": "AS OF December 2, 2026",
    "stats": [
     [
@@ -1254,18 +1257,18 @@
      "Under contract"
     ],
     [
-     "29",
+     "18",
      "Days on market, active and pending"
     ],
     [
-     "50%",
+     "33%",
      "Under contract on homes listed 30 days"
     ]
    ],
    "flags": 1,
    "flag_color": "yellow",
    "flag_hex": "#F2C117",
-   "sub": "Realtors failed to find buyers for 26% of listings \u2014 5 of the last 19 came off the market unsold. 75% of the 4 homes on the market today are still sitting, and the ones that sell take 18 days."
+   "sub": "26% of listings withdrew unsold \u2014 5 of the last 19 \u2014 and 75% of the 4 homes standing today have no contract \u2014 a buyer\u2019s market. The ones that sell take 18 days."
   },
   "refreshed_from": "mss_pages (December 2, 2026)"
  },
@@ -1274,25 +1277,25 @@
    "under_contract": "35%",
    "uc_30": "50%",
    "avg_dom": "39",
-   "success_rate": "81%"
+   "success_rate": "85%"
   },
   "refreshed_from": "mss_pages (December 2, 2026)"
  },
  "Fairfax_City_Family_Market_Snapshot": {
   "stats": {
    "under_contract": "50%",
-   "uc_30": "64%",
-   "avg_dom": "44",
+   "uc_30": "60%",
+   "avg_dom": "32",
    "success_rate": "76%",
    "uc_14": "20%",
-   "control": "Seller's"
+   "control": "Neutral"
   },
   "refreshed_from": "mss_pages (December 2, 2026)",
-  "headline": "Sellers Control the Fairfax Family Market",
+  "headline": "Neither Side Controls the Fairfax Family Market",
   "conditions": {
-   "headline": "Sellers Control the Fairfax Family Market",
-   "capsule": "STRONG SELLER\u2019S MARKET \u2014 DOUBLE GREEN FLAG",
-   "read": "64% of the homes listed in the last 30 days went under contract, and 20% of the listings here went under contract in the last 14 days.",
+   "headline": "Neither Side Controls the Fairfax Family Market",
+   "capsule": "CURRENT MARKET \u2014 YELLOW FLAG",
+   "read": "60% of the homes listed in the last 30 days went under contract, and 20% of the listings here went under contract in the last 14 days.",
    "meta": "AS OF December 2, 2026",
    "stats": [
     [
@@ -1304,11 +1307,11 @@
      "Under contract"
     ],
     [
-     "44",
+     "32",
      "Days on market, active and pending"
     ],
     [
-     "64%",
+     "60%",
      "Under contract on homes listed 30 days"
     ],
     [
@@ -1316,9 +1319,10 @@
      "Of all listings, under contract in 14 days"
     ]
    ],
-   "flags": 2,
-   "flag_color": "green",
-   "flag_hex": "#1B9E4B"
+   "flags": 1,
+   "flag_color": "yellow",
+   "flag_hex": "#F2C117",
+   "momentum": "MOMENTUM \u2014 RED HOT"
   }
  },
  "Fairfax_City_Market_Snapshot": {
@@ -1326,7 +1330,7 @@
    "under_contract": "50%",
    "uc_30": "61%",
    "avg_dom": "44",
-   "success_rate": "76%"
+   "success_rate": "81%"
   },
   "refreshed_from": "mss_pages (December 2, 2026)"
  },
@@ -1342,17 +1346,17 @@
  "Fairfax_Station_Family_Market_Snapshot": {
   "stats": {
    "under_contract": "83%",
-   "uc_30": "75%",
-   "avg_dom": "26",
+   "uc_30": "71%",
+   "avg_dom": "20",
    "success_rate": "73%",
    "uc_14": "17%",
    "control": "Seller's"
   },
-  "headline": "Fairfax Station Family Home Sellers Get the Green Light \u2014 75% of the Last 30 Days Went Under Contract",
+  "headline": "Momentum Is Red Hot in Fairfax Station Family Homes \u2014 5 of the Last 7 Listings Went Under Contract",
   "conditions": {
-   "headline": "Fairfax Station Family Home Sellers Get the Green Light \u2014 75% of the Last 30 Days Went Under Contract",
-   "capsule": "STRONG SELLER\u2019S MARKET \u2014 DOUBLE GREEN FLAG",
-   "read": "75% of the homes listed in the last 30 days went under contract, and 17% of the listings here went under contract in the last 14 days.",
+   "headline": "Momentum Is Red Hot in Fairfax Station Family Homes \u2014 5 of the Last 7 Listings Went Under Contract",
+   "capsule": "CURRENT MARKET \u2014 GREEN FLAG",
+   "read": "71% of the homes listed in the last 30 days went under contract, and 17% of the listings here went under contract in the last 14 days.",
    "meta": "AS OF December 2, 2026",
    "stats": [
     [
@@ -1364,11 +1368,11 @@
      "Under contract"
     ],
     [
-     "26",
+     "20",
      "Days on market, active and pending"
     ],
     [
-     "75%",
+     "71%",
      "Under contract on homes listed 30 days"
     ],
     [
@@ -1376,10 +1380,11 @@
      "Of all listings, under contract in 14 days"
     ]
    ],
-   "flags": 2,
+   "flags": 1,
    "flag_color": "green",
    "flag_hex": "#1B9E4B",
-   "sub": "Realtors failed to find buyers for 27% of listings \u2014 7 of the last 26 came off the market unsold. 17% of the 12 homes on the market today are still sitting, and the ones that sell take 20 days."
+   "sub": "The ground agrees: 27% of listings withdrew unsold \u2014 7 of the last 26 \u2014 and 17% of the 12 homes standing today have no contract \u2014 a seller\u2019s market. The ones that sell take 20 days.",
+   "momentum": "MOMENTUM \u2014 RED HOT"
   },
   "refreshed_from": "mss_pages (December 2, 2026)"
  },
@@ -1387,16 +1392,16 @@
   "stats": {
    "under_contract": "50%",
    "uc_30": "50%",
-   "avg_dom": "72",
+   "avg_dom": "58",
    "success_rate": "67%",
    "uc_14": "12%",
-   "control": "Seller's"
+   "control": "Neutral"
   },
   "refreshed_from": "mss_pages (December 2, 2026)",
   "headline": "Realtors Are Failing to Find Buyers for 33% of Fairfax Station Luxury Homes",
   "conditions": {
    "headline": "Realtors Are Failing to Find Buyers for 33% of Fairfax Station Luxury Homes",
-   "capsule": "STRONG SELLER\u2019S MARKET \u2014 DOUBLE GREEN FLAG",
+   "capsule": "CURRENT MARKET \u2014 RED FLAG",
    "read": "50% of the homes listed in the last 30 days went under contract, and 12% of the listings here went under contract in the last 14 days.",
    "meta": "AS OF December 2, 2026",
    "stats": [
@@ -1409,7 +1414,7 @@
      "Under contract"
     ],
     [
-     "72",
+     "58",
      "Days on market, active and pending"
     ],
     [
@@ -1421,10 +1426,10 @@
      "Of all listings, under contract in 14 days"
     ]
    ],
-   "flags": 2,
-   "flag_color": "green",
-   "flag_hex": "#1B9E4B",
-   "sub": "Realtors failed to find buyers for 33% of listings \u2014 3 of the last 9 came off the market unsold. 50% of the 8 homes on the market today are still sitting, and the ones that sell take 58 days."
+   "flags": 1,
+   "flag_color": "red",
+   "flag_hex": "#B3261E",
+   "sub": "33% of listings withdrew unsold \u2014 3 of the last 9 \u2014 and 50% of the 8 homes standing today have no contract \u2014 a neutral market. The ones that sell take 58 days."
   }
  },
  "Fairfax_Station_Market_Snapshot": {
@@ -1432,25 +1437,25 @@
    "under_contract": "83%",
    "uc_30": "57%",
    "avg_dom": "26",
-   "success_rate": "73%"
+   "success_rate": "86%"
   },
   "refreshed_from": "mss_pages (December 2, 2026)"
  },
  "Falls_Church_Family_Market_Snapshot": {
   "stats": {
    "under_contract": "36%",
-   "uc_30": "38%",
-   "avg_dom": "44",
+   "uc_30": "30%",
+   "avg_dom": "36",
    "success_rate": "68%",
    "uc_14": "18%",
-   "control": "Seller's"
+   "control": "Buyer's"
   },
   "refreshed_from": "mss_pages (December 2, 2026)",
-  "headline": "Realtors Are Failing to Find Buyers for 32% of Falls Church Family Homes",
+  "headline": "Momentum Is Mixed in Falls Church Family Homes \u2014 9 of the Last 30 Listings Went Under Contract",
   "conditions": {
-   "headline": "Realtors Are Failing to Find Buyers for 32% of Falls Church Family Homes",
-   "capsule": "SELLER\u2019S MARKET \u2014 GREEN FLAG",
-   "read": "38% of the homes listed in the last 30 days went under contract, and 18% of the listings here went under contract in the last 14 days.",
+   "headline": "Momentum Is Mixed in Falls Church Family Homes \u2014 9 of the Last 30 Listings Went Under Contract",
+   "capsule": "CURRENT MARKET \u2014 DOUBLE RED FLAG",
+   "read": "30% of the homes listed in the last 30 days went under contract, and 18% of the listings here went under contract in the last 14 days.",
    "meta": "AS OF December 2, 2026",
    "stats": [
     [
@@ -1462,11 +1467,11 @@
      "Under contract"
     ],
     [
-     "44",
+     "36",
      "Days on market, active and pending"
     ],
     [
-     "38%",
+     "30%",
      "Under contract on homes listed 30 days"
     ],
     [
@@ -1474,26 +1479,27 @@
      "Of all listings, under contract in 14 days"
     ]
    ],
-   "flags": 1,
-   "flag_color": "green",
-   "flag_hex": "#1B9E4B",
-   "sub": "Realtors failed to find buyers for 32% of listings \u2014 48 of the last 151 came off the market unsold. 64% of the 72 homes on the market today are still sitting, and the ones that sell take 36 days, and 38% of the last 30 days\u2019 listings went under contract against 36% of all inventory \u2014 homes here either go under contract early or they sit."
+   "flags": 2,
+   "flag_color": "red",
+   "flag_hex": "#B3261E",
+   "sub": "32% of listings withdrew unsold \u2014 48 of the last 151 \u2014 and 64% of the 72 homes standing today have no contract \u2014 a buyer\u2019s market. The ones that sell take 36 days.",
+   "momentum": "MOMENTUM \u2014 YELLOW FLAG"
   }
  },
  "Falls_Church_Luxury_Market_Snapshot": {
   "stats": {
    "under_contract": "33%",
-   "uc_30": "50%",
+   "uc_30": "67%",
    "avg_dom": "67",
    "success_rate": "37%",
    "uc_14": "6%",
-   "control": "Seller's"
+   "control": "Buyer's"
   },
   "headline": "Realtors Are Failing to Find Buyers for 63% of Falls Church Luxury Homes",
   "conditions": {
    "headline": "Realtors Are Failing to Find Buyers for 63% of Falls Church Luxury Homes",
-   "capsule": "SELLER\u2019S MARKET \u2014 GREEN FLAG",
-   "read": "50% of the homes listed in the last 30 days went under contract, and 6% of the listings here went under contract in the last 14 days.",
+   "capsule": "CURRENT MARKET \u2014 DOUBLE RED FLAG",
+   "read": "67% of the homes listed in the last 30 days went under contract, and 6% of the listings here went under contract in the last 14 days.",
    "meta": "AS OF December 2, 2026",
    "stats": [
     [
@@ -1509,7 +1515,7 @@
      "Days on market, active and pending"
     ],
     [
-     "50%",
+     "67%",
      "Under contract on homes listed 30 days"
     ],
     [
@@ -1517,10 +1523,10 @@
      "Of all listings, under contract in 14 days"
     ]
    ],
-   "flags": 1,
-   "flag_color": "green",
-   "flag_hex": "#1B9E4B",
-   "sub": "Realtors failed to find buyers for 63% of listings \u2014 19 of the last 30 came off the market unsold. 67% of the 18 homes on the market today are still sitting, and the ones that sell take 67 days."
+   "flags": 2,
+   "flag_color": "red",
+   "flag_hex": "#B3261E",
+   "sub": "63% of listings withdrew unsold \u2014 19 of the last 30 \u2014 and 67% of the 18 homes standing today have no contract \u2014 a buyer\u2019s market. The ones that sell take 67 days."
   },
   "refreshed_from": "mss_pages (December 2, 2026)"
  },
@@ -1529,7 +1535,7 @@
    "under_contract": "36%",
    "uc_30": "41%",
    "avg_dom": "44",
-   "success_rate": "68%"
+   "success_rate": "37%"
   },
   "refreshed_from": "mss_pages (December 2, 2026)"
  },
@@ -1545,17 +1551,17 @@
  "Great_Falls_Family_Market_Snapshot": {
   "stats": {
    "under_contract": "25%",
-   "uc_30": "38%",
-   "avg_dom": "34",
+   "uc_30": "20%",
+   "avg_dom": "51",
    "success_rate": "48%",
    "uc_14": "10%",
-   "control": "Seller's"
+   "control": "Buyer's"
   },
-  "headline": "Realtors Are Failing to Find Buyers for 52% of Great Falls Family Homes",
+  "headline": "Momentum Has Stalled in Great Falls Family Homes \u2014 Only 2 of the Last 10 Listings Went Under Contract",
   "conditions": {
-   "headline": "Realtors Are Failing to Find Buyers for 52% of Great Falls Family Homes",
-   "capsule": "SELLER\u2019S MARKET \u2014 GREEN FLAG",
-   "read": "38% of the homes listed in the last 30 days went under contract, and none of the listings here went under contract in the last 14 days.",
+   "headline": "Momentum Has Stalled in Great Falls Family Homes \u2014 Only 2 of the Last 10 Listings Went Under Contract",
+   "capsule": "CURRENT MARKET \u2014 DOUBLE RED FLAG",
+   "read": "20% of the homes listed in the last 30 days went under contract, and none of the listings here went under contract in the last 14 days.",
    "meta": "AS OF December 2, 2026",
    "stats": [
     [
@@ -1567,18 +1573,19 @@
      "Under contract"
     ],
     [
-     "34",
+     "51",
      "Days on market, active and pending"
     ],
     [
-     "38%",
+     "20%",
      "Under contract on homes listed 30 days"
     ]
    ],
-   "flags": 1,
-   "flag_color": "green",
-   "flag_hex": "#1B9E4B",
-   "sub": "Realtors failed to find buyers for 52% of listings \u2014 17 of the last 33 came off the market unsold. 75% of the 20 homes on the market today are still sitting, and the ones that sell take 51 days, and 38% of the last 30 days\u2019 listings went under contract against 25% of all inventory \u2014 homes here either go under contract early or they sit."
+   "flags": 2,
+   "flag_color": "red",
+   "flag_hex": "#B3261E",
+   "sub": "The ground agrees: 52% of listings withdrew unsold \u2014 17 of the last 33 \u2014 and 75% of the 20 homes standing today have no contract \u2014 a buyer\u2019s market. The ones that sell take 51 days.",
+   "momentum": "MOMENTUM \u2014 RED FLAG"
   },
   "refreshed_from": "mss_pages (December 2, 2026)"
  },
@@ -1587,7 +1594,7 @@
    "under_contract": "25%",
    "uc_30": "38%",
    "avg_dom": "34",
-   "success_rate": "48%"
+   "success_rate": "75%"
   },
   "refreshed_from": "mss_pages (December 2, 2026)"
  },
@@ -1596,7 +1603,7 @@
    "under_contract": "27%",
    "uc_30": "21%",
    "avg_dom": "72",
-   "success_rate": "57%"
+   "success_rate": "69%"
   },
   "refreshed_from": "mss_pages (December 2, 2026)"
  },
@@ -1605,7 +1612,7 @@
    "under_contract": "35%",
    "uc_30": "38%",
    "avg_dom": "57",
-   "success_rate": "60%"
+   "success_rate": "73%"
   },
   "refreshed_from": "mss_pages (December 2, 2026)"
  },
@@ -1704,15 +1711,15 @@
   "stats": {
    "under_contract": "29%",
    "uc_30": "21%",
-   "avg_dom": "54",
+   "avg_dom": "45",
    "success_rate": "61%",
    "uc_14": "10%",
    "control": "Buyer's"
   },
-  "headline": "Realtors Are Failing to Find Buyers for 39% of McLean Family Homes",
+  "headline": "Momentum Has Stalled in McLean Family Homes \u2014 Only 3 of the Last 14 Listings Went Under Contract",
   "conditions": {
-   "headline": "Realtors Are Failing to Find Buyers for 39% of McLean Family Homes",
-   "capsule": "BUYER\u2019S MARKET \u2014 RED FLAG",
+   "headline": "Momentum Has Stalled in McLean Family Homes \u2014 Only 3 of the Last 14 Listings Went Under Contract",
+   "capsule": "CURRENT MARKET \u2014 DOUBLE RED FLAG",
    "read": "21% of the homes listed in the last 30 days went under contract, and 10% of the listings here went under contract in the last 14 days.",
    "meta": "AS OF December 2, 2026",
    "stats": [
@@ -1725,7 +1732,7 @@
      "Under contract"
     ],
     [
-     "54",
+     "45",
      "Days on market, active and pending"
     ],
     [
@@ -1737,10 +1744,11 @@
      "Of all listings, under contract in 14 days"
     ]
    ],
-   "flags": 1,
+   "flags": 2,
    "flag_color": "red",
    "flag_hex": "#B3261E",
-   "sub": "Realtors failed to find buyers for 39% of listings \u2014 26 of the last 67 came off the market unsold. 71% of the 31 homes on the market today are still sitting, and the ones that sell take 45 days."
+   "sub": "The ground agrees: 39% of listings withdrew unsold \u2014 26 of the last 67 \u2014 and 71% of the 31 homes standing today have no contract \u2014 a buyer\u2019s market. The ones that sell take 45 days.",
+   "momentum": "MOMENTUM \u2014 RED FLAG"
   },
   "refreshed_from": "mss_pages (December 2, 2026)"
  },
@@ -1749,7 +1757,7 @@
    "under_contract": "29%",
    "uc_30": "19%",
    "avg_dom": "54",
-   "success_rate": "61%"
+   "success_rate": "73%"
   },
   "refreshed_from": "mss_pages (December 2, 2026)"
  },
@@ -1797,8 +1805,8 @@
  "Oakton_Family_Market_Snapshot": {
   "stats": {
    "under_contract": "67%",
-   "uc_30": "67%",
-   "avg_dom": "48",
+   "uc_30": "75%",
+   "avg_dom": "38",
    "success_rate": "92%",
    "uc_14": "17%",
    "control": "Seller's"
@@ -1807,8 +1815,8 @@
   "headline": "Oakton Family Homes: 92% of Listings Sell",
   "conditions": {
    "headline": "Oakton Family Homes: 92% of Listings Sell",
-   "capsule": "STRONG SELLER\u2019S MARKET \u2014 DOUBLE GREEN FLAG",
-   "read": "67% of the homes listed in the last 30 days went under contract, and 17% of the listings here went under contract in the last 14 days.",
+   "capsule": "CURRENT MARKET \u2014 DOUBLE GREEN FLAG",
+   "read": "75% of the homes listed in the last 30 days went under contract, and 17% of the listings here went under contract in the last 14 days.",
    "meta": "AS OF December 2, 2026",
    "stats": [
     [
@@ -1820,11 +1828,11 @@
      "Under contract"
     ],
     [
-     "48",
+     "38",
      "Days on market, active and pending"
     ],
     [
-     "67%",
+     "75%",
      "Under contract on homes listed 30 days"
     ],
     [
@@ -1835,7 +1843,7 @@
    "flags": 2,
    "flag_color": "green",
    "flag_hex": "#1B9E4B",
-   "sub": "Realtors failed to find buyers for 8% of listings \u2014 2 of the last 25 came off the market unsold. 33% of the 12 homes on the market today are still sitting, and the ones that sell take 38 days."
+   "sub": "8% of listings withdrew unsold \u2014 2 of the last 25 \u2014 and 33% of the 12 homes standing today have no contract \u2014 a seller\u2019s market. The ones that sell take 38 days."
   }
  },
  "Oakton_Market_Snapshot": {
@@ -1843,7 +1851,7 @@
    "under_contract": "67%",
    "uc_30": "25%",
    "avg_dom": "48",
-   "success_rate": "92%"
+   "success_rate": "95%"
   },
   "refreshed_from": "mss_pages (December 2, 2026)"
  },
@@ -1868,17 +1876,17 @@
  "Purcellville_Family_Market_Snapshot": {
   "stats": {
    "under_contract": "30%",
-   "uc_30": "53%",
-   "avg_dom": "56",
+   "uc_30": "36%",
+   "avg_dom": "42",
    "success_rate": "79%",
    "uc_14": "6%",
-   "control": "Seller's"
+   "control": "Buyer's"
   },
-  "headline": "Purcellville Family Home Sellers Get the Green Light \u2014 53% of the Last 30 Days Went Under Contract",
+  "headline": "Momentum Is Mixed in Purcellville Family Homes \u2014 4 of the Last 11 Listings Went Under Contract",
   "conditions": {
-   "headline": "Purcellville Family Home Sellers Get the Green Light \u2014 53% of the Last 30 Days Went Under Contract",
-   "capsule": "STRONG SELLER\u2019S MARKET \u2014 DOUBLE GREEN FLAG",
-   "read": "53% of the homes listed in the last 30 days went under contract, and 6% of the listings here went under contract in the last 14 days.",
+   "headline": "Momentum Is Mixed in Purcellville Family Homes \u2014 4 of the Last 11 Listings Went Under Contract",
+   "capsule": "CURRENT MARKET \u2014 RED FLAG",
+   "read": "36% of the homes listed in the last 30 days went under contract, and 6% of the listings here went under contract in the last 14 days.",
    "meta": "AS OF December 2, 2026",
    "stats": [
     [
@@ -1890,11 +1898,11 @@
      "Under contract"
     ],
     [
-     "56",
+     "42",
      "Days on market, active and pending"
     ],
     [
-     "53%",
+     "36%",
      "Under contract on homes listed 30 days"
     ],
     [
@@ -1902,10 +1910,11 @@
      "Of all listings, under contract in 14 days"
     ]
    ],
-   "flags": 2,
-   "flag_color": "green",
-   "flag_hex": "#1B9E4B",
-   "sub": "Realtors failed to find buyers for 21% of listings \u2014 6 of the last 29 came off the market unsold. 70% of the 33 homes on the market today are still sitting, and the ones that sell take 42 days, and 53% of the last 30 days\u2019 listings went under contract against 30% of all inventory \u2014 homes here either go under contract early or they sit."
+   "flags": 1,
+   "flag_color": "red",
+   "flag_hex": "#B3261E",
+   "sub": "21% of listings withdrew unsold \u2014 6 of the last 29 \u2014 and 70% of the 33 homes standing today have no contract \u2014 a buyer\u2019s market. The ones that sell take 42 days.",
+   "momentum": "MOMENTUM \u2014 YELLOW FLAG"
   },
   "refreshed_from": "mss_pages (December 2, 2026)"
  },
@@ -1913,15 +1922,15 @@
   "stats": {
    "under_contract": "58%",
    "uc_30": "100%",
-   "avg_dom": "87",
+   "avg_dom": "70",
    "success_rate": "62%",
    "uc_14": "8%",
-   "control": "Seller's"
+   "control": "Neutral"
   },
   "headline": "Realtors Are Failing to Find Buyers for 38% of Purcellville Luxury Homes",
   "conditions": {
    "headline": "Realtors Are Failing to Find Buyers for 38% of Purcellville Luxury Homes",
-   "capsule": "STRONG SELLER\u2019S MARKET \u2014 DOUBLE GREEN FLAG",
+   "capsule": "CURRENT MARKET \u2014 RED FLAG",
    "read": "100% of the homes listed in the last 30 days went under contract, and 8% of the listings here went under contract in the last 14 days.",
    "meta": "AS OF December 2, 2026",
    "stats": [
@@ -1934,7 +1943,7 @@
      "Under contract"
     ],
     [
-     "87",
+     "70",
      "Days on market, active and pending"
     ],
     [
@@ -1946,10 +1955,10 @@
      "Of all listings, under contract in 14 days"
     ]
    ],
-   "flags": 2,
-   "flag_color": "green",
-   "flag_hex": "#1B9E4B",
-   "sub": "Realtors failed to find buyers for 38% of listings \u2014 5 of the last 13 came off the market unsold. 42% of the 12 homes on the market today are still sitting, and the ones that sell take 70 days."
+   "flags": 1,
+   "flag_color": "red",
+   "flag_hex": "#B3261E",
+   "sub": "38% of listings withdrew unsold \u2014 5 of the last 13 \u2014 and 42% of the 12 homes standing today have no contract \u2014 a neutral market. The ones that sell take 70 days."
   },
   "refreshed_from": "mss_pages (December 2, 2026)"
  },
@@ -1958,28 +1967,29 @@
    "under_contract": "30%",
    "uc_30": "44%",
    "avg_dom": "56",
-   "success_rate": "79%"
+   "success_rate": "78%"
   },
   "refreshed_from": "mss_pages (December 2, 2026)"
  },
  "Reston_Luxury_Market_Snapshot": {
   "stats": {
    "under_contract": "50%",
-   "uc_30": "0%",
-   "avg_dom": "83",
+   "uc_30": "100%",
+   "avg_dom": "42",
    "success_rate": "83%",
-   "control": "Neutral"
+   "control": "Neutral",
+   "uc_14": "50%"
   },
   "refreshed_from": "mss_pages (December 2, 2026)",
-  "headline": "Buyers Control the Reston Luxury Market",
+  "headline": "Reston Luxury Homes: 83% of Listings Sell",
   "conditions": {
-   "headline": "Buyers Control the Reston Luxury Market",
-   "capsule": "BUYER\u2019S MARKET \u2014 YELLOW FLAG",
-   "read": "0% of the homes listed in the last 30 days went under contract, and none of the listings here went under contract in the last 14 days.",
-   "meta": "AS OF NOVEMBER 25, 2026",
+   "headline": "Reston Luxury Homes: 83% of Listings Sell",
+   "capsule": "CURRENT MARKET \u2014 GREEN FLAG",
+   "read": "100% of the homes listed in the last 30 days went under contract, and 50% of the listings here went under contract in the last 14 days.",
+   "meta": "AS OF December 2, 2026",
    "stats": [
     [
-     "75%",
+     "83%",
      "Success rate"
     ],
     [
@@ -1987,15 +1997,22 @@
      "Under contract"
     ],
     [
-     "80",
+     "42",
      "Days on market, active and pending"
     ],
     [
-     "",
+     "100%",
      "Under contract on homes listed 30 days"
+    ],
+    [
+     "50%",
+     "Of all listings, under contract in 14 days"
     ]
    ],
-   "flags": 1
+   "flags": 1,
+   "flag_color": "green",
+   "flag_hex": "#1B9E4B",
+   "sub": "17% of listings withdrew unsold \u2014 1 of the last 6 \u2014 and 50% of the 4 homes standing today have no contract \u2014 a neutral market. The ones that sell take 42 days."
   }
  },
  "Reston_Market_Snapshot": {
@@ -2003,7 +2020,7 @@
    "under_contract": "35%",
    "uc_30": "37%",
    "avg_dom": "41",
-   "success_rate": "70%"
+   "success_rate": "76%"
   },
   "refreshed_from": "mss_pages (December 2, 2026)"
  },
@@ -2011,15 +2028,15 @@
   "stats": {
    "under_contract": "32%",
    "uc_30": "33%",
-   "avg_dom": "72",
+   "avg_dom": "57",
    "success_rate": "60%",
    "uc_14": "5%",
-   "control": "Seller's"
+   "control": "Buyer's"
   },
   "headline": "Realtors Are Failing to Find Buyers for 40% of Round Hill Family Homes",
   "conditions": {
    "headline": "Realtors Are Failing to Find Buyers for 40% of Round Hill Family Homes",
-   "capsule": "SELLER\u2019S MARKET \u2014 GREEN FLAG",
+   "capsule": "CURRENT MARKET \u2014 DOUBLE RED FLAG",
    "read": "33% of the homes listed in the last 30 days went under contract, and 5% of the listings here went under contract in the last 14 days.",
    "meta": "AS OF December 2, 2026",
    "stats": [
@@ -2032,7 +2049,7 @@
      "Under contract"
     ],
     [
-     "72",
+     "57",
      "Days on market, active and pending"
     ],
     [
@@ -2044,10 +2061,10 @@
      "Of all listings, under contract in 14 days"
     ]
    ],
-   "flags": 1,
-   "flag_color": "green",
-   "flag_hex": "#1B9E4B",
-   "sub": "Realtors failed to find buyers for 40% of listings \u2014 10 of the last 25 came off the market unsold. 68% of the 22 homes on the market today are still sitting, and the ones that sell take 57 days."
+   "flags": 2,
+   "flag_color": "red",
+   "flag_hex": "#B3261E",
+   "sub": "40% of listings withdrew unsold \u2014 10 of the last 25 \u2014 and 68% of the 22 homes standing today have no contract \u2014 a buyer\u2019s market. The ones that sell take 57 days."
   },
   "refreshed_from": "mss_pages (December 2, 2026)"
  },
@@ -2055,7 +2072,7 @@
   "stats": {
    "under_contract": "67%",
    "uc_30": "100%",
-   "avg_dom": "160",
+   "avg_dom": "141",
    "success_rate": "88%",
    "uc_14": "25%",
    "control": "Buyer's"
@@ -2063,12 +2080,12 @@
   "headline": "Buyers Control the Round Hill Luxury Market",
   "conditions": {
    "headline": "Buyers Control the Round Hill Luxury Market",
-   "capsule": "STRONG BUYER\u2019S MARKET \u2014 DOUBLE RED FLAG",
+   "capsule": "CURRENT MARKET \u2014 DOUBLE RED FLAG",
    "read": "100% of the homes listed in the last 30 days went under contract, and none of the listings here went under contract in the last 14 days.",
    "meta": "AS OF December 2, 2026",
    "stats": [
     [
-     "88%",
+     "",
      "Success rate"
     ],
     [
@@ -2076,11 +2093,11 @@
      "Under contract"
     ],
     [
-     "160",
+     "141",
      "Days on market, active and pending"
     ],
     [
-     "100%",
+     "",
      "Under contract on homes listed 30 days"
     ]
    ],
@@ -2095,25 +2112,25 @@
    "under_contract": "32%",
    "uc_30": "25%",
    "avg_dom": "72",
-   "success_rate": "60%"
+   "success_rate": "75%"
   },
   "refreshed_from": "mss_pages (December 2, 2026)"
  },
  "Sterling_Family_Market_Snapshot": {
   "stats": {
    "under_contract": "30%",
-   "uc_30": "37%",
-   "avg_dom": "41",
+   "uc_30": "30%",
+   "avg_dom": "34",
    "success_rate": "70%",
    "uc_14": "9%",
-   "control": "Seller's"
+   "control": "Buyer's"
   },
   "refreshed_from": "mss_pages (December 2, 2026)",
-  "headline": "Sterling Family Homes: 70% of Listings Sell",
+  "headline": "Momentum Is Mixed in Sterling Family Homes \u2014 8 of the Last 27 Listings Went Under Contract",
   "conditions": {
-   "headline": "Sterling Family Homes: 70% of Listings Sell",
-   "capsule": "SELLER\u2019S MARKET \u2014 GREEN FLAG",
-   "read": "37% of the homes listed in the last 30 days went under contract, and 9% of the listings here went under contract in the last 14 days.",
+   "headline": "Momentum Is Mixed in Sterling Family Homes \u2014 8 of the Last 27 Listings Went Under Contract",
+   "capsule": "CURRENT MARKET \u2014 RED FLAG",
+   "read": "30% of the homes listed in the last 30 days went under contract, and 9% of the listings here went under contract in the last 14 days.",
    "meta": "AS OF December 2, 2026",
    "stats": [
     [
@@ -2125,11 +2142,11 @@
      "Under contract"
     ],
     [
-     "41",
+     "34",
      "Days on market, active and pending"
     ],
     [
-     "37%",
+     "30%",
      "Under contract on homes listed 30 days"
     ],
     [
@@ -2138,15 +2155,16 @@
     ]
    ],
    "flags": 1,
-   "flag_color": "green",
-   "flag_hex": "#1B9E4B",
-   "sub": "Realtors failed to find buyers for 30% of listings \u2014 31 of the last 104 came off the market unsold. 70% of the 56 homes on the market today are still sitting, and the ones that sell take 34 days, and 37% of the last 30 days\u2019 listings went under contract against 30% of all inventory \u2014 homes here either go under contract early or they sit."
+   "flag_color": "red",
+   "flag_hex": "#B3261E",
+   "sub": "30% of listings withdrew unsold \u2014 31 of the last 104 \u2014 and 70% of the 56 homes standing today have no contract \u2014 a buyer\u2019s market. The ones that sell take 34 days.",
+   "momentum": "MOMENTUM \u2014 YELLOW FLAG"
   }
  },
  "Sterling_Luxury_Market_Snapshot": {
   "stats": {
    "under_contract": "33%",
-   "avg_dom": "55",
+   "avg_dom": "47",
    "success_rate": "29%",
    "uc_30": "100%",
    "uc_14": "33%",
@@ -2156,7 +2174,7 @@
   "headline": "Realtors Are Failing to Find Buyers for 71% of Sterling Luxury Homes",
   "conditions": {
    "headline": "Realtors Are Failing to Find Buyers for 71% of Sterling Luxury Homes",
-   "capsule": "STRONG BUYER\u2019S MARKET \u2014 DOUBLE RED FLAG",
+   "capsule": "CURRENT MARKET \u2014 RED FLAG",
    "read": "100% of the homes listed in the last 30 days went under contract, and none of the listings here went under contract in the last 14 days.",
    "meta": "AS OF December 2, 2026",
    "stats": [
@@ -2169,7 +2187,7 @@
      "Under contract"
     ],
     [
-     "55",
+     "47",
      "Days on market, active and pending"
     ],
     [
@@ -2177,10 +2195,10 @@
      "Under contract on homes listed 30 days"
     ]
    ],
-   "flags": 2,
+   "flags": 1,
    "flag_color": "red",
    "flag_hex": "#B3261E",
-   "sub": "Realtors failed to find buyers for 71% of listings \u2014 5 of the last 7 came off the market unsold. 67% of the 3 homes on the market today are still sitting, and the ones that sell take 47 days."
+   "sub": "71% of listings withdrew unsold \u2014 5 of the last 7 \u2014 and 67% of the 3 homes standing today have no contract \u2014 a buyer\u2019s market. The ones that sell take 47 days."
   }
  },
  "Sterling_Market_Snapshot": {
@@ -2188,7 +2206,7 @@
    "under_contract": "30%",
    "uc_30": "34%",
    "avg_dom": "41",
-   "success_rate": "70%"
+   "success_rate": "29%"
   },
   "refreshed_from": "mss_pages (December 2, 2026)"
  },
@@ -2224,7 +2242,7 @@
    "under_contract": "40%",
    "uc_30": "55%",
    "avg_dom": "48",
-   "success_rate": "69%"
+   "success_rate": "80%"
   },
   "refreshed_from": "mss_pages (December 2, 2026)"
  },
@@ -2251,7 +2269,7 @@
   "stats": {
    "under_contract": "10%",
    "uc_30": "50%",
-   "avg_dom": "80",
+   "avg_dom": "55",
    "success_rate": "50%",
    "uc_14": "17%",
    "control": "Buyer's"
@@ -2259,7 +2277,7 @@
   "headline": "Realtors Are Failing to Find Buyers for 50% of Warrenton Luxury Homes",
   "conditions": {
    "headline": "Realtors Are Failing to Find Buyers for 50% of Warrenton Luxury Homes",
-   "capsule": "STRONG BUYER\u2019S MARKET \u2014 DOUBLE RED FLAG",
+   "capsule": "CURRENT MARKET \u2014 DOUBLE RED FLAG",
    "read": "50% of the homes listed in the last 30 days went under contract, and none of the listings here went under contract in the last 14 days.",
    "meta": "AS OF December 2, 2026",
    "stats": [
@@ -2272,7 +2290,7 @@
      "Under contract"
     ],
     [
-     "80",
+     "55",
      "Days on market, active and pending"
     ],
     [
@@ -2283,7 +2301,7 @@
    "flags": 2,
    "flag_color": "red",
    "flag_hex": "#B3261E",
-   "sub": "Realtors failed to find buyers for 50% of listings \u2014 10 of the last 20 came off the market unsold. 90% of the 10 homes on the market today are still sitting, and the ones that sell take 55 days."
+   "sub": "50% of listings withdrew unsold \u2014 10 of the last 20 \u2014 and 90% of the 10 homes standing today have no contract \u2014 a buyer\u2019s market. The ones that sell take 55 days."
   },
   "refreshed_from": "mss_pages (December 2, 2026)"
  },
@@ -2292,7 +2310,7 @@
    "under_contract": "21%",
    "uc_30": "32%",
    "avg_dom": "67",
-   "success_rate": "64%"
+   "success_rate": "74%"
   },
   "refreshed_from": "mss_pages (December 2, 2026)"
  },
@@ -2309,15 +2327,15 @@
   "stats": {
    "under_contract": "22%",
    "uc_30": "20%",
-   "avg_dom": "89",
+   "avg_dom": "92",
    "success_rate": "41%",
    "uc_14": "6%",
    "control": "Buyer's"
   },
-  "headline": "Realtors Are Failing to Find Buyers for 59% of Winchester Luxury Homes",
+  "headline": "Momentum Has Stalled in Winchester Luxury Homes \u2014 Only 1 of the Last 5 Listings Went Under Contract",
   "conditions": {
-   "headline": "Realtors Are Failing to Find Buyers for 59% of Winchester Luxury Homes",
-   "capsule": "BUYER\u2019S MARKET \u2014 RED FLAG",
+   "headline": "Momentum Has Stalled in Winchester Luxury Homes \u2014 Only 1 of the Last 5 Listings Went Under Contract",
+   "capsule": "CURRENT MARKET \u2014 DOUBLE RED FLAG",
    "read": "20% of the homes listed in the last 30 days went under contract, and 6% of the listings here went under contract in the last 14 days.",
    "meta": "AS OF December 2, 2026",
    "stats": [
@@ -2330,7 +2348,7 @@
      "Under contract"
     ],
     [
-     "89",
+     "92",
      "Days on market, active and pending"
     ],
     [
@@ -2342,10 +2360,11 @@
      "Of all listings, under contract in 14 days"
     ]
    ],
-   "flags": 1,
+   "flags": 2,
    "flag_color": "red",
    "flag_hex": "#B3261E",
-   "sub": "Realtors failed to find buyers for 59% of listings \u2014 10 of the last 17 came off the market unsold. 78% of the 18 homes on the market today are still sitting, and the ones that sell take 92 days."
+   "sub": "The ground agrees: 59% of listings withdrew unsold \u2014 10 of the last 17 \u2014 and 78% of the 18 homes standing today have no contract \u2014 a buyer\u2019s market. The ones that sell take 92 days.",
+   "momentum": "MOMENTUM \u2014 RED FLAG"
   },
   "refreshed_from": "mss_pages (December 2, 2026)"
  },
@@ -2354,32 +2373,32 @@
    "under_contract": "25%",
    "uc_30": "33%",
    "avg_dom": "71",
-   "success_rate": "61%"
+   "success_rate": "67%"
   },
   "refreshed_from": "mss_pages (December 2, 2026)"
  },
  "TH_Aldie_Family_Market_Snapshot": {
   "stats": {
-   "under_contract": "26%",
-   "uc_30": "20%",
+   "under_contract": "38%",
+   "uc_30": "0%",
    "avg_dom": "56",
-   "success_rate": "56%",
-   "uc_14": "19%",
+   "success_rate": "44%",
+   "uc_14": "27%",
    "control": "Buyer's"
   },
-  "headline": "Buyers Control the Aldie Family Town Home Market",
+  "headline": "Momentum Has Stalled in Aldie Family Town Homes \u2014 Only 0 of the Last 7 Listings Went Under Contract",
   "conditions": {
-   "headline": "Buyers Control the Aldie Family Town Home Market",
-   "capsule": "BUYER\u2019S MARKET \u2014 RED FLAG",
-   "read": "100% of the homes listed in the last 30 days went under contract, and 19% of the listings here went under contract in the last 14 days.",
-   "meta": "AS OF NOVEMBER 25, 2026",
+   "headline": "Momentum Has Stalled in Aldie Family Town Homes \u2014 Only 0 of the Last 7 Listings Went Under Contract",
+   "capsule": "CURRENT MARKET \u2014 DOUBLE RED FLAG",
+   "read": "100% of the town homes listed in the last 30 days went under contract, and 27% of the listings here went under contract in the last 14 days.",
+   "meta": "AS OF December 2, 2026",
    "stats": [
     [
-     "56%",
+     "44%",
      "Success rate"
     ],
     [
-     "26%",
+     "38%",
      "Under contract"
     ],
     [
@@ -2387,30 +2406,64 @@
      "Days on market, active and pending"
     ],
     [
-     "20%",
+     "0%",
      "Under contract on homes listed 30 days"
     ],
     [
-     "19%",
+     "27%",
      "Of all listings, under contract in 14 days"
     ]
    ],
-   "flags": 1,
+   "flags": 2,
    "flag_color": "red",
-   "flag_hex": "#B3261E"
+   "flag_hex": "#B3261E",
+   "sub": "The ground agrees: 56% of listings withdrew unsold \u2014 18 of the last 32 \u2014 and 62% of the 16 town homes standing today have no contract \u2014 a buyer\u2019s market. The ones that sell take 56 days."
   },
-  "refreshed_from": "mss_pages_townhome (NOVEMBER 25, 2026)"
+  "refreshed_from": "mss_pages_townhome (December 2, 2026)"
  },
  "TH_Aldie_Luxury_Market_Snapshot": {
   "stats": {
-   "under_contract": "17%",
-   "uc_30": "0%",
-   "avg_dom": "28",
-   "success_rate": "55%",
-   "uc_14": "15%",
-   "control": "Neutral"
+   "under_contract": "15%",
+   "uc_30": "17%",
+   "avg_dom": "34",
+   "success_rate": "52%",
+   "uc_14": "11%",
+   "control": "Buyer's"
   },
-  "refreshed_from": "mss_pages_townhome (NOVEMBER 25, 2026)"
+  "refreshed_from": "mss_pages_townhome (December 2, 2026)",
+  "headline": "Momentum Has Stalled in Aldie Luxury Town Homes \u2014 Only 1 of the Last 6 Listings Went Under Contract",
+  "conditions": {
+   "headline": "Momentum Has Stalled in Aldie Luxury Town Homes \u2014 Only 1 of the Last 6 Listings Went Under Contract",
+   "capsule": "CURRENT MARKET \u2014 DOUBLE RED FLAG",
+   "read": "67% of the town homes listed in the last 30 days went under contract, and 11% of the listings here went under contract in the last 14 days.",
+   "meta": "AS OF December 2, 2026",
+   "stats": [
+    [
+     "52%",
+     "Success rate"
+    ],
+    [
+     "15%",
+     "Under contract"
+    ],
+    [
+     "34",
+     "Days on market, active and pending"
+    ],
+    [
+     "17%",
+     "Under contract on homes listed 30 days"
+    ],
+    [
+     "11%",
+     "Of all listings, under contract in 14 days"
+    ]
+   ],
+   "flags": 2,
+   "flag_color": "red",
+   "flag_hex": "#B3261E",
+   "sub": "The ground agrees: 48% of listings withdrew unsold \u2014 11 of the last 23 \u2014 and 85% of the 13 town homes standing today have no contract \u2014 a buyer\u2019s market. The ones that sell take 34 days."
+  }
  },
  "TH_Aldie_Market_Snapshot": {
   "stats": {
@@ -2432,85 +2485,93 @@
  },
  "TH_Arlington_Family_Market_Snapshot": {
   "stats": {
-   "under_contract": "29%",
-   "uc_30": "46%",
-   "avg_dom": "57",
-   "success_rate": "61%",
-   "uc_14": "19%",
+   "under_contract": "32%",
+   "uc_30": "35%",
+   "avg_dom": "47",
+   "success_rate": "62%",
+   "uc_14": "18%",
    "control": "Buyer's"
   },
-  "refreshed_from": "mss_pages_townhome (NOVEMBER 25, 2026)",
-  "headline": "Buyers Control the Arlington Family Town Home Market",
+  "refreshed_from": "mss_pages_townhome (December 2, 2026)",
+  "headline": "Momentum Is Mixed in Arlington Family Town Homes \u2014 6 of the Last 17 Listings Went Under Contract",
   "conditions": {
-   "headline": "Buyers Control the Arlington Family Town Home Market",
-   "capsule": "BUYER\u2019S MARKET \u2014 RED FLAG",
-   "read": "41% of the homes listed in the last 30 days went under contract, and 19% of the listings here went under contract in the last 14 days.",
-   "meta": "AS OF NOVEMBER 25, 2026",
+   "headline": "Momentum Is Mixed in Arlington Family Town Homes \u2014 6 of the Last 17 Listings Went Under Contract",
+   "capsule": "CURRENT MARKET \u2014 DOUBLE RED FLAG",
+   "read": "42% of the town homes listed in the last 30 days went under contract, and 18% of the listings here went under contract in the last 14 days.",
+   "meta": "AS OF December 2, 2026",
    "stats": [
     [
-     "61%",
+     "62%",
      "Success rate"
     ],
     [
-     "29%",
+     "32%",
      "Under contract"
     ],
     [
-     "57",
+     "47",
      "Days on market, active and pending"
     ],
     [
-     "46%",
+     "35%",
      "Under contract on homes listed 30 days"
     ],
     [
-     "19%",
+     "18%",
+     "Of all listings, under contract in 14 days"
+    ]
+   ],
+   "flags": 2,
+   "flag_color": "red",
+   "flag_hex": "#B3261E",
+   "momentum": "MOMENTUM \u2014 YELLOW FLAG",
+   "sub": "38% of listings withdrew unsold \u2014 42 of the last 111 \u2014 and 68% of the 66 town homes standing today have no contract \u2014 a buyer\u2019s market. The ones that sell take 47 days."
+  }
+ },
+ "TH_Arlington_Luxury_Market_Snapshot": {
+  "stats": {
+   "under_contract": "43%",
+   "uc_30": "100%",
+   "avg_dom": "50",
+   "success_rate": "33%",
+   "uc_14": "4%",
+   "control": "Neutral"
+  },
+  "headline": "Realtors Are Failing to Find Buyers for 67% of Arlington Luxury Town Homes",
+  "conditions": {
+   "headline": "Realtors Are Failing to Find Buyers for 67% of Arlington Luxury Town Homes",
+   "capsule": "CURRENT MARKET \u2014 RED FLAG",
+   "read": "14% of the town homes listed in the last 30 days went under contract, and 4% of the listings here went under contract in the last 14 days.",
+   "meta": "AS OF December 2, 2026",
+   "stats": [
+    [
+     "33%",
+     "Success rate"
+    ],
+    [
+     "43%",
+     "Under contract"
+    ],
+    [
+     "50",
+     "Days on market, active and pending"
+    ],
+    [
+     "100%",
+     "Under contract on homes listed 30 days"
+    ],
+    [
+     "4%",
      "Of all listings, under contract in 14 days"
     ]
    ],
    "flags": 1,
    "flag_color": "red",
-   "flag_hex": "#B3261E"
-  }
- },
- "TH_Arlington_Luxury_Market_Snapshot": {
-  "stats": {
-   "under_contract": "29%",
-   "uc_30": "50%",
-   "avg_dom": "62",
-   "success_rate": "40%",
-   "uc_14": "4%",
-   "control": "Buyer's"
+   "flag_hex": "#B3261E",
+   "momentum": "MOMENTUM \u2014 RED FLAG",
+   "sub": "67% of listings withdrew unsold \u2014 6 of the last 9 \u2014 and 57% of the 7 town homes standing today have no contract \u2014 a neutral market. The ones that sell take 50 days."
   },
-  "headline": "Buyers Control the Arlington Luxury Town Home Market",
-  "conditions": {
-   "headline": "Buyers Control the Arlington Luxury Town Home Market",
-   "capsule": "BUYER\u2019S MARKET \u2014 DOUBLE RED FLAG",
-   "read": "25% of the homes listed in the last 30 days went under contract, and none of the listings here went under contract in the last 14 days.",
-   "meta": "AS OF NOVEMBER 25, 2026",
-   "stats": [
-    [
-     "40%",
-     "Success rate"
-    ],
-    [
-     "29%",
-     "Under contract"
-    ],
-    [
-     "62",
-     "Days on market, active and pending"
-    ],
-    [
-     "50%",
-     "Under contract on homes listed 30 days"
-    ]
-   ],
-   "flags": 2,
-   "flag_color": "red",
-   "flag_hex": "#B3261E"
-  },
-  "refreshed_from": "mss_pages_townhome (NOVEMBER 25, 2026)"
+  "refreshed_from": "mss_pages_townhome (December 2, 2026)"
  },
  "TH_Arlington_Market_Snapshot": {
   "stats": {
@@ -2523,33 +2584,23 @@
  },
  "TH_Ashburn_Family_Market_Snapshot": {
   "stats": {
-   "under_contract": "29%",
-   "uc_30": "33%",
-   "avg_dom": "48",
-   "success_rate": "49%",
-   "uc_14": "16%",
-   "control": "Neutral"
-  },
-  "refreshed_from": "mss_pages_townhome (NOVEMBER 25, 2026)"
- },
- "TH_Ashburn_Luxury_Market_Snapshot": {
-  "stats": {
    "under_contract": "27%",
-   "uc_30": "26%",
-   "avg_dom": "55",
-   "success_rate": "55%",
-   "uc_14": "14%",
+   "uc_30": "34%",
+   "avg_dom": "43",
+   "success_rate": "50%",
+   "uc_14": "16%",
    "control": "Buyer's"
   },
-  "headline": "Buyers Control the Ashburn* Luxury Town Home Market",
+  "refreshed_from": "mss_pages_townhome (December 2, 2026)",
+  "headline": "Momentum Is Mixed in Ashburn Family Town Homes \u2014 12 of the Last 35 Listings Went Under Contract",
   "conditions": {
-   "headline": "Buyers Control the Ashburn* Luxury Town Home Market",
-   "capsule": "BUYER\u2019S MARKET \u2014 DOUBLE RED FLAG",
-   "read": "80% of the homes listed in the last 30 days went under contract, and 14% of the listings here went under contract in the last 14 days.",
-   "meta": "AS OF NOVEMBER 25, 2026",
+   "headline": "Momentum Is Mixed in Ashburn Family Town Homes \u2014 12 of the Last 35 Listings Went Under Contract",
+   "capsule": "CURRENT MARKET \u2014 DOUBLE RED FLAG",
+   "read": "53% of the town homes listed in the last 30 days went under contract, and 16% of the listings here went under contract in the last 14 days.",
+   "meta": "AS OF December 2, 2026",
    "stats": [
     [
-     "55%",
+     "50%",
      "Success rate"
     ],
     [
@@ -2557,23 +2608,68 @@
      "Under contract"
     ],
     [
-     "55",
+     "43",
      "Days on market, active and pending"
     ],
     [
-     "26%",
+     "34%",
      "Under contract on homes listed 30 days"
     ],
     [
-     "14%",
+     "16%",
      "Of all listings, under contract in 14 days"
     ]
    ],
    "flags": 2,
    "flag_color": "red",
-   "flag_hex": "#B3261E"
+   "flag_hex": "#B3261E",
+   "momentum": "MOMENTUM \u2014 YELLOW FLAG",
+   "sub": "50% of listings withdrew unsold \u2014 57 of the last 114 \u2014 and 73% of the 78 town homes standing today have no contract \u2014 a buyer\u2019s market. The ones that sell take 43 days."
+  }
+ },
+ "TH_Ashburn_Luxury_Market_Snapshot": {
+  "stats": {
+   "under_contract": "31%",
+   "uc_30": "18%",
+   "avg_dom": "49",
+   "success_rate": "53%",
+   "uc_14": "6%",
+   "control": "Buyer's"
   },
-  "refreshed_from": "mss_pages_townhome (NOVEMBER 25, 2026)"
+  "headline": "Momentum Has Stalled in Ashburn Luxury Town Homes \u2014 Only 2 of the Last 11 Listings Went Under Contract",
+  "conditions": {
+   "headline": "Momentum Has Stalled in Ashburn Luxury Town Homes \u2014 Only 2 of the Last 11 Listings Went Under Contract",
+   "capsule": "CURRENT MARKET \u2014 DOUBLE RED FLAG",
+   "read": "100% of the town homes listed in the last 30 days went under contract, and 6% of the listings here went under contract in the last 14 days.",
+   "meta": "AS OF December 2, 2026",
+   "stats": [
+    [
+     "53%",
+     "Success rate"
+    ],
+    [
+     "31%",
+     "Under contract"
+    ],
+    [
+     "49",
+     "Days on market, active and pending"
+    ],
+    [
+     "18%",
+     "Under contract on homes listed 30 days"
+    ],
+    [
+     "6%",
+     "Of all listings, under contract in 14 days"
+    ]
+   ],
+   "flags": 2,
+   "flag_color": "red",
+   "flag_hex": "#B3261E",
+   "sub": "The ground agrees: 47% of listings withdrew unsold \u2014 37 of the last 78 \u2014 and 69% of the 45 town homes standing today have no contract \u2014 a buyer\u2019s market. The ones that sell take 49 days."
+  },
+  "refreshed_from": "mss_pages_townhome (December 2, 2026)"
  },
  "TH_Ashburn_Market_Snapshot": {
   "stats": {
@@ -2586,29 +2682,63 @@
  },
  "TH_Centreville_Family_Market_Snapshot": {
   "stats": {
-   "under_contract": "29%",
-   "uc_30": "31%",
-   "avg_dom": "44",
-   "success_rate": "72%",
+   "under_contract": "34%",
+   "uc_30": "29%",
+   "avg_dom": "39",
+   "success_rate": "71%",
    "uc_14": "21%",
-   "control": "Neutral"
+   "control": "Buyer's"
   },
-  "refreshed_from": "mss_pages_townhome (NOVEMBER 25, 2026)"
+  "refreshed_from": "mss_pages_townhome (December 2, 2026)",
+  "headline": "Momentum Has Stalled in Centreville Family Town Homes \u2014 Only 8 of the Last 28 Listings Went Under Contract",
+  "conditions": {
+   "headline": "Momentum Has Stalled in Centreville Family Town Homes \u2014 Only 8 of the Last 28 Listings Went Under Contract",
+   "capsule": "CURRENT MARKET \u2014 RED FLAG",
+   "read": "58% of the town homes listed in the last 30 days went under contract, and 21% of the listings here went under contract in the last 14 days.",
+   "meta": "AS OF December 2, 2026",
+   "stats": [
+    [
+     "71%",
+     "Success rate"
+    ],
+    [
+     "34%",
+     "Under contract"
+    ],
+    [
+     "39",
+     "Days on market, active and pending"
+    ],
+    [
+     "29%",
+     "Under contract on homes listed 30 days"
+    ],
+    [
+     "21%",
+     "Of all listings, under contract in 14 days"
+    ]
+   ],
+   "flags": 1,
+   "flag_color": "red",
+   "flag_hex": "#B3261E",
+   "momentum": "MOMENTUM \u2014 RED FLAG",
+   "sub": "The ground agrees: 29% of listings withdrew unsold \u2014 28 of the last 97 \u2014 and 66% of the 68 town homes standing today have no contract \u2014 a buyer\u2019s market. The ones that sell take 39 days."
+  }
  },
  "TH_Centreville_Luxury_Market_Snapshot": {
   "stats": {
    "under_contract": "100%",
    "uc_30": "100%",
-   "avg_dom": "20",
+   "avg_dom": "18",
    "success_rate": "55%",
-   "control": "Buyer's"
+   "control": "Neutral"
   },
-  "headline": "Buyers Control the Centreville Luxury Town Home Market",
+  "headline": "Realtors Are Failing to Find Buyers for 64% of Centreville Luxury Town Homes",
   "conditions": {
-   "headline": "Buyers Control the Centreville Luxury Town Home Market",
-   "capsule": "BUYER\u2019S MARKET \u2014 DOUBLE RED FLAG",
+   "headline": "Realtors Are Failing to Find Buyers for 64% of Centreville Luxury Town Homes",
+   "capsule": "CURRENT MARKET \u2014 RED FLAG",
    "read": "0% of the homes listed in the last 30 days went under contract, and none of the listings here went under contract in the last 14 days.",
-   "meta": "AS OF NOVEMBER 25, 2026",
+   "meta": "AS OF December 2, 2026",
    "stats": [
     [
      "",
@@ -2619,19 +2749,20 @@
      "Under contract"
     ],
     [
-     "20",
+     "18",
      "Days on market, active and pending"
     ],
     [
-     "100%",
+     "",
      "Under contract on homes listed 30 days"
     ]
    ],
-   "flags": 2,
+   "flags": 1,
    "flag_color": "red",
-   "flag_hex": "#B3261E"
+   "flag_hex": "#B3261E",
+   "sub": "64% of listings withdrew unsold \u2014 7 of the last 11 \u2014 and 60% of the 5 town homes standing today have no contract \u2014 a neutral market. The ones that sell take 66 days."
   },
-  "refreshed_from": "mss_pages_townhome (NOVEMBER 25, 2026)"
+  "refreshed_from": "mss_pages_townhome (December 2, 2026)"
  },
  "TH_Centreville_Market_Snapshot": {
   "stats": {
@@ -2644,25 +2775,88 @@
  },
  "TH_Chantilly_Family_Market_Snapshot": {
   "stats": {
-   "under_contract": "22%",
-   "uc_30": "33%",
-   "avg_dom": "66",
-   "success_rate": "55%",
-   "uc_14": "21%",
-   "control": "Neutral"
+   "under_contract": "21%",
+   "uc_30": "20%",
+   "avg_dom": "52",
+   "success_rate": "54%",
+   "uc_14": "15%",
+   "control": "Buyer's"
   },
-  "refreshed_from": "mss_pages_townhome (NOVEMBER 25, 2026)"
+  "refreshed_from": "mss_pages_townhome (December 2, 2026)",
+  "headline": "Momentum Has Stalled in Chantilly Family Town Homes \u2014 Only 3 of the Last 15 Listings Went Under Contract",
+  "conditions": {
+   "headline": "Momentum Has Stalled in Chantilly Family Town Homes \u2014 Only 3 of the Last 15 Listings Went Under Contract",
+   "capsule": "CURRENT MARKET \u2014 DOUBLE RED FLAG",
+   "read": "50% of the town homes listed in the last 30 days went under contract, and 15% of the listings here went under contract in the last 14 days.",
+   "meta": "AS OF December 2, 2026",
+   "stats": [
+    [
+     "54%",
+     "Success rate"
+    ],
+    [
+     "21%",
+     "Under contract"
+    ],
+    [
+     "52",
+     "Days on market, active and pending"
+    ],
+    [
+     "20%",
+     "Under contract on homes listed 30 days"
+    ],
+    [
+     "15%",
+     "Of all listings, under contract in 14 days"
+    ]
+   ],
+   "flags": 2,
+   "flag_color": "red",
+   "flag_hex": "#B3261E",
+   "momentum": "MOMENTUM \u2014 RED FLAG",
+   "sub": "The ground agrees: 46% of listings withdrew unsold \u2014 32 of the last 70 \u2014 and 79% of the 39 town homes standing today have no contract \u2014 a buyer\u2019s market. The ones that sell take 52 days."
+  }
  },
  "TH_Chantilly_Luxury_Market_Snapshot": {
   "stats": {
    "under_contract": "60%",
-   "uc_30": "50%",
-   "avg_dom": "32",
-   "success_rate": "67%",
+   "uc_30": "67%",
+   "avg_dom": "43",
+   "success_rate": "71%",
    "uc_14": "25%",
-   "control": "Neutral"
+   "control": "Seller's"
   },
-  "refreshed_from": "mss_pages_townhome (NOVEMBER 25, 2026)"
+  "refreshed_from": "mss_pages_townhome (December 2, 2026)",
+  "headline": "Chantilly Luxury Town Homes: 71% of Listings Sell",
+  "conditions": {
+   "headline": "Chantilly Luxury Town Homes: 71% of Listings Sell",
+   "capsule": "CURRENT MARKET \u2014 GREEN FLAG",
+   "read": "33% of the town homes listed in the last 30 days went under contract, and none of the listings here went under contract in the last 14 days.",
+   "meta": "AS OF December 2, 2026",
+   "stats": [
+    [
+     "71%",
+     "Success rate"
+    ],
+    [
+     "60%",
+     "Under contract"
+    ],
+    [
+     "43",
+     "Days on market, active and pending"
+    ],
+    [
+     "67%",
+     "Under contract on homes listed 30 days"
+    ]
+   ],
+   "flags": 1,
+   "flag_color": "green",
+   "flag_hex": "#1B9E4B",
+   "sub": "29% of listings withdrew unsold \u2014 4 of the last 14 \u2014 and 40% of the 5 town homes standing today have no contract \u2014 a seller\u2019s market. The ones that sell take 43 days."
+  }
  },
  "TH_Chantilly_Market_Snapshot": {
   "stats": {
@@ -2675,42 +2869,75 @@
  },
  "TH_Fairfax_City_Family_Market_Snapshot": {
   "stats": {
-   "under_contract": "24%",
-   "uc_30": "37%",
-   "avg_dom": "77",
-   "success_rate": "51%",
-   "uc_14": "27%",
-   "control": "Neutral"
-  },
-  "refreshed_from": "mss_pages_townhome (NOVEMBER 25, 2026)"
- },
- "TH_Fairfax_City_Luxury_Market_Snapshot": {
-  "stats": {
-   "under_contract": "14%",
-   "uc_30": "25%",
-   "avg_dom": "71",
-   "success_rate": "68%",
-   "uc_14": "7%",
+   "under_contract": "27%",
+   "uc_30": "35%",
+   "avg_dom": "55",
+   "success_rate": "50%",
+   "uc_14": "20%",
    "control": "Buyer's"
   },
-  "refreshed_from": "mss_pages_townhome (NOVEMBER 25, 2026)",
-  "headline": "Buyers Control the Fairfax Luxury Town Home Market",
+  "refreshed_from": "mss_pages_townhome (December 2, 2026)",
+  "headline": "Neither Side Controls the Fairfax Family Town Home Market",
   "conditions": {
-   "headline": "Buyers Control the Fairfax Luxury Town Home Market",
-   "capsule": "BUYER\u2019S MARKET \u2014 DOUBLE RED FLAG",
-   "read": "50% of the homes listed in the last 30 days went under contract, and 7% of the listings here went under contract in the last 14 days.",
-   "meta": "AS OF NOVEMBER 25, 2026",
+   "headline": "Neither Side Controls the Fairfax Family Town Home Market",
+   "capsule": "CURRENT MARKET \u2014 DOUBLE RED FLAG",
+   "read": "60% of the town homes listed in the last 30 days went under contract, and 20% of the listings here went under contract in the last 14 days.",
+   "meta": "AS OF December 2, 2026",
    "stats": [
     [
-     "68%",
+     "50%",
      "Success rate"
     ],
     [
-     "14%",
+     "27%",
      "Under contract"
     ],
     [
-     "71",
+     "55",
+     "Days on market, active and pending"
+    ],
+    [
+     "35%",
+     "Under contract on homes listed 30 days"
+    ],
+    [
+     "20%",
+     "Of all listings, under contract in 14 days"
+    ]
+   ],
+   "flags": 2,
+   "flag_color": "red",
+   "flag_hex": "#B3261E",
+   "momentum": "MOMENTUM \u2014 YELLOW FLAG"
+  }
+ },
+ "TH_Fairfax_City_Luxury_Market_Snapshot": {
+  "stats": {
+   "under_contract": "0%",
+   "uc_30": "25%",
+   "avg_dom": "56",
+   "success_rate": "75%",
+   "uc_14": "13%",
+   "control": "Buyer's"
+  },
+  "refreshed_from": "mss_pages_townhome (December 2, 2026)",
+  "headline": "Buyers Control the Fairfax Luxury Town Home Market",
+  "conditions": {
+   "headline": "Buyers Control the Fairfax Luxury Town Home Market",
+   "capsule": "CURRENT MARKET \u2014 RED FLAG",
+   "read": "40% of the town homes listed in the last 30 days went under contract, and 13% of the listings here went under contract in the last 14 days.",
+   "meta": "AS OF December 2, 2026",
+   "stats": [
+    [
+     "75%",
+     "Success rate"
+    ],
+    [
+     "0%",
+     "Under contract"
+    ],
+    [
+     "56",
      "Days on market, active and pending"
     ],
     [
@@ -2718,13 +2945,14 @@
      "Under contract on homes listed 30 days"
     ],
     [
-     "7%",
+     "13%",
      "Of all listings, under contract in 14 days"
     ]
    ],
-   "flags": 2,
+   "flags": 1,
    "flag_color": "red",
-   "flag_hex": "#B3261E"
+   "flag_hex": "#B3261E",
+   "momentum": "MOMENTUM \u2014 VERY ACTIVE"
   }
  },
  "TH_Fairfax_City_Market_Snapshot": {
@@ -2747,34 +2975,34 @@
  },
  "TH_Falls_Church_Family_Market_Snapshot": {
   "stats": {
-   "under_contract": "23%",
-   "uc_30": "40%",
-   "avg_dom": "64",
-   "success_rate": "62%",
+   "under_contract": "31%",
+   "uc_30": "50%",
+   "avg_dom": "54",
+   "success_rate": "63%",
    "uc_14": "18%",
    "control": "Buyer's"
   },
-  "headline": "Buyers Control the Falls Church Family Town Home Market",
+  "headline": "Momentum Is Red Hot in Falls Church Family Town Homes \u2014 5 of the Last 10 Listings Went Under Contract",
   "conditions": {
-   "headline": "Buyers Control the Falls Church Family Town Home Market",
-   "capsule": "BUYER\u2019S MARKET \u2014 RED FLAG",
-   "read": "41% of the homes listed in the last 30 days went under contract, and 18% of the listings here went under contract in the last 14 days.",
-   "meta": "AS OF NOVEMBER 25, 2026",
+   "headline": "Momentum Is Red Hot in Falls Church Family Town Homes \u2014 5 of the Last 10 Listings Went Under Contract",
+   "capsule": "CURRENT MARKET \u2014 DOUBLE RED FLAG",
+   "read": "30% of the town homes listed in the last 30 days went under contract, and 18% of the listings here went under contract in the last 14 days.",
+   "meta": "AS OF December 2, 2026",
    "stats": [
     [
-     "62%",
+     "63%",
      "Success rate"
     ],
     [
-     "23%",
+     "31%",
      "Under contract"
     ],
     [
-     "64",
+     "54",
      "Days on market, active and pending"
     ],
     [
-     "40%",
+     "50%",
      "Under contract on homes listed 30 days"
     ],
     [
@@ -2782,27 +3010,29 @@
      "Of all listings, under contract in 14 days"
     ]
    ],
-   "flags": 1,
+   "flags": 2,
    "flag_color": "red",
-   "flag_hex": "#B3261E"
+   "flag_hex": "#B3261E",
+   "momentum": "MOMENTUM \u2014 RED HOT",
+   "sub": "Despite strong momentum, 37% of listings withdrew unsold \u2014 19 of the last 52 \u2014 and 69% of the 42 town homes standing today have no contract \u2014 a buyer\u2019s market. The ones that sell take 54 days."
   },
-  "refreshed_from": "mss_pages_townhome (NOVEMBER 25, 2026)"
+  "refreshed_from": "mss_pages_townhome (December 2, 2026)"
  },
  "TH_Falls_Church_Luxury_Market_Snapshot": {
   "stats": {
    "under_contract": "0%",
    "uc_30": "100%",
-   "avg_dom": "149",
+   "avg_dom": "125",
    "success_rate": "50%",
    "uc_14": "6%",
    "control": "Buyer's"
   },
-  "headline": "Buyers Control the Falls Church Luxury Town Home Market",
+  "headline": "Realtors Are Failing to Find Buyers for 50% of Falls Church Luxury Town Homes",
   "conditions": {
-   "headline": "Buyers Control the Falls Church Luxury Town Home Market",
-   "capsule": "BUYER\u2019S MARKET \u2014 DOUBLE RED FLAG",
-   "read": "25% of the homes listed in the last 30 days went under contract, and 6% of the listings here went under contract in the last 14 days.",
-   "meta": "AS OF NOVEMBER 25, 2026",
+   "headline": "Realtors Are Failing to Find Buyers for 50% of Falls Church Luxury Town Homes",
+   "capsule": "CURRENT MARKET \u2014 RED FLAG",
+   "read": "67% of the town homes listed in the last 30 days went under contract, and 6% of the listings here went under contract in the last 14 days.",
+   "meta": "AS OF December 2, 2026",
    "stats": [
     [
      "50%",
@@ -2813,11 +3043,11 @@
      "Under contract"
     ],
     [
-     "149",
+     "125",
      "Days on market, active and pending"
     ],
     [
-     "100%",
+     "",
      "Under contract on homes listed 30 days"
     ],
     [
@@ -2825,11 +3055,12 @@
      "Of all listings, under contract in 14 days"
     ]
    ],
-   "flags": 2,
+   "flags": 1,
    "flag_color": "red",
-   "flag_hex": "#B3261E"
+   "flag_hex": "#B3261E",
+   "sub": "50% of listings withdrew unsold \u2014 3 of the last 6 \u2014 and 100% of the 1 town homes standing today have no contract \u2014 a buyer\u2019s market. The ones that sell take 125 days."
   },
-  "refreshed_from": "mss_pages_townhome (NOVEMBER 25, 2026)"
+  "refreshed_from": "mss_pages_townhome (December 2, 2026)"
  },
  "TH_Falls_Church_Market_Snapshot": {
   "stats": {
@@ -2851,62 +3082,64 @@
  },
  "TH_Haymarket_Family_Market_Snapshot": {
   "stats": {
-   "under_contract": "24%",
-   "uc_30": "29%",
-   "avg_dom": "52",
-   "success_rate": "57%",
-   "uc_14": "16%",
+   "under_contract": "31%",
+   "uc_30": "0%",
+   "avg_dom": "50",
+   "success_rate": "53%",
+   "uc_14": "13%",
    "control": "Buyer's"
   },
-  "headline": "Buyers Control the Haymarket Family Town Home Market",
+  "headline": "Realtors Are Failing to Find Buyers for 47% of Haymarket Family Town Homes",
   "conditions": {
-   "headline": "Buyers Control the Haymarket Family Town Home Market",
-   "capsule": "BUYER\u2019S MARKET \u2014 DOUBLE RED FLAG",
-   "read": "21% of the homes listed in the last 30 days went under contract, and 16% of the listings here went under contract in the last 14 days.",
-   "meta": "AS OF NOVEMBER 25, 2026",
+   "headline": "Realtors Are Failing to Find Buyers for 47% of Haymarket Family Town Homes",
+   "capsule": "CURRENT MARKET \u2014 DOUBLE RED FLAG",
+   "read": "42% of the town homes listed in the last 30 days went under contract, and 13% of the listings here went under contract in the last 14 days.",
+   "meta": "AS OF December 2, 2026",
    "stats": [
     [
-     "57%",
+     "53%",
      "Success rate"
     ],
     [
-     "24%",
+     "31%",
      "Under contract"
     ],
     [
-     "52",
+     "50",
      "Days on market, active and pending"
     ],
     [
-     "29%",
+     "0%",
      "Under contract on homes listed 30 days"
     ],
     [
-     "16%",
+     "13%",
      "Of all listings, under contract in 14 days"
     ]
    ],
    "flags": 2,
    "flag_color": "red",
-   "flag_hex": "#B3261E"
+   "flag_hex": "#B3261E",
+   "momentum": "MOMENTUM \u2014 VERY ACTIVE",
+   "sub": "47% of listings withdrew unsold \u2014 15 of the last 32 \u2014 and 69% of the 16 town homes standing today have no contract \u2014 a buyer\u2019s market. The ones that sell take 50 days."
   },
-  "refreshed_from": "mss_pages_townhome (NOVEMBER 25, 2026)"
+  "refreshed_from": "mss_pages_townhome (December 2, 2026)"
  },
  "TH_Haymarket_Luxury_Market_Snapshot": {
   "stats": {
    "under_contract": "0%",
-   "avg_dom": "23",
+   "avg_dom": "48",
    "success_rate": "62%",
    "uc_14": "5%",
    "control": "Buyer's",
-   "uc_30": "25%"
+   "uc_30": "0%"
   },
-  "headline": "Buyers Control the Haymarket Luxury Town Home Market",
+  "headline": "Momentum Has Stalled in Haymarket Luxury Town Homes \u2014 Only 1 of the Last 6 Listings Went Under Contract",
   "conditions": {
-   "headline": "Buyers Control the Haymarket Luxury Town Home Market",
-   "capsule": "BUYER\u2019S MARKET \u2014 DOUBLE RED FLAG",
-   "read": "25% of the homes listed in the last 30 days went under contract, and 5% of the listings here went under contract in the last 14 days.",
-   "meta": "AS OF NOVEMBER 25, 2026",
+   "headline": "Momentum Has Stalled in Haymarket Luxury Town Homes \u2014 Only 1 of the Last 6 Listings Went Under Contract",
+   "capsule": "CURRENT MARKET \u2014 DOUBLE RED FLAG",
+   "read": "17% of the town homes listed in the last 30 days went under contract, and 5% of the listings here went under contract in the last 14 days.",
+   "meta": "AS OF December 2, 2026",
    "stats": [
     [
      "",
@@ -2917,11 +3150,11 @@
      "Under contract"
     ],
     [
-     "23",
+     "48",
      "Days on market, active and pending"
     ],
     [
-     "25%",
+     "0%",
      "Under contract on homes listed 30 days"
     ],
     [
@@ -2931,9 +3164,11 @@
    ],
    "flags": 2,
    "flag_color": "red",
-   "flag_hex": "#B3261E"
+   "flag_hex": "#B3261E",
+   "momentum": "MOMENTUM \u2014 RED FLAG",
+   "sub": "The ground agrees: 47% of listings withdrew unsold \u2014 15 of the last 32 \u2014 and 75% of the 20 town homes standing today have no contract \u2014 a buyer\u2019s market. The ones that sell take 49 days."
   },
-  "refreshed_from": "mss_pages_townhome (NOVEMBER 25, 2026)"
+  "refreshed_from": "mss_pages_townhome (December 2, 2026)"
  },
  "TH_Haymarket_Market_Snapshot": {
   "stats": {
@@ -2946,77 +3181,79 @@
  },
  "TH_Leesburg_Family_Market_Snapshot": {
   "stats": {
-   "under_contract": "27%",
-   "uc_30": "33%",
-   "avg_dom": "49",
-   "success_rate": "47%",
-   "uc_14": "16%",
+   "under_contract": "23%",
+   "uc_30": "29%",
+   "avg_dom": "44",
+   "success_rate": "49%",
+   "uc_14": "12%",
    "control": "Buyer's"
   },
-  "headline": "Buyers Control the Leesburg* Family Town Home Market",
+  "headline": "Momentum Has Stalled in Leesburg Family Town Homes \u2014 Only 4 of the Last 14 Listings Went Under Contract",
   "conditions": {
-   "headline": "Buyers Control the Leesburg* Family Town Home Market",
-   "capsule": "BUYER\u2019S MARKET \u2014 DOUBLE RED FLAG",
-   "read": "38% of the homes listed in the last 30 days went under contract, and 16% of the listings here went under contract in the last 14 days.",
-   "meta": "AS OF NOVEMBER 25, 2026",
+   "headline": "Momentum Has Stalled in Leesburg Family Town Homes \u2014 Only 4 of the Last 14 Listings Went Under Contract",
+   "capsule": "CURRENT MARKET \u2014 DOUBLE RED FLAG",
+   "read": "43% of the town homes listed in the last 30 days went under contract, and 12% of the listings here went under contract in the last 14 days.",
+   "meta": "AS OF December 2, 2026",
    "stats": [
     [
-     "47%",
+     "49%",
      "Success rate"
     ],
     [
-     "27%",
+     "23%",
      "Under contract"
     ],
     [
-     "49",
+     "44",
      "Days on market, active and pending"
     ],
     [
-     "33%",
+     "29%",
      "Under contract on homes listed 30 days"
     ],
     [
-     "16%",
+     "12%",
      "Of all listings, under contract in 14 days"
     ]
    ],
    "flags": 2,
    "flag_color": "red",
-   "flag_hex": "#B3261E"
+   "flag_hex": "#B3261E",
+   "momentum": "MOMENTUM \u2014 RED FLAG",
+   "sub": "The ground agrees: 51% of listings withdrew unsold \u2014 38 of the last 74 \u2014 and 77% of the 43 town homes standing today have no contract \u2014 a buyer\u2019s market. The ones that sell take 44 days."
   },
-  "refreshed_from": "mss_pages_townhome (NOVEMBER 25, 2026)"
+  "refreshed_from": "mss_pages_townhome (December 2, 2026)"
  },
  "TH_Leesburg_Luxury_Market_Snapshot": {
   "stats": {
-   "under_contract": "32%",
-   "uc_30": "31%",
-   "avg_dom": "61",
-   "success_rate": "59%",
+   "under_contract": "35%",
+   "uc_30": "22%",
+   "avg_dom": "55",
+   "success_rate": "52%",
    "uc_14": "9%",
    "control": "Buyer's"
   },
-  "headline": "Buyers Control the Leesburg* Luxury Town Home Market",
+  "headline": "Momentum Has Stalled in Leesburg Luxury Town Homes \u2014 Only 2 of the Last 9 Listings Went Under Contract",
   "conditions": {
-   "headline": "Buyers Control the Leesburg* Luxury Town Home Market",
-   "capsule": "BUYER\u2019S MARKET \u2014 DOUBLE RED FLAG",
-   "read": "57% of the homes listed in the last 30 days went under contract, and 9% of the listings here went under contract in the last 14 days.",
-   "meta": "AS OF NOVEMBER 25, 2026",
+   "headline": "Momentum Has Stalled in Leesburg Luxury Town Homes \u2014 Only 2 of the Last 9 Listings Went Under Contract",
+   "capsule": "CURRENT MARKET \u2014 DOUBLE RED FLAG",
+   "read": "60% of the town homes listed in the last 30 days went under contract, and 9% of the listings here went under contract in the last 14 days.",
+   "meta": "AS OF December 2, 2026",
    "stats": [
     [
-     "59%",
+     "52%",
      "Success rate"
     ],
     [
-     "32%",
+     "35%",
      "Under contract"
     ],
     [
-     "61",
+     "55",
      "Days on market, active and pending"
     ],
     [
-     "31%",
+     "22%",
      "Under contract on homes listed 30 days"
     ],
     [
@@ -3026,9 +3263,11 @@
    ],
    "flags": 2,
    "flag_color": "red",
-   "flag_hex": "#B3261E"
+   "flag_hex": "#B3261E",
+   "momentum": "MOMENTUM \u2014 RED FLAG",
+   "sub": "The ground agrees: 48% of listings withdrew unsold \u2014 21 of the last 44 \u2014 and 65% of the 37 town homes standing today have no contract \u2014 a buyer\u2019s market. The ones that sell take 55 days."
   },
-  "refreshed_from": "mss_pages_townhome (NOVEMBER 25, 2026)"
+  "refreshed_from": "mss_pages_townhome (December 2, 2026)"
  },
  "TH_Leesburg_Market_Snapshot": {
   "stats": {
@@ -3050,30 +3289,30 @@
  },
  "TH_McLean_Family_Market_Snapshot": {
   "stats": {
-   "under_contract": "7%",
+   "under_contract": "12%",
    "uc_30": "0%",
-   "avg_dom": "74",
-   "success_rate": "52%",
-   "uc_14": "12%",
+   "avg_dom": "59",
+   "success_rate": "50%",
+   "uc_14": "10%",
    "control": "Buyer's"
   },
-  "headline": "Buyers Control the McLean Family Town Home Market",
+  "headline": "Momentum Has Stalled in McLean Family Town Homes \u2014 Only 0 of the Last 5 Listings Went Under Contract",
   "conditions": {
-   "headline": "Buyers Control the McLean Family Town Home Market",
-   "capsule": "BUYER\u2019S MARKET \u2014 DOUBLE RED FLAG",
-   "read": "19% of the homes listed in the last 30 days went under contract, and 12% of the listings here went under contract in the last 14 days.",
-   "meta": "AS OF NOVEMBER 25, 2026",
+   "headline": "Momentum Has Stalled in McLean Family Town Homes \u2014 Only 0 of the Last 5 Listings Went Under Contract",
+   "capsule": "CURRENT MARKET \u2014 DOUBLE RED FLAG",
+   "read": "21% of the town homes listed in the last 30 days went under contract, and 10% of the listings here went under contract in the last 14 days.",
+   "meta": "AS OF December 2, 2026",
    "stats": [
     [
-     "52%",
+     "50%",
      "Success rate"
     ],
     [
-     "7%",
+     "12%",
      "Under contract"
     ],
     [
-     "74",
+     "59",
      "Days on market, active and pending"
     ],
     [
@@ -3081,42 +3320,44 @@
      "Under contract on homes listed 30 days"
     ],
     [
-     "12%",
+     "10%",
      "Of all listings, under contract in 14 days"
     ]
    ],
    "flags": 2,
    "flag_color": "red",
-   "flag_hex": "#B3261E"
+   "flag_hex": "#B3261E",
+   "momentum": "MOMENTUM \u2014 RED FLAG",
+   "sub": "The ground agrees: 50% of listings withdrew unsold \u2014 10 of the last 20 \u2014 and 88% of the 16 town homes standing today have no contract \u2014 a buyer\u2019s market. The ones that sell take 59 days."
   },
-  "refreshed_from": "mss_pages_townhome (NOVEMBER 25, 2026)"
+  "refreshed_from": "mss_pages_townhome (December 2, 2026)"
  },
  "TH_McLean_Luxury_Market_Snapshot": {
   "stats": {
-   "under_contract": "25%",
+   "under_contract": "17%",
    "uc_30": "50%",
-   "avg_dom": "135",
-   "success_rate": "62%",
-   "uc_14": "7%",
+   "avg_dom": "104",
+   "success_rate": "80%",
+   "uc_14": "10%",
    "control": "Buyer's"
   },
-  "headline": "Buyers Control the McLean Luxury Town Home Market",
+  "headline": "McLean Luxury Town Homes: 80% of Listings Sell",
   "conditions": {
-   "headline": "Buyers Control the McLean Luxury Town Home Market",
-   "capsule": "BUYER\u2019S MARKET \u2014 DOUBLE RED FLAG",
-   "read": "9% of the homes listed in the last 30 days went under contract, and 7% of the listings here went under contract in the last 14 days.",
-   "meta": "AS OF NOVEMBER 25, 2026",
+   "headline": "McLean Luxury Town Homes: 80% of Listings Sell",
+   "capsule": "CURRENT MARKET \u2014 YELLOW FLAG",
+   "read": "8% of the town homes listed in the last 30 days went under contract, and 10% of the listings here went under contract in the last 14 days.",
+   "meta": "AS OF December 2, 2026",
    "stats": [
     [
-     "",
+     "80%",
      "Success rate"
     ],
     [
-     "25%",
+     "17%",
      "Under contract"
     ],
     [
-     "135",
+     "104",
      "Days on market, active and pending"
     ],
     [
@@ -3124,15 +3365,17 @@
      "Under contract on homes listed 30 days"
     ],
     [
-     "7%",
+     "10%",
      "Of all listings, under contract in 14 days"
     ]
    ],
-   "flags": 2,
-   "flag_color": "red",
-   "flag_hex": "#B3261E"
+   "flags": 1,
+   "flag_color": "yellow",
+   "flag_hex": "#F2C117",
+   "momentum": "MOMENTUM \u2014 RED FLAG",
+   "sub": "20% of listings withdrew unsold \u2014 1 of the last 5 \u2014 and 83% of the 6 town homes standing today have no contract \u2014 a buyer\u2019s market. The ones that sell take 104 days."
   },
-  "refreshed_from": "mss_pages_townhome (NOVEMBER 25, 2026)"
+  "refreshed_from": "mss_pages_townhome (December 2, 2026)"
  },
  "TH_McLean_Market_Snapshot": {
   "stats": {
@@ -3145,30 +3388,63 @@
  },
  "TH_Oakton_Family_Market_Snapshot": {
   "stats": {
-   "under_contract": "40%",
+   "under_contract": "50%",
    "uc_30": "67%",
-   "avg_dom": "45",
-   "success_rate": "89%",
+   "avg_dom": "31",
+   "success_rate": "81%",
    "uc_14": "17%",
    "control": "Neutral"
   },
-  "refreshed_from": "mss_pages_townhome (NOVEMBER 25, 2026)"
+  "refreshed_from": "mss_pages_townhome (December 2, 2026)",
+  "headline": "Oakton Family Town Homes: 81% of Listings Sell",
+  "conditions": {
+   "headline": "Oakton Family Town Homes: 81% of Listings Sell",
+   "capsule": "CURRENT MARKET \u2014 GREEN FLAG",
+   "read": "75% of the town homes listed in the last 30 days went under contract, and 17% of the listings here went under contract in the last 14 days.",
+   "meta": "AS OF December 2, 2026",
+   "stats": [
+    [
+     "81%",
+     "Success rate"
+    ],
+    [
+     "50%",
+     "Under contract"
+    ],
+    [
+     "31",
+     "Days on market, active and pending"
+    ],
+    [
+     "",
+     "Under contract on homes listed 30 days"
+    ],
+    [
+     "17%",
+     "Of all listings, under contract in 14 days"
+    ]
+   ],
+   "flags": 1,
+   "flag_color": "green",
+   "flag_hex": "#1B9E4B",
+   "sub": "19% of listings withdrew unsold \u2014 3 of the last 16 \u2014 and 50% of the 4 town homes standing today have no contract \u2014 a neutral market. The ones that sell take 31 days."
+  }
  },
  "TH_Oakton_Luxury_Market_Snapshot": {
   "stats": {
    "under_contract": "0%",
    "uc_30": "0%",
-   "avg_dom": "34",
+   "avg_dom": "41",
    "success_rate": "70%",
-   "control": "Buyer's",
-   "uc_14": "20%"
+   "control": "Neutral",
+   "uc_14": "38%"
   },
-  "headline": "Buyers Control the Oakton Luxury Town Home Market",
+  "headline": "Realtors Are Failing to Find Buyers for 42% of Oakton Luxury Town Homes",
   "conditions": {
-   "headline": "Buyers Control the Oakton Luxury Town Home Market",
-   "capsule": "BUYER\u2019S MARKET \u2014 DOUBLE RED FLAG",
-   "read": "50% of the homes listed in the last 30 days went under contract, and 20% of the listings here went under contract in the last 14 days.",
-   "meta": "AS OF NOVEMBER 25, 2026",
+   "headline": "Realtors Are Failing to Find Buyers for 42% of Oakton Luxury Town Homes",
+   "capsule": "CURRENT MARKET \u2014 RED FLAG",
+   "read": "67% of the town homes listed in the last 30 days went under contract, and 38% of the listings here went under contract in the last 14 days.",
+   "meta": "AS OF December 2, 2026",
    "stats": [
     [
      "",
@@ -3179,23 +3455,24 @@
      "Under contract"
     ],
     [
-     "34",
+     "41",
      "Days on market, active and pending"
     ],
     [
-     "0%",
+     "",
      "Under contract on homes listed 30 days"
     ],
     [
-     "20%",
+     "38%",
      "Of all listings, under contract in 14 days"
     ]
    ],
-   "flags": 2,
+   "flags": 1,
    "flag_color": "red",
-   "flag_hex": "#B3261E"
+   "flag_hex": "#B3261E",
+   "sub": "42% of listings withdrew unsold \u2014 5 of the last 12 \u2014 and 50% of the 8 town homes standing today have no contract \u2014 a neutral market. The ones that sell take 96 days."
   },
-  "refreshed_from": "mss_pages_townhome (NOVEMBER 25, 2026)"
+  "refreshed_from": "mss_pages_townhome (December 2, 2026)"
  },
  "TH_Oakton_Market_Snapshot": {
   "stats": {
@@ -3219,20 +3496,20 @@
   "stats": {
    "under_contract": "0%",
    "uc_30": "0%",
-   "avg_dom": "45",
-   "success_rate": "62%",
+   "avg_dom": "42",
+   "success_rate": "57%",
    "uc_14": "6%",
    "control": "Buyer's"
   },
-  "headline": "Buyers Control the Purcellville Family Town Home Market",
+  "headline": "Realtors Are Failing to Find Buyers for 43% of Purcellville Family Town Homes",
   "conditions": {
-   "headline": "Buyers Control the Purcellville Family Town Home Market",
-   "capsule": "BUYER\u2019S MARKET \u2014 RED FLAG",
-   "read": "44% of the homes listed in the last 30 days went under contract, and 6% of the listings here went under contract in the last 14 days.",
-   "meta": "AS OF NOVEMBER 25, 2026",
+   "headline": "Realtors Are Failing to Find Buyers for 43% of Purcellville Family Town Homes",
+   "capsule": "CURRENT MARKET \u2014 RED FLAG",
+   "read": "36% of the town homes listed in the last 30 days went under contract, and 6% of the listings here went under contract in the last 14 days.",
+   "meta": "AS OF December 2, 2026",
    "stats": [
     [
-     "62%",
+     "57%",
      "Success rate"
     ],
     [
@@ -3240,7 +3517,7 @@
      "Under contract"
     ],
     [
-     "45",
+     "42",
      "Days on market, active and pending"
     ],
     [
@@ -3254,52 +3531,55 @@
    ],
    "flags": 1,
    "flag_color": "red",
-   "flag_hex": "#B3261E"
+   "flag_hex": "#B3261E",
+   "momentum": "MOMENTUM \u2014 YELLOW FLAG",
+   "sub": "43% of listings withdrew unsold \u2014 3 of the last 7 \u2014 and 100% of the 2 town homes standing today have no contract \u2014 a buyer\u2019s market. The ones that sell take 42 days."
   },
-  "refreshed_from": "mss_pages_townhome (NOVEMBER 25, 2026)"
+  "refreshed_from": "mss_pages_townhome (December 2, 2026)"
  },
  "TH_Purcellville_Luxury_Market_Snapshot": {
   "stats": {
-   "under_contract": "33%",
-   "uc_30": "50%",
-   "avg_dom": "26",
-   "success_rate": "40%",
-   "uc_14": "23%",
+   "under_contract": "0%",
+   "uc_30": "0%",
+   "avg_dom": "43",
+   "success_rate": "50%",
+   "uc_14": "8%",
    "control": "Buyer's"
   },
-  "headline": "Buyers Control the Purcellville Luxury Town Home Market",
+  "headline": "Realtors Are Failing to Find Buyers for 50% of Purcellville Luxury Town Homes",
   "conditions": {
-   "headline": "Buyers Control the Purcellville Luxury Town Home Market",
-   "capsule": "BUYER\u2019S MARKET \u2014 DOUBLE RED FLAG",
-   "read": "67% of the homes listed in the last 30 days went under contract, and 23% of the listings here went under contract in the last 14 days.",
-   "meta": "AS OF NOVEMBER 25, 2026",
+   "headline": "Realtors Are Failing to Find Buyers for 50% of Purcellville Luxury Town Homes",
+   "capsule": "CURRENT MARKET \u2014 RED FLAG",
+   "read": "100% of the town homes listed in the last 30 days went under contract, and 8% of the listings here went under contract in the last 14 days.",
+   "meta": "AS OF December 2, 2026",
    "stats": [
     [
-     "40%",
+     "50%",
      "Success rate"
     ],
     [
-     "33%",
+     "0%",
      "Under contract"
     ],
     [
-     "26",
+     "43",
      "Days on market, active and pending"
     ],
     [
-     "50%",
+     "0%",
      "Under contract on homes listed 30 days"
     ],
     [
-     "23%",
+     "8%",
      "Of all listings, under contract in 14 days"
     ]
    ],
-   "flags": 2,
+   "flags": 1,
    "flag_color": "red",
-   "flag_hex": "#B3261E"
+   "flag_hex": "#B3261E",
+   "sub": "50% of listings withdrew unsold \u2014 3 of the last 6 \u2014 and 100% of the 2 town homes standing today have no contract \u2014 a buyer\u2019s market. The ones that sell take 43 days."
   },
-  "refreshed_from": "mss_pages_townhome (NOVEMBER 25, 2026)"
+  "refreshed_from": "mss_pages_townhome (December 2, 2026)"
  },
  "TH_Purcellville_Market_Snapshot": {
   "stats": {
@@ -3312,82 +3592,92 @@
  },
  "TH_Reston_Family_Market_Snapshot": {
   "stats": {
-   "under_contract": "35%",
-   "uc_30": "30%",
-   "avg_dom": "54",
-   "success_rate": "67%",
-   "uc_14": "26%",
-   "control": "Neutral"
+   "under_contract": "38%",
+   "uc_30": "25%",
+   "avg_dom": "44",
+   "success_rate": "65%",
+   "uc_14": "12%",
+   "control": "Buyer's"
   },
-  "headline": "Buyers Control the Reston Family Town Home Market",
+  "headline": "Momentum Has Stalled in Reston Family Town Homes \u2014 Only 5 of the Last 20 Listings Went Under Contract",
   "conditions": {
-   "headline": "Buyers Control the Reston Family Town Home Market",
-   "capsule": "BUYER\u2019S MARKET \u2014 RED FLAG",
-   "read": "28% of the homes listed in the last 30 days went under contract, and 8% of the listings here went under contract in the last 14 days.",
-   "meta": "AS OF NOVEMBER 25, 2026",
+   "headline": "Momentum Has Stalled in Reston Family Town Homes \u2014 Only 5 of the Last 20 Listings Went Under Contract",
+   "capsule": "CURRENT MARKET \u2014 DOUBLE RED FLAG",
+   "read": "25% of the town homes listed in the last 30 days went under contract, and 12% of the listings here went under contract in the last 14 days.",
+   "meta": "AS OF December 2, 2026",
    "stats": [
     [
-     "67%",
+     "65%",
      "Success rate"
     ],
     [
-     "35%",
+     "38%",
      "Under contract"
     ],
     [
-     "54",
+     "44",
      "Days on market, active and pending"
     ],
     [
-     "30%",
+     "25%",
      "Under contract on homes listed 30 days"
     ],
     [
-     "8%",
+     "12%",
      "Of all listings, under contract in 14 days"
     ]
    ],
-   "flags": 1
+   "flags": 2,
+   "flag_color": "red",
+   "flag_hex": "#B3261E",
+   "momentum": "MOMENTUM \u2014 RED FLAG",
+   "sub": "The ground agrees: 35% of listings withdrew unsold \u2014 37 of the last 106 \u2014 and 62% of the 72 town homes standing today have no contract \u2014 a buyer\u2019s market. The ones that sell take 44 days."
   },
-  "refreshed_from": "mss_pages_townhome (NOVEMBER 25, 2026)"
+  "refreshed_from": "mss_pages_townhome (December 2, 2026)"
  },
  "TH_Reston_Luxury_Market_Snapshot": {
   "stats": {
-   "under_contract": "40%",
-   "uc_30": "50%",
-   "avg_dom": "73",
-   "success_rate": "40%",
-   "control": "Buyer's"
+   "under_contract": "33%",
+   "uc_30": "0%",
+   "avg_dom": "40",
+   "success_rate": "50%",
+   "control": "Buyer's",
+   "uc_14": "50%"
   },
-  "headline": "Buyers Control the Reston Luxury Town Home Market",
+  "headline": "Realtors Are Failing to Find Buyers for 50% of Reston Luxury Town Homes",
   "conditions": {
-   "headline": "Buyers Control the Reston Luxury Town Home Market",
-   "capsule": "BUYER\u2019S MARKET \u2014 YELLOW FLAG",
-   "read": "0% of the homes listed in the last 30 days went under contract, and none of the listings here went under contract in the last 14 days.",
-   "meta": "AS OF NOVEMBER 25, 2026",
+   "headline": "Realtors Are Failing to Find Buyers for 50% of Reston Luxury Town Homes",
+   "capsule": "CURRENT MARKET \u2014 RED FLAG",
+   "read": "100% of the town homes listed in the last 30 days went under contract, and 50% of the listings here went under contract in the last 14 days.",
+   "meta": "AS OF December 2, 2026",
    "stats": [
     [
-     "40%",
+     "50%",
      "Success rate"
     ],
     [
-     "40%",
+     "33%",
      "Under contract"
     ],
     [
-     "73",
+     "40",
      "Days on market, active and pending"
     ],
     [
-     "50%",
+     "0%",
      "Under contract on homes listed 30 days"
+    ],
+    [
+     "50%",
+     "Of all listings, under contract in 14 days"
     ]
    ],
    "flags": 1,
-   "flag_color": "yellow",
-   "flag_hex": "#F2C117"
+   "flag_color": "red",
+   "flag_hex": "#B3261E",
+   "sub": "50% of listings withdrew unsold \u2014 3 of the last 6 \u2014 and 67% of the 3 town homes standing today have no contract \u2014 a buyer\u2019s market. The ones that sell take 40 days."
   },
-  "refreshed_from": "mss_pages_townhome (NOVEMBER 25, 2026)"
+  "refreshed_from": "mss_pages_townhome (December 2, 2026)"
  },
  "TH_Reston_Market_Snapshot": {
   "stats": {
@@ -3402,17 +3692,17 @@
   "stats": {
    "under_contract": "100%",
    "uc_30": "100%",
-   "avg_dom": "60",
+   "avg_dom": "45",
    "success_rate": "76%",
-   "uc_14": "10%",
+   "uc_14": "5%",
    "control": "Buyer's"
   },
-  "headline": "Buyers Control the Round Hill Family Town Home Market",
+  "headline": "Realtors Are Failing to Find Buyers for 40% of Round Hill Family Town Homes",
   "conditions": {
-   "headline": "Buyers Control the Round Hill Family Town Home Market",
-   "capsule": "BUYER\u2019S MARKET \u2014 DOUBLE RED FLAG",
-   "read": "25% of the homes listed in the last 30 days went under contract, and 10% of the listings here went under contract in the last 14 days.",
-   "meta": "AS OF NOVEMBER 25, 2026",
+   "headline": "Realtors Are Failing to Find Buyers for 40% of Round Hill Family Town Homes",
+   "capsule": "CURRENT MARKET \u2014 DOUBLE RED FLAG",
+   "read": "33% of the town homes listed in the last 30 days went under contract, and 5% of the listings here went under contract in the last 14 days.",
+   "meta": "AS OF December 2, 2026",
    "stats": [
     [
      "",
@@ -3423,23 +3713,24 @@
      "Under contract"
     ],
     [
-     "60",
+     "45",
      "Days on market, active and pending"
     ],
     [
-     "100%",
+     "",
      "Under contract on homes listed 30 days"
     ],
     [
-     "10%",
+     "5%",
      "Of all listings, under contract in 14 days"
     ]
    ],
    "flags": 2,
    "flag_color": "red",
-   "flag_hex": "#B3261E"
+   "flag_hex": "#B3261E",
+   "sub": "40% of listings withdrew unsold \u2014 10 of the last 25 \u2014 and 68% of the 22 town homes standing today have no contract \u2014 a buyer\u2019s market. The ones that sell take 57 days."
   },
-  "refreshed_from": "mss_pages_townhome (NOVEMBER 25, 2026)"
+  "refreshed_from": "mss_pages_townhome (December 2, 2026)"
  },
  "TH_Round_Hill_Market_Snapshot": {
   "stats": {
@@ -3452,65 +3743,23 @@
  },
  "TH_Sterling_Family_Market_Snapshot": {
   "stats": {
-   "under_contract": "28%",
-   "uc_30": "33%",
-   "avg_dom": "48",
-   "success_rate": "50%",
-   "uc_14": "11%",
-   "control": "Buyer's"
-  },
-  "refreshed_from": "mss_pages_townhome (NOVEMBER 25, 2026)",
-  "headline": "Buyers Control the Sterling Family Town Home Market",
-  "conditions": {
-   "headline": "Buyers Control the Sterling Family Town Home Market",
-   "capsule": "BUYER\u2019S MARKET \u2014 YELLOW FLAG",
-   "read": "34% of the homes listed in the last 30 days went under contract, and 11% of the listings here went under contract in the last 14 days.",
-   "meta": "AS OF NOVEMBER 25, 2026",
-   "stats": [
-    [
-     "50%",
-     "Success rate"
-    ],
-    [
-     "28%",
-     "Under contract"
-    ],
-    [
-     "48",
-     "Days on market, active and pending"
-    ],
-    [
-     "33%",
-     "Under contract on homes listed 30 days"
-    ],
-    [
-     "11%",
-     "Of all listings, under contract in 14 days"
-    ]
-   ],
-   "flags": 1,
-   "flag_color": "yellow",
-   "flag_hex": "#F2C117"
-  }
- },
- "TH_Sterling_Luxury_Market_Snapshot": {
-  "stats": {
    "under_contract": "31%",
-   "uc_30": "20%",
-   "avg_dom": "52",
-   "success_rate": "60%",
-   "uc_14": "33%",
+   "uc_30": "30%",
+   "avg_dom": "46",
+   "success_rate": "48%",
+   "uc_14": "9%",
    "control": "Buyer's"
   },
-  "headline": "Buyers Control the Sterling Luxury Town Home Market",
+  "refreshed_from": "mss_pages_townhome (December 2, 2026)",
+  "headline": "Momentum Is Mixed in Sterling Family Town Homes \u2014 9 of the Last 30 Listings Went Under Contract",
   "conditions": {
-   "headline": "Buyers Control the Sterling Luxury Town Home Market",
-   "capsule": "BUYER\u2019S MARKET \u2014 DOUBLE RED FLAG",
-   "read": "100% of the homes listed in the last 30 days went under contract, and 33% of the listings here went under contract in the last 14 days.",
-   "meta": "AS OF NOVEMBER 25, 2026",
+   "headline": "Momentum Is Mixed in Sterling Family Town Homes \u2014 9 of the Last 30 Listings Went Under Contract",
+   "capsule": "CURRENT MARKET \u2014 DOUBLE RED FLAG",
+   "read": "30% of the town homes listed in the last 30 days went under contract, and 9% of the listings here went under contract in the last 14 days.",
+   "meta": "AS OF December 2, 2026",
    "stats": [
     [
-     "60%",
+     "48%",
      "Success rate"
     ],
     [
@@ -3518,23 +3767,64 @@
      "Under contract"
     ],
     [
-     "52",
+     "46",
      "Days on market, active and pending"
     ],
     [
-     "20%",
+     "30%",
      "Under contract on homes listed 30 days"
     ],
     [
-     "33%",
+     "9%",
      "Of all listings, under contract in 14 days"
     ]
    ],
    "flags": 2,
    "flag_color": "red",
-   "flag_hex": "#B3261E"
+   "flag_hex": "#B3261E",
+   "momentum": "MOMENTUM \u2014 YELLOW FLAG",
+   "sub": "52% of listings withdrew unsold \u2014 71 of the last 136 \u2014 and 69% of the 71 town homes standing today have no contract \u2014 a buyer\u2019s market. The ones that sell take 46 days."
+  }
+ },
+ "TH_Sterling_Luxury_Market_Snapshot": {
+  "stats": {
+   "under_contract": "50%",
+   "uc_30": "0%",
+   "avg_dom": "44",
+   "success_rate": "56%",
+   "uc_14": "33%",
+   "control": "Neutral"
   },
-  "refreshed_from": "mss_pages_townhome (NOVEMBER 25, 2026)"
+  "headline": "Realtors Are Failing to Find Buyers for 44% of Sterling Luxury Town Homes",
+  "conditions": {
+   "headline": "Realtors Are Failing to Find Buyers for 44% of Sterling Luxury Town Homes",
+   "capsule": "CURRENT MARKET \u2014 RED FLAG",
+   "read": "100% of the town homes listed in the last 30 days went under contract, and none of the listings here went under contract in the last 14 days.",
+   "meta": "AS OF December 2, 2026",
+   "stats": [
+    [
+     "56%",
+     "Success rate"
+    ],
+    [
+     "50%",
+     "Under contract"
+    ],
+    [
+     "44",
+     "Days on market, active and pending"
+    ],
+    [
+     "0%",
+     "Under contract on homes listed 30 days"
+    ]
+   ],
+   "flags": 1,
+   "flag_color": "red",
+   "flag_hex": "#B3261E",
+   "sub": "44% of listings withdrew unsold \u2014 7 of the last 16 \u2014 and 50% of the 12 town homes standing today have no contract \u2014 a neutral market. The ones that sell take 44 days."
+  },
+  "refreshed_from": "mss_pages_townhome (December 2, 2026)"
  },
  "TH_Sterling_Market_Snapshot": {
   "stats": {
@@ -3547,33 +3837,67 @@
  },
  "TH_Vienna_Family_Market_Snapshot": {
   "stats": {
-   "under_contract": "43%",
-   "uc_30": "83%",
-   "avg_dom": "66",
-   "success_rate": "72%",
-   "uc_14": "18%",
+   "under_contract": "45%",
+   "uc_30": "50%",
+   "avg_dom": "50",
+   "success_rate": "70%",
+   "uc_14": "9%",
    "control": "Neutral"
   },
-  "refreshed_from": "mss_pages_townhome (NOVEMBER 25, 2026)"
+  "refreshed_from": "mss_pages_townhome (December 2, 2026)",
+  "headline": "Vienna Family Town Homes: 70% of Listings Sell",
+  "conditions": {
+   "headline": "Vienna Family Town Homes: 70% of Listings Sell",
+   "capsule": "CURRENT MARKET \u2014 YELLOW FLAG",
+   "read": "50% of the town homes listed in the last 30 days went under contract, and 9% of the listings here went under contract in the last 14 days.",
+   "meta": "AS OF December 2, 2026",
+   "stats": [
+    [
+     "70%",
+     "Success rate"
+    ],
+    [
+     "45%",
+     "Under contract"
+    ],
+    [
+     "50",
+     "Days on market, active and pending"
+    ],
+    [
+     "50%",
+     "Under contract on homes listed 30 days"
+    ],
+    [
+     "9%",
+     "Of all listings, under contract in 14 days"
+    ]
+   ],
+   "flags": 1,
+   "flag_color": "yellow",
+   "flag_hex": "#F2C117",
+   "momentum": "MOMENTUM \u2014 RED HOT",
+   "sub": "30% of listings withdrew unsold \u2014 13 of the last 44 \u2014 and 55% of the 20 town homes standing today have no contract \u2014 a neutral market. The ones that sell take 50 days."
+  }
  },
  "TH_Vienna_Luxury_Market_Snapshot": {
   "stats": {
    "under_contract": "0%",
    "uc_30": "0%",
-   "avg_dom": "52",
+   "avg_dom": "57",
    "success_rate": "40%",
-   "uc_14": "4%",
+   "uc_14": "9%",
    "control": "Buyer's"
   },
-  "headline": "Buyers Control the Vienna Luxury Town Home Market",
+  "headline": "Realtors Are Failing to Find Buyers for 80% of Vienna Luxury Town Homes",
   "conditions": {
-   "headline": "Buyers Control the Vienna Luxury Town Home Market",
-   "capsule": "BUYER\u2019S MARKET \u2014 DOUBLE RED FLAG",
-   "read": "25% of the homes listed in the last 30 days went under contract, and 4% of the listings here went under contract in the last 14 days.",
-   "meta": "AS OF NOVEMBER 25, 2026",
+   "headline": "Realtors Are Failing to Find Buyers for 80% of Vienna Luxury Town Homes",
+   "capsule": "CURRENT MARKET \u2014 RED FLAG",
+   "read": "50% of the town homes listed in the last 30 days went under contract, and 9% of the listings here went under contract in the last 14 days.",
+   "meta": "AS OF December 2, 2026",
    "stats": [
     [
-     "40%",
+     "",
      "Success rate"
     ],
     [
@@ -3581,7 +3905,7 @@
      "Under contract"
     ],
     [
-     "52",
+     "57",
      "Days on market, active and pending"
     ],
     [
@@ -3589,15 +3913,17 @@
      "Under contract on homes listed 30 days"
     ],
     [
-     "4%",
+     "9%",
      "Of all listings, under contract in 14 days"
     ]
    ],
-   "flags": 2,
+   "flags": 1,
    "flag_color": "red",
-   "flag_hex": "#B3261E"
+   "flag_hex": "#B3261E",
+   "momentum": "MOMENTUM \u2014 RED HOT",
+   "sub": "80% of listings withdrew unsold \u2014 4 of the last 5 \u2014 and 100% of the 4 town homes standing today have no contract \u2014 a buyer\u2019s market. The ones that sell take 57 days."
   },
-  "refreshed_from": "mss_pages_townhome (NOVEMBER 25, 2026)"
+  "refreshed_from": "mss_pages_townhome (December 2, 2026)"
  },
  "TH_Vienna_Market_Snapshot": {
   "stats": {
@@ -3619,30 +3945,30 @@
  },
  "TH_Winchester_Family_Market_Snapshot": {
   "stats": {
-   "under_contract": "16%",
+   "under_contract": "19%",
    "uc_30": "33%",
-   "avg_dom": "73",
-   "success_rate": "61%",
-   "uc_14": "11%",
+   "avg_dom": "59",
+   "success_rate": "59%",
+   "uc_14": "7%",
    "control": "Buyer's"
   },
-  "headline": "Buyers Control the Winchester Family Town Home Market",
+  "headline": "Realtors Are Failing to Find Buyers for 41% of Winchester Family Town Homes",
   "conditions": {
-   "headline": "Buyers Control the Winchester Family Town Home Market",
-   "capsule": "BUYER\u2019S MARKET \u2014 DOUBLE RED FLAG",
-   "read": "33% of the homes listed in the last 30 days went under contract, and 11% of the listings here went under contract in the last 14 days.",
-   "meta": "AS OF NOVEMBER 25, 2026",
+   "headline": "Realtors Are Failing to Find Buyers for 41% of Winchester Family Town Homes",
+   "capsule": "CURRENT MARKET \u2014 DOUBLE RED FLAG",
+   "read": "26% of the town homes listed in the last 30 days went under contract, and 7% of the listings here went under contract in the last 14 days.",
+   "meta": "AS OF December 2, 2026",
    "stats": [
     [
-     "61%",
+     "59%",
      "Success rate"
     ],
     [
-     "16%",
+     "19%",
      "Under contract"
     ],
     [
-     "73",
+     "59",
      "Days on market, active and pending"
     ],
     [
@@ -3650,15 +3976,17 @@
      "Under contract on homes listed 30 days"
     ],
     [
-     "11%",
+     "7%",
      "Of all listings, under contract in 14 days"
     ]
    ],
    "flags": 2,
    "flag_color": "red",
-   "flag_hex": "#B3261E"
+   "flag_hex": "#B3261E",
+   "momentum": "MOMENTUM \u2014 RED FLAG",
+   "sub": "41% of listings withdrew unsold \u2014 14 of the last 34 \u2014 and 81% of the 31 town homes standing today have no contract \u2014 a buyer\u2019s market. The ones that sell take 59 days."
   },
-  "refreshed_from": "mss_pages_townhome (NOVEMBER 25, 2026)"
+  "refreshed_from": "mss_pages_townhome (December 2, 2026)"
  },
  "TH_Winchester_Market_Snapshot": {
   "stats": {
@@ -3679,17 +4007,17 @@
  "Warrenton_Family_Market_Snapshot": {
   "stats": {
    "under_contract": "21%",
-   "uc_30": "39%",
-   "avg_dom": "67",
+   "uc_30": "22%",
+   "avg_dom": "52",
    "success_rate": "64%",
    "uc_14": "6%",
-   "control": "Seller's"
+   "control": "Buyer's"
   },
-  "headline": "Realtors Are Failing to Find Buyers for 36% of Warrenton Family Homes",
+  "headline": "Momentum Has Stalled in Warrenton Family Homes \u2014 Only 4 of the Last 18 Listings Went Under Contract",
   "conditions": {
-   "headline": "Realtors Are Failing to Find Buyers for 36% of Warrenton Family Homes",
-   "capsule": "SELLER\u2019S MARKET \u2014 GREEN FLAG",
-   "read": "39% of the homes listed in the last 30 days went under contract, and 6% of the listings here went under contract in the last 14 days.",
+   "headline": "Momentum Has Stalled in Warrenton Family Homes \u2014 Only 4 of the Last 18 Listings Went Under Contract",
+   "capsule": "CURRENT MARKET \u2014 DOUBLE RED FLAG",
+   "read": "22% of the homes listed in the last 30 days went under contract, and 6% of the listings here went under contract in the last 14 days.",
    "meta": "AS OF December 2, 2026",
    "stats": [
     [
@@ -3701,11 +4029,11 @@
      "Under contract"
     ],
     [
-     "67",
+     "52",
      "Days on market, active and pending"
     ],
     [
-     "39%",
+     "22%",
      "Under contract on homes listed 30 days"
     ],
     [
@@ -3713,10 +4041,11 @@
      "Of all listings, under contract in 14 days"
     ]
    ],
-   "flags": 1,
-   "flag_color": "green",
-   "flag_hex": "#1B9E4B",
-   "sub": "Realtors failed to find buyers for 36% of listings \u2014 42 of the last 116 came off the market unsold. 79% of the 70 homes on the market today are still sitting, and the ones that sell take 52 days, and 39% of the last 30 days\u2019 listings went under contract against 21% of all inventory \u2014 homes here either go under contract early or they sit."
+   "flags": 2,
+   "flag_color": "red",
+   "flag_hex": "#B3261E",
+   "sub": "The ground agrees: 36% of listings withdrew unsold \u2014 42 of the last 116 \u2014 and 79% of the 70 homes standing today have no contract \u2014 a buyer\u2019s market. The ones that sell take 52 days.",
+   "momentum": "MOMENTUM \u2014 RED FLAG"
   },
   "refreshed_from": "mss_pages (December 2, 2026)"
  },
@@ -3724,20 +4053,20 @@
   "stats": {
    "under_contract": "17%",
    "uc_30": "67%",
-   "avg_dom": "68",
-   "success_rate": "73%",
-   "uc_14": "4%",
+   "avg_dom": "33",
+   "success_rate": "67%",
+   "uc_14": "6%",
    "control": "Buyer's"
   },
-  "headline": "Buyers Control the Warrenton Family Town Home Market",
+  "headline": "Realtors Are Failing to Find Buyers for 33% of Warrenton Family Town Homes",
   "conditions": {
-   "headline": "Buyers Control the Warrenton Family Town Home Market",
-   "capsule": "BUYER\u2019S MARKET \u2014 DOUBLE RED FLAG",
-   "read": "32% of the homes listed in the last 30 days went under contract, and 4% of the listings here went under contract in the last 14 days.",
-   "meta": "AS OF NOVEMBER 25, 2026",
+   "headline": "Realtors Are Failing to Find Buyers for 33% of Warrenton Family Town Homes",
+   "capsule": "CURRENT MARKET \u2014 DOUBLE RED FLAG",
+   "read": "22% of the town homes listed in the last 30 days went under contract, and 6% of the listings here went under contract in the last 14 days.",
+   "meta": "AS OF December 2, 2026",
    "stats": [
     [
-     "73%",
+     "67%",
      "Success rate"
     ],
     [
@@ -3745,7 +4074,7 @@
      "Under contract"
     ],
     [
-     "68",
+     "33",
      "Days on market, active and pending"
     ],
     [
@@ -3753,30 +4082,32 @@
      "Under contract on homes listed 30 days"
     ],
     [
-     "4%",
+     "6%",
      "Of all listings, under contract in 14 days"
     ]
    ],
    "flags": 2,
    "flag_color": "red",
-   "flag_hex": "#B3261E"
+   "flag_hex": "#B3261E",
+   "momentum": "MOMENTUM \u2014 RED FLAG",
+   "sub": "33% of listings withdrew unsold \u2014 5 of the last 15 \u2014 and 83% of the 6 town homes standing today have no contract \u2014 a buyer\u2019s market. The ones that sell take 33 days."
   },
-  "refreshed_from": "mss_pages_townhome (NOVEMBER 25, 2026)"
+  "refreshed_from": "mss_pages_townhome (December 2, 2026)"
  },
  "Annandale_Family_Market_Snapshot": {
   "stats": {
    "under_contract": "34%",
-   "avg_dom": "52",
+   "avg_dom": "37",
    "success_rate": "75%",
    "uc_14": "11%",
    "uc_30": "45%",
-   "control": "Seller's"
+   "control": "Buyer's"
   },
   "refreshed_from": "mss_pages (December 2, 2026)",
-  "headline": "Annandale Family Home Sellers Get the Green Light \u2014 45% of the Last 30 Days Went Under Contract",
+  "headline": "Momentum Is Hot in Annandale Family Homes \u2014 9 of the Last 20 Listings Went Under Contract",
   "conditions": {
-   "headline": "Annandale Family Home Sellers Get the Green Light \u2014 45% of the Last 30 Days Went Under Contract",
-   "capsule": "STRONG SELLER\u2019S MARKET \u2014 DOUBLE GREEN FLAG",
+   "headline": "Momentum Is Hot in Annandale Family Homes \u2014 9 of the Last 20 Listings Went Under Contract",
+   "capsule": "CURRENT MARKET \u2014 RED FLAG",
    "read": "45% of the homes listed in the last 30 days went under contract, and 11% of the listings here went under contract in the last 14 days.",
    "meta": "AS OF December 2, 2026",
    "stats": [
@@ -3789,7 +4120,7 @@
      "Under contract"
     ],
     [
-     "52",
+     "37",
      "Days on market, active and pending"
     ],
     [
@@ -3801,16 +4132,17 @@
      "Of all listings, under contract in 14 days"
     ]
    ],
-   "flags": 2,
-   "flag_color": "green",
-   "flag_hex": "#1B9E4B",
-   "sub": "Realtors failed to find buyers for 25% of listings \u2014 20 of the last 80 came off the market unsold. 66% of the 44 homes on the market today are still sitting, and the ones that sell take 37 days, and 45% of the last 30 days\u2019 listings went under contract against 34% of all inventory \u2014 homes here either go under contract early or they sit."
+   "flags": 1,
+   "flag_color": "red",
+   "flag_hex": "#B3261E",
+   "sub": "Despite strong momentum, 25% of listings withdrew unsold \u2014 20 of the last 80 \u2014 and 66% of the 44 homes standing today have no contract \u2014 a buyer\u2019s market. The ones that sell take 37 days.",
+   "momentum": "MOMENTUM \u2014 HOT"
   }
  },
  "Annandale_Luxury_Market_Snapshot": {
   "stats": {
    "under_contract": "60%",
-   "avg_dom": "79",
+   "avg_dom": "59",
    "success_rate": "86%",
    "uc_14": "20%",
    "uc_30": "100%",
@@ -3820,7 +4152,7 @@
   "headline": "Annandale Luxury Homes: 86% of Listings Sell",
   "conditions": {
    "headline": "Annandale Luxury Homes: 86% of Listings Sell",
-   "capsule": "STRONG SELLER\u2019S MARKET \u2014 DOUBLE GREEN FLAG",
+   "capsule": "CURRENT MARKET \u2014 DOUBLE GREEN FLAG",
    "read": "100% of the homes listed in the last 30 days went under contract, and 20% of the listings here went under contract in the last 14 days.",
    "meta": "AS OF December 2, 2026",
    "stats": [
@@ -3833,47 +4165,43 @@
      "Under contract"
     ],
     [
-     "79",
+     "59",
      "Days on market, active and pending"
     ],
     [
-     "100%",
+     "",
      "Under contract on homes listed 30 days"
-    ],
-    [
-     "20%",
-     "Of all listings, under contract in 14 days"
     ]
    ],
    "flags": 2,
    "flag_color": "green",
    "flag_hex": "#1B9E4B",
-   "sub": "Realtors failed to find buyers for 14% of listings \u2014 1 of the last 7 came off the market unsold. 40% of the 5 homes on the market today are still sitting, and the ones that sell take 59 days."
+   "sub": "14% of listings withdrew unsold \u2014 1 of the last 7 \u2014 and 40% of the 5 homes standing today have no contract \u2014 a seller\u2019s market. The ones that sell take 59 days."
   }
  },
  "Annandale_Market_Snapshot": {
   "stats": {
    "under_contract": "34%",
    "avg_dom": "52",
-   "success_rate": "75%"
+   "success_rate": "86%"
   },
   "refreshed_from": "mss_pages (December 2, 2026)"
  },
  "Herndon_Family_Market_Snapshot": {
   "stats": {
    "under_contract": "26%",
-   "avg_dom": "53",
+   "avg_dom": "48",
    "success_rate": "56%",
    "uc_14": "8%",
-   "uc_30": "30%",
-   "control": "Seller's"
+   "uc_30": "35%",
+   "control": "Buyer's"
   },
   "refreshed_from": "mss_pages (December 2, 2026)",
-  "headline": "Realtors Are Failing to Find Buyers for 44% of Herndon Family Homes",
+  "headline": "Momentum Is Mixed in Herndon Family Homes \u2014 17 of the Last 48 Listings Went Under Contract",
   "conditions": {
-   "headline": "Realtors Are Failing to Find Buyers for 44% of Herndon Family Homes",
-   "capsule": "SELLER\u2019S MARKET \u2014 GREEN FLAG",
-   "read": "30% of the homes listed in the last 30 days went under contract, and 8% of the listings here went under contract in the last 14 days.",
+   "headline": "Momentum Is Mixed in Herndon Family Homes \u2014 17 of the Last 48 Listings Went Under Contract",
+   "capsule": "CURRENT MARKET \u2014 DOUBLE RED FLAG",
+   "read": "35% of the homes listed in the last 30 days went under contract, and 8% of the listings here went under contract in the last 14 days.",
    "meta": "AS OF December 2, 2026",
    "stats": [
     [
@@ -3885,11 +4213,11 @@
      "Under contract"
     ],
     [
-     "53",
+     "48",
      "Days on market, active and pending"
     ],
     [
-     "30%",
+     "35%",
      "Under contract on homes listed 30 days"
     ],
     [
@@ -3897,16 +4225,17 @@
      "Of all listings, under contract in 14 days"
     ]
    ],
-   "flags": 1,
-   "flag_color": "green",
-   "flag_hex": "#1B9E4B",
-   "sub": "Realtors failed to find buyers for 44% of listings \u2014 102 of the last 230 came off the market unsold. 74% of the 144 homes on the market today are still sitting, and the ones that sell take 48 days, and 30% of the last 30 days\u2019 listings went under contract against 26% of all inventory \u2014 homes here either go under contract early or they sit."
+   "flags": 2,
+   "flag_color": "red",
+   "flag_hex": "#B3261E",
+   "sub": "44% of listings withdrew unsold \u2014 102 of the last 230 \u2014 and 74% of the 144 homes standing today have no contract \u2014 a buyer\u2019s market. The ones that sell take 48 days.",
+   "momentum": "MOMENTUM \u2014 YELLOW FLAG"
   }
  },
  "Herndon_Luxury_Market_Snapshot": {
   "stats": {
    "under_contract": "33%",
-   "avg_dom": "18",
+   "avg_dom": "32",
    "success_rate": "58%",
    "uc_30": "100%",
    "control": "Buyer's"
@@ -3915,7 +4244,7 @@
   "headline": "Realtors Are Failing to Find Buyers for 42% of Herndon Luxury Homes",
   "conditions": {
    "headline": "Realtors Are Failing to Find Buyers for 42% of Herndon Luxury Homes",
-   "capsule": "BUYER\u2019S MARKET \u2014 RED FLAG",
+   "capsule": "CURRENT MARKET \u2014 RED FLAG",
    "read": "100% of the homes listed in the last 30 days went under contract, and none of the listings here went under contract in the last 14 days.",
    "meta": "AS OF December 2, 2026",
    "stats": [
@@ -3928,43 +4257,43 @@
      "Under contract"
     ],
     [
-     "18",
+     "32",
      "Days on market, active and pending"
     ],
     [
-     "100%",
+     "",
      "Under contract on homes listed 30 days"
     ]
    ],
    "flags": 1,
    "flag_color": "red",
    "flag_hex": "#B3261E",
-   "sub": "Realtors failed to find buyers for 42% of listings \u2014 5 of the last 12 came off the market unsold. 67% of the 3 homes on the market today are still sitting, and the ones that sell take 32 days."
+   "sub": "42% of listings withdrew unsold \u2014 5 of the last 12 \u2014 and 67% of the 3 homes standing today have no contract \u2014 a buyer\u2019s market. The ones that sell take 32 days."
   }
  },
  "Herndon_Market_Snapshot": {
   "stats": {
    "under_contract": "26%",
    "avg_dom": "53",
-   "success_rate": "56%"
+   "success_rate": "58%"
   },
   "refreshed_from": "mss_pages (December 2, 2026)"
  },
  "Springfield_Family_Market_Snapshot": {
   "stats": {
    "under_contract": "42%",
-   "avg_dom": "45",
+   "avg_dom": "34",
    "success_rate": "67%",
    "uc_14": "18%",
-   "uc_30": "47%",
-   "control": "Seller's"
+   "uc_30": "41%",
+   "control": "Neutral"
   },
   "refreshed_from": "mss_pages (December 2, 2026)",
-  "headline": "Good Listings Are Selling in Springfield Family Homes \u2014 14 of the Last 30 Listings Went Under Contract",
+  "headline": "Momentum Is Very Active in Springfield Family Homes \u2014 11 of the Last 27 Listings Went Under Contract",
   "conditions": {
-   "headline": "Good Listings Are Selling in Springfield Family Homes \u2014 14 of the Last 30 Listings Went Under Contract",
-   "capsule": "STRONG SELLER\u2019S MARKET \u2014 DOUBLE GREEN FLAG",
-   "read": "47% of the homes listed in the last 30 days went under contract, and 18% of the listings here went under contract in the last 14 days.",
+   "headline": "Momentum Is Very Active in Springfield Family Homes \u2014 11 of the Last 27 Listings Went Under Contract",
+   "capsule": "CURRENT MARKET \u2014 RED FLAG",
+   "read": "41% of the homes listed in the last 30 days went under contract, and 18% of the listings here went under contract in the last 14 days.",
    "meta": "AS OF December 2, 2026",
    "stats": [
     [
@@ -3976,11 +4305,11 @@
      "Under contract"
     ],
     [
-     "45",
+     "34",
      "Days on market, active and pending"
     ],
     [
-     "47%",
+     "41%",
      "Under contract on homes listed 30 days"
     ],
     [
@@ -3988,16 +4317,17 @@
      "Of all listings, under contract in 14 days"
     ]
    ],
-   "flags": 2,
-   "flag_color": "green",
-   "flag_hex": "#1B9E4B",
-   "sub": "Realtors failed to find buyers for 33% of listings \u2014 53 of the last 162 came off the market unsold. 58% of the 72 homes on the market today are still sitting, and the ones that sell take 34 days, and 47% of the last 30 days\u2019 listings went under contract against 42% of all inventory \u2014 homes here either go under contract early or they sit."
+   "flags": 1,
+   "flag_color": "red",
+   "flag_hex": "#B3261E",
+   "sub": "33% of listings withdrew unsold \u2014 53 of the last 162 \u2014 and 58% of the 72 homes standing today have no contract \u2014 a neutral market. The ones that sell take 34 days.",
+   "momentum": "MOMENTUM \u2014 VERY ACTIVE"
   }
  },
  "Springfield_Luxury_Market_Snapshot": {
   "stats": {
    "under_contract": "17%",
-   "avg_dom": "98",
+   "avg_dom": "68",
    "success_rate": "67%",
    "uc_30": "0%",
    "control": "Buyer's"
@@ -4006,7 +4336,7 @@
   "headline": "Realtors Are Failing to Find Buyers for 33% of Springfield Luxury Homes",
   "conditions": {
    "headline": "Realtors Are Failing to Find Buyers for 33% of Springfield Luxury Homes",
-   "capsule": "STRONG BUYER\u2019S MARKET \u2014 DOUBLE RED FLAG",
+   "capsule": "CURRENT MARKET \u2014 DOUBLE RED FLAG",
    "read": "0% of the homes listed in the last 30 days went under contract, and none of the listings here went under contract in the last 14 days.",
    "meta": "AS OF December 2, 2026",
    "stats": [
@@ -4019,7 +4349,7 @@
      "Under contract"
     ],
     [
-     "98",
+     "68",
      "Days on market, active and pending"
     ],
     [
@@ -4030,7 +4360,7 @@
    "flags": 2,
    "flag_color": "red",
    "flag_hex": "#B3261E",
-   "sub": "Realtors failed to find buyers for 33% of listings \u2014 2 of the last 6 came off the market unsold. 83% of the 6 homes on the market today are still sitting, and the ones that sell take 68 days."
+   "sub": "33% of listings withdrew unsold \u2014 2 of the last 6 \u2014 and 83% of the 6 homes standing today have no contract \u2014 a buyer\u2019s market. The ones that sell take 68 days."
   }
  },
  "Springfield_Market_Snapshot": {
