@@ -417,24 +417,6 @@
         "customary": 743362,
         "lat": 38.866653,
         "lng": -77.11078
-      },
-      {
-        "address": "4727 Arlington Blvd",
-        "status": "Withdrawn",
-        "list": 899900,
-        "dom": 30,
-        "customary": 729774,
-        "lat": 38.867678,
-        "lng": -77.113686
-      },
-      {
-        "address": "4145 6th St S",
-        "status": "Withdrawn",
-        "list": 850000,
-        "dom": 62,
-        "customary": 862246,
-        "lat": 38.863642,
-        "lng": -77.105068
       }
     ]
   },
