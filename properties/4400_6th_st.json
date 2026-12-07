@@ -788,11 +788,9 @@
   "current_list": 950000,
   "days_on_market": 39,
   "recovery": {
-    "exact": true
+    "exact": true,
+    "soft_override": 900000,
+    "hard_override": 850000
   },
-  "listing_agent_name": "Saad",
-  "overrides": {
-    "recovery.soft": 900000,
-    "recovery.hard": 850000
-  }
+  "listing_agent_name": "Saad"
 }
