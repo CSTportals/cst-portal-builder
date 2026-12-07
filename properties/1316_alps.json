@@ -654,7 +654,6 @@
     "lot": {
       "pin": "0194 01 0024B",
       "area_sf": 47918,
-      "plat_lot": "Parcel A1, Smith Property",
       "source": "Fairfax County GIS parcels (PIN 0194 01 0024B, Smith Property Parcel A1, 1.1 acres; 7 Dec 2026). No plat or house location survey on file in the county site records.",
       "polygon": [
         [
