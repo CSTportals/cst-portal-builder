@@ -9416,6 +9416,10 @@ def recovery_withdraw_email_html(p):
     # Casey, 7 Dec 2026 -- the Recovery Email as revised, word for word
     # (Michele / Lockes Mill as the example). A PL email is signed with the
     # agent's name, "POWERED BY CST PRICING" and the agent's Pricing@ address.
+    # Casey, 7 Dec 2026: "bring in the track record of sales" -- the
+    # property's own track-record page (under or over $1.5M) on its site.
+    _tr_file = track_record_file(p)
+    _tr_url = (root + "/" + _tr_file) if root else _tr_file
     # Casey, 7 Dec 2026: "specifically for 2821 Locks Mill" -- the street
     # address without its suffix.
     _short = re.sub(r"\s+(Rd|Road|Dr|Drive|Ln|Lane|Ct|Court|St|Street|Ave|Avenue|Way|Pl|Place|Cir|Circle|Ter|Terrace|Trl|Trail|Blvd|Pkwy|Sq)\.?(\s+(NE|NW|SE|SW))?$",
@@ -9447,6 +9451,7 @@ def recovery_withdraw_email_html(p):
 {li("Sell over list price &mdash; 74%" + _vs("above list"))}
 {li("Sell without a home inspection contingency &mdash; 90%" + _vs("inspection"))}
 </ul>
+<p {T}>See every sale in our {a(_tr_url, "Track Record of Sales" + (" Under $1.5M" if _tr_file.startswith("Portfolio_Under") else " Over $1.5M" if _tr_file.startswith("Luxury") else ""))}.</p>
 <p {T}>I have enlisted the expertise of the CST Pricing Team to develop a {a(roadmap, "Listing Recovery Roadmap&trade;")} specifically for {_short}.</p>
 <p {T}>It&rsquo;s not about price. It&rsquo;s about strategy.</p>
 <p {T}><b>The Recovery Strategy</b></p>
