@@ -18,6 +18,12 @@ every run — ignore it.
 Buyer Report PDF out of the seller folder, so the other order ships a stale
 one. `check_portal.py` catches it.
 
+## The Sample is always current
+
+Casey, 7 Dec 2026: "sample always has to have the latest and greatest
+upload." After any builder change, rebuild the Sample (seller, then buyer)
+and deliver Sample.zip and Sample_Buyer.zip with the other files.
+
 ## Buyer Portals
 
 Write every Buyer Portal to **BUYER_PORTAL_TEMPLATE.md** (four headlines,
