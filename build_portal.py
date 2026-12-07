@@ -2126,21 +2126,26 @@ def market_conditions(market, three=False):
     # not the Roadmap -- handed over through GUIDE_NOTES.
     if c.get("uc30_explain"):
         GUIDE_NOTES["uc30"] = c["uc30_explain"]
+    # Casey, 7 Dec 2026: MSS-sourced conditions refresh themselves from the
+    # live MSS when the page opens (live_mss.py); a local snapshot's do not.
+    _live = "" if market.get("conditions_local") else " data-mss-live"
+    _wk = ('      <div class="mc-week" data-mss-week style="font:italic 12px Georgia,serif;'
+           'color:#71695A;margin-top:6px;"></div>\n') if _live else ""
     if three:
         # Casey, 22 Nov 2026: "Just do headlines three indexes: %UC, DOM,
         # %UC last 30, then map then homes ... Cut everything else out of
         # Current Comp."
-        return ('    <div class="mc">\n'
+        return (f'    <div class="mc"{_live}>\n'
                 f'      <h3 class="mc-head">{flags}{head}</h3>\n'
-                f'      {stats}\n'
+                f'      {stats}\n' + _wk +
                 '    </div>')
     return (
-        '    <div class="mc">\n'
+        f'    <div class="mc"{_live}>\n'
         '      <div class="mc-eyebrow">Current Market Conditions</div>\n'
         f'      <h3 class="mc-head">{flags}{head}</h3>\n'
         f'      {sub}\n'
         f'      {stats}\n'
-        f'      {upd}\n'
+        f'      {upd}\n' + _wk +
         '    </div>')
 
 

@@ -1762,6 +1762,7 @@ def build_local_snapshot(p, out, note=print, buyer_url=None):
              % (p.get("market", {}).get("name") or "city market", f["n"]))
     else:
         mk["conditions"] = conditions_from_figures(f, nflags, colour)
+        mk["conditions_local"] = True   # live_mss leaves these alone
         mk["stats"] = market_stats_from_figures(f)
         mk.setdefault("avg_dom", round(f["act_dom"]) or None)
     if f.get("model"):

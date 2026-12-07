@@ -523,7 +523,8 @@ def build_index_v2(p, s, out, filename="index.html"):
             for c in (town_cells[1:] if wide_label else town_cells[2:]))
         lab = (f'<div class="fact rowlabel{" one" if wide_label else ""}">'
                f'{label}</div>')
-        town_html = f'<div class="fact-row town">{lab}{cells}</div>'
+        _rest = " data-mss-rest" if (p.get("market_local") or {}).get("_mss") else ""
+        town_html = f'<div class="fact-row town"{_rest}>{lab}{cells}</div>'
     facts_html = ('<div class="wrap"><div class="facts">'
                   + title_html
                   + '<div class="fact-row">'

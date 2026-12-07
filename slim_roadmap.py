@@ -165,6 +165,12 @@ def apply(p, out):
     full = out / f"{pre}_Full_Roadmap.html"
     if p.get("listing_status") == "recovery":
         h = recovery(h)
+    # Casey, 7 Dec 2026: the sites pull the week's market stats and headlines
+    # from the live MSS themselves (live_mss.py) -- no weekly rebuilds.
+    import live_mss
+    if "live_mss:" not in h:
+        h = h.replace("</body>", live_mss.script(p) + "</body>", 1)
+    live_mss.write_redirects(out)
     if "<!--SLIM-->" not in h:
         full.write_text(h, encoding="utf-8")
     s = slim(h, full.name, p)
