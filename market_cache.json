@@ -1550,48 +1550,52 @@
  },
  "Great_Falls_Family_Market_Snapshot": {
   "stats": {
-   "under_contract": "25%",
-   "uc_30": "20%",
-   "avg_dom": "51",
-   "success_rate": "48%",
-   "uc_14": "10%",
-   "control": "Buyer's"
+   "under_contract": "53%",
+   "uc_30": "55%",
+   "avg_dom": "52",
+   "success_rate": "50%",
+   "uc_14": "26%",
+   "control": "Neutral"
   },
-  "headline": "Momentum Has Stalled in Great Falls Family Homes \u2014 Only 2 of the Last 10 Listings Went Under Contract",
+  "headline": "Momentum Is Red Hot in Great Falls Family Homes \u2014 6 of the Last 11 Listings Went Under Contract",
   "conditions": {
-   "headline": "Momentum Has Stalled in Great Falls Family Homes \u2014 Only 2 of the Last 10 Listings Went Under Contract",
-   "capsule": "CURRENT MARKET \u2014 DOUBLE RED FLAG",
-   "read": "20% of the homes listed in the last 30 days went under contract, and none of the listings here went under contract in the last 14 days.",
+   "headline": "Momentum Is Red Hot in Great Falls Family Homes \u2014 6 of the Last 11 Listings Went Under Contract",
+   "capsule": "CURRENT MARKET \u2014 RED FLAG",
+   "read": "55% of the homes listed in the last 30 days went under contract, and 26% of the listings here went under contract in the last 14 days.",
    "meta": "AS OF December 2, 2026",
    "stats": [
     [
-     "48%",
+     "50%",
      "Success rate"
     ],
     [
-     "25%",
+     "53%",
      "Under contract"
     ],
     [
-     "51",
+     "52",
      "Days on market, active and pending"
     ],
     [
-     "20%",
+     "55%",
      "Under contract on homes listed 30 days"
+    ],
+    [
+     "26%",
+     "Of all listings, under contract in 14 days"
     ]
    ],
-   "flags": 2,
+   "flags": 1,
    "flag_color": "red",
    "flag_hex": "#B3261E",
-   "sub": "The ground agrees: 52% of listings withdrew unsold \u2014 17 of the last 33 \u2014 and 75% of the 20 homes standing today have no contract \u2014 a buyer\u2019s market. The ones that sell take 51 days.",
-   "momentum": "MOMENTUM \u2014 RED FLAG"
+   "sub": "50% of listings withdrew unsold \u2014 17 of the last 34 \u2014 and 47% of the 19 homes standing today have no contract \u2014 a neutral market. The ones that sell take 52 days.",
+   "momentum": "MOMENTUM \u2014 RED HOT"
   },
   "refreshed_from": "mss_pages (December 2, 2026)"
  },
  "Great_Falls_Market_Snapshot": {
   "stats": {
-   "under_contract": "25%",
+   "under_contract": "53%",
    "uc_30": "38%",
    "avg_dom": "34",
    "success_rate": "75%"
