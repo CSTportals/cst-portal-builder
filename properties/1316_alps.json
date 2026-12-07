@@ -24,7 +24,7 @@
     "customary_list": null,
     "premium": 1810067,
     "upgrades": 0,
-    "worksheet_note": "CST worksheet dated Monday, December 7, 2026 (1316 Alps Dr, McLean), rebuilt as a recovery. Values as on the worksheet. The worksheet's second values row ($1,650,000 / $1,650,000 / $1,744,501) is not labeled and is not used; relaunch prices follow the recovery rule. Currently Temp Off at $1,800,000 after 75 DOM. 8122 Birnam Wood lot was under the Draft watermark."
+    "worksheet_note": "CST worksheet dated Monday, December 7, 2026 (1316 Alps Dr, McLean), rebuilt as a recovery. Values as on the worksheet. The worksheet's second values row ($1,650,000 / $1,650,000 / $1,744,501) is not labeled and is not used; relaunch prices follow the recovery rule. Currently Temp Off at $1,800,000 after 75 DOM. 8122 Birnam Wood lot was under the Draft watermark. Revised worksheet (12:09): Pending (2), Active (3) and Withdrawn (6) averages added, shown with their average list price."
   },
   "comps": {
     "rows": [
@@ -106,6 +106,30 @@
         18644,
         1624738,
         1720000
+      ],
+      [
+        "Pending &mdash; 2 listings, avg list $1,700,000",
+        1993,
+        4373,
+        36155,
+        1649715,
+        null
+      ],
+      [
+        "Active &mdash; 3 listings, avg list $1,749,750",
+        1973,
+        2771,
+        43097,
+        1335800,
+        null
+      ],
+      [
+        "Withdrawn &mdash; 6 listings, avg list $1,715,500",
+        1968,
+        3260,
+        22397,
+        1407088,
+        null
       ]
     ],
     "summary_ppsf": {
@@ -114,6 +138,15 @@
       },
       "Price Range &mdash; 4 sales": {
         "ppsf": 483
+      },
+      "Pending &mdash; 2 listings, avg list $1,700,000": {
+        "ppsf": 389
+      },
+      "Active &mdash; 3 listings, avg list $1,749,750": {
+        "ppsf": 632
+      },
+      "Withdrawn &mdash; 6 listings, avg list $1,715,500": {
+        "ppsf": 526
       }
     },
     "subject_value": 1675988
