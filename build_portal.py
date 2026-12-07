@@ -9416,6 +9416,10 @@ def recovery_withdraw_email_html(p):
     # Casey, 7 Dec 2026 -- the Recovery Email as revised, word for word
     # (Michele / Lockes Mill as the example). A PL email is signed with the
     # agent's name, "POWERED BY CST PRICING" and the agent's Pricing@ address.
+    # Casey, 7 Dec 2026: "specifically for 2821 Locks Mill" -- the street
+    # address without its suffix.
+    _short = re.sub(r"\s+(Rd|Road|Dr|Drive|Ln|Lane|Ct|Court|St|Street|Ave|Avenue|Way|Pl|Place|Cir|Circle|Ter|Terrace|Trl|Trail|Blvd|Pkwy|Sq)\.?(\s+(NE|NW|SE|SW))?$",
+                    "", p["address"].strip(), flags=re.I)
     if pl:
         _plr = p.get("private_label") if isinstance(p.get("private_label"), dict) else {}
         _pe = ((p.get("recovery_email") or {}).get("pricing_email") or ag.get("pricing_email")
@@ -9443,18 +9447,23 @@ def recovery_withdraw_email_html(p):
 {li("Sell over list price &mdash; 74%" + _vs("above list"))}
 {li("Sell without a home inspection contingency &mdash; 90%" + _vs("inspection"))}
 </ul>
-<p {T}>I have enlisted the expertise of the CST Pricing Team to develop a {a(roadmap, "Listing Recovery Roadmap&trade;")} specifically for your home.</p>
+<p {T}>I have enlisted the expertise of the CST Pricing Team to develop a {a(roadmap, "Listing Recovery Roadmap&trade;")} specifically for {_short}.</p>
 <p {T}>It&rsquo;s not about price. It&rsquo;s about strategy.</p>
-<p {T}>Your Roadmap includes:</p>
+<p {T}><b>The Recovery Strategy</b></p>
 <ul style="padding-left:28px;margin:0 0 14px;">
-{li("Updated comparable sales and current competition.")}
-{li("Authenticated pricing by the CST Pricing Team.")}
-{li("A " + a(mkt, "Market Snapshot") + " showing current conditions and buyer activity.")}
-{li("Opportunities to improve your home&rsquo;s marketability.")}
-{li("A pricing and relaunch strategy to reach the largest buyer pool.")}
-{li("Predictive Analysis&trade; establishing our next steps based on buyer response.")}
-{li("A " + a(bp + "/" if bp else None, "Buyer Portal") + " showcasing your home&rsquo;s features, community and authenticated value.")}
+{li("<b>Temporarily Off Market:</b> Take the home temporarily off the market for 1&ndash;2 weeks.")}
+{li("<b>Evaluate Condition:</b> Inspect the property and review previous buyer feedback and showing activity.")}
+{li("<b>Authenticate Pricing:</b> Have the CST Pricing Team reevaluate pricing, comparable sales, competition and current market conditions.")}
+{li("<b>Improve Marketability:</b> Complete any recommended improvements that will maximize our return.")}
+{li("<b>Gauge Market Reaction:</b> Monitor buyer and agent interest while temporarily off the market."
+    f'<ul style="padding-left:26px;margin:6px 0 0;list-style:circle;">'
+    + li("If we receive inquiries, it may indicate we are close to the right price, requiring a smaller adjustment.")
+    + li("If we receive no inquiries, a more significant adjustment may be necessary.") + "</ul>")}
+{li("<b>Relaunch:</b> Return to the market only when improvements are complete, the pricing strategy is established and the property is ready.")}
 </ul>
+<p {T}><b>List Price vs. Sale Price</b></p>
+<p {T}>Reducing the list price does not necessarily mean accepting a lower sale price.</p>
+<p {T}>Our strategy is to position your home directly in front of the right buyer pool. Once we reach that buyer pool, competition among qualified buyers gives us the best opportunity to maximize your sale price and secure favorable contract terms. Our track record demonstrates the effectiveness of this strategy.</p>
 <p {T}>Please review your Roadmap before we meet so we can focus on developing a new strategy to get your home sold while maximizing your profit.</p>
 <p {T}>Warmest regards,<br>{agent_first}</p>
 {_sig}
