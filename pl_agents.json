@@ -1,115 +1,116 @@
 {
- "_about": "Private-label agent tags (Casey, 20 Nov 2026: save tags for PLs, anticipating multiple agents). A property file uses \"private_label\": \"<tag>\", or {\"tag\": \"<tag>\", ...fields to override for that property}.",
- "vivian_li_verdino": {
-  "name": "Vivian Li-Verdino",
-  "title": "REALTOR&reg; &middot; Licensed in VA",
-  "office": "Samson Properties",
-  "address": "14291 Park Meadow Drive, Suite 500, Chantilly, VA 20151",
-  "phone": "703-727-7737",
-  "office_phone": "703-378-8810",
-  "email": "vivianliverdino@gmail.com",
-  "website": "www.vivianliverdino.com",
-  "extra": "WeChat (&#24494;&#20449;): Vivian-Realtor"
- },
- "ferris_eways": {
-  "name": "Ferris Eways",
-  "team_name": "The Eways Team",
-  "title": "Real Estate Consultant",
-  "office": "Samson Properties",
-  "phone": "(410) 245-6167",
-  "email": "feways01@yahoo.com",
-  "website": "www.ewaysteam.com",
-  "review_url": "https://g.page/r/CRH0dzJzY0MzEBM/review",
-  "accolades": [
-   "#1 Luxury Team in Virginia &mdash; WSJ",
-   "NVAR Diamond Top Producer",
-   "2019&ndash;2025 Northern Virginia Magazine Top Producing Real Estate Agent",
-   "Top 250 Realtors in the NOVA Market for 2025"
-  ],
-  "closing": "I value your referrals as it's the greatest compliment I can receive!"
- },
- "danielle_best": {
-  "name": "Danielle Best",
-  "title": "REALTOR&reg;",
-  "office": "Samson Properties",
-  "address": "6363 Walker Ln., Suite 130, Alexandria, VA 22310",
-  "phone": "703.298.4821",
-  "office_phone": "703.341.6271",
-  "accolades": [
-   "Certified Negotiation Expert (CNE)",
-   "Certified International Property Specialist (CIPS)",
-   "Certified Military Residential Specialist (CMRS)",
-   "Virginia Housing Qualified Trainer",
-   "Licensed in Virginia, Maryland and D.C."
-  ],
-  "email": "danielle@daniellebest.realtor"
- },
- "cathy_kane": {
-  "name": "Cathy Kane",
-  "title": "VA/MD Licensed REALTOR&reg;",
-  "office": "Samson Properties",
-  "phone": "703-868-1976",
-  "email": "cathykane1@gmail.com"
- },
- "john_grzejka_gteam": {
-  "name": "John Grzejka",
-  "team": "G-TEAM Realty Group",
-  "title": "Founder &middot; REALTOR&reg;",
-  "office": "Samson Properties",
-  "phone": "703.926.8412",
-  "email": "john@novahomesales.net",
-  "website": "novahomesales.net",
-  "logo": "assets/brands/gteam/GTEAM_logo.png"
- },
- "adrianne_sleight": {
-  "name": "Adrianne Sleight",
-  "title": "REALTOR&reg;",
-  "office": "Samson Properties, Cardinal Club",
-  "phone": "703-946-4987",
-  "accolades": [
-   "NVAR Top Producer",
-   "e-PRO&reg;",
-   "Accredited Buyer&rsquo;s Representative (ABR&reg;)"
-  ],
-  "email": "afsleight@yahoo.com"
- },
- "michele_gibson": {
-  "name": "Michele Gibson",
-  "title": "Top Producing &ldquo;Hall of Fame&rdquo; REALTOR&reg;",
-  "office": "Samson Properties",
-  "phone": "703-401-6221",
-  "website": "MicheleGibson.com",
-  "accolades": [
-   "Diamond Award Winning Team",
-   "Luxury Collection &amp; Equine Farm Specialist, eCertified&reg;",
-   "Over 32 Years&rsquo; Experience",
-   "Licensed in VA &amp; WV"
-  ],
-  "email": "michele@michelegibson.com"
- },
- "patrick_sowers": {
-  "name": "Patrick Sowers",
-  "title": "Associate Broker &middot; REALTOR&reg; &middot; Team Leader",
-  "team": "Spouses Listing Houses",
-  "office": "Samson Properties",
-  "address": "4500 Pond Way, Suite 100, Woodbridge, VA 22192",
-  "phone": "571-233-1949",
-  "email": "Patrick@TeamSowers.com",
-  "website": "SpousesListingHouses.com",
-  "motto": "&ldquo;Be curious, not judgmental&rdquo;",
-  "accolades": [
-   "Samson Properties Top Producer &ndash; 2025 and every year since 2020",
-   "Realtor Association Top Producer &ndash; 2025 and every year since 2016",
-   "Virginia Notary Public"
-  ]
- },
- "sean_rotbart": {
-  "name": "Sean Rotbart",
-  "title": "REALTOR&reg; &middot; Air Force Veteran",
-  "office": "Samson Properties",
-  "phone": "719.339.4374",
-  "website": "rotbartrealty.com",
-  "logo": "assets/brands/rotbart/Rotbart_logo.png",
-  "email": "sean@rotbartrealty.com"
- }
+  "_about": "Private-label agent tags (Casey, 20 Nov 2026: save tags for PLs, anticipating multiple agents). A property file uses \"private_label\": \"<tag>\", or {\"tag\": \"<tag>\", ...fields to override for that property}.",
+  "vivian_li_verdino": {
+    "name": "Vivian Li-Verdino",
+    "title": "REALTOR&reg; &middot; Licensed in VA",
+    "office": "Samson Properties",
+    "address": "14291 Park Meadow Drive, Suite 500, Chantilly, VA 20151",
+    "phone": "703-727-7737",
+    "office_phone": "703-378-8810",
+    "email": "vivianliverdino@gmail.com",
+    "website": "www.vivianliverdino.com",
+    "extra": "WeChat (&#24494;&#20449;): Vivian-Realtor"
+  },
+  "ferris_eways": {
+    "name": "Ferris Eways",
+    "team_name": "The Eways Team",
+    "title": "Real Estate Consultant",
+    "office": "Samson Properties",
+    "phone": "(410) 245-6167",
+    "email": "feways01@yahoo.com",
+    "website": "www.ewaysteam.com",
+    "review_url": "https://g.page/r/CRH0dzJzY0MzEBM/review",
+    "accolades": [
+      "#1 Luxury Team in Virginia &mdash; WSJ",
+      "NVAR Diamond Top Producer",
+      "2019&ndash;2025 Northern Virginia Magazine Top Producing Real Estate Agent",
+      "Top 250 Realtors in the NOVA Market for 2025"
+    ],
+    "closing": "I value your referrals as it's the greatest compliment I can receive!"
+  },
+  "danielle_best": {
+    "name": "Danielle Best",
+    "title": "REALTOR&reg;",
+    "office": "Samson Properties",
+    "address": "6363 Walker Ln., Suite 130, Alexandria, VA 22310",
+    "phone": "703.298.4821",
+    "office_phone": "703.341.6271",
+    "accolades": [
+      "Certified Negotiation Expert (CNE)",
+      "Certified International Property Specialist (CIPS)",
+      "Certified Military Residential Specialist (CMRS)",
+      "Virginia Housing Qualified Trainer",
+      "Licensed in Virginia, Maryland and D.C."
+    ],
+    "email": "danielle@daniellebest.realtor"
+  },
+  "cathy_kane": {
+    "name": "Cathy Kane",
+    "title": "VA/MD Licensed REALTOR&reg;",
+    "office": "Samson Properties",
+    "phone": "703-868-1976",
+    "email": "cathykane1@gmail.com"
+  },
+  "john_grzejka_gteam": {
+    "name": "John Grzejka",
+    "team": "G-TEAM Realty Group",
+    "title": "Founder &middot; REALTOR&reg;",
+    "office": "Samson Properties",
+    "phone": "703.926.8412",
+    "email": "john@novahomesales.net",
+    "website": "novahomesales.net",
+    "logo": "assets/brands/gteam/GTEAM_logo.png"
+  },
+  "adrianne_sleight": {
+    "name": "Adrianne Sleight",
+    "title": "REALTOR&reg;",
+    "office": "Samson Properties, Cardinal Club",
+    "phone": "703-946-4987",
+    "accolades": [
+      "NVAR Top Producer",
+      "e-PRO&reg;",
+      "Accredited Buyer&rsquo;s Representative (ABR&reg;)"
+    ],
+    "email": "afsleight@yahoo.com"
+  },
+  "michele_gibson": {
+    "name": "Michele Gibson",
+    "title": "Top Producing &ldquo;Hall of Fame&rdquo; REALTOR&reg;",
+    "office": "Samson Properties",
+    "phone": "703-401-6221",
+    "website": "MicheleGibson.com",
+    "accolades": [
+      "Diamond Award Winning Team",
+      "Luxury Collection &amp; Equine Farm Specialist, eCertified&reg;",
+      "Over 32 Years&rsquo; Experience",
+      "Licensed in VA &amp; WV"
+    ],
+    "email": "michele@michelegibson.com",
+    "pricing_email": "Pricing@MicheleGibson.com"
+  },
+  "patrick_sowers": {
+    "name": "Patrick Sowers",
+    "title": "Associate Broker &middot; REALTOR&reg; &middot; Team Leader",
+    "team": "Spouses Listing Houses",
+    "office": "Samson Properties",
+    "address": "4500 Pond Way, Suite 100, Woodbridge, VA 22192",
+    "phone": "571-233-1949",
+    "email": "Patrick@TeamSowers.com",
+    "website": "SpousesListingHouses.com",
+    "motto": "&ldquo;Be curious, not judgmental&rdquo;",
+    "accolades": [
+      "Samson Properties Top Producer &ndash; 2025 and every year since 2020",
+      "Realtor Association Top Producer &ndash; 2025 and every year since 2016",
+      "Virginia Notary Public"
+    ]
+  },
+  "sean_rotbart": {
+    "name": "Sean Rotbart",
+    "title": "REALTOR&reg; &middot; Air Force Veteran",
+    "office": "Samson Properties",
+    "phone": "719.339.4374",
+    "website": "rotbartrealty.com",
+    "logo": "assets/brands/rotbart/Rotbart_logo.png",
+    "email": "sean@rotbartrealty.com"
+  }
 }
