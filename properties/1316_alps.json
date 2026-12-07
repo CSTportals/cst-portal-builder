@@ -462,28 +462,8 @@
     ],
     "gallery": [
       [
-        "1316_Alps_great_room.jpg",
-        "Great room with stone fireplace under vaulted ceilings"
-      ],
-      [
-        "1316_Alps_kitchen.jpg",
-        "Gourmet kitchen with granite counters and a large island"
-      ],
-      [
-        "1316_Alps_owners_suite.jpg",
-        "Main level owner&rsquo;s suite with a private deck"
-      ],
-      [
-        "1316_Alps_owners_bath.jpg",
-        "En suite bath &mdash; walk-in shower and soaking tub"
-      ],
-      [
-        "1316_Alps_lower_level.jpg",
-        "Lower level recreation room with the custom bar"
-      ],
-      [
-        "1316_Alps_patio.jpg",
-        "Patio, fire pit and hot tub on 1.1 private acres"
+        "1316_Alps_front.jpg",
+        "Front of the home at dusk"
       ]
     ],
     "features": {
@@ -641,7 +621,36 @@
         ]
       ]
     },
-    "deploy_to": "https://buyalps.netlify.app"
+    "deploy_to": "https://buyalps.netlify.app",
+    "asset_dir": "assets/1316_Alps/buyer",
+    "hero_photo": "1316_Alps_front.jpg",
+    "gallery_pending": [
+      [
+        "1316_Alps_great_room.jpg",
+        "Great room with stone fireplace under vaulted ceilings"
+      ],
+      [
+        "1316_Alps_kitchen.jpg",
+        "Gourmet kitchen with granite counters and a large island"
+      ],
+      [
+        "1316_Alps_owners_suite.jpg",
+        "Main level owner&rsquo;s suite with a private deck"
+      ],
+      [
+        "1316_Alps_owners_bath.jpg",
+        "En suite bath &mdash; walk-in shower and soaking tub"
+      ],
+      [
+        "1316_Alps_lower_level.jpg",
+        "Lower level recreation room with the custom bar"
+      ],
+      [
+        "1316_Alps_patio.jpg",
+        "Patio, fire pit and hot tub on 1.1 private acres"
+      ]
+    ],
+    "live": true
   },
   "seller_names": "Eric and Christine Oliver",
   "premium_rating_headline": "Secluded contemporary in Smith Farm &mdash; 1.1 acres, no HOA.",
