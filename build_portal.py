@@ -9115,6 +9115,12 @@ def market_vs(p):
         if not _ml:
             return ""
         n = next((n for n, l in _ml.get("cells") or [] if key in l.lower()), None)
+        # The MSS prints a dash for a 0 count (Winchester Luxury, Dec 2026:
+        # 41% success, 92 days, "--" in the first 10 days) -- show it as 0%
+        # when the row has sales at all.
+        if n and not re.search(r"\d", n) and any(re.search(r"[1-9]", c) for c, l in _ml.get("cells") or []
+                                                if "success" in l.lower()):
+            n = "0%"
         if not n or not re.search(r"\d", n):
             return ""
         what = " in the first 10 days" if key == "first 10" else ""
@@ -9407,16 +9413,32 @@ def recovery_withdraw_email_html(p):
 <hr style="border:0;border-top:2px solid #999;margin:28px 0;">
 <p {T}><b>Email to Seller:</b></p>
 """ if pl else "")
-    # Casey, 3 Dec 2026 -- "PL LISTING RECOVERY EMAIL", his copy word for
-    # word (Michele / Lockes Mill as the example), the track record set
-    # beside the rest of the home's own market.
+    # Casey, 7 Dec 2026 -- the Recovery Email as revised, word for word
+    # (Michele / Lockes Mill as the example). A PL email is signed with the
+    # agent's name, "POWERED BY CST PRICING" and the agent's Pricing@ address.
+    if pl:
+        _plr = p.get("private_label") if isinstance(p.get("private_label"), dict) else {}
+        _pe = ((p.get("recovery_email") or {}).get("pricing_email") or ag.get("pricing_email")
+               or _plr.get("pricing_email"))
+        if not _pe and "@" in (ag.get("email") or ""):
+            _pe = "Pricing@" + ag["email"].split("@", 1)[1]
+        _sig = (f'<p {T}><b><i>Markets Change. Winning Strategies Don&rsquo;t.</i></b><br>\n'
+                f'{agent_full}<br>\nPOWERED BY CST PRICING<br>\nYour Professional Listing Partner'
+                + (f'<br>\n<a href="mailto:{_pe}">{_pe}</a>' if _pe else "") + '</p>')
+    else:
+        _sig = (f'<p {T}><b><i>Markets Change. Winning Strategies Don&rsquo;t.</i></b><br>\n'
+                'The Casey Samson Team<br>\nYour Professional Listing Partner<br>\n'
+                '<a href="mailto:Pricing@caseysamson.com">Pricing@caseysamson.com</a></p>')
     return f"""<!DOCTYPE html>
 <html><head><meta charset="UTF-8"><title>{p["address"]} — withdraw email</title></head>
 <body style="max-width:{"900" if pl else "620"}px; margin:24px auto; padding:0 20px; line-height:1.45; {FS}">
 {note_html}<p {T}>{names},</p>
-<p {T}>Although our listing has not generated the results we had hoped for, I believe we have an opportunity to reposition your home and regain market momentum. Our Seller Roadmap&trade; is the Gold Standard of Listing Strategies, with a proven track record of delivering:</p>
+<p {T}>Although our listing has not generated the results we had hoped for, I believe we have an opportunity to reposition your home and regain market momentum.</p>
+<p {T}>It is important that we reevaluate pricing and condition and establish a new strategy. Homes that remain on the market for more than 30 days are four times as likely to be withdrawn unsold.</p>
+<p {T}>Our goal is to sell your home within the first 7&ndash;10 days after relaunch.</p>
+<p {T}>Our Seller Roadmap&trade; is the Gold Standard of Listing Strategies, with a proven track record of delivering:</p>
 <ul style="padding-left:28px;margin:0 0 14px;">
-{li("<b>*</b>Sell in the first week &mdash; 80%" + _vs("first 10") + _FIRST_WEEK_NOTE)}
+{li("Sell in the first week &mdash; 80%" + _vs("first 10").replace(" in the first 10 days", ""))}
 {li("Success rate &mdash; 97%" + _vs("success"))}
 {li("Sell over list price &mdash; 74%" + _vs("above list"))}
 {li("Sell without a home inspection contingency &mdash; 90%" + _vs("inspection"))}
@@ -9433,12 +9455,9 @@ def recovery_withdraw_email_html(p):
 {li("Predictive Analysis&trade; establishing our next steps based on buyer response.")}
 {li("A " + a(bp + "/" if bp else None, "Buyer Portal") + " showcasing your home&rsquo;s features, community and authenticated value.")}
 </ul>
-<p {T}>Please review your Roadmap before we meet so we can focus on the solution and establish a strategy to get your home sold.</p>
+<p {T}>Please review your Roadmap before we meet so we can focus on developing a new strategy to get your home sold while maximizing your profit.</p>
 <p {T}>Warmest regards,<br>{agent_first}</p>
-<p {T}><b><i>Markets Change. Winning Strategies Don&rsquo;t.</i></b><br>
-The Casey Samson Team<br>
-Your Professional Listing Partner<br>
-<a href="mailto:Pricing@caseysamson.com">Pricing@caseysamson.com</a></p>
+{_sig}
 </body></html>
 """
 
