@@ -263,7 +263,7 @@
   "buyer_portal": {
     "display_address": "1316 Alps Dr",
     "site": "1316Alps.com",
-    "url": "https://buyalps.netlify.app",
+    "url": "https://buyalpdr.netlify.app",
     "list_price": 1800000,
     "status_line": "For Sale",
     "headline": "A secluded contemporary on 1.1 acres in Smith Farm &mdash; vaulted ceilings, a main level owner&rsquo;s suite and no HOA.",
@@ -621,7 +621,7 @@
         ]
       ]
     },
-    "deploy_to": "https://buyalps.netlify.app",
+    "deploy_to": "https://buyalpdr.netlify.app",
     "asset_dir": "assets/1316_Alps/buyer",
     "hero_photo": "1316_Alps_front.jpg",
     "gallery_pending": [
@@ -650,7 +650,43 @@
         "Patio, fire pit and hot tub on 1.1 private acres"
       ]
     ],
-    "live": true
+    "live": true,
+    "lot": {
+      "pin": "0194 01 0024B",
+      "area_sf": 47918,
+      "plat_lot": "Parcel A1, Smith Property",
+      "source": "Fairfax County GIS parcels (PIN 0194 01 0024B, Smith Property Parcel A1, 1.1 acres; 7 Dec 2026). No plat or house location survey on file in the county site records.",
+      "polygon": [
+        [
+          38.9485056,
+          -77.2558379
+        ],
+        [
+          38.9475937,
+          -77.2568331
+        ],
+        [
+          38.9479404,
+          -77.2573639
+        ],
+        [
+          38.9484964,
+          -77.2567412
+        ],
+        [
+          38.948046,
+          -77.2563987
+        ],
+        [
+          38.9485347,
+          -77.2558598
+        ],
+        [
+          38.9485056,
+          -77.2558379
+        ]
+      ]
+    }
   },
   "seller_names": "Eric and Christine Oliver",
   "premium_rating_headline": "Secluded contemporary in Smith Farm &mdash; 1.1 acres, no HOA.",
@@ -692,8 +728,8 @@
   ],
   "market_map": {
     "subject": [
-      38.950428,
-      -77.25445
+      38.948055,
+      -77.25665
     ],
     "subject_dir": "bottom",
     "subject_dir_solds": "bottom",
