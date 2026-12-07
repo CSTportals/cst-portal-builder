@@ -4991,6 +4991,25 @@ def build_roadmap(p, s, out):
                 f'        <div class="value-num">{money(_r)}</div>\n'
                 f'        <ul>\n          <li>{money(_v - _r)} (2.5%) lost to time on market.</li>\n        </ul>\n      </div>')
 
+    # Casey, 7 Dec 2026, all future listings: under the values, "If you want
+    # $950 you ask $850. If you want $850, you ask $950." The high figure is
+    # the threshold at the Premium Value, the low one the threshold under the
+    # Customary Value (adjusted for time on a recovery).
+    _want_ask = ""
+    try:
+        from pricing import grid_line_at_or_below as _gl, increment_for as _inc
+        _pv_ = int(p["values"].get("premium_top") or p["values"].get("premium") or 0)
+        _cv_ = int(p["values"]["customary"])
+        _hi = _gl(_pv_, _inc(_pv_)) if _pv_ else 0
+        _lo = (time_adjusted_threshold(p)[1] if is_recovery(p) else _gl(_cv_, _inc(_cv_)))
+        if _hi and _lo and _hi > _lo:
+            _want_ask = ('<div class="want-ask" style="max-width:820px;margin:26px auto 6px;text-align:center;'
+                         'font:italic 700 24px/1.45 \'Playfair Display\',Georgia,serif;color:#1F2A44;">'
+                         f'If you want {abbrev(_hi)}, you ask {abbrev(_lo)}.<br>'
+                         f'If you want {abbrev(_lo)}, you ask {abbrev(_hi)}.</div>\n')
+    except Exception:
+        _want_ask = ""
+
     if p["comps"]["rows"]:
         rm_comps_section = f"""<section>
   <div class="wrap">
@@ -6269,7 +6288,7 @@ def build_roadmap(p, s, out):
 {("    <h3 class=\"tom-h\" style=\"text-align:center;font:700 22px 'Playfair Display',Georgia,serif;color:#8C2F23;margin:30px auto 4px;\">Time on Market Damages a Home&rsquo;s Value</h3>\n"
   "    <p class=\"section-sub\" style=\"margin-bottom:14px;\">Each Authenticated Value, reduced 2.5% for the time the home has already spent on the market.</p>\n"
   f"    <div class=\"values-grid tom-grid\"{grid_style}>\n" + chr(10).join(tom_cards) + "\n    </div>\n"
-  "<style>.tom-card{border-color:#D9B3AC!important;background:#FBF4F2!important}.tom-card .value-num{color:#8C2F23!important}</style>\n") if tom_cards else ""}{_sold_html}{net_proceeds_html(p, tiers)}{value_story_html(p)}  </div>
+  "<style>.tom-card{border-color:#D9B3AC!important;background:#FBF4F2!important}.tom-card .value-num{color:#8C2F23!important}</style>\n") if tom_cards else ""}{_want_ask}{_sold_html}{net_proceeds_html(p, tiers)}{value_story_html(p)}  </div>
 </section>"""
     pricing_section = f"""<section>
   <div class="wrap">
