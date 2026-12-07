@@ -512,8 +512,10 @@ def recovery_prices(p):
     _fb, _rc = v.get("fallback_override"), v.get("deep_override")
     out = recovery(int(p["current_list"]), v["customary"],
                    v.get("customary_list"),
-                   soft_override=_fb or r.get("soft_override"),
-                   hard_override=_rc or r.get("hard_override"),
+                   # The worksheet's RECOVERY row (recovery.soft/hard) beats its
+                   # new-listing Fall Back / 0 Showings line (4400 6th St S).
+                   soft_override=r.get("soft_override") or _fb,
+                   hard_override=r.get("hard_override") or _rc,
                    exact=bool(r.get("exact")) or bool(_fb or _rc))
     if r.get("soft_override") or r.get("hard_override"):
         note("Roadmap: relaunch prices set by hand — "
@@ -3394,7 +3396,10 @@ def market_posture(p):
     # $937,354 Customary in a market the MSS now calls a seller's market.)
     _v = p.get("values") or {}
     team_set = False
-    if _v.get("coming_soon_override") and _v.get("customary"):
+    # Casey, 7 Dec 2026 (4400 6th St S): on a recovery the Coming Soon price
+    # is the new-listing line of the worksheet, not the relaunch -- it does
+    # not set the position.
+    if _v.get("coming_soon_override") and _v.get("customary") and p.get("listing_status") != "recovery":
         _hand = ("conservative" if int(_v["coming_soon_override"]) < int(_v["customary"])
                  else "aggressive")
         if posture and _hand != posture:
@@ -9424,8 +9429,9 @@ def recovery_withdraw_email_html(p):
         _plr = p.get("private_label") if isinstance(p.get("private_label"), dict) else {}
         _pe = ((p.get("recovery_email") or {}).get("pricing_email") or ag.get("pricing_email")
                or _plr.get("pricing_email"))
+        # No Pricing@ address on file: the agent's own email, never a guessed one.
         if not _pe and "@" in (ag.get("email") or ""):
-            _pe = "Pricing@" + ag["email"].split("@", 1)[1]
+            _pe = ag["email"]
         _sig = (f'<p {T}><b><i>Markets Change. Winning Strategies Don&rsquo;t.</i></b><br>\n'
                 f'{agent_full}<br>\nPOWERED BY CST PRICING<br>\nYour Professional Listing Partner'
                 + (f'<br>\n<a href="mailto:{_pe}">{_pe}</a>' if _pe else "") + '</p>')
