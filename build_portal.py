@@ -9474,10 +9474,17 @@ def recovery_withdraw_email_html(p):
     T = f'style="{FS}"'
     li = lambda t: f'<li style="{FS}margin:0 0 6px;">{t}</li>'
     _vs = market_vs(p)
+    # Casey, 7 Dec 2026 (4400 6th St S) -- the agent note, word for word.
+    _street = re.sub(r"\s+(N|S|E|W|NE|NW|SE|SW)$", "", p["address"].strip())
     note_html = (f"""<p {T}>{agent_first},</p>
-<p {T}>Here is an email you can personalize and send to your sellers.</p>
-<p {T}>The {a(roadmap, "Listing Recovery Roadmap&trade;")} is designed to breathe new life into listings that have lost momentum or are at risk of being withdrawn unsold.</p>
+<p {T}>I noticed your listing at {_street} has passed 30 days on the market. Once a listing goes beyond 30 days, the risk of being withdrawn unsold increases fourfold.</p>
+<p {T}>I have prepared a {a(roadmap, "Listing Recovery Roadmap&trade;")} specifically for your {_street}. Recovery Roadmaps are designed to breathe new life into listings that have lost momentum, reestablish buyer interest and help sellers maximize their return.</p>
+<p {T}>It&rsquo;s not about price. It&rsquo;s about strategy.</p>
+<p {T}>Take a look at the Roadmap and the email you can send to your seller. Let me know how we can help.</p>
 <p {T}>Warmest regards,<br>Casey</p>
+<p {T}><b><i>Markets Change. Winning Strategies Don&rsquo;t.</i></b><br>
+CST Pricing Team<br>
+Your Professional Listing Partner</p>
 <hr style="border:0;border-top:2px solid #999;margin:28px 0;">
 <p {T}><b>Email to Seller:</b></p>
 """ if pl else "")
@@ -9516,9 +9523,9 @@ def recovery_withdraw_email_html(p):
 {li("Sell over list price &mdash; 74%" + _vs("above list"))}
 {li("Sell without a home inspection contingency &mdash; 90%" + _vs("inspection"))}
 </ul>
-<p {T}>I have enlisted the expertise of the CST Pricing Team to develop a {a(roadmap, "Listing Recovery Roadmap&trade;")} specifically for {_short}.</p>
+<p {T}>I have created a {a(roadmap, "Listing Recovery Roadmap&trade;")} specifically for {p["address"]}. The Roadmap also takes into account Current Market competition.</p>
 <p {T}>It&rsquo;s not about price. It&rsquo;s about strategy.</p>
-<p {T}><b>The Recovery Strategy</b></p>
+<p {T}><b>Our Recovery Strategy</b></p>
 <ul style="padding-left:28px;margin:0 0 14px;">
 {li("<b>Temporarily Off Market:</b> Take the home temporarily off the market for 1&ndash;2 weeks.")}
 {li("<b>Evaluate Condition:</b> Inspect the property and review previous buyer feedback and showing activity.")}
