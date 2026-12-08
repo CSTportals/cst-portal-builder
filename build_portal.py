@@ -9486,11 +9486,49 @@ def recovery_withdraw_email_html(p):
     T = f'style="{FS}"'
     li = lambda t: f'<li style="{FS}margin:0 0 6px;">{t}</li>'
     _vs = market_vs(p)
+    # Casey, 8 Dec 2026 (143 Ramoth Church Rd): the agent note shows the comp
+    # averages beside the home -- "Here are the stats for homes over 1 Acre
+    # ... Here is how your home compares ... The question is how do you reset
+    # seller expectation and get the price more inline with the comps".
+    _cmp_html = ""
+    try:
+        _sm = [r for r in (p["comps"].get("summary") or []) if r[5]]
+        _pp = p["comps"].get("summary_ppsf") or {}
+        if _sm:
+            _td = 'style="padding:4px 8px;border-bottom:1px solid #ddd;text-align:right;"'
+            _tl = 'style="padding:4px 8px;border-bottom:1px solid #ddd;text-align:left;"'
+            _th = 'style="padding:4px 8px;border-bottom:2px solid #999;text-align:right;font-size:0.85em;"'
+            def _row(lab, b, sf, lot, asmt, val, ppsf):
+                oa = f"{round(val / asmt * 100)}%" if asmt else ""
+                return (f"<tr><td {_tl}>{lab}</td><td {_td}>{b}</td><td {_td}>{sf:,}</td><td {_td}>{lot:,}</td>"
+                        f"<td {_td}>{money(asmt)}</td><td {_td}>{money(val)}</td><td {_td}>${ppsf:,}</td><td {_td}>{oa}</td></tr>")
+            _hd = ("<tr>" + f'<th style="padding:4px 8px;border-bottom:2px solid #999;text-align:left;font-size:0.85em;"></th>'
+                   + "".join(f"<th {_th}>{h}</th>" for h in ("Built", "SF", "Lot", "Assessment", "Value", "PPSF", "% of Assessment")) + "</tr>")
+            _tbl = lambda rows: f'<table style="border-collapse:collapse;font-size:0.8em;margin:0 0 14px;">{_hd}{rows}</table>'
+            _lab0 = re.sub(r"\s*&mdash;.*$", "", _sm[0][0])
+            _what = (f"homes {_lab0.lower().replace(' acre', ' Acre')}" if re.match(r"(Over|Under)\b", _lab0)
+                     else "the comparable sales")
+            # Casey, 8 Dec 2026: show the Price Range row, and "The customary
+            # Value on the subject line in the email should equal the
+            # customary in Price range" (comps.summary_customary).
+            _pr = [r for r in _sm if r[0].lower().startswith("price range")]
+            _show = _pr or _sm
+            _rows = "".join(_row(r[0], r[1], r[2], r[3], r[4], r[5],
+                                 (_pp.get(r[0]) or {}).get("ppsf") or round(r[5] / r[2])) for r in _show)
+            _su = p["subject"]
+            _cv = int(((p["comps"].get("summary_customary") or {}).get(_pr[0][0]) if _pr else 0)
+                      or p["values"]["customary"])
+            _cmp_html = (f"<p {T}>Here are the stats for {_what}</p>\n" + _tbl(_rows) + "\n"
+                         f"<p {T}>Here is how your home compares</p>\n"
+                         + _tbl(_row(p["address"], _su["built"], _su["sf"], _su["lot"], _su["assessment"], _cv, round(_cv / _su["sf"]))) + "\n"
+                         f"<p {T}>The question is how do you reset seller expectation and get the price more inline with the comps</p>\n")
+    except Exception:
+        _cmp_html = ""
     # Casey, 7 Dec 2026 (4400 6th St S) -- the agent note, word for word.
     _street = re.sub(r"\s+(N|S|E|W|NE|NW|SE|SW)$", "", p["address"].strip())
     note_html = (f"""<p {T}>{agent_first},</p>
 <p {T}>I noticed your listing at {_street} has passed 30 days on the market. Once a listing goes beyond 30 days, the risk of being withdrawn unsold increases fourfold.</p>
-<p {T}>I have prepared a {a(roadmap, "Listing Recovery Roadmap&trade;")} specifically for your {_street}. Recovery Roadmaps are designed to breathe new life into listings that have lost momentum, reestablish buyer interest and help sellers maximize their return.</p>
+{_cmp_html}<p {T}>I have prepared a {a(roadmap, "Listing Recovery Roadmap&trade;")} specifically for your {_street}. Recovery Roadmaps are designed to breathe new life into listings that have lost momentum, reestablish buyer interest and help sellers maximize their return.</p>
 <p {T}>It&rsquo;s not about price. It&rsquo;s about strategy.</p>
 <p {T}>Take a look at the Roadmap and the email you can send to your seller. Let me know how we can help.</p>
 <p {T}>Warmest regards,<br>Casey</p>
