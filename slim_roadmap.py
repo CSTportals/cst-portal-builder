@@ -152,8 +152,8 @@ def _recovery_trim(h, p):
             # Casey, 8 Dec 2026: "A Recovery Strategy looks something like
             # this: pending review of Showings, comments, lot and current
             # market momentum".
-            '<p class="section-sub" style="font-size:19px;">A Recovery Strategy looks something like this, '
-            'pending review of current market conditions, the condition of the home and buyer comments, and the lot.</p>'
+            '<p class="section-sub" style="font-size:19px;">After a thoughtful review of current market conditions, '
+            'the condition of the home, buyer comments and the lot premium/discount, a Recovery Strategy is developed like this:</p>'
             '<div style="max-width:860px;margin:10px auto 30px;padding:26px 28px;text-align:center;'
             'background:#1F2A44;border:2px solid #C9A24A;border-radius:10px;">'
             '<div style="font:700 13px Georgia,serif;letter-spacing:.2em;text-transform:uppercase;color:#E9C77B;margin-bottom:8px;">Step One</div>'
