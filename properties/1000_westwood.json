@@ -1,824 +1,830 @@
 {
- "address": "1000 Westwood Dr NE",
- "city": "Vienna",
- "state": "Virginia",
- "state_abbr": "VA",
- "zip": "22180",
- "county": "Fairfax County",
- "congestion_fees": true,
- "report_date": "December 2, 2026",
- "prefix": "1000_Westwood",
- "listing_url": "1000Westwood.com",
- "portal_url": "https://1000westwood.netlify.app",
- "include_tracker": true,
- "listing_status": "new",
- "asset_dir": "assets/1000_Westwood",
- "hero_photo": "1000_Westwood_front.jpg",
- "photos": [
-  "1000_Westwood_front.jpg",
-  "1000_Westwood_front_garage.jpg",
-  "1000_Westwood_living.jpg",
-  "1000_Westwood_living_2.jpg",
-  "1000_Westwood_living_dining.jpg",
-  "1000_Westwood_kitchen.jpg",
-  "1000_Westwood_primary_bedroom.jpg",
-  "1000_Westwood_rear.jpg"
- ],
- "subject": {
-  "built": 1963,
-  "sf": 1485,
-  "lot": 12500,
-  "assessment": 1084000
- },
- "values": {
-  "dated": 1102996,
-  "customary": 1225551,
-  "customary_list": null,
-  "premium": 1323596,
-  "upgrades": 0,
-  "preview_override": 1300000,
-  "coming_soon_override": 1250000,
-  "fallback_override": 1200000,
-  "deep_override": 1200000,
-  "worksheet_note": "CST worksheet dated Wednesday, December 2, 2026 (1000 Westwood Dr, Vienna). Prices as on the worksheet: Preview $1,300,000, Coming Soon $1,250,000, Fall Back $1,200,000, 0 Showings $1,200,000. Subject 1963, 1,485 SF, 12,500 lot, assessment $1,084,000 per the worksheet. 8215 Bucknell Dr lot under the Draft watermark read as 11,631 (Fairfax County parcel 0491 09B 0010 measures about 11,300 SF)."
- },
- "comps": {
-  "rows": [
-   [
-    "2022 Labrador Ln",
-    1976,
-    1890,
-    25285,
-    1180190,
-    1411500
-   ],
-   [
-    "403 John Marshall Dr NE",
-    1959,
-    1992,
-    12735,
-    1195230,
-    1383000
-   ],
-   [
-    "2018 Labrador Ln",
-    1976,
-    1932,
-    27029,
-    1115740,
-    1280000
-   ],
-   [
-    "1013 Westwood Dr NE",
-    1966,
-    1436,
-    13090,
-    1166990,
-    1280000
-   ],
-   [
-    "8215 Bucknell Dr",
-    1963,
-    1992,
-    11631,
-    917870,
-    1245000
-   ]
-  ],
-  "customary": {
-   "2022 Labrador Ln": 1417516,
-   "403 John Marshall Dr NE": 1326088,
-   "2018 Labrador Ln": 1385227,
-   "1013 Westwood Dr NE": 1261798,
-   "8215 Bucknell Dr": 1189117
-  },
-  "dom": {
-   "2022 Labrador Ln": 5,
-   "403 John Marshall Dr NE": 6,
-   "2018 Labrador Ln": 2,
-   "1013 Westwood Dr NE": 5,
-   "8215 Bucknell Dr": 13
-  },
-  "list": {
-   "2022 Labrador Ln": 1300000,
-   "403 John Marshall Dr NE": 1299000,
-   "2018 Labrador Ln": 1249900,
-   "1013 Westwood Dr NE": 1249000,
-   "8215 Bucknell Dr": 1289900
-  },
-  "summary": [
-   [
-    "Age &amp; Size &mdash; 3 sales",
-    1966,
-    1333,
-    12260,
-    1027433,
-    1148733
-   ],
-   [
-    "Price Range &mdash; 4 sales",
-    1966,
-    1838,
-    15871,
-    1098958,
-    1297000
-   ],
-   [
-    "Subdivision &mdash; 1 sale",
-    1966,
-    1436,
-    13090,
-    1166990,
-    1280000
-   ]
-  ],
-  "summary_ppsf": {
-   "Age &amp; Size &mdash; 3 sales": {
-    "ppsf": 806
-   },
-   "Price Range &mdash; 4 sales": {
-    "ppsf": 844
-   },
-   "Subdivision &mdash; 1 sale": {
-    "ppsf": 870
-   }
-  },
-  "subject_value": 1225551
- },
- "competition": [
-  {
-   "status": "Active",
-   "address": "1107 Hillcrest Dr SW",
-   "dom": 62,
-   "built": 1959,
-   "sf": 1750,
-   "lot": 12224,
-   "assessment": 890010,
-   "list": 1150000
-  },
-  {
-   "status": "Active",
-   "address": "2558 Oak Valley Dr",
-   "dom": 7,
-   "built": 1967,
-   "sf": 1786,
-   "lot": 17957,
-   "assessment": 1145840,
-   "list": 1300000
-  },
-  {
-   "status": "Active",
-   "address": "1010 Lynn St SW",
-   "dom": 49,
-   "built": 1959,
-   "sf": 1598,
-   "lot": 13547,
-   "assessment": 947600,
-   "list": 1100000
-  },
-  {
-   "status": "Active",
-   "address": "131 Casmar St SE",
-   "dom": 84,
-   "built": 1960,
-   "sf": 1354,
-   "lot": 15246,
-   "assessment": 930540,
-   "list": 1140000
-  },
-  {
-   "status": "Active",
-   "address": "1710 Prelude Dr",
-   "dom": 20,
-   "built": 1976,
-   "sf": 1624,
-   "lot": 11739,
-   "assessment": 1046600,
-   "list": 1225000
-  },
-  {
-   "status": "Pending",
-   "address": "304 Jean Pl NE",
-   "dom": 9,
-   "built": 1969,
-   "sf": 1525,
-   "lot": 14737,
-   "assessment": 1112790,
-   "list": 1149500
-  }
- ],
- "notes": [],
- "market": {
-  "name": "Vienna Family Market",
-  "slug": "Vienna_Family_Market_Snapshot",
-  "stats": null,
-  "absorption": null
- },
- "agent": {
-  "lookup": "Casey Samson",
-  "display": "Casey Samson",
-  "phone": "703-508-2535",
-  "email": "casey@caseysamson.com"
- },
- "buyer_portal": {
-  "display_address": "1000 Westwood Dr NE",
-  "site": "1000Westwood.com",
-  "live": true,
-  "status_line": "Coming Soon",
-  "facts": [
-   [
-    "4 / 3",
-    "Bedrooms / full baths"
-   ],
-   [
-    "1,485",
-    "Square feet above grade"
-   ],
-   [
-    "0.29",
-    "Acres"
-   ],
-   [
-    "Vienna",
-    "Town of Vienna"
-   ]
-  ],
-  "contacts": {
-   "names": "Casey Samson",
-   "team": "The Casey Samson Team &middot; Samson Properties",
-   "lines": [
-    [
-     "Casey Samson",
-     "703-508-2535",
-     "Casey@caseysamson.com"
-    ]
-   ],
-   "office": "Samson Properties &middot; Northern Virginia"
-  },
-  "pricing_pdf": "1000_Westwood_Buyer_Report.pdf",
-  "list_price": 1250000,
-  "headline": "A unique Town of Vienna home with four finished levels on a corner lot with no HOA &mdash; four bedrooms, three full baths, an open kitchen with a gas cooktop, and a 16&prime; x 16&prime; screened porch over the deck and brick patio.",
-  "highlights": [
-   "4 finished levels",
-   "4 BR / 3 BA",
-   "Corner lot, no HOA",
-   "Westbriar &middot; Kilmer &middot; Madison"
-  ],
-  "amenities_lede": "Westwood Country Club down the street, downtown Vienna minutes away, and Tysons and the Silver Line just east.",
-  "amenities": [
-   {
-    "title": "Getting Around",
-    "items": [
-     [
-      "Spring Hill Metro",
-      "Silver Line",
-      "4 min"
-     ],
-     [
-      "Vienna Metro",
-      "Orange Line",
-      "9 min"
-     ],
-     [
-      "Dulles International",
-      "IAD",
-      "25 min"
-     ],
-     [
-      "Reagan National",
-      "DCA",
-      "28 min"
-     ]
-    ]
-   },
-   {
-    "title": "Dining",
-    "items": [
-     [
-      "Cafe Renaissance",
-      "French, Glyndon St SE",
-      "4 min"
-     ],
-     [
-      "Evelyn Rose",
-      "Tasting menu, Church St NW",
-      "4 min"
-     ],
-     [
-      "The Maple Room",
-      "Steaks and seafood, Maple Ave W",
-      "6 min"
-     ],
-     [
-      "Vienna Inn",
-      "The 1960 town institution",
-      "4 min"
-     ]
-    ]
-   },
-   {
-    "title": "Shopping and Every Day",
-    "items": [
-     [
-      "Whole Foods, The Boro",
-      "Shops, dining and cinema",
-      "4 min"
-     ],
-     [
-      "Tysons Corner Center",
-      "Regional mall",
-      "5 min"
-     ],
-     [
-      "Giant Food",
-      "359 Maple Ave E",
-      "4 min"
-     ],
-     [
-      "Vienna Town Green",
-      "Concerts, markets and Viva Vienna",
-      "4 min"
-     ]
-    ]
-   },
-   {
-    "title": "Parks and Recreation",
-    "items": [
-     [
-      "Westwood Country Club",
-      "Golf, pool and dining",
-      "14 min walk"
-     ],
-     [
-      "Vienna Community Center",
-      "Courts, classes and town events",
-      "4 min"
-     ],
-     [
-      "Wolf Trap National Park",
-      "Filene Center concerts",
-      "5 min"
-     ]
-    ]
-   }
-  ],
-  "locator_map": {
-   "title": "The Neighborhood",
-   "lede": "Westwood Country Club is just down the street, Maple Avenue and the Town Green a short drive south, and Tysons and the Silver Line a few minutes east. The arrows point to everything past the edge of the map.",
-   "center": {
-    "lat": 38.9190391,
-    "lng": -77.253513,
-    "label": "1000 Westwood Dr NE"
-   },
-   "pins": [
-    {
-     "name": "Westwood Country Club",
-     "sub": "Golf, pool and dining",
-     "lat": 38.9111609,
-     "lng": -77.2538015
-    },
-    {
-     "name": "Vienna Town Green",
-     "sub": "Concerts, markets and Viva Vienna",
-     "lat": 38.902941,
-     "lng": -77.2641239
-    },
-    {
-     "name": "Vienna Community Center",
-     "sub": "Courts, classes and town events",
-     "lat": 38.9008267,
-     "lng": -77.2603307
-    },
-    {
-     "name": "Giant Food",
-     "sub": "359 Maple Ave E",
-     "lat": 38.9053633,
-     "lng": -77.2580414
-    },
-    {
-     "name": "Vienna Inn",
-     "sub": "The 1960 town institution",
-     "lat": 38.9022013,
-     "lng": -77.2647713
-    },
-    {
-     "name": "Spring Hill Metro",
-     "sub": "Silver Line",
-     "lat": 38.928776,
-     "lng": -77.241455
-    }
-   ],
-   "arrows": [
-    [
-     94.8,
-     [
-      "Tysons Corner Center",
-      "Shopping &middot; 5 min"
-     ]
-    ],
-    [
-     335.8,
-     [
-      "Wolf Trap",
-      "Filene Center &middot; 5 min"
-     ]
-    ],
-    [
-     199.6,
-     [
-      "Vienna Metro",
-      "Orange Line &middot; 9 min"
-     ]
-    ],
-    [
-     281.9,
-     [
-      "Dulles International",
-      "IAD &middot; 25 min"
-     ]
-    ]
-   ]
-  },
-  "lot": {
-   "pin": "0284 12 0052",
-   "area_sf": 12460.0,
-   "source": "Fairfax County GIS parcels (24 Nov 2026)",
-   "polygon": [
-    [
-     38.9190521153806,
-     -77.2531770748432
-    ],
-    [
-     38.9188806824317,
-     -77.25353688196
-    ],
-    [
-     38.9188777494191,
-     -77.2535433232325
-    ],
-    [
-     38.9188752589598,
-     -77.2535500661336
-    ],
-    [
-     38.9188732352413,
-     -77.2535570610326
-    ],
-    [
-     38.9188716886114,
-     -77.2535642479947
-    ],
-    [
-     38.9188706350583,
-     -77.253571581047
-    ],
-    [
-     38.9188700767683,
-     -77.2535790074264
-    ],
-    [
-     38.9188700213067,
-     -77.2535864637314
-    ],
-    [
-     38.9188704681143,
-     -77.2535938972466
-    ],
-    [
-     38.9188714138866,
-     -77.2536012553045
-    ],
-    [
-     38.9188728525362,
-     -77.2536084817708
-    ],
-    [
-     38.9188747725222,
-     -77.253615524121
-    ],
-    [
-     38.9188771595208,
-     -77.2536223263641
-    ],
-    [
-     38.9188799965376,
-     -77.2536288395853
-    ],
-    [
-     38.9188832610869,
-     -77.2536350149654
-    ],
-    [
-     38.9188869279752,
-     -77.253640807247
-    ],
-    [
-     38.9188909747915,
-     -77.2536461746396
-    ],
-    [
-     38.9188953653604,
-     -77.2536510720767
-    ],
-    [
-     38.9190529761303,
-     -77.2537748911832
-    ],
-    [
-     38.919253162759,
-     -77.2533483010142
-    ]
-   ]
-  },
-  "asset_dir": "assets/1000_Westwood/buyer",
+  "address": "1000 Westwood Dr NE",
+  "city": "Vienna",
+  "state": "Virginia",
+  "state_abbr": "VA",
+  "zip": "22180",
+  "county": "Fairfax County",
+  "congestion_fees": true,
+  "report_date": "December 2, 2026",
+  "prefix": "1000_Westwood",
+  "listing_url": "1000Westwood.com",
+  "portal_url": "https://1000westwood.netlify.app",
+  "include_tracker": true,
+  "listing_status": "new",
+  "asset_dir": "assets/1000_Westwood",
   "hero_photo": "1000_Westwood_front.jpg",
-  "gallery": [
-   [
+  "photos": [
+    "1000_Westwood_front.jpg",
     "1000_Westwood_front_garage.jpg",
-    "Front walk and two-car garage"
-   ],
-   [
     "1000_Westwood_living.jpg",
-    "Living room with wood-burning fireplace"
-   ],
-   [
     "1000_Westwood_living_2.jpg",
-    "Living room with bay window"
-   ],
-   [
     "1000_Westwood_living_dining.jpg",
-    "Living room open to the dining room and kitchen"
-   ],
-   [
     "1000_Westwood_kitchen.jpg",
-    "Kitchen with double ovens and stone counters"
-   ],
-   [
     "1000_Westwood_primary_bedroom.jpg",
-    "Primary bedroom with bay window"
-   ],
-   [
-    "1000_Westwood_rear.jpg",
-    "Rear yard, brick patio and screened porch"
-   ],
-   [
-    "1000_Westwood_floor_plan.jpg",
-    "Floor plan &mdash; all four levels"
-   ]
+    "1000_Westwood_rear.jpg"
   ],
-  "features": {
-   "Top Features": [
-    "Unique four finished levels in the Town of Vienna",
-    "4 bedrooms and 3 full baths, 2,612 finished square feet",
-    "Living room with fireplace, refinished hardwoods",
-    "Gourmet kitchen: quartz, stainless, gas cooktop",
-    "Primary suite with walk-in closet and private bath",
-    "Walkout family room with stone fireplace and built-ins",
-    "Lower-level fourth bedroom and full bath",
-    "Basement rec room with built-in bar and storage",
-    "16&prime; x 16&prime; screened porch, deck and brick patio",
-    "0.29-acre corner lot, two-car garage, no HOA"
-   ],
-   "Updates &amp; Improvements": [
-    "New kitchen hardwood flooring (2026)",
-    "Main-level hardwood floors refinished (2026)",
-    "Walkout basement sump pump inspected (2026)",
-    "Lowest-level carpet and laminate flooring (2019)",
-    "Foyer tile flooring (2016)",
-    "Siding (2012)",
-    "Recreation room and fourth bedroom laminate (2010)",
-    "Water heater (2009); furnace (2006)",
-    "Windows; screened porch, deck and patio (1998)",
-    "Roof about 10 years old, inspected 11/26"
-   ]
+  "subject": {
+    "built": 1963,
+    "sf": 1485,
+    "lot": 12500,
+    "assessment": 1084000
   },
-  "schools": [
-   "Westbriar Elementary School",
-   "Kilmer Middle School",
-   "Madison High School"
-  ],
-  "school_ratings": {
-   "Westbriar Elementary School": 9,
-   "Kilmer Middle School": 9,
-   "Madison High School": 9
+  "values": {
+    "dated": 1102996,
+    "customary": 1225551,
+    "customary_list": null,
+    "premium": 1323596,
+    "upgrades": 0,
+    "preview_override": 1300000,
+    "coming_soon_override": 1250000,
+    "fallback_override": 1200000,
+    "deep_override": 1200000,
+    "worksheet_note": "CST worksheet dated Wednesday, December 2, 2026 (1000 Westwood Dr, Vienna). Prices as on the worksheet: Preview $1,300,000, Coming Soon $1,250,000, Fall Back $1,200,000, 0 Showings $1,200,000. Subject 1963, 1,485 SF, 12,500 lot, assessment $1,084,000 per the worksheet. 8215 Bucknell Dr lot under the Draft watermark read as 11,631 (Fairfax County parcel 0491 09B 0010 measures about 11,300 SF)."
   },
-  "school_ratings_year": 2026,
-  "school_ratings_source": "greatschools.org ratings as shown on homes.com (checked 2 Dec 2026)",
-  "utilities": [
-   [
-    "Heating",
-    "Natural gas furnace",
-    ""
-   ],
-   [
-    "Cooling",
-    "Electric air conditioning",
-    ""
-   ],
-   [
-    "Electric",
-    "Dominion Energy",
-    "866-366-4357"
-   ],
-   [
-    "Natural gas",
-    "Washington Gas",
-    "703-750-1000"
-   ],
-   [
-    "Water &amp; sewer",
-    "Town of Vienna (public)",
-    ""
-   ],
-   [
-    "Trash &amp; recycling",
-    "Town of Vienna",
-    ""
-   ],
-   [
-    "Internet &amp; TV",
-    "Verizon",
-    ""
-   ],
-   [
-    "Laundry",
-    "Basement level",
-    ""
-   ]
+  "comps": {
+    "rows": [
+      [
+        "2022 Labrador Ln",
+        1976,
+        1890,
+        25285,
+        1180190,
+        1411500
+      ],
+      [
+        "403 John Marshall Dr NE",
+        1959,
+        1992,
+        12735,
+        1195230,
+        1383000
+      ],
+      [
+        "2018 Labrador Ln",
+        1976,
+        1932,
+        27029,
+        1115740,
+        1280000
+      ],
+      [
+        "1013 Westwood Dr NE",
+        1966,
+        1436,
+        13090,
+        1166990,
+        1280000
+      ],
+      [
+        "8215 Bucknell Dr",
+        1963,
+        1992,
+        11631,
+        917870,
+        1245000
+      ]
+    ],
+    "customary": {
+      "2022 Labrador Ln": 1417516,
+      "403 John Marshall Dr NE": 1326088,
+      "2018 Labrador Ln": 1385227,
+      "1013 Westwood Dr NE": 1261798,
+      "8215 Bucknell Dr": 1189117
+    },
+    "dom": {
+      "2022 Labrador Ln": 5,
+      "403 John Marshall Dr NE": 6,
+      "2018 Labrador Ln": 2,
+      "1013 Westwood Dr NE": 5,
+      "8215 Bucknell Dr": 13
+    },
+    "list": {
+      "2022 Labrador Ln": 1300000,
+      "403 John Marshall Dr NE": 1299000,
+      "2018 Labrador Ln": 1249900,
+      "1013 Westwood Dr NE": 1249000,
+      "8215 Bucknell Dr": 1289900
+    },
+    "summary": [
+      [
+        "Age &amp; Size &mdash; 3 sales",
+        1966,
+        1333,
+        12260,
+        1027433,
+        1148733
+      ],
+      [
+        "Price Range &mdash; 4 sales",
+        1966,
+        1838,
+        15871,
+        1098958,
+        1297000
+      ],
+      [
+        "Subdivision &mdash; 1 sale",
+        1966,
+        1436,
+        13090,
+        1166990,
+        1280000
+      ]
+    ],
+    "summary_ppsf": {
+      "Age &amp; Size &mdash; 3 sales": {
+        "ppsf": 806
+      },
+      "Price Range &mdash; 4 sales": {
+        "ppsf": 844
+      },
+      "Subdivision &mdash; 1 sale": {
+        "ppsf": 870
+      }
+    },
+    "subject_value": 1225551
+  },
+  "competition": [
+    {
+      "status": "Active",
+      "address": "1107 Hillcrest Dr SW",
+      "dom": 62,
+      "built": 1959,
+      "sf": 1750,
+      "lot": 12224,
+      "assessment": 890010,
+      "list": 1150000
+    },
+    {
+      "status": "Active",
+      "address": "2558 Oak Valley Dr",
+      "dom": 7,
+      "built": 1967,
+      "sf": 1786,
+      "lot": 17957,
+      "assessment": 1145840,
+      "list": 1300000
+    },
+    {
+      "status": "Active",
+      "address": "1010 Lynn St SW",
+      "dom": 49,
+      "built": 1959,
+      "sf": 1598,
+      "lot": 13547,
+      "assessment": 947600,
+      "list": 1100000
+    },
+    {
+      "status": "Active",
+      "address": "131 Casmar St SE",
+      "dom": 84,
+      "built": 1960,
+      "sf": 1354,
+      "lot": 15246,
+      "assessment": 930540,
+      "list": 1140000
+    },
+    {
+      "status": "Active",
+      "address": "1710 Prelude Dr",
+      "dom": 20,
+      "built": 1976,
+      "sf": 1624,
+      "lot": 11739,
+      "assessment": 1046600,
+      "list": 1225000
+    },
+    {
+      "status": "Pending",
+      "address": "304 Jean Pl NE",
+      "dom": 9,
+      "built": 1969,
+      "sf": 1525,
+      "lot": 14737,
+      "assessment": 1112790,
+      "list": 1149500
+    }
   ],
-  "utilities_source": "Seller&rsquo;s hot sheet (2 Dec 2026).",
-  "documents": [
-   [
-    "WW_Hot_Sheet.pdf",
-    "Hot Sheet",
-    "Top features, updates, schools and systems"
-   ]
-  ],
-  "loves": [
-   "Location within the Town of Vienna",
-   "The schools",
-   "Walkable neighborhood with sidewalks",
-   "Screened porch, deck and outdoor living",
-   "Open gourmet kitchen with gas cooktop",
-   "Abundance of storage space",
-   "The basement bar",
-   "The corner lot",
-   "Natural light and skylights",
-   "Cardinal Hill Swim and Racquet Club close by"
-  ],
-  "description": "Ideally located within the Town of Vienna, this beautifully maintained home offers 4 bedrooms, 3 full baths, and 2,612 square feet on a desirable 0.29-acre corner lot with no HOA. The main level features an abundance of natural light, freshly refinished hardwood floors, and a spacious living room with a fireplace. The open gourmet kitchen showcases quartz countertops, stainless steel appliances, a gas cooktop, new hardwood flooring, and peninsula seating, flowing seamlessly into the dining area with access to an impressive 16&prime; x 16&prime; screened-in porch. Upstairs, the primary suite features a walk-in closet and private bath, alongside two additional bedrooms and a full hall bath. The walkout lower level offers a spacious family room with a stone fireplace and custom built-ins, a fourth bedroom, and a full bath. The finished basement features a recreation room with a built-in bar, laundry, and abundant storage space. Outdoor living shines with a screened-in porch featuring a vaulted wood ceiling, deck, brick patio, and spacious yard, ideal for relaxing and entertaining. Complete with an attached garage and a prime location in a walkable neighborhood with sidewalks, this home offers an exceptional opportunity to enjoy Town of Vienna living. Just moments from Cardinal Hill Swim &amp; Racquet Club, with the added benefit of a transferable club membership. Located in the Westbriar/Kilmer/Madison Pyramid.",
-  "feature_headlines": [
-   {
-    "head": "Four Finished Levels, Four Bedrooms",
-    "sub": [
-     "Three full baths",
-     "2,612 finished square feet",
-     "Walkout lower level with stone fireplace",
-     "Basement rec room with built-in bar"
+  "notes": [],
+  "market": {
+    "name": "Vienna Family Market",
+    "slug": "Vienna_Family_Market_Snapshot",
+    "stats": null,
+    "absorption": null
+  },
+  "agent": {
+    "lookup": "Casey Samson",
+    "display": "Casey Samson",
+    "phone": "703-508-2535",
+    "email": "casey@caseysamson.com"
+  },
+  "buyer_portal": {
+    "display_address": "1000 Westwood Dr NE",
+    "site": "1000Westwood.com",
+    "live": true,
+    "status_line": "Coming Soon",
+    "facts": [
+      [
+        "4 / 3",
+        "Bedrooms / full baths"
+      ],
+      [
+        "1,485",
+        "Square feet above grade"
+      ],
+      [
+        "0.29",
+        "Acres"
+      ],
+      [
+        "Vienna",
+        "Town of Vienna"
+      ]
+    ],
+    "contacts": {
+      "photo": "MS_CS_agents.jpg",
+      "names": "Morgan Samson &amp; Colby Smyth",
+      "team": "The Casey Samson Team &middot; Samson Properties",
+      "lines": [
+        [
+          "Morgan Samson",
+          "703-609-1745",
+          "morgan@caseysamson.com"
+        ],
+        [
+          "Colby Smyth",
+          "703-597-2428",
+          "colbysmyth@gmail.com"
+        ]
+      ],
+      "office": "Samson Properties, 14291 Park Meadow Dr, Suite 500, Chantilly, VA 20151"
+    },
+    "pricing_pdf": "1000_Westwood_Buyer_Report.pdf",
+    "list_price": 1250000,
+    "headline": "A unique Town of Vienna home with four finished levels on a corner lot with no HOA &mdash; four bedrooms, three full baths, an open kitchen with a gas cooktop, and a 16&prime; x 16&prime; screened porch over the deck and brick patio.",
+    "highlights": [
+      "4 finished levels",
+      "4 BR / 3 BA",
+      "Corner lot, no HOA",
+      "Westbriar &middot; Kilmer &middot; Madison"
+    ],
+    "amenities_lede": "Westwood Country Club down the street, downtown Vienna minutes away, and Tysons and the Silver Line just east.",
+    "amenities": [
+      {
+        "title": "Getting Around",
+        "items": [
+          [
+            "Spring Hill Metro",
+            "Silver Line",
+            "4 min"
+          ],
+          [
+            "Vienna Metro",
+            "Orange Line",
+            "9 min"
+          ],
+          [
+            "Dulles International",
+            "IAD",
+            "25 min"
+          ],
+          [
+            "Reagan National",
+            "DCA",
+            "28 min"
+          ]
+        ]
+      },
+      {
+        "title": "Dining",
+        "items": [
+          [
+            "Cafe Renaissance",
+            "French, Glyndon St SE",
+            "4 min"
+          ],
+          [
+            "Evelyn Rose",
+            "Tasting menu, Church St NW",
+            "4 min"
+          ],
+          [
+            "The Maple Room",
+            "Steaks and seafood, Maple Ave W",
+            "6 min"
+          ],
+          [
+            "Vienna Inn",
+            "The 1960 town institution",
+            "4 min"
+          ]
+        ]
+      },
+      {
+        "title": "Shopping and Every Day",
+        "items": [
+          [
+            "Whole Foods, The Boro",
+            "Shops, dining and cinema",
+            "4 min"
+          ],
+          [
+            "Tysons Corner Center",
+            "Regional mall",
+            "5 min"
+          ],
+          [
+            "Giant Food",
+            "359 Maple Ave E",
+            "4 min"
+          ],
+          [
+            "Vienna Town Green",
+            "Concerts, markets and Viva Vienna",
+            "4 min"
+          ]
+        ]
+      },
+      {
+        "title": "Parks and Recreation",
+        "items": [
+          [
+            "Westwood Country Club",
+            "Golf, pool and dining",
+            "14 min walk"
+          ],
+          [
+            "Vienna Community Center",
+            "Courts, classes and town events",
+            "4 min"
+          ],
+          [
+            "Wolf Trap National Park",
+            "Filene Center concerts",
+            "5 min"
+          ]
+        ]
+      }
+    ],
+    "locator_map": {
+      "title": "The Neighborhood",
+      "lede": "Westwood Country Club is just down the street, Maple Avenue and the Town Green a short drive south, and Tysons and the Silver Line a few minutes east. The arrows point to everything past the edge of the map.",
+      "center": {
+        "lat": 38.9190391,
+        "lng": -77.253513,
+        "label": "1000 Westwood Dr NE"
+      },
+      "pins": [
+        {
+          "name": "Westwood Country Club",
+          "sub": "Golf, pool and dining",
+          "lat": 38.9111609,
+          "lng": -77.2538015
+        },
+        {
+          "name": "Vienna Town Green",
+          "sub": "Concerts, markets and Viva Vienna",
+          "lat": 38.902941,
+          "lng": -77.2641239
+        },
+        {
+          "name": "Vienna Community Center",
+          "sub": "Courts, classes and town events",
+          "lat": 38.9008267,
+          "lng": -77.2603307
+        },
+        {
+          "name": "Giant Food",
+          "sub": "359 Maple Ave E",
+          "lat": 38.9053633,
+          "lng": -77.2580414
+        },
+        {
+          "name": "Vienna Inn",
+          "sub": "The 1960 town institution",
+          "lat": 38.9022013,
+          "lng": -77.2647713
+        },
+        {
+          "name": "Spring Hill Metro",
+          "sub": "Silver Line",
+          "lat": 38.928776,
+          "lng": -77.241455
+        }
+      ],
+      "arrows": [
+        [
+          94.8,
+          [
+            "Tysons Corner Center",
+            "Shopping &middot; 5 min"
+          ]
+        ],
+        [
+          335.8,
+          [
+            "Wolf Trap",
+            "Filene Center &middot; 5 min"
+          ]
+        ],
+        [
+          199.6,
+          [
+            "Vienna Metro",
+            "Orange Line &middot; 9 min"
+          ]
+        ],
+        [
+          281.9,
+          [
+            "Dulles International",
+            "IAD &middot; 25 min"
+          ]
+        ]
+      ]
+    },
+    "lot": {
+      "pin": "0284 12 0052",
+      "area_sf": 12460.0,
+      "source": "Fairfax County GIS parcels (24 Nov 2026)",
+      "polygon": [
+        [
+          38.9190521153806,
+          -77.2531770748432
+        ],
+        [
+          38.9188806824317,
+          -77.25353688196
+        ],
+        [
+          38.9188777494191,
+          -77.2535433232325
+        ],
+        [
+          38.9188752589598,
+          -77.2535500661336
+        ],
+        [
+          38.9188732352413,
+          -77.2535570610326
+        ],
+        [
+          38.9188716886114,
+          -77.2535642479947
+        ],
+        [
+          38.9188706350583,
+          -77.253571581047
+        ],
+        [
+          38.9188700767683,
+          -77.2535790074264
+        ],
+        [
+          38.9188700213067,
+          -77.2535864637314
+        ],
+        [
+          38.9188704681143,
+          -77.2535938972466
+        ],
+        [
+          38.9188714138866,
+          -77.2536012553045
+        ],
+        [
+          38.9188728525362,
+          -77.2536084817708
+        ],
+        [
+          38.9188747725222,
+          -77.253615524121
+        ],
+        [
+          38.9188771595208,
+          -77.2536223263641
+        ],
+        [
+          38.9188799965376,
+          -77.2536288395853
+        ],
+        [
+          38.9188832610869,
+          -77.2536350149654
+        ],
+        [
+          38.9188869279752,
+          -77.253640807247
+        ],
+        [
+          38.9188909747915,
+          -77.2536461746396
+        ],
+        [
+          38.9188953653604,
+          -77.2536510720767
+        ],
+        [
+          38.9190529761303,
+          -77.2537748911832
+        ],
+        [
+          38.919253162759,
+          -77.2533483010142
+        ]
+      ]
+    },
+    "asset_dir": "assets/1000_Westwood/buyer",
+    "hero_photo": "1000_Westwood_front.jpg",
+    "gallery": [
+      [
+        "1000_Westwood_front_garage.jpg",
+        "Front walk and two-car garage"
+      ],
+      [
+        "1000_Westwood_living.jpg",
+        "Living room with wood-burning fireplace"
+      ],
+      [
+        "1000_Westwood_living_2.jpg",
+        "Living room with bay window"
+      ],
+      [
+        "1000_Westwood_living_dining.jpg",
+        "Living room open to the dining room and kitchen"
+      ],
+      [
+        "1000_Westwood_kitchen.jpg",
+        "Kitchen with double ovens and stone counters"
+      ],
+      [
+        "1000_Westwood_primary_bedroom.jpg",
+        "Primary bedroom with bay window"
+      ],
+      [
+        "1000_Westwood_rear.jpg",
+        "Rear yard, brick patio and screened porch"
+      ],
+      [
+        "1000_Westwood_floor_plan.jpg",
+        "Floor plan &mdash; all four levels"
+      ]
+    ],
+    "features": {
+      "Top Features": [
+        "Unique four finished levels in the Town of Vienna",
+        "4 bedrooms and 3 full baths, 2,612 finished square feet",
+        "Living room with fireplace, refinished hardwoods",
+        "Gourmet kitchen: quartz, stainless, gas cooktop",
+        "Primary suite with walk-in closet and private bath",
+        "Walkout family room with stone fireplace and built-ins",
+        "Lower-level fourth bedroom and full bath",
+        "Basement rec room with built-in bar and storage",
+        "16&prime; x 16&prime; screened porch, deck and brick patio",
+        "0.29-acre corner lot, two-car garage, no HOA"
+      ],
+      "Updates &amp; Improvements": [
+        "New kitchen hardwood flooring (2026)",
+        "Main-level hardwood floors refinished (2026)",
+        "Walkout basement sump pump inspected (2026)",
+        "Lowest-level carpet and laminate flooring (2019)",
+        "Foyer tile flooring (2016)",
+        "Siding (2012)",
+        "Recreation room and fourth bedroom laminate (2010)",
+        "Water heater (2009); furnace (2006)",
+        "Windows; screened porch, deck and patio (1998)",
+        "Roof about 10 years old, inspected 11/26"
+      ]
+    },
+    "schools": [
+      "Westbriar Elementary School",
+      "Kilmer Middle School",
+      "Madison High School"
+    ],
+    "school_ratings": {
+      "Westbriar Elementary School": 9,
+      "Kilmer Middle School": 9,
+      "Madison High School": 9
+    },
+    "school_ratings_year": 2026,
+    "school_ratings_source": "greatschools.org ratings as shown on homes.com (checked 2 Dec 2026)",
+    "utilities": [
+      [
+        "Heating",
+        "Natural gas furnace",
+        ""
+      ],
+      [
+        "Cooling",
+        "Electric air conditioning",
+        ""
+      ],
+      [
+        "Electric",
+        "Dominion Energy",
+        "866-366-4357"
+      ],
+      [
+        "Natural gas",
+        "Washington Gas",
+        "703-750-1000"
+      ],
+      [
+        "Water &amp; sewer",
+        "Town of Vienna (public)",
+        ""
+      ],
+      [
+        "Trash &amp; recycling",
+        "Town of Vienna",
+        ""
+      ],
+      [
+        "Internet &amp; TV",
+        "Verizon",
+        ""
+      ],
+      [
+        "Laundry",
+        "Basement level",
+        ""
+      ]
+    ],
+    "utilities_source": "Seller&rsquo;s hot sheet (2 Dec 2026).",
+    "documents": [
+      [
+        "WW_Hot_Sheet.pdf",
+        "Hot Sheet",
+        "Top features, updates, schools and systems"
+      ]
+    ],
+    "loves": [
+      "Location within the Town of Vienna",
+      "The schools",
+      "Walkable neighborhood with sidewalks",
+      "Screened porch, deck and outdoor living",
+      "Open gourmet kitchen with gas cooktop",
+      "Abundance of storage space",
+      "The basement bar",
+      "The corner lot",
+      "Natural light and skylights",
+      "Cardinal Hill Swim and Racquet Club close by"
+    ],
+    "description": "Ideally located within the Town of Vienna, this beautifully maintained home offers 4 bedrooms, 3 full baths, and 2,612 square feet on a desirable 0.29-acre corner lot with no HOA. The main level features an abundance of natural light, freshly refinished hardwood floors, and a spacious living room with a fireplace. The open gourmet kitchen showcases quartz countertops, stainless steel appliances, a gas cooktop, new hardwood flooring, and peninsula seating, flowing seamlessly into the dining area with access to an impressive 16&prime; x 16&prime; screened-in porch. Upstairs, the primary suite features a walk-in closet and private bath, alongside two additional bedrooms and a full hall bath. The walkout lower level offers a spacious family room with a stone fireplace and custom built-ins, a fourth bedroom, and a full bath. The finished basement features a recreation room with a built-in bar, laundry, and abundant storage space. Outdoor living shines with a screened-in porch featuring a vaulted wood ceiling, deck, brick patio, and spacious yard, ideal for relaxing and entertaining. Complete with an attached garage and a prime location in a walkable neighborhood with sidewalks, this home offers an exceptional opportunity to enjoy Town of Vienna living. Just moments from Cardinal Hill Swim &amp; Racquet Club, with the added benefit of a transferable club membership. Located in the Westbriar/Kilmer/Madison Pyramid.",
+    "feature_headlines": [
+      {
+        "head": "Four Finished Levels, Four Bedrooms",
+        "sub": [
+          "Three full baths",
+          "2,612 finished square feet",
+          "Walkout lower level with stone fireplace",
+          "Basement rec room with built-in bar"
+        ]
+      },
+      {
+        "head": "Open Gourmet Kitchen",
+        "sub": [
+          "Quartz counters and peninsula seating",
+          "Stainless appliances and a gas cooktop",
+          "New hardwood flooring, 2026",
+          "Flows to the dining area and porch"
+        ]
+      },
+      {
+        "head": "Screened Porch Over the Patio",
+        "sub": [
+          "16&prime; x 16&prime; with a vaulted wood ceiling",
+          "Deck and brick patio",
+          "Spacious yard",
+          "Attached two-car garage"
+        ]
+      },
+      {
+        "head": "Town of Vienna Corner Lot, No HOA",
+        "sub": [
+          "0.29 acre on a walkable street with sidewalks",
+          "Cardinal Hill Swim &amp; Racquet, transferable membership",
+          "Westbriar &middot; Kilmer &middot; Madison"
+        ]
+      }
     ]
-   },
-   {
-    "head": "Open Gourmet Kitchen",
-    "sub": [
-     "Quartz counters and peninsula seating",
-     "Stainless appliances and a gas cooktop",
-     "New hardwood flooring, 2026",
-     "Flows to the dining area and porch"
+  },
+  "market_map": {
+    "subject": [
+      38.9190391,
+      -77.253513
+    ],
+    "subject_dir": "left",
+    "subject_dir_solds": "right",
+    "solds": [
+      {
+        "address": "2022 Labrador Ln",
+        "sale": 1411500,
+        "list": 1300000,
+        "orig_list": 1300000,
+        "dom": 5,
+        "status": "Sold",
+        "lat": 38.9165297,
+        "lng": -77.2764243
+      },
+      {
+        "address": "403 John Marshall Dr NE",
+        "sale": 1383000,
+        "list": 1299000,
+        "orig_list": 1299000,
+        "dom": 6,
+        "status": "Sold",
+        "lat": 38.9124887,
+        "lng": -77.2693974
+      },
+      {
+        "address": "2018 Labrador Ln",
+        "sale": 1280000,
+        "list": 1249900,
+        "orig_list": 1249900,
+        "dom": 2,
+        "status": "Sold",
+        "lat": 38.9165891,
+        "lng": -77.2763903
+      },
+      {
+        "address": "1013 Westwood Dr NE",
+        "sale": 1280000,
+        "list": 1249000,
+        "orig_list": 1249000,
+        "dom": 5,
+        "status": "Sold",
+        "lat": 38.9196544,
+        "lng": -77.2515846
+      },
+      {
+        "address": "8215 Bucknell Dr",
+        "sale": 1245000,
+        "list": 1289900,
+        "orig_list": 1289900,
+        "dom": 13,
+        "status": "Sold",
+        "lat": 38.8866569,
+        "lng": -77.2285395
+      }
+    ],
+    "listings": [
+      {
+        "address": "1107 Hillcrest Dr SW",
+        "status": "Active",
+        "list": 1150000,
+        "dom": 62,
+        "lat": 38.885602,
+        "lng": -77.2552355,
+        "customary": 1115924
+      },
+      {
+        "address": "2558 Oak Valley Dr",
+        "status": "Active",
+        "list": 1300000,
+        "dom": 7,
+        "lat": 38.8984556,
+        "lng": -77.294795,
+        "customary": 1323424
+      },
+      {
+        "address": "1010 Lynn St SW",
+        "status": "Active",
+        "list": 1100000,
+        "dom": 49,
+        "lat": 38.8844971,
+        "lng": -77.2580264,
+        "customary": 1124618
+      },
+      {
+        "address": "131 Casmar St SE",
+        "status": "Active",
+        "list": 1140000,
+        "dom": 84,
+        "lat": 38.8880537,
+        "lng": -77.246701,
+        "customary": 1069134
+      },
+      {
+        "address": "1710 Prelude Dr",
+        "status": "Active",
+        "list": 1225000,
+        "dom": 20,
+        "lat": 38.9160061,
+        "lng": -77.2743501,
+        "customary": 1291929
+      },
+      {
+        "address": "304 Jean Pl NE",
+        "status": "Pending",
+        "list": 1149500,
+        "dom": 9,
+        "lat": 38.9077989,
+        "lng": -77.2658066,
+        "customary": 1267496
+      }
     ]
-   },
-   {
-    "head": "Screened Porch Over the Patio",
-    "sub": [
-     "16&prime; x 16&prime; with a vaulted wood ceiling",
-     "Deck and brick patio",
-     "Spacious yard",
-     "Attached two-car garage"
-    ]
-   },
-   {
-    "head": "Town of Vienna Corner Lot, No HOA",
-    "sub": [
-     "0.29 acre on a walkable street with sidewalks",
-     "Cardinal Hill Swim &amp; Racquet, transferable membership",
-     "Westbriar &middot; Kilmer &middot; Madison"
-    ]
-   }
-  ]
- },
- "market_map": {
-  "subject": [
-   38.9190391,
-   -77.253513
-  ],
-  "subject_dir": "left",
-  "subject_dir_solds": "right",
-  "solds": [
-   {
-    "address": "2022 Labrador Ln",
-    "sale": 1411500,
-    "list": 1300000,
-    "orig_list": 1300000,
-    "dom": 5,
-    "status": "Sold",
-    "lat": 38.9165297,
-    "lng": -77.2764243
-   },
-   {
-    "address": "403 John Marshall Dr NE",
-    "sale": 1383000,
-    "list": 1299000,
-    "orig_list": 1299000,
-    "dom": 6,
-    "status": "Sold",
-    "lat": 38.9124887,
-    "lng": -77.2693974
-   },
-   {
-    "address": "2018 Labrador Ln",
-    "sale": 1280000,
-    "list": 1249900,
-    "orig_list": 1249900,
-    "dom": 2,
-    "status": "Sold",
-    "lat": 38.9165891,
-    "lng": -77.2763903
-   },
-   {
-    "address": "1013 Westwood Dr NE",
-    "sale": 1280000,
-    "list": 1249000,
-    "orig_list": 1249000,
-    "dom": 5,
-    "status": "Sold",
-    "lat": 38.9196544,
-    "lng": -77.2515846
-   },
-   {
-    "address": "8215 Bucknell Dr",
-    "sale": 1245000,
-    "list": 1289900,
-    "orig_list": 1289900,
-    "dom": 13,
-    "status": "Sold",
-    "lat": 38.8866569,
-    "lng": -77.2285395
-   }
-  ],
-  "listings": [
-   {
-    "address": "1107 Hillcrest Dr SW",
-    "status": "Active",
-    "list": 1150000,
-    "dom": 62,
-    "lat": 38.885602,
-    "lng": -77.2552355,
-    "customary": 1115924
-   },
-   {
-    "address": "2558 Oak Valley Dr",
-    "status": "Active",
-    "list": 1300000,
-    "dom": 7,
-    "lat": 38.8984556,
-    "lng": -77.294795,
-    "customary": 1323424
-   },
-   {
-    "address": "1010 Lynn St SW",
-    "status": "Active",
-    "list": 1100000,
-    "dom": 49,
-    "lat": 38.8844971,
-    "lng": -77.2580264,
-    "customary": 1124618
-   },
-   {
-    "address": "131 Casmar St SE",
-    "status": "Active",
-    "list": 1140000,
-    "dom": 84,
-    "lat": 38.8880537,
-    "lng": -77.246701,
-    "customary": 1069134
-   },
-   {
-    "address": "1710 Prelude Dr",
-    "status": "Active",
-    "list": 1225000,
-    "dom": 20,
-    "lat": 38.9160061,
-    "lng": -77.2743501,
-    "customary": 1291929
-   },
-   {
-    "address": "304 Jean Pl NE",
-    "status": "Pending",
-    "list": 1149500,
-    "dom": 9,
-    "lat": 38.9077989,
-    "lng": -77.2658066,
-    "customary": 1267496
-   }
-  ]
- }
+  }
 }
