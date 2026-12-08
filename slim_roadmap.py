@@ -77,7 +77,7 @@ def _rv(text):
             f'{text}</p>')
 
 
-def recovery(h):
+def recovery(h, p=None):
     """Casey, 5 Dec 2026: "take the recovery roadmap and make it different
     from the regular road map ... Name it recovery road map." Each filter
     opens with the review step it stands for. Applied to the Full Roadmap
@@ -109,7 +109,67 @@ def recovery(h):
     m = re.search(r'<h2 class="section-title">Lot Filter</h2>(\s*<div class="glink-row".*?</div>)?', h, re.S)
     if m:
         h = h[:m.end()] + _rv("Review any lot deficiencies.") + h[m.end():]
+    if p is not None:
+        h = _recovery_trim(h, p)
     return h.replace("</body>", "<!--RECOVERY--></body>", 1)
+
+
+def _sec_start(h, i):
+    return h.rfind("<section", 0, i)
+
+
+def _recovery_trim(h, p):
+    """Casey, 8 Dec 2026: "Way too much stuff in here ... remove everything
+    from analyzing data to start of condition filter. Leave Condition in.
+    When you get to CST Pricing Strategy it's CST Recovery Plan: Drop price to
+    $950 and go temp off within 24 hours. The three boxes like dated customary
+    and premium. If offers come in stay at $950, if there are a few interested
+    parties drop to 899, if no one calls $850." """
+    rec = p.get("recovery") or {}
+    # 1. The Price Authenticated section (engine, values, time on market,
+    #    rule of thumb) up to the Condition Filter.
+    a = h.find('id="s-price-authenticated"')
+    c = h.find(">Condition Filter</h2>")
+    if a > 0 and c > a:
+        a, c = _sec_start(h, a), _sec_start(h, c)
+        if 0 < a < c:
+            h = h[:a] + h[c:]
+    # 2. CST Pricing Strategy through The Test -> the CST Recovery Plan.
+    s = h.find('id="s-cst-pricing-strategy"')
+    e = h.find("What Buyers And Their Agents NEED to See")
+    top, soft, hard = rec.get("temp_off_price"), rec.get("soft_override"), rec.get("hard_override")
+    if s > 0 and e > s and top and soft and hard:
+        s, e = _sec_start(h, s), _sec_start(h, e)
+        m = lambda v: f"${int(v):,}"
+        k = lambda v: (f"${int(v) / 1e6:.3g}M" if v >= 1e6 else f"${round(int(v) / 1000):,}K")
+        def card(label, verb, v, star):
+            return ('<div class="value-card"' + (' style="border:2px solid #C9A24A;"' if star else "") + '>'
+                    f'<h3>{label}</h3><div class="value-num">{m(v)}</div>'
+                    f'<ul><li>{verb}</li></ul></div>')
+        plan = (
+            '<section class="rv-plan" style="padding:56px 0 40px;"><div class="wrap">'
+            '<h2 class="section-title" id="s-cst-pricing-strategy">CST Recovery Plan</h2>'
+            '<div style="max-width:860px;margin:10px auto 30px;padding:26px 28px;text-align:center;'
+            'background:#1F2A44;border:2px solid #C9A24A;border-radius:10px;">'
+            '<div style="font:700 13px Georgia,serif;letter-spacing:.2em;text-transform:uppercase;color:#E9C77B;margin-bottom:8px;">Step One</div>'
+            f'<div style="font:700 32px/1.25 \'Playfair Display\',Georgia,serif;color:#fff;">Drop the price to {m(top)}<br>and go Temp Off within 24 hours.</div>'
+            '<div style="font:italic 19px/1.45 Georgia,serif;color:#F2EDE2;margin-top:10px;">'
+            'That dangles the property in front of a whole new buyer pool.</div></div>'
+            '<p class="section-sub">Then the buyers decide the next step.</p>'
+            '<div class="values-grid three">'
+            + card("Offers Come In", f"Stay at {m(top)}.", top, True)
+            + card("A Few Interested Parties", f"Drop to {m(soft)}.", soft, False)
+            + card("No One Calls", f"Drop to {m(hard)}.", hard, False)
+            + '</div>'
+            # Casey, 8 Dec 2026: "Under the three boxes ... if you want the
+            # highest number ask the lowest, if you want the low number ask
+            # the high."
+            + '<div class="want-ask" style="max-width:820px;margin:28px auto 6px;text-align:center;'
+              'font:italic 700 24px/1.45 \'Playfair Display\',Georgia,serif;color:#1F2A44;">'
+            + f'If you want {k(top)}, ask {k(hard)}.<br>If you want {k(hard)}, ask {k(top)}.</div>'
+            + '</div></section>\n')
+        h = h[:s] + plan + h[e:]
+    return h
 
 
 def slim(h, full_name, p=None):
@@ -164,7 +224,7 @@ def apply(p, out):
     h = rm.read_text(encoding="utf-8")
     full = out / f"{pre}_Full_Roadmap.html"
     if p.get("listing_status") == "recovery":
-        h = recovery(h)
+        h = recovery(h, p)
     # Casey, 7 Dec 2026: the sites pull the week's market stats and headlines
     # from the live MSS themselves (live_mss.py) -- no weekly rebuilds.
     import live_mss
