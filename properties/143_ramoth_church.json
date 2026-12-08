@@ -1,0 +1,712 @@
+{
+  "address": "143 Ramoth Church Rd",
+  "city": "Stafford",
+  "state": "Virginia",
+  "state_abbr": "VA",
+  "zip": "22554",
+  "county": "Stafford County",
+  "congestion_fees": false,
+  "report_date": "Tuesday, December 8, 2026",
+  "prefix": "143_Ramoth_Church",
+  "listing_url": "143RamothChurch.com",
+  "portal_url": "https://143ramothchurch.netlify.app",
+  "include_tracker": true,
+  "listing_status": "recovery",
+  "property_type": "single family",
+  "private_label": "christie_shaw",
+  "asset_dir": "assets/143_Ramoth_Church",
+  "hero_photo": "143_Ramoth_Church_front.jpg",
+  "photos": [
+    "143_Ramoth_Church_front.jpg"
+  ],
+  "subject": {
+    "built": 1988,
+    "sf": 2353,
+    "lot": 576734,
+    "assessment": 723000
+  },
+  "values": {
+    "dated": 699190,
+    "customary": 776878,
+    "customary_list": null,
+    "premium": 839028,
+    "upgrades": 0,
+    "preview_override": 850000,
+    "coming_soon_override": 800000,
+    "fallback_override": 750000,
+    "deep_override": 700000,
+    "worksheet_note": "CST worksheet dated Tuesday, December 8, 2026 (143 Ramoth Church Rd, Stafford). New listing line: Preview $850,000, Coming Soon $800,000, Fall Back $750,000, 0 Showings $700,000. RECOVERY: listed at $1,100,000 (34 DOM, MLS VAST2054942); lower the price to $850,000 and go Temp Off; A Few Calls $799,000 (Fall Back), No Calls $750,000 (Rip Cord). Lot 13.24 acres (576,734 SF) per the MLS; the worksheet's top row shows 57,600. Stafford has no MSS page; the Prince William County snapshot is the reference market, and Current Market Conditions come from the home's own competing listings. Some lot, size and age figures were under the Draft watermark and are left blank; the 164 Dolittle Farm Rd size is from its withdrawn record."
+  },
+  "comps": {
+    "rows": [
+      [
+        "102 Dolittle Farm Rd",
+        2025,
+        4018,
+        82764,
+        1012700,
+        1099888
+      ],
+      [
+        "60 Snapdragon Dr",
+        2010,
+        5344,
+        131468,
+        1156200,
+        1080000
+      ],
+      [
+        "98 Wateredge Ln",
+        1997,
+        3655,
+        130859,
+        788300,
+        835149
+      ],
+      [
+        "103 Lake Bluff Ct",
+        2024,
+        2566,
+        66211,
+        690200,
+        815000
+      ],
+      [
+        "2 Abel Dr",
+        1991,
+        2267,
+        null,
+        592000,
+        762000
+      ]
+    ],
+    "customary": {
+      "102 Dolittle Farm Rd": 1100938,
+      "60 Snapdragon Dr": 1111526,
+      "98 Wateredge Ln": 832892,
+      "103 Lake Bluff Ct": 815881,
+      "2 Abel Dr": 610676
+    },
+    "dom": {
+      "102 Dolittle Farm Rd": 36,
+      "60 Snapdragon Dr": 230,
+      "98 Wateredge Ln": 96,
+      "103 Lake Bluff Ct": 113,
+      "2 Abel Dr": 9
+    },
+    "list": {
+      "102 Dolittle Farm Rd": 1099888,
+      "60 Snapdragon Dr": 1075000,
+      "98 Wateredge Ln": 849900,
+      "103 Lake Bluff Ct": 825000,
+      "2 Abel Dr": 765000
+    },
+    "summary": [
+      [
+        "Over 1 Acre &mdash; 5 sales",
+        1995,
+        2620,
+        113333,
+        633940,
+        694580
+      ],
+      [
+        "Price Range &mdash; 5 sales",
+        2009,
+        3570,
+        113962,
+        847880,
+        918407
+      ]
+    ],
+    "summary_ppsf": {
+      "Over 1 Acre &mdash; 5 sales": {
+        "ppsf": 328
+      },
+      "Price Range &mdash; 5 sales": {
+        "ppsf": 333
+      }
+    },
+    "subject_value": 776878
+  },
+  "market": {
+    "name": "Prince William County Market",
+    "slug": "Prince_William_County_Market_Snapshot",
+    "stats": null,
+    "absorption": null
+  },
+  "competition": [
+    {
+      "status": "Active",
+      "address": "70 Partridge Ln",
+      "dom": 99,
+      "built": 2003,
+      "sf": 4100,
+      "lot": null,
+      "assessment": 900000,
+      "list": 950000
+    },
+    {
+      "status": "Active",
+      "address": "11 Rome Dome Ct",
+      "dom": 231,
+      "built": 1992,
+      "sf": null,
+      "lot": null,
+      "assessment": 680100,
+      "list": 850000
+    },
+    {
+      "status": "Active",
+      "address": "164 Dolittle Farm Rd",
+      "dom": 190,
+      "built": 2024,
+      "sf": 3242,
+      "lot": 70854,
+      "assessment": 704300,
+      "list": 999999
+    },
+    {
+      "status": "Active",
+      "address": "11 Rushmore Ln",
+      "dom": 33,
+      "built": null,
+      "sf": 3818,
+      "lot": 42144,
+      "assessment": 798700,
+      "list": 910000
+    },
+    {
+      "status": "Active",
+      "address": "185 Dolittle Farm Rd",
+      "dom": 68,
+      "built": 2024,
+      "sf": 3956,
+      "lot": 65340,
+      "assessment": 886300,
+      "list": 975000
+    },
+    {
+      "status": "Active",
+      "address": "30 Partridge Ln",
+      "dom": 75,
+      "built": 2003,
+      "sf": 3602,
+      "lot": 130680,
+      "assessment": 824100,
+      "list": 847000
+    },
+    {
+      "status": "Active Under Contract",
+      "address": "198 Lakeland Rd",
+      "dom": 12,
+      "built": 1989,
+      "sf": 3096,
+      "lot": 435600,
+      "assessment": 859500,
+      "list": 865000
+    },
+    {
+      "status": "Withdrawn",
+      "address": "531 Kellogg Mill Rd",
+      "dom": 331,
+      "built": 1990,
+      "sf": 3092,
+      "lot": 292065,
+      "assessment": 632200,
+      "list": 850000
+    },
+    {
+      "status": "Expired",
+      "address": "150 Lakeland Rd",
+      "dom": 94,
+      "built": 1997,
+      "sf": 3027,
+      "lot": 436471,
+      "assessment": 415200,
+      "list": 995000
+    },
+    {
+      "status": "Expired",
+      "address": "967 Mountain View Rd",
+      "dom": 104,
+      "built": 2022,
+      "sf": 2832,
+      "lot": 130680,
+      "assessment": 804800,
+      "list": 1049000
+    }
+  ],
+  "notes": [],
+  "zillow_compare": true,
+  "agent": {
+    "lookup": "Christie Shaw",
+    "display": "Christie Shaw",
+    "phone": "540-538-3433",
+    "email": "christieshawsellshomes@gmail.com"
+  },
+  "market_map": {
+    "subject": [
+      38.437085,
+      -77.461812
+    ],
+    "subject_dir": "bottom",
+    "subject_dir_solds": "bottom",
+    "solds": [
+      {
+        "address": "102 Dolittle Farm Rd",
+        "sale": 1099888,
+        "list": 1099888,
+        "orig_list": 1099888,
+        "dom": 36,
+        "status": "Sold",
+        "lat": 38.4464713,
+        "lng": -77.4954444
+      },
+      {
+        "address": "60 Snapdragon Dr",
+        "sale": 1080000,
+        "list": 1075000,
+        "orig_list": 1075000,
+        "dom": 230,
+        "status": "Sold",
+        "lat": 38.443222,
+        "lng": -77.508561
+      },
+      {
+        "address": "98 Wateredge Ln",
+        "sale": 835149,
+        "list": 849900,
+        "orig_list": 849900,
+        "dom": 96,
+        "status": "Sold",
+        "lat": 38.4089896,
+        "lng": -77.5029528
+      },
+      {
+        "address": "103 Lake Bluff Ct",
+        "sale": 815000,
+        "list": 825000,
+        "orig_list": 825000,
+        "dom": 113,
+        "status": "Sold",
+        "lat": 38.4056031,
+        "lng": -77.4899346
+      },
+      {
+        "address": "2 Abel Dr",
+        "sale": 762000,
+        "list": 765000,
+        "orig_list": 765000,
+        "dom": 9,
+        "status": "Sold",
+        "lat": 38.410725,
+        "lng": -77.5038379
+      }
+    ],
+    "listings": [
+      {
+        "address": "70 Partridge Ln",
+        "status": "Active",
+        "list": 950000,
+        "dom": 99,
+        "customary": 937086,
+        "lat": 38.455885,
+        "lng": -77.502205
+      },
+      {
+        "address": "11 Rome Dome Ct",
+        "status": "Active",
+        "list": 850000,
+        "dom": 231,
+        "customary": 725714,
+        "lat": 38.450631,
+        "lng": -77.516594
+      },
+      {
+        "address": "164 Dolittle Farm Rd",
+        "status": "Active",
+        "list": 999999,
+        "dom": 190,
+        "customary": 885684,
+        "lat": 38.444,
+        "lng": -77.4965
+      },
+      {
+        "address": "11 Rushmore Ln",
+        "status": "Active",
+        "list": 910000,
+        "dom": 33,
+        "customary": 868375,
+        "lat": 38.443417,
+        "lng": -77.466478
+      },
+      {
+        "address": "185 Dolittle Farm Rd",
+        "status": "Active",
+        "list": 975000,
+        "dom": 68,
+        "customary": 1025328,
+        "lat": 38.4415056,
+        "lng": -77.4975462
+      },
+      {
+        "address": "30 Partridge Ln",
+        "status": "Active",
+        "list": 847000,
+        "dom": 75,
+        "customary": 877660,
+        "lat": 38.455219,
+        "lng": -77.504912
+      },
+      {
+        "address": "198 Lakeland Rd",
+        "status": "Active Under Contract",
+        "list": 865000,
+        "dom": 12,
+        "customary": 807744,
+        "lat": 38.425917,
+        "lng": -77.512534
+      }
+    ]
+  },
+  "buyer_portal": {
+    "live": true,
+    "display_address": "143 Ramoth Church Road",
+    "asset_dir": "assets/143_Ramoth_Church/buyer",
+    "hero_photo": "143_Ramoth_Church_front.jpg",
+    "pricing_pdf": "143_Ramoth_Church_Buyer_Report.pdf",
+    "facts": [
+      [
+        "13.24",
+        "Acres"
+      ],
+      [
+        "2,353",
+        "Above grade SF"
+      ],
+      [
+        "1988",
+        "Year built"
+      ],
+      [
+        "3 / 3.5",
+        "Beds / baths"
+      ]
+    ],
+    "url": "https://buyramoth.netlify.app",
+    "deploy_to": "https://buyramoth.netlify.app",
+    "list_price": 1100000,
+    "status_line": "For Sale",
+    "contacts": {
+      "names": "Christie Shaw",
+      "lines": [
+        [
+          "Christie Shaw",
+          "540-538-3433",
+          "christieshawsellshomes@gmail.com"
+        ]
+      ],
+      "office": "Samson Properties"
+    },
+    "headline": "A 1988 Cape Cod on 13.24 acres in Stafford &mdash; three bedrooms, three and a half baths, a main-level primary suite, two oversized two-car garages and multiple outbuildings.",
+    "description": "Beautifully situated on nearly 14 acres, this spacious 3 bedroom, 3.5 bath Cape Cod offers an exceptional combination of country living, versatility, and convenience. The primary suite is on the main level with a private bath and seated shower. The kitchen offers an open layout with room for table seating and a breakfast nook overlooking the property. A sunroom off the living room takes in the views, and fireplaces on the main and lower levels add warmth. Two attached, oversized two-car garages and multiple outbuildings provide room for vehicles, equipment and hobbies.",
+    "feature_headlines": [
+      {
+        "head": "Cape Cod on 13.24 Acres",
+        "sub": [
+          "Nearly 14 acres of country setting",
+          "Covered front porch",
+          "Three bedrooms, three and a half baths",
+          "Built 1988"
+        ]
+      },
+      {
+        "head": "Main-Level Primary Suite",
+        "sub": [
+          "Primary bedroom on the main level",
+          "Private bath with seated shower",
+          "Sunroom off the living room"
+        ]
+      },
+      {
+        "head": "Open Kitchen and Breakfast Nook",
+        "sub": [
+          "Open layout with table seating",
+          "Breakfast nook overlooking the property",
+          "Fireplaces on the main and lower levels"
+        ]
+      },
+      {
+        "head": "Garages, Outbuildings and Room to Roam",
+        "sub": [
+          "Two attached, oversized two-car garages",
+          "Multiple outbuildings",
+          "Patio and wide-open grounds",
+          "Minutes to Courthouse Road and I-95"
+        ]
+      }
+    ],
+    "features": {
+      "Top Features": [
+        "13.24 acres",
+        "Cape Cod, built 1988",
+        "3 bedrooms, 3.5 baths",
+        "Main-level primary suite",
+        "Primary bath with seated shower",
+        "Open kitchen with table seating",
+        "Breakfast nook with views",
+        "Sunroom off the living room",
+        "Fireplace on the main level",
+        "Fireplace on the lower level"
+      ],
+      "Outdoor Living &amp; Location": [
+        "Covered front porch",
+        "Patio",
+        "Two attached, oversized 2-car garages",
+        "Multiple outbuildings",
+        "Mature trees and open grounds",
+        "Room for equipment and hobbies",
+        "Stafford Courthouse area",
+        "Embrey Mill Town Center nearby",
+        "Minutes to I-95 and Brooke VRE",
+        "Stafford Regional Airport nearby"
+      ]
+    },
+    "locator_map": {
+      "title": "The Neighborhood",
+      "lede": "Ramoth, west of Stafford Courthouse, with Embrey Mill Town Center, Courthouse Road and I-95 a few minutes away. The arrows point to everything past the edge of the map.",
+      "center": {
+        "lat": 38.437085,
+        "lng": -77.461812,
+        "label": "143 Ramoth Church Rd"
+      },
+      "pins": [
+        {
+          "name": "Embrey Mill Town Center",
+          "sub": "Publix, dining and shops",
+          "lat": 38.4246,
+          "lng": -77.43
+        },
+        {
+          "name": "Stafford Regional Airport",
+          "sub": "General aviation",
+          "lat": 38.3972333,
+          "lng": -77.4498019
+        },
+        {
+          "name": "Autumn Ridge Park",
+          "sub": "Fields and playground",
+          "lat": 38.4500167,
+          "lng": -77.442879
+        },
+        {
+          "name": "Weis Markets",
+          "sub": "Garrisonville Rd",
+          "lat": 38.4677452,
+          "lng": -77.4622198
+        },
+        {
+          "name": "I-95, Exit 140",
+          "sub": "Courthouse Rd",
+          "lat": 38.4293,
+          "lng": -77.4232
+        }
+      ],
+      "arrows": [
+        [
+          52.5,
+          [
+            "Quantico",
+            "9.7 mi"
+          ]
+        ],
+        [
+          35.7,
+          [
+            "Washington, DC",
+            "39.2 mi"
+          ]
+        ],
+        [
+          179.6,
+          [
+            "Fredericksburg",
+            "9.3 mi"
+          ]
+        ],
+        [
+          128.5,
+          [
+            "Brooke VRE",
+            "Commuter rail &middot; 5.5 mi"
+          ]
+        ],
+        [
+          50.4,
+          [
+            "Stafford Marketplace",
+            "3.8 mi"
+          ]
+        ]
+      ]
+    },
+    "amenities_lede": "Country acreage with Embrey Mill Town Center, Courthouse Road and I-95 a short drive, and the VRE for the commute north.",
+    "amenities": [
+      {
+        "title": "Getting Around",
+        "items": [
+          [
+            "I-95, Exit 140",
+            "Courthouse Rd",
+            2.2
+          ],
+          [
+            "Brooke VRE",
+            "Commuter rail to DC",
+            5.5
+          ],
+          [
+            "Stafford Regional Airport",
+            "General aviation",
+            2.8
+          ],
+          [
+            "Quantico",
+            "Marine Corps Base",
+            9.7
+          ],
+          [
+            "Washington, DC",
+            "",
+            39.2
+          ]
+        ]
+      },
+      {
+        "title": "Dining",
+        "items": [
+          [
+            "Turning Point",
+            "Embrey Mill",
+            2.0
+          ],
+          [
+            "Table 9 Kitchen",
+            "Embrey Mill",
+            1.7
+          ],
+          [
+            "Grounds Bistro &amp; Caf&eacute;",
+            "Embrey Mill",
+            1.8
+          ],
+          [
+            "Embrey Mill Town Center",
+            "Restaurants and shops",
+            1.9
+          ]
+        ]
+      },
+      {
+        "title": "Shopping and Every Day",
+        "items": [
+          [
+            "Publix",
+            "Embrey Mill Town Center",
+            1.7
+          ],
+          [
+            "Weis Markets",
+            "Garrisonville Rd",
+            2.1
+          ],
+          [
+            "Giant Food",
+            "Worth Ave",
+            3.7
+          ],
+          [
+            "Stafford Marketplace",
+            "Target, Lowe&rsquo;s, Kohl&rsquo;s",
+            3.8
+          ]
+        ]
+      },
+      {
+        "title": "Parks and Recreation",
+        "items": [
+          [
+            "Autumn Ridge Park",
+            "Fields and playground",
+            1.4
+          ],
+          [
+            "Willowmere Park",
+            "Fields and trails",
+            4.9
+          ],
+          [
+            "Government Island",
+            "Trail and boardwalk",
+            4.5
+          ],
+          [
+            "Stafford Civil War Park",
+            "Trails and history",
+            4.4
+          ]
+        ]
+      }
+    ],
+    "utilities": [
+      [
+        "Electric",
+        "Dominion Energy or Rappahannock Electric",
+        "",
+        "confirm"
+      ],
+      [
+        "Water",
+        "Private well (typical for acreage)",
+        "",
+        "confirm"
+      ],
+      [
+        "Sewer",
+        "Septic (typical for acreage)",
+        "",
+        "confirm"
+      ],
+      [
+        "Trash",
+        "Private hauler",
+        "",
+        "confirm"
+      ],
+      [
+        "Internet &amp; TV",
+        "Verizon or Comcast Xfinity",
+        "",
+        "confirm"
+      ]
+    ],
+    "utilities_source": "Typical for Stafford County acreage &mdash; confirm with the sellers.",
+    "gallery": [
+      [
+        "143_Ramoth_Church_front.jpg",
+        "Front of the home with its covered porch"
+      ]
+    ]
+  },
+  "roadmap_title": "Gold Standard Seller Roadmap",
+  "current_list": 1100000,
+  "days_on_market": 34,
+  "recovery": {
+    "exact": true,
+    "soft_override": 799000,
+    "hard_override": 750000,
+    "temp_off_price": 850000
+  },
+  "listing_agent_name": "Christie"
+}
