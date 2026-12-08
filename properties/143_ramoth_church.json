@@ -35,7 +35,7 @@
     "coming_soon_override": 800000,
     "fallback_override": 750000,
     "deep_override": 700000,
-    "worksheet_note": "CST worksheet dated Tuesday, December 8, 2026 (143 Ramoth Church Rd, Stafford). New listing line: Preview $850,000, Coming Soon $800,000, Fall Back $750,000, 0 Showings $700,000. RECOVERY: listed at $1,100,000 (34 DOM, MLS VAST2054942); lower the price to $850,000 and go Temp Off; A Few Calls $799,000 (Fall Back), No Calls $750,000 (Rip Cord). Lot 13.24 acres (576,734 SF) per the MLS; the worksheet's top row shows 57,600. Stafford has no MSS page; the Prince William County snapshot is the reference market, and Current Market Conditions come from the home's own competing listings. Some lot, size and age figures were under the Draft watermark and are left blank; the 164 Dolittle Farm Rd size is from its withdrawn record."
+    "worksheet_note": "CST worksheet dated Tuesday, December 8, 2026 (143 Ramoth Church Rd, Stafford). New listing line: Preview $850,000, Coming Soon $800,000, Fall Back $750,000, 0 Showings $700,000. RECOVERY: listed at $1,100,000 (34 DOM, MLS VAST2054942); lower the price to $950,000 and go Temp Off; A Few Calls $900,000 (Fall Back), No Calls $850,000 (Rip Cord) (revised worksheet, 8 Dec 7:56). Lot 13.24 acres (576,734 SF) per the MLS; the worksheet's top row shows 57,600. Stafford has no MSS page; the Prince William County snapshot is the reference market, and Current Market Conditions come from the home's own competing listings. Some lot, size and age figures were under the Draft watermark and are left blank; the 164 Dolittle Farm Rd size is from its withdrawn record."
   },
   "comps": {
     "rows": [
@@ -844,9 +844,9 @@
   "days_on_market": 34,
   "recovery": {
     "exact": true,
-    "soft_override": 799000,
-    "hard_override": 750000,
-    "temp_off_price": 850000
+    "soft_override": 900000,
+    "hard_override": 850000,
+    "temp_off_price": 950000
   },
   "listing_agent_name": "Christie"
 }
