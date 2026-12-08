@@ -5493,7 +5493,7 @@ def build_roadmap(p, s, out):
         <div class="needle-col">
           <h4>1. Remove to Temp Off Status</h4>
           <ul>
-            <li>Take the home off the market in <b>Temporarily Off Market</b> status.</li>
+            <li>{(f"Lower the price to <b>{money(_rec['temp_off_price'])}</b> and take the home to <b>Temporarily Off Market</b> status." if _rec.get("temp_off_price") else "Take the home off the market in <b>Temporarily Off Market</b> status.")}</li>
             <li>Days on market stop counting, and the listing stops going stale.</li>
           </ul>
         </div>
