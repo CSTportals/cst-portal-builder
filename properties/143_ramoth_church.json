@@ -127,7 +127,11 @@
         "ppsf": 333
       }
     },
-    "subject_value": 776878
+    "subject_value": 776878,
+    "summary_customary": {
+      "Over 1 Acre &mdash; 5 sales": 770617,
+      "Price Range &mdash; 5 sales": 783140
+    }
   },
   "market": {
     "name": "Prince William County Market",
