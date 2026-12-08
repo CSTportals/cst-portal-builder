@@ -5014,11 +5014,27 @@ def build_roadmap(p, s, out):
             _dn = _gl(_pv_, _inc(_pv_)); _up = _dn + _inc(_pv_)
             _hi = _up if (_up - _pv_) < (_pv_ - _dn) else _dn
         _lo = (time_adjusted_threshold(p)[1] if is_recovery(p) else _gl(_cv_, _inc(_cv_)))
+        # Casey, 8 Dec 2026: on a recovery the line comes off the RECOVERY
+        # line of the worksheet -- the "Lower price and go temp off" price and
+        # the No Calls (Rip Cord) price -- with a large call-out under it.
+        _rc_ = p.get("recovery") or {}
+        _tempoff = 0
+        if is_recovery(p) and _rc_.get("temp_off_price"):
+            _tempoff = int(_rc_["temp_off_price"])
+            _hi = _tempoff
+            _lo = int(_rc_.get("hard_override") or p["values"].get("deep_override") or _lo)
         if _hi and _lo and _hi > _lo:
             _want_ask = ('<div class="want-ask" style="max-width:820px;margin:26px auto 6px;text-align:center;'
                          'font:italic 700 24px/1.45 \'Playfair Display\',Georgia,serif;color:#1F2A44;">'
                          f'If you want {abbrev(_lo)}, list at {abbrev(_hi)}.<br>'
                          f'If you want to try for {abbrev(_hi)}, ask {abbrev(_lo)}.</div>\n')
+            if _tempoff:
+                _want_ask += ('<div class="temp-off-call" style="max-width:860px;margin:22px auto 8px;padding:24px 28px;'
+                              'text-align:center;background:#1F2A44;border:2px solid #C9A24A;border-radius:10px;">'
+                              '<div style="font:700 13px Georgia,serif;letter-spacing:.2em;text-transform:uppercase;color:#E9C77B;margin-bottom:8px;">Step One</div>'
+                              f'<div style="font:700 32px/1.25 \'Playfair Display\',Georgia,serif;color:#fff;">Drop the price to {money(_tempoff)}<br>and go Temp Off immediately.</div>'
+                              '<div style="font:italic 19px/1.45 Georgia,serif;color:#F2EDE2;margin-top:10px;">'
+                              'That dangles the property in front of a whole new buyer pool.</div></div>\n')
     except Exception:
         _want_ask = ""
 
