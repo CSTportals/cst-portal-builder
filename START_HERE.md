@@ -22,7 +22,8 @@ one. `check_portal.py` catches it.
 
 Casey, 7 Dec 2026: "sample always has to have the latest and greatest
 upload." After any builder change, rebuild the Sample (seller, then buyer)
-and deliver Sample.zip and Sample_Buyer.zip with the other files.
+and deliver Sample.zip and Sample_Buyer.zip with the other files. The Sample is not a recovery home, so changes that touch only
+Recovery Roadmaps or Recovery Emails do not need a Sample rebuild (Casey, 8 Dec 2026).
 
 ## Buyer Portals
 

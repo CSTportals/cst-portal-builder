@@ -9503,9 +9503,10 @@ def recovery_withdraw_email_html(p):
                 oa = f"{round(val / asmt * 100)}%" if asmt else ""
                 return (f"<tr><td {_tl}>{lab}</td><td {_td}>{b}</td><td {_td}>{sf:,}</td><td {_td}>{lot:,}</td>"
                         f"<td {_td}>{money(asmt)}</td><td {_td}>{money(val)}</td><td {_td}>${ppsf:,}</td><td {_td}>{oa}</td></tr>")
-            _hd = ("<tr>" + f'<th style="padding:4px 8px;border-bottom:2px solid #999;text-align:left;font-size:0.85em;"></th>'
-                   + "".join(f"<th {_th}>{h}</th>" for h in ("Built", "SF", "Lot", "Assessment", "Value", "PPSF", "% of Assessment")) + "</tr>")
-            _tbl = lambda rows: f'<table style="border-collapse:collapse;font-size:0.8em;margin:0 0 14px;">{_hd}{rows}</table>'
+            # Casey, 8 Dec 2026: "Sales Price" over the comps, "Value" over the home.
+            _hdf = lambda v: ("<tr>" + f'<th style="padding:4px 8px;border-bottom:2px solid #999;text-align:left;font-size:0.85em;"></th>'
+                   + "".join(f"<th {_th}>{h}</th>" for h in ("Built", "SF", "Lot", "Assessment", v, "PPSF", "% of Assessment")) + "</tr>")
+            _tbl = lambda rows, v="Value": f'<table style="border-collapse:collapse;font-size:0.8em;margin:0 0 14px;">{_hdf(v)}{rows}</table>'
             _lab0 = re.sub(r"\s*&mdash;.*$", "", _sm[0][0])
             _what = (f"homes {_lab0.lower().replace(' acre', ' Acre')}" if re.match(r"(Over|Under)\b", _lab0)
                      else "the comparable sales")
@@ -9519,7 +9520,7 @@ def recovery_withdraw_email_html(p):
             _su = p["subject"]
             _cv = int(((p["comps"].get("summary_customary") or {}).get(_pr[0][0]) if _pr else 0)
                       or p["values"]["customary"])
-            _cmp_html = (f"<p {T}>Here are the stats for {_what}</p>\n" + _tbl(_rows) + "\n"
+            _cmp_html = (f"<p {T}>Here are the stats for {_what}</p>\n" + _tbl(_rows, "Sales Price") + "\n"
                          f"<p {T}>Here is how your home compares</p>\n"
                          + _tbl(_row(p["address"], _su["built"], _su["sf"], _su["lot"], _su["assessment"], _cv, round(_cv / _su["sf"]))) + "\n"
                          f"<p {T}>The question is how do you reset seller expectation and get the price more inline with the comps</p>\n")
@@ -9529,7 +9530,7 @@ def recovery_withdraw_email_html(p):
     _street = re.sub(r"\s+(N|S|E|W|NE|NW|SE|SW)$", "", p["address"].strip())
     note_html = (f"""<p {T}>{agent_first},</p>
 <p {T}>I noticed your listing at {_street} has passed 30 days on the market. Once a listing goes beyond 30 days, the risk of being withdrawn unsold increases fourfold.</p>
-{_cmp_html}<p {T}>I have prepared a {a(roadmap, "Listing Recovery Roadmap&trade;")} specifically for your {_street}. Recovery Roadmaps are designed to systematically reset expectations, and breathe new life into listings that have lost momentum, reestablish buyer interest and help sellers maximize their return.</p>
+{_cmp_html}<p {T}>I have prepared a {a(roadmap, "Listing Recovery Roadmap&trade;")} specifically for your {_street}. Recovery Roadmaps are designed to systematically reset expectations, breathe new life into listings that have lost momentum, reestablish buyer interest and help sellers maximize their return.</p>
 <p {T}>It&rsquo;s not about price. It&rsquo;s about strategy.</p>
 <p {T}>Take a look at the Roadmap and the email you can send to your seller. Let me know how we can help.</p>
 <p {T}>Warmest regards,<br>Casey</p>
