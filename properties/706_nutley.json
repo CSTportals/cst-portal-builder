@@ -1,0 +1,274 @@
+{
+  "address": "706 Nutley St SW",
+  "city": "Vienna",
+  "state": "Virginia",
+  "state_abbr": "VA",
+  "zip": "22180",
+  "county": "Fairfax County",
+  "congestion_fees": false,
+  "report_date": "Tuesday, December 8, 2026",
+  "prefix": "706_Nutley",
+  "listing_url": "706Nutley.com",
+  "portal_url": "https://706nutley.netlify.app",
+  "include_tracker": true,
+  "property_type": "single family",
+  "asset_dir": "assets/706_Nutley",
+  "hero_photo": "706_Nutley_front.jpg",
+  "photos": [
+    "706_Nutley_front.jpg"
+  ],
+  "subject": {
+    "built": 1959,
+    "sf": 1196,
+    "lot": 14600,
+    "assessment": 853000
+  },
+  "values": {
+    "dated": 766466,
+    "customary": 851629,
+    "customary_list": null,
+    "premium": 919759,
+    "upgrades": 0,
+    "preview_override": 900000,
+    "coming_soon_override": 850000,
+    "fallback_override": 800000,
+    "deep_override": 800000,
+    "worksheet_note": "CST worksheet dated Tuesday, December 8, 2026 (706 Nutley, Vienna). New listing line: Preview $900,000, Coming Soon $850,000, Fall Back $800,000, 0 Showings $800,000. Recovery line blank. The withdrawn Walker St SW record is 511 Walker St SW, which later sold; 100 Tapawingo lot and some active sizes were under the Draft watermark."
+  },
+  "comps": {
+    "rows": [
+      [
+        "8123 Westchester Dr",
+        1969,
+        1350,
+        25500,
+        840470,
+        925000
+      ],
+      [
+        "1214 Ross Dr SW",
+        1960,
+        1170,
+        10297,
+        887160,
+        920000
+      ],
+      [
+        "511 Walker St SW",
+        1959,
+        1170,
+        11047,
+        948500,
+        873000
+      ],
+      [
+        "8520 Pepperdine Dr",
+        1962,
+        1176,
+        11416,
+        831900,
+        844015
+      ],
+      [
+        "100 Tapawingo Rd SE",
+        1953,
+        1092,
+        null,
+        866340,
+        820000
+      ]
+    ],
+    "customary": {
+      "8123 Westchester Dr": 912957,
+      "1214 Ross Dr SW": 875215,
+      "511 Walker St SW": 900870,
+      "8520 Pepperdine Dr": 857762,
+      "100 Tapawingo Rd SE": 822934
+    },
+    "dom": {
+      "8123 Westchester Dr": 11,
+      "1214 Ross Dr SW": 1,
+      "511 Walker St SW": 25,
+      "8520 Pepperdine Dr": 27,
+      "100 Tapawingo Rd SE": 132
+    },
+    "list": {
+      "8123 Westchester Dr": 925000,
+      "1214 Ross Dr SW": 865000,
+      "511 Walker St SW": 920000,
+      "8520 Pepperdine Dr": 874900,
+      "100 Tapawingo Rd SE": 820000
+    },
+    "summary": [
+      [
+        "Age &amp; Size &mdash; 5 sales",
+        1962,
+        1212,
+        15607,
+        868952,
+        892403
+      ],
+      [
+        "Price Range &mdash; 4 sales",
+        1959,
+        1152,
+        10728,
+        883475,
+        864254
+      ]
+    ],
+    "summary_ppsf": {
+      "Age &amp; Size &mdash; 5 sales": {
+        "ppsf": 726
+      },
+      "Price Range &mdash; 4 sales": {
+        "ppsf": 699
+      }
+    },
+    "summary_customary": {
+      "Age &amp; Size &mdash; 5 sales": 867728,
+      "Price Range &mdash; 4 sales": 835531
+    },
+    "subject_value": 851629
+  },
+  "market": {
+    "name": "Vienna Family Market",
+    "slug": "Vienna_Family_Market_Snapshot",
+    "stats": null,
+    "absorption": null
+  },
+  "competition": [
+    {
+      "status": "Active",
+      "address": "226 Commons Dr NW",
+      "dom": 21,
+      "built": 1969,
+      "sf": 1320,
+      "lot": null,
+      "assessment": 720940,
+      "list": 750000
+    },
+    {
+      "status": "Active",
+      "address": "900 Carole Ct SE",
+      "dom": 213,
+      "built": 1969,
+      "sf": null,
+      "lot": null,
+      "assessment": 924410,
+      "list": 985000
+    },
+    {
+      "status": "Pending",
+      "address": "134 Kingsley Rd SW",
+      "dom": 41,
+      "built": 1959,
+      "sf": null,
+      "lot": 10004,
+      "assessment": 807330,
+      "list": 895000
+    },
+    {
+      "status": "Expired",
+      "address": "107 Patrick St SE",
+      "dom": 1,
+      "built": 1960,
+      "sf": 1170,
+      "lot": 11287,
+      "assessment": 893130,
+      "list": 975000
+    }
+  ],
+  "notes": [],
+  "zillow_compare": true,
+  "market_map": {
+    "subject": [
+      38.887513,
+      -77.269623
+    ],
+    "subject_dir": "bottom",
+    "subject_dir_solds": "bottom",
+    "solds": [
+      {
+        "address": "8123 Westchester Dr",
+        "sale": 925000,
+        "list": 925000,
+        "orig_list": 925000,
+        "dom": 11,
+        "status": "Sold",
+        "lat": 38.893933,
+        "lng": -77.227055
+      },
+      {
+        "address": "1214 Ross Dr SW",
+        "sale": 920000,
+        "list": 865000,
+        "orig_list": 865000,
+        "dom": 1,
+        "status": "Sold",
+        "lat": 38.88458,
+        "lng": -77.252478
+      },
+      {
+        "address": "511 Walker St SW",
+        "sale": 873000,
+        "list": 920000,
+        "orig_list": 920000,
+        "dom": 25,
+        "status": "Sold",
+        "lat": 38.882436,
+        "lng": -77.254251
+      },
+      {
+        "address": "8520 Pepperdine Dr",
+        "sale": 844015,
+        "list": 874900,
+        "orig_list": 874900,
+        "dom": 27,
+        "status": "Sold",
+        "lat": 38.883942,
+        "lng": -77.240117
+      },
+      {
+        "address": "100 Tapawingo Rd SE",
+        "sale": 820000,
+        "list": 820000,
+        "orig_list": 820000,
+        "dom": 132,
+        "status": "Sold",
+        "lat": 38.894373,
+        "lng": -77.254916
+      }
+    ],
+    "listings": [
+      {
+        "address": "226 Commons Dr NW",
+        "status": "Active",
+        "list": 750000,
+        "dom": 21,
+        "customary": 851889,
+        "lat": 38.895168,
+        "lng": -77.276441
+      },
+      {
+        "address": "900 Carole Ct SE",
+        "status": "Active",
+        "list": 985000,
+        "dom": 213,
+        "customary": 951410,
+        "lat": 38.89848,
+        "lng": -77.246546
+      },
+      {
+        "address": "134 Kingsley Rd SW",
+        "status": "Pending",
+        "list": 895000,
+        "dom": 41,
+        "customary": 814008,
+        "lat": 38.889146,
+        "lng": -77.253807
+      }
+    ]
+  },
+  "roadmap_title": "Gold Standard Seller Roadmap"
+}
