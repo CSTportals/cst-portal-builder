@@ -94,3 +94,14 @@ project doc `seller-emails.md`.
 The "gold standard" project carries the standing rules as docs — pricing,
 section order, the track record, the sample mark, portal addresses. A
 conversation in that project already has them. This zip is only the code.
+
+## Standard Recovery Email (locked 8 Dec 2026)
+
+Casey: "that is your standard recovery email". Reference copy:
+properties/emails/RECOVERY_EMAIL_STANDARD_2026-12-08_143_Ramoth_Church.html
+(built by recovery_withdraw_email_html). PL agent note with the Price Range
+comp row and the subject at the Price Range customary (comps.summary_customary),
+the centered sample Recovery Strategy (recovery.temp_off_price / soft_override /
+hard_override = worksheet "Lower price and go temp off" / "A few calls" /
+"No calls"), then the seller email and the CST Track Record. Do not change its
+wording without Casey.
