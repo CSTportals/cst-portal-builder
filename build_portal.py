@@ -9542,11 +9542,43 @@ def recovery_withdraw_email_html(p):
                          f"<p {T}>The question is how do you reset seller expectation and get the price more inline with the comps</p>\n")
     except Exception:
         _cmp_html = ""
+    # Casey, 8 Dec 2026: after "...help sellers maximize their return." --
+    # "The recovery strategy looks like this", then the CST Recovery Plan
+    # (Step One and the three outcomes), drawn for email.
+    _plan_html = ""
+    _rv = p.get("recovery") or {}
+    if _rv.get("temp_off_price") and _rv.get("soft_override") and _rv.get("hard_override"):
+        _t, _s, _h = int(_rv["temp_off_price"]), int(_rv["soft_override"]), int(_rv["hard_override"])
+        _k = lambda v: (f"${v / 1e6:.3g}M" if v >= 1e6 else f"${round(v / 1000):,}K")
+        def _box(lab, v, lines, gold):
+            return (f'<td valign="top" style="width:33%;padding:12px 10px;border:{"2px solid #C9A24A" if gold else "1px solid #ddd"};'
+                    'background:#fff;text-align:center;">'
+                    f'<div style="font-size:0.7em;letter-spacing:.08em;text-transform:uppercase;color:#555;">{lab}</div>'
+                    f'<div style="font-size:1.25em;font-weight:bold;color:#8A6A2E;margin:4px 0 6px;">{money(v)}</div>'
+                    + "".join(f'<div style="font-size:0.75em;color:#444;margin:3px 0;">{x}</div>' for x in lines) + "</td>")
+        _plan_html = (
+            f"<p {T}>Here is a sample Recovery Strategy:</p>\n"
+            '<table cellpadding="0" cellspacing="0" style="width:100%;max-width:620px;border-collapse:separate;margin:0 0 10px;">'
+            '<tr><td style="background:#1F2A44;border:2px solid #C9A24A;padding:16px 18px;text-align:center;color:#fff;">'
+            '<div style="font-size:0.7em;letter-spacing:.2em;color:#E9C77B;">STEP ONE</div>'
+            f'<div style="font-size:1.25em;font-weight:bold;margin:6px 0;">Drop the price to {money(_t)} and go Temp Off within 24 hours.</div>'
+            '<div style="font-style:italic;font-size:0.85em;">It dangles the home in front of a new buyer pool and immediately takes it away.</div>'
+            '</td></tr></table>\n'
+            f'<p {T}>Then the buyers decide the next step.</p>\n'
+            '<table cellpadding="0" cellspacing="8" style="width:100%;max-width:620px;border-collapse:separate;margin:0 0 6px;"><tr>'
+            + _box("Offers Come In", _t, ["Let them bid.", "The market will decide the true value."], True)
+            + _box("A Few Interested Parties", _s, ["We are close, but not on the number.", f"Relaunch at {money(_s)}."], False)
+            + _box("No One Calls", _h, ["We are not close.", f"Pull the rip cord and relaunch at {money(_h)}.",
+                                        "This should bring in the maximum buyer pool and the highest price."], False)
+            + "</tr></table>\n"
+            f'<p {T[:-1]};font-style:italic;font-weight:bold;">The best way to get {_k(_t)}, or more, is to ask {_k(_h)}.<br>'
+            f"The best way to get {_k(_h)} is to ask {_k(_t)}.</p>\n")
     # Casey, 7 Dec 2026 (4400 6th St S) -- the agent note, word for word.
     _street = re.sub(r"\s+(N|S|E|W|NE|NW|SE|SW)$", "", p["address"].strip())
     note_html = (f"""<p {T}>{agent_first},</p>
 <p {T}>I noticed your listing at {_street} has passed 30 days on the market. Once a listing goes beyond 30 days, the risk of being withdrawn unsold increases fourfold.</p>
 {_cmp_html}<p {T}>I have prepared a {a(roadmap, "Listing Recovery Roadmap&trade;")} specifically for your {_street}. Recovery Roadmaps are designed to systematically reset expectations, breathe new life into listings that have lost momentum, reestablish buyer interest and help sellers maximize their return.</p>
+{_plan_html}
 <p {T}>It&rsquo;s not about price. It&rsquo;s about strategy.</p>
 <p {T}>Take a look at the Roadmap and the email you can send to your seller. Let me know how we can help.</p>
 <p {T}>Warmest regards,<br>Casey</p>
