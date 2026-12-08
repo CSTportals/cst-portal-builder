@@ -307,6 +307,209 @@
       ],
       "office": "Samson Properties &middot; Northern Virginia"
     },
-    "headline": "A 1959 brick home on a 14,600 square foot lot in the Town of Vienna."
+    "headline": "A 1959 brick home on a 14,600 square foot lot in the Town of Vienna.",
+    "lot": {
+      "pin": "0482 08 0004",
+      "area_sf": 14600.0,
+      "source": "Fairfax County GIS parcels (8 Dec 2026)",
+      "polygon": [
+        [
+          38.8876232916331,
+          -77.2688787730915
+        ],
+        [
+          38.8874084896836,
+          -77.2694761920831
+        ],
+        [
+          38.8873977687068,
+          -77.2695060085021
+        ],
+        [
+          38.8875986360831,
+          -77.2695910959062
+        ],
+        [
+          38.887770641941,
+          -77.2689247165818
+        ],
+        [
+          38.8876291483061,
+          -77.2688624825053
+        ],
+        [
+          38.8876232916331,
+          -77.2688787730915
+        ]
+      ]
+    },
+    "amenities_lede": "Nottoway Park around the corner, the Vienna Metro a few minutes south, and Maple Avenue's shops and restaurants a short drive north.",
+    "amenities": [
+      {
+        "title": "Getting Around",
+        "items": [
+          [
+            "Vienna/Fairfax-GMU Metro",
+            "Orange Line",
+            "3 min"
+          ],
+          [
+            "I-66",
+            "Nutley Street interchange",
+            "3 min"
+          ],
+          [
+            "Dulles International",
+            "IAD",
+            "22 min"
+          ],
+          [
+            "Reagan National",
+            "DCA",
+            "25 min"
+          ]
+        ]
+      },
+      {
+        "title": "Dining",
+        "items": [
+          [
+            "Maple Ave Restaurant",
+            "Chef-owned, Maple Ave W",
+            "5 min"
+          ],
+          [
+            "Seray",
+            "Lebanese, Maple Ave W",
+            "5 min"
+          ],
+          [
+            "The Maple Room",
+            "Steaks and seafood, Maple Ave W",
+            "4 min"
+          ],
+          [
+            "Carnegie Diner &amp; Cafe",
+            "Breakfast to late night",
+            "4 min"
+          ]
+        ]
+      },
+      {
+        "title": "Shopping and Every Day",
+        "items": [
+          [
+            "Whole Foods Market",
+            "143 Maple Ave E",
+            "6 min"
+          ],
+          [
+            "Giant Food",
+            "359 Maple Ave E",
+            "7 min"
+          ],
+          [
+            "The Italian Gourmet",
+            "Deli, Maple Ave W",
+            "4 min"
+          ],
+          [
+            "Tysons Corner Center",
+            "Regional mall",
+            "12 min"
+          ]
+        ]
+      },
+      {
+        "title": "Parks and Recreation",
+        "items": [
+          [
+            "Nottoway Park",
+            "Trails, courts and fields",
+            "2 min"
+          ],
+          [
+            "W&amp;OD Trail",
+            "Biking and walking",
+            "5 min"
+          ],
+          [
+            "Vienna Town Green",
+            "Concerts and markets",
+            "6 min"
+          ]
+        ]
+      }
+    ],
+    "locator_map": {
+      "title": "The Neighborhood",
+      "lede": "Nottoway Park sits just west, the Vienna Metro a few minutes south, and Maple Avenue a short drive north. The arrows point to everything past the edge of the map.",
+      "center": {
+        "lat": 38.887513,
+        "lng": -77.269623,
+        "label": "706 Nutley St SW"
+      },
+      "pins": [
+        {
+          "name": "Nottoway Park",
+          "sub": "Trails, courts and fields",
+          "lat": 38.8854738,
+          "lng": -77.2760481
+        },
+        {
+          "name": "Vienna/Fairfax-GMU Metro",
+          "sub": "Orange Line",
+          "lat": 38.8783642,
+          "lng": -77.2718132
+        },
+        {
+          "name": "The Maple Room",
+          "sub": "Steaks and seafood",
+          "lat": 38.8964444,
+          "lng": -77.2722695
+        },
+        {
+          "name": "Carnegie Diner &amp; Cafe",
+          "sub": "Breakfast to late night",
+          "lat": 38.8946929,
+          "lng": -77.2744012
+        },
+        {
+          "name": "Seray",
+          "sub": "Lebanese",
+          "lat": 38.8997352,
+          "lng": -77.2666744
+        },
+        {
+          "name": "Whole Foods Market",
+          "sub": "143 Maple Ave E",
+          "lat": 38.9022469,
+          "lng": -77.2626957
+        }
+      ],
+      "arrows": [
+        [
+          60,
+          [
+            "Tysons Corner Center",
+            "Shopping &middot; 12 min"
+          ]
+        ],
+        [
+          285,
+          [
+            "Dulles International",
+            "IAD &middot; 22 min"
+          ]
+        ],
+        [
+          110,
+          [
+            "Reagan National",
+            "DCA &middot; 25 min"
+          ]
+        ]
+      ]
+    }
   }
 }
