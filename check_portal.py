@@ -336,7 +336,12 @@ def check_property(path):
                 f"{'recovery ' if rec else ''}Roadmap sections are out of "
                 "order: " + " / ".join(x.replace("&trade;", "") for x in got))
         if rec:
-            for must in ("Reconciling Value and Price", "The Test"):
+            # Casey, 8 Dec 2026: a recovery with a "Lower price and go temp
+            # off" price carries the CST Recovery Plan in place of the
+            # pricing strategy, Reconciling and The Test.
+            musts = (("CST Recovery Plan",) if (p.get("recovery") or {}).get("temp_off_price")
+                     else ("Reconciling Value and Price", "The Test"))
+            for must in musts:
                 r.check(must in secs,
                         f"recovery Roadmap has no {must} section")
         if "Appraisal-Quality Comparable Analysis" not in secs:
