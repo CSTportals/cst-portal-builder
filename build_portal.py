@@ -9596,7 +9596,7 @@ Your Professional Listing Partner</p>
 <p {T}><b>Our Recovery Strategy</b></p>
 <ul style="padding-left:28px;margin:0 0 14px;">
 {li("<b>Drop the Price, Then Temp Off:</b> Drop the list price, then go Temp Off within 24 hours. It dangles the home in front of a new buyer pool and immediately takes it away.")}
-{li("<b>Temporarily Off Market:</b> Take the home temporarily off the market for 1&ndash;2 weeks.")}
+{li("<b>Temporarily Off Market:</b> Leave the home temporarily off the market for 1&ndash;2 weeks.")}
 {li("<b>Evaluate Condition:</b> Inspect the property and review previous buyer feedback and showing activity.")}
 {li("<b>Authenticate Pricing:</b> Have the CST Pricing Team reevaluate pricing, comparable sales, competition and current market conditions.")}
 {li("<b>Improve Marketability:</b> Complete any recommended improvements that will maximize our return.")}
