@@ -110,6 +110,15 @@ RECOVERY_ROADMAP_ORDER = [
     "Reconciling Value and Price",
     "The Test",          # Casey, 24 Nov 2026: was "Recovery Strategy"
 ]
+# Casey, 8 Dec 2026: "Change portal lineup like Recovery" -- new listings run
+# comps (with gauges), the CST Launch Plan, Market, Condition, Lot.
+LAUNCH_PLAN_ORDER = [
+    "Appraisal-Quality Comparable Analysis",
+    "CST Launch Plan",
+    "Market Filter",
+    "Condition Filter",
+    "Lot Filter",
+]
 RECOVERY_PLAN_ORDER = [
     "Appraisal-Quality Comparable Analysis",
     "CST Recovery Plan",
@@ -339,7 +348,7 @@ def check_property(path):
         # Casey, 8 Dec 2026: a recovery with a Temp Off price runs comps,
         # Market Filter, CST Recovery Plan, then Condition and Lot.
         order = ((RECOVERY_PLAN_ORDER if (p.get("recovery") or {}).get("temp_off_price") else RECOVERY_ROADMAP_ORDER)
-                 if rec else ROADMAP_ORDER)
+                 if rec else (LAUNCH_PLAN_ORDER if "CST Launch Plan" in secs else ROADMAP_ORDER))
         want = [s for s in order if s in secs]
         got = [s for s in secs if s in order]
         r.check(got == want,

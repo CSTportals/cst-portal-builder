@@ -118,7 +118,7 @@ def _sec_start(h, i):
     return h.rfind("<section", 0, i)
 
 
-def _recovery_trim(h, p):
+def _recovery_trim(h, p):  # the plan lineup, recovery and new listing alike
     """Casey, 8 Dec 2026: "Way too much stuff in here ... remove everything
     from analyzing data to start of condition filter. Leave Condition in.
     When you get to CST Pricing Strategy it's CST Recovery Plan: Drop price to
@@ -134,55 +134,8 @@ def _recovery_trim(h, p):
         a, c = _sec_start(h, a), _sec_start(h, c)
         if 0 < a < c:
             h = h[:a] + h[c:]
-    # 2. CST Pricing Strategy through The Test -> the CST Recovery Plan.
-    s = h.find('id="s-cst-pricing-strategy"')
-    e = h.find("What Buyers And Their Agents NEED to See")
-    top, soft, hard = rec.get("temp_off_price"), rec.get("soft_override"), rec.get("hard_override")
-    if s > 0 and e > s and top and soft and hard:
-        s, e = _sec_start(h, s), _sec_start(h, e)
-        m = lambda v: f"${int(v):,}"
-        k = lambda v: (f"${int(v) / 1e6:.3g}M" if v >= 1e6 else f"${round(int(v) / 1000):,}K")
-        def card(label, verb, v, star):
-            return ('<div class="value-card"' + (' style="border:2px solid #C9A24A;"' if star else "") + '>'
-                    f'<h3>{label}</h3><div class="value-num">{m(v)}</div>'
-                    f'<ul><li>{verb}</li></ul></div>')
-        plan = (
-            '<section class="rv-plan" style="padding:56px 0 40px;"><div class="wrap">'
-            '<h2 class="section-title" id="s-cst-pricing-strategy">CST Recovery Plan</h2>'
-            # Casey, 8 Dec 2026: "A Recovery Strategy looks something like
-            # this: pending review of Showings, comments, lot and current
-            # market momentum".
-            '<p class="section-sub" style="font-size:19px;">After a thoughtful review of current market conditions, '
-            'the condition of the home, buyer comments and the lot premium/discount, a Recovery Strategy is developed like this:</p>'
-            '<div style="max-width:860px;margin:10px auto 30px;padding:26px 28px;text-align:center;'
-            'background:#1F2A44;border:2px solid #C9A24A;border-radius:10px;">'
-            '<div style="font:700 13px Georgia,serif;letter-spacing:.2em;text-transform:uppercase;color:#E9C77B;margin-bottom:8px;">Step One</div>'
-            f'<div style="font:700 32px/1.25 \'Playfair Display\',Georgia,serif;color:#fff;">Drop the price to {m(top)}<br>and go Temp Off within 24 hours.</div>'
-            '<div style="font:italic 19px/1.45 Georgia,serif;color:#F2EDE2;margin-top:10px;">'
-            'It dangles the home in front of a new buyer pool and immediately takes it away.</div></div>'
-            '<p class="section-sub">Then the buyers decide the next step.</p>'
-            '<div class="values-grid three">'
-            # Casey, 8 Dec 2026: "If offers come in let them Bid. A few
-            # interested Parties relaunch at $899, If no one calls pull the
-            # rip cord and relaunch at 850."
-            + card("Offers Come In", "Let them bid.</li><li>The market will decide the true value.", top, True)
-            # Casey, 8 Dec 2026: "We are close but not on the number ... no one
-            # calls, we are not close, pull rip cord ... This should bring in
-            # max buyer pool and highest price."
-            + card("A Few Interested Parties", f"We are close, but not on the number.</li><li>Relaunch at {m(soft)}.", soft, False)
-            + card("No One Calls", f"We are not close.</li><li>Pull the rip cord and relaunch at {m(hard)}.</li>"
-                   "<li>This should bring in the maximum buyer pool and the highest price.", hard, False)
-            + '</div>'
-            # Casey, 8 Dec 2026: "Under the three boxes ... if you want the
-            # highest number ask the lowest, if you want the low number ask
-            # the high."
-            + '<div class="want-ask" style="max-width:820px;margin:28px auto 6px;text-align:center;'
-              'font:italic 700 24px/1.45 \'Playfair Display\',Georgia,serif;color:#1F2A44;">'
-            # Casey, 8 Dec 2026: "The best way to get $950, or more, is ask
-            # $850. The best way to get 850 is ask 950."
-            + f'The best way to get {k(top)}, or more, is to ask {k(hard)}.<br>The best way to get {k(hard)} is to ask {k(top)}.</div>'
-            + '</div></section>\n')
-        h = h[:s] + plan + h[e:]
+    # 2. CST Pricing Strategy onward -> the plan (Recovery or Launch).
+    h = _plan_section(h, p)
     # 3. Casey, 8 Dec 2026: "we have to bring recover strategy higher up ...
     #    bring in gauges under list of homes and map, then 'A Recovery
     #    Strategy looks something like this...' then bring in the picture."
@@ -227,7 +180,7 @@ def _recovery_trim(h, p):
                     dm = c
             sec = sec[:gi] + sec[ge:]
         h = h[:ms] + h[me:]
-        pi = h.find('<section class="rv-plan"')
+        pi = h.find('<section class="rv-plan')
         plan_s = ""
         if pi > 0:
             pe = h.find("</section>", pi) + len("</section>")
@@ -247,6 +200,87 @@ def _recovery_trim(h, p):
             cs = _sec_start(h, ci)
             h = h[:cs] + plan_s + "\n" + sec + "\n" + h[cs:]
     return h
+
+
+def _plan_section(h, p):
+    """Replace CST Pricing Strategy (through The Test on a recovery, through
+    Predictive Analysis on a new listing) with the plan: a Step One box,
+    three boxes and the "best way to get" lines."""
+    rec = p.get("recovery") or {}
+    v = p.get("values") or {}
+    m = lambda x: f"${int(x):,}"
+    k = lambda x: (f"${int(x) / 1e6:.3g}M" if x >= 1e6 else f"${round(int(x) / 1000):,}K")
+    def card(label, lines, x, star):
+        return ('<div class="value-card"' + (' style="border:2px solid #C9A24A;"' if star else "") + '>'
+                f'<h3>{label}</h3><div class="value-num">{m(x)}</div>'
+                "<ul>" + "".join(f"<li>{l}</li>" for l in lines) + "</ul></div>")
+    def box(big, small):
+        return ('<div style="max-width:860px;margin:10px auto 30px;padding:26px 28px;text-align:center;'
+                'background:#1F2A44;border:2px solid #C9A24A;border-radius:10px;">'
+                '<div style="font:700 13px Georgia,serif;letter-spacing:.2em;text-transform:uppercase;color:#E9C77B;margin-bottom:8px;">Step One</div>'
+                f'<div style="font:700 32px/1.25 \'Playfair Display\',Georgia,serif;color:#fff;">{big}</div>'
+                f'<div style="font:italic 19px/1.45 Georgia,serif;color:#F2EDE2;margin-top:10px;">{small}</div></div>')
+    s = h.find('id="s-cst-pricing-strategy"')
+    if s < 0:
+        return h
+    if p.get("listing_status") == "recovery":
+        top, soft, hard = rec.get("temp_off_price"), rec.get("soft_override"), rec.get("hard_override")
+        e = h.find("What Buyers And Their Agents NEED to See")
+        if not (top and soft and hard) or e < s:
+            return h
+        e = _sec_start(h, e)
+        title, kind = "CST Recovery Plan", "Recovery"
+        intro = ("After a thoughtful review of current market conditions, the condition of the home, buyer comments "
+                 "and the lot premium/discount, a Recovery Strategy is developed like this:")
+        # Casey, 8 Dec 2026 -- Step One, the three outcomes and their bullets.
+        step = box(f"Drop the price to {m(top)}<br>and go Temp Off within 24 hours.",
+                   "It dangles the home in front of a new buyer pool and immediately takes it away.")
+        cards = (card("Offers Come In", ["Let them bid.", "The market will decide the true value."], top, True)
+                 + card("A Few Interested Parties", ["We are close, but not on the number.", f"Relaunch at {m(soft)}."], soft, False)
+                 + card("No One Calls", ["We are not close.", f"Pull the rip cord and relaunch at {m(hard)}.",
+                                         "This should bring in the maximum buyer pool and the highest price."], hard, False))
+        hi, lo = top, hard
+    else:
+        # Casey, 8 Dec 2026: "Change portal lineup like Recovery" -- every new
+        # listing gets the same lineup, with the worksheet's new-listing line
+        # as the Launch Plan.
+        lf = p.get("_launch") or {}
+        pv, cs, fb, dp = (lf.get("preview") or v.get("preview_override"),
+                          lf.get("coming_soon") or v.get("coming_soon_override"),
+                          lf.get("fallback") or v.get("fallback_override"),
+                          lf.get("deep") or v.get("deep_override"))
+        if not (pv and cs and fb and dp):
+            return h
+        pa = h.find(">Predictive Analysis</h2>")
+        if pa < 0:
+            pa = h.find(">The Launch</h2>")
+        if pa < s:
+            return h
+        e = h.find("</section>", pa) + len("</section>")
+        title, kind = "CST Launch Plan", "Launch"
+        intro = ("After a thoughtful review of current market conditions, the condition of the home "
+                 "and the lot premium/discount, a Launch Strategy is developed like this:")
+        step = box(f"Preview the home at {m(pv)}.",
+                   "Agents and their buyers see it first, before it reaches the open market.")
+        cards = (card("Coming Soon", [f"Go Coming Soon at {m(cs)}.", "Build the buyer pool before the first showing."], cs, True)
+                 + card("Fall Back", ["A few showings, no offers.", f"Fall back to {m(fb)}."], fb, False)
+                 + card("No Showings", [f"Pull the rip cord at {m(dp)}.",
+                                        "This should bring in the maximum buyer pool and the highest price."], dp, False))
+        hi, lo = pv, dp
+    s = _sec_start(h, s)
+    plan = (
+        f'<section class="rv-plan" style="padding:56px 0 40px;"><div class="wrap">'
+        f'<h2 class="section-title" id="s-cst-pricing-strategy">{title}</h2>'
+        f'<p class="section-sub" style="font-size:19px;">{intro}</p>'
+        + step + '<p class="section-sub">Then the buyers decide the next step.</p>'
+        '<div class="values-grid three">' + cards + '</div>'
+        '<div class="want-ask" style="max-width:820px;margin:28px auto 6px;text-align:center;'
+        'font:italic 700 24px/1.45 \'Playfair Display\',Georgia,serif;color:#1F2A44;">'
+        # Casey, 8 Dec 2026: "The best way to get $950, or more, is ask $850.
+        # The best way to get 850 is ask 950."
+        + (f'The best way to get {k(hi)}, or more, is to ask {k(lo)}.<br>The best way to get {k(lo)} is to ask {k(hi)}.'
+           if hi != lo else "") + '</div></div></section>\n')
+    return h[:s] + plan + h[e:]
 
 
 def slim(h, full_name, p=None):
@@ -302,6 +336,9 @@ def apply(p, out):
     full = out / f"{pre}_Full_Roadmap.html"
     if p.get("listing_status") == "recovery":
         h = recovery(h, p)
+    elif p.get("listing_status") not in ("sold", "pending") and "<!--LINEUP-->" not in h:
+        # Casey, 8 Dec 2026: "Change portal lineup like Recovery" (all new listings).
+        h = _recovery_trim(h, p).replace("</body>", "<!--LINEUP--></body>", 1)
     # Casey, 7 Dec 2026: the sites pull the week's market stats and headlines
     # from the live MSS themselves (live_mss.py) -- no weekly rebuilds.
     import live_mss

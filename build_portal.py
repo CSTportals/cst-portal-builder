@@ -10411,6 +10411,12 @@ def main():
         except Exception as _e:
             print(f"\n  !! Pricing math workbook NOT built: {_e}")
     print("\n  Next: python3 assign_agent.py \"<Agent Name>\" " + str(out))
+    # The CST Launch Plan (slim_roadmap) reads the ladder the Roadmap priced.
+    try:
+        _lf = strategy_figures(p, s)
+        globals()["_LAUNCH_FIG"] = {k: _lf.get(k) for k in ("preview", "coming_soon", "fallback", "deep")}
+    except Exception as _le:
+        print("  Launch Plan figures skipped --", _le)
 
 
 if __name__ == "__main__":
@@ -10443,6 +10449,9 @@ if __name__ == "__main__":
         _a = [x for x in sys.argv[1:] if x.endswith(".json")]
         if _a:
             _pp = _j.loads(Path(_a[0]).read_text())
+            # The CST Launch Plan reads the ladder the Roadmap priced.
+            if globals().get("_LAUNCH_FIG"):
+                _pp["_launch"] = _LAUNCH_FIG
             _f = _sr.apply(_pp, HERE / "output" / _pp["prefix"])
             if _f:
                 print(f"  Full Roadmap: {_f}")
