@@ -844,7 +844,7 @@
   "days_on_market": 34,
   "recovery": {
     "exact": true,
-    "soft_override": 900000,
+    "soft_override": 899000,
     "hard_override": 850000,
     "temp_off_price": 950000
   },
