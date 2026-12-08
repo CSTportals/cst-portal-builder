@@ -110,6 +110,13 @@ RECOVERY_ROADMAP_ORDER = [
     "Reconciling Value and Price",
     "The Test",          # Casey, 24 Nov 2026: was "Recovery Strategy"
 ]
+RECOVERY_PLAN_ORDER = [
+    "Appraisal-Quality Comparable Analysis",
+    "Market Filter",
+    "CST Recovery Plan",
+    "Condition Filter",
+    "Lot Filter",
+]
 # The one-page sheet keeps Reality Check at the bottom, after the prices.
 SUMMARY_ORDER = [
     "Authenticated Values Based on Appraisal-Quality Comparables",
@@ -329,7 +336,10 @@ def check_property(path):
                 "the Roadmap still carries a Reality Check — it came off on "
                 "16 Oct")
         rec = p.get("listing_status") == "recovery"
-        order = RECOVERY_ROADMAP_ORDER if rec else ROADMAP_ORDER
+        # Casey, 8 Dec 2026: a recovery with a Temp Off price runs comps,
+        # Market Filter, CST Recovery Plan, then Condition and Lot.
+        order = ((RECOVERY_PLAN_ORDER if (p.get("recovery") or {}).get("temp_off_price") else RECOVERY_ROADMAP_ORDER)
+                 if rec else ROADMAP_ORDER)
         want = [s for s in order if s in secs]
         got = [s for s in secs if s in order]
         r.check(got == want,
