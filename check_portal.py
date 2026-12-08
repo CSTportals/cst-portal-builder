@@ -112,8 +112,8 @@ RECOVERY_ROADMAP_ORDER = [
 ]
 RECOVERY_PLAN_ORDER = [
     "Appraisal-Quality Comparable Analysis",
-    "Market Filter",
     "CST Recovery Plan",
+    "Market Filter",
     "Condition Filter",
     "Lot Filter",
 ]

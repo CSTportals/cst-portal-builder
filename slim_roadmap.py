@@ -153,7 +153,7 @@ def _recovery_trim(h, p):
             # this: pending review of Showings, comments, lot and current
             # market momentum".
             '<p class="section-sub" style="font-size:19px;">A Recovery Strategy looks something like this, '
-            'pending review of showings, comments, the lot and current market momentum.</p>'
+            'pending review of current market conditions, the condition of the home and buyer comments, and the lot.</p>'
             '<div style="max-width:860px;margin:10px auto 30px;padding:26px 28px;text-align:center;'
             'background:#1F2A44;border:2px solid #C9A24A;border-radius:10px;">'
             '<div style="font:700 13px Georgia,serif;letter-spacing:.2em;text-transform:uppercase;color:#E9C77B;margin-bottom:8px;">Step One</div>'
@@ -191,27 +191,57 @@ def _recovery_trim(h, p):
             if depth == 0:
                 return i + mm.end()
         return -1
+    # Casey, 8 Dec 2026 (10:03): "After List of homes gauges for Success
+    #    rate % UC and DOM then CST Recovery plan goes over current market
+    #    conditions, then market filter, condition filter, lot filter."
+    def _cards(block):
+        out, i = [], 0
+        while True:
+            i = block.find('<div class="cmi-card', i)
+            if i < 0:
+                return out
+            e = _span(block, i)
+            out.append(block[i:e]); i = e
+    sr = ""
+    si = h.find('<div class="sold-g">')
+    if si > 0:
+        for c in _cards(h[si:_span(h, si)]):
+            if "Success Rate" in c:
+                sr = c
     mi = h.find('id="s-market-filter"')
     if mi > 0:
         ms = _sec_start(h, mi); me = h.find("</section>", ms) + len("</section>")
         sec = h[ms:me]
         gi = sec.find('<div class="cmi-wrap')
-        ri = sec.find('<div class="rmm"')
-        if gi > 0 and ri > gi:
-            ge = _span(sec, gi); re_ = _span(sec, ri)
-            if ge > 0 and re_ > 0:
-                g = sec[gi:ge]
-                sec = sec[:gi] + sec[ge:re_] + g + sec[re_:]
+        uc = dm = ""
+        if gi > 0:
+            ge = _span(sec, gi)
+            for c in _cards(sec[gi:ge]):
+                if "Homes Under Contract" in c:
+                    uc = c
+                elif "Days on Market" in c:
+                    dm = c
+            sec = sec[:gi] + sec[ge:]
         h = h[:ms] + h[me:]
         pi = h.find('<section class="rv-plan"')
         plan_s = ""
         if pi > 0:
             pe = h.find("</section>", pi) + len("</section>")
             plan_s = h[pi:pe]; h = h[:pi] + h[pe:]
+        gauges = "".join(x for x in (sr, uc, dm) if x)
+        if gauges:
+            gauges = ('<div class="cmi-wrap cmi-three" style="margin-top:28px;"><div class="cmi-group">'
+                      f'<div class="cmi-row n{len([x for x in (sr, uc, dm) if x])}">{gauges}</div></div></div>')
+        ai = h.find(">Appraisal-Quality Comparable Analysis</h2>")
         ci = h.find(">Condition Filter</h2>")
-        if ci > 0:
+        if ai > 0 and ci > ai:
+            ae = h.find("</section>", ai)
+            # gauges at the foot of the comps section, after the homes and map
+            close = h.rfind("</div>", ai, ae)
+            h = h[:close] + gauges + h[close:]
+            ci = h.find(">Condition Filter</h2>")
             cs = _sec_start(h, ci)
-            h = h[:cs] + sec + "\n" + plan_s + "\n" + h[cs:]
+            h = h[:cs] + plan_s + "\n" + sec + "\n" + h[cs:]
     return h
 
 
