@@ -149,6 +149,11 @@ def _recovery_trim(h, p):
         plan = (
             '<section class="rv-plan" style="padding:56px 0 40px;"><div class="wrap">'
             '<h2 class="section-title" id="s-cst-pricing-strategy">CST Recovery Plan</h2>'
+            # Casey, 8 Dec 2026: "A Recovery Strategy looks something like
+            # this: pending review of Showings, comments, lot and current
+            # market momentum".
+            '<p class="section-sub" style="font-size:19px;">A Recovery Strategy looks something like this, '
+            'pending review of showings, comments, the lot and current market momentum.</p>'
             '<div style="max-width:860px;margin:10px auto 30px;padding:26px 28px;text-align:center;'
             'background:#1F2A44;border:2px solid #C9A24A;border-radius:10px;">'
             '<div style="font:700 13px Georgia,serif;letter-spacing:.2em;text-transform:uppercase;color:#E9C77B;margin-bottom:8px;">Step One</div>'
@@ -169,9 +174,44 @@ def _recovery_trim(h, p):
             # the high."
             + '<div class="want-ask" style="max-width:820px;margin:28px auto 6px;text-align:center;'
               'font:italic 700 24px/1.45 \'Playfair Display\',Georgia,serif;color:#1F2A44;">'
-            + f'If you want {k(top)}, ask {k(hard)}.<br>If you want {k(hard)}, ask {k(top)}.</div>'
+            # Casey, 8 Dec 2026: "The best way to get $950, or more, is ask
+            # $850. The best way to get 850 is ask 950."
+            + f'The best way to get {k(top)}, or more, is to ask {k(hard)}.<br>The best way to get {k(hard)} is to ask {k(top)}.</div>'
             + '</div></section>\n')
         h = h[:s] + plan + h[e:]
+    # 3. Casey, 8 Dec 2026: "we have to bring recover strategy higher up ...
+    #    bring in gauges under list of homes and map, then 'A Recovery
+    #    Strategy looks something like this...' then bring in the picture."
+    #    The Market Filter (map and homes, gauges under them) and the Recovery
+    #    Plan move up to follow the comps; Condition and Lot follow them.
+    def _span(h, i):
+        depth = 0
+        for mm in re.finditer(r"<div\b|</div>", h[i:]):
+            depth += -1 if mm.group(0) == "</div>" else 1
+            if depth == 0:
+                return i + mm.end()
+        return -1
+    mi = h.find('id="s-market-filter"')
+    if mi > 0:
+        ms = _sec_start(h, mi); me = h.find("</section>", ms) + len("</section>")
+        sec = h[ms:me]
+        gi = sec.find('<div class="cmi-wrap')
+        ri = sec.find('<div class="rmm"')
+        if gi > 0 and ri > gi:
+            ge = _span(sec, gi); re_ = _span(sec, ri)
+            if ge > 0 and re_ > 0:
+                g = sec[gi:ge]
+                sec = sec[:gi] + sec[ge:re_] + g + sec[re_:]
+        h = h[:ms] + h[me:]
+        pi = h.find('<section class="rv-plan"')
+        plan_s = ""
+        if pi > 0:
+            pe = h.find("</section>", pi) + len("</section>")
+            plan_s = h[pi:pe]; h = h[:pi] + h[pe:]
+        ci = h.find(">Condition Filter</h2>")
+        if ci > 0:
+            cs = _sec_start(h, ci)
+            h = h[:cs] + sec + "\n" + plan_s + "\n" + h[cs:]
     return h
 
 
