@@ -270,5 +270,43 @@
       }
     ]
   },
-  "roadmap_title": "Gold Standard Seller Roadmap"
+  "roadmap_title": "Gold Standard Seller Roadmap",
+  "buyer_portal": {
+    "live": true,
+    "display_address": "706 Nutley Street SW",
+    "asset_dir": "assets/706_Nutley/buyer",
+    "hero_photo": "706_Nutley_front.jpg",
+    "pricing_pdf": "706_Nutley_Buyer_Report.pdf",
+    "facts": [
+      [
+        "0.34",
+        "Acres"
+      ],
+      [
+        "1,196",
+        "Above grade SF"
+      ],
+      [
+        "1959",
+        "Year built"
+      ]
+    ],
+    "url": "https://buynutley.netlify.app",
+    "deploy_to": "https://buynutley.netlify.app",
+    "list_price": 900000,
+    "status_line": "Coming Soon",
+    "contacts": {
+      "names": "Casey Samson",
+      "team": "The Casey Samson Team &middot; Samson Properties",
+      "lines": [
+        [
+          "Casey Samson",
+          "703-508-2535",
+          "Casey@caseysamson.com"
+        ]
+      ],
+      "office": "Samson Properties &middot; Northern Virginia"
+    },
+    "headline": "A 1959 brick home on a 14,600 square foot lot in the Town of Vienna."
+  }
 }
