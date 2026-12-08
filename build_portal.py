@@ -5034,7 +5034,7 @@ def build_roadmap(p, s, out):
                               '<div style="font:700 13px Georgia,serif;letter-spacing:.2em;text-transform:uppercase;color:#E9C77B;margin-bottom:8px;">Step One</div>'
                               f'<div style="font:700 32px/1.25 \'Playfair Display\',Georgia,serif;color:#fff;">Drop the price to {money(_tempoff)}<br>and go Temp Off immediately.</div>'
                               '<div style="font:italic 19px/1.45 Georgia,serif;color:#F2EDE2;margin-top:10px;">'
-                              'That dangles the property in front of a whole new buyer pool.</div></div>\n')
+                              'It dangles the home in front of a new buyer pool and immediately takes it away.</div></div>\n')
     except Exception:
         _want_ask = ""
 
@@ -9595,6 +9595,7 @@ Your Professional Listing Partner</p>
 <p {T}>It&rsquo;s not about price. It&rsquo;s about strategy.</p>
 <p {T}><b>Our Recovery Strategy</b></p>
 <ul style="padding-left:28px;margin:0 0 14px;">
+{li("<b>Drop the Price, Then Temp Off:</b> Drop the list price, then go Temp Off within 24 hours. It dangles the home in front of a new buyer pool and immediately takes it away.")}
 {li("<b>Temporarily Off Market:</b> Take the home temporarily off the market for 1&ndash;2 weeks.")}
 {li("<b>Evaluate Condition:</b> Inspect the property and review previous buyer feedback and showing activity.")}
 {li("<b>Authenticate Pricing:</b> Have the CST Pricing Team reevaluate pricing, comparable sales, competition and current market conditions.")}

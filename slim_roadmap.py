@@ -154,7 +154,7 @@ def _recovery_trim(h, p):
             '<div style="font:700 13px Georgia,serif;letter-spacing:.2em;text-transform:uppercase;color:#E9C77B;margin-bottom:8px;">Step One</div>'
             f'<div style="font:700 32px/1.25 \'Playfair Display\',Georgia,serif;color:#fff;">Drop the price to {m(top)}<br>and go Temp Off within 24 hours.</div>'
             '<div style="font:italic 19px/1.45 Georgia,serif;color:#F2EDE2;margin-top:10px;">'
-            'That dangles the property in front of a whole new buyer pool.</div></div>'
+            'It dangles the home in front of a new buyer pool and immediately takes it away.</div></div>'
             '<p class="section-sub">Then the buyers decide the next step.</p>'
             '<div class="values-grid three">'
             # Casey, 8 Dec 2026: "If offers come in let them Bid. A few
