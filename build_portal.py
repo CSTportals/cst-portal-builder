@@ -5491,9 +5491,9 @@ def build_roadmap(p, s, out):
     <div class="needle-table">
       <div class="needle-cols three">
         <div class="needle-col">
-          <h4>1. Remove to Temp Off Status</h4>
+          <h4>1. Reprice, Then Temp Off</h4>
           <ul>
-            <li>{(f"Lower the price to <b>{money(_rec['temp_off_price'])}</b> and take the home to <b>Temporarily Off Market</b> status." if _rec.get("temp_off_price") else "Take the home off the market in <b>Temporarily Off Market</b> status.")}</li>
+            <li>{(f"Reprice the home to <b>{money(_rec['temp_off_price'])}</b>" if _rec.get("temp_off_price") else "Reprice the home")} and, within 24 hours, take it to <b>Temporarily Off Market</b> status.</li>
             <li>Days on market stop counting, and the listing stops going stale.</li>
           </ul>
         </div>
@@ -5519,7 +5519,8 @@ def build_roadmap(p, s, out):
 <section class="pred-sec">
   <div class="wrap">
     <h2 class="section-title">The Test</h2>
-    <p class="section-sub"><b>Does anyone call when the property has been withdrawn?</b>
+    <p class="section-sub">Once the home is repriced and Temp Off, the test begins.
+    <b>Does anyone call when the property has been withdrawn?</b>
     Buyers and agents watching the listing call to find out why. If they call, we explain
     the home will return at a lower price &mdash; which may bring an offer before it does.</p>
     <p class="section-sub" style="margin-top:-10px;"><b>Note:</b> Adjusting price does not mean a lower sales
@@ -9528,7 +9529,7 @@ def recovery_withdraw_email_html(p):
     _street = re.sub(r"\s+(N|S|E|W|NE|NW|SE|SW)$", "", p["address"].strip())
     note_html = (f"""<p {T}>{agent_first},</p>
 <p {T}>I noticed your listing at {_street} has passed 30 days on the market. Once a listing goes beyond 30 days, the risk of being withdrawn unsold increases fourfold.</p>
-{_cmp_html}<p {T}>I have prepared a {a(roadmap, "Listing Recovery Roadmap&trade;")} specifically for your {_street}. Recovery Roadmaps are designed to breathe new life into listings that have lost momentum, reestablish buyer interest and help sellers maximize their return.</p>
+{_cmp_html}<p {T}>I have prepared a {a(roadmap, "Listing Recovery Roadmap&trade;")} specifically for your {_street}. Recovery Roadmaps are designed to systematically reset expectations, and breathe new life into listings that have lost momentum, reestablish buyer interest and help sellers maximize their return.</p>
 <p {T}>It&rsquo;s not about price. It&rsquo;s about strategy.</p>
 <p {T}>Take a look at the Roadmap and the email you can send to your seller. Let me know how we can help.</p>
 <p {T}>Warmest regards,<br>Casey</p>
