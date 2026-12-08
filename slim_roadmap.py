@@ -157,9 +157,12 @@ def _recovery_trim(h, p):
             'That dangles the property in front of a whole new buyer pool.</div></div>'
             '<p class="section-sub">Then the buyers decide the next step.</p>'
             '<div class="values-grid three">'
-            + card("Offers Come In", f"Stay at {m(top)}.", top, True)
-            + card("A Few Interested Parties", f"Drop to {m(soft)}.", soft, False)
-            + card("No One Calls", f"Drop to {m(hard)}.", hard, False)
+            # Casey, 8 Dec 2026: "If offers come in let them Bid. A few
+            # interested Parties relaunch at $899, If no one calls pull the
+            # rip cord and relaunch at 850."
+            + card("Offers Come In", "Let them bid.", top, True)
+            + card("A Few Interested Parties", f"Relaunch at {m(soft)}.", soft, False)
+            + card("No One Calls", f"Pull the rip cord and relaunch at {m(hard)}.", hard, False)
             + '</div>'
             # Casey, 8 Dec 2026: "Under the three boxes ... if you want the
             # highest number ask the lowest, if you want the low number ask
