@@ -160,7 +160,7 @@ def _recovery_trim(h, p):
             # Casey, 8 Dec 2026: "If offers come in let them Bid. A few
             # interested Parties relaunch at $899, If no one calls pull the
             # rip cord and relaunch at 850."
-            + card("Offers Come In", "Let them bid.", top, True)
+            + card("Offers Come In", "Let them bid.</li><li>The market will decide the true value.", top, True)
             + card("A Few Interested Parties", f"Relaunch at {m(soft)}.", soft, False)
             + card("No One Calls", f"Pull the rip cord and relaunch at {m(hard)}.", hard, False)
             + '</div>'
