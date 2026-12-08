@@ -5485,8 +5485,8 @@ def build_roadmap(p, s, out):
   <div class="wrap">
     <h2 class="test-head">Relaunch</h2>
     <h2 class="section-title">CST Relaunch Strategy</h2>
-    <p class="section-sub">Remove the home to Temp Off status, review what the market
-    told us, and relaunch where the buyer pool is shopping.</p>
+    <p class="section-sub">Reprice the home and, within 24 hours, go Temp Off. Then the test
+    begins: review what the market tells us, and relaunch where the buyer pool is shopping.</p>
 
     <div class="needle-table">
       <div class="needle-cols three">
