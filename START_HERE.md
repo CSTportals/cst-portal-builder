@@ -9,6 +9,7 @@ python3.12 build_portal.py properties/<property>.json      # seller portal FIRST
 python3.12 build_buyer_portal.py properties/<property>.json # then buyer portal
 python3.12 check_portal.py <property>                       # standing rules
 python3 my_snapshot.py properties/X.json                 # My Snapshot (8 Dec 2026): hero "My Snapshot" + address, "Market Knowledge is Power", property stats, comps/map/list, Market Momentum (headline, map, list, gauges); needs the Roadmap built first
+python3 gimmicks_pdf.py properties/X.json             # Gimmicks vs. Successful Strategies PDF (9 Dec 2026); also printed by every seller build
 ```
 
 **python3.12, not python3.** The builders use nested f-strings that 3.11

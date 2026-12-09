@@ -10332,6 +10332,12 @@ def main():
                 print(f"\n  !! flier PDF not printed: {_e}")
     if not args.no_pdf:
         render_pdfs(out, p["prefix"])
+        # Casey, 9 Dec 2026: Gimmicks vs. Successful Strategies for every listing.
+        try:
+            import gimmicks_pdf as _gv
+            _gv.build_props([json.loads(Path(args.property_json).read_text())])
+        except Exception as _e:
+            print(f"\n  !! Gimmicks vs Strategies PDF not printed: {_e}")
         fit_buyer_report(p, s, out)
         # fit_buyer_report rewrites its own HTML while fitting pages, so the
         # mark is reapplied and its PDF re-rendered from the marked file.
