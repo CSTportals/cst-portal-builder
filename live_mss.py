@@ -80,6 +80,8 @@ SCRIPT = r"""<script>/* live_mss: CST Market Snapshot figures, refreshed when th
       if (h && head) {
         var txt = head.textContent.trim();
         if (SRC && NAME) txt = txt.split(SRC).join(NAME);
+        // Casey, 9 Dec 2026: a Double Red market reads "with only 17%% of all".
+        txt = txt.replace(/Double Red Flag, with (?!only )/, 'Double Red Flag, with only ');
         var fl = h.querySelector('.mc-flags');
         if (fl && col && nflags) {
           var one = fl.querySelector('svg');

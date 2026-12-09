@@ -2107,6 +2107,10 @@ def market_conditions(market, three=False):
              ": no headline on the market page — the section renders without "
              "one. Re-run fetch_market_cmi.py if the page has since been "
              "rebuilt.")
+    # Casey, 9 Dec 2026: "When a number is low enough to be double red, I
+    # would use only 17% of all."
+    if head and "Double Red Flag, with " in head and "with only " not in head:
+        head = head.replace("Double Red Flag, with ", "Double Red Flag, with only ", 1)
     if head and c.get("headline_figure"):
         head = head.replace(c["headline_figure"],
                             f'<span class="mc-fig">{c["headline_figure"]}</span>', 1)

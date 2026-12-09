@@ -126,6 +126,9 @@ def transform(h, p):
     h = re.sub(r'<div class="glink-row"[^>]*>.*?</div>', "", h, flags=re.S)
     h = re.sub(r"<details class=\"mf-fold\" open><summary>Current Market Conditions</summary>",
                '<details class="mf-fold" open><summary style="display:none"></summary>', h)
+    # Casey, 9 Dec 2026: a Double Red market reads "with only 17% of All"
+    # (the builder now writes it; this catches Roadmaps built before).
+    h = re.sub(r"Double Red Flag, with (?!only )", "Double Red Flag, with only ", h)
     # Casey, 9 Dec 2026: "...before improvements, condition and lot analysis".
     h = h.replace("before improvements.", "before improvements, condition and lot analysis.", 1)
     return h.replace("</body>", "<!--MY-SNAPSHOT--></body>", 1)

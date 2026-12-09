@@ -970,7 +970,9 @@ def headline(f, flag):
         return ('%s%s &mdash; %s %s, with <span class="num">%s of the %d</span> '
                 'Homes Here Under Contract'
                 % (flag, lead, article.title(), words, count, f["n"]))
-    return ('%s%s &mdash; %s %s, with <span class="num">%d%%</span> of All '
+    # Casey, 9 Dec 2026: Double Red reads "with only 17% of All".
+    only = "only " if words == "Double Red Flag" else ""
+    return ('%s%s &mdash; %s %s, with ' + only + '<span class="num">%d%%</span> of All '
             'Listings Under Contract'
             % (flag, lead, article.title(), words, f["uc_w"]))
 
