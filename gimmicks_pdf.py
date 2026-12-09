@@ -48,8 +48,12 @@ ROWS = [
 TEAM = [("$296.9M", "CST 1 Year Production"), ("97%", "Success Rate"), ("6", "Avg Days on Market"),
         ("102.4%", "Of Original List Price"), ("80%", "Sold in the First 10 Days"), ("74%", "Sold Above List Price")]
 AREA_LABEL = "Area&rsquo;s Top Team<br>Over $1M<br>Last 90 Days"
-AREA = [("59%", "Success Rate"), ("49", "Avg Days on Market"), ("96.3%", "Of Original List Price"),
-        ("64%", "Sold in the First 10 Days"), ("18%", "Sold Above List Price")]
+# Casey, 9 Dec 2026: the area's top team row recounted from MLS Bright (VA
+# properties over $1M, that team's 36 listings): 6 of 36 sold or under contract
+# within 10 days; 12 closed, 5 under contract, 11 cancelled/withdrawn/expired.
+AREA = [("61%", "Success Rate"), ("51", "Avg Days on Market"), ("95.3%", "Of Original List Price"),
+        ("17%", "Sold in the First 10 Days"), ("17%", "Sold Above List Price")]
+AREA_SOURCE = "Source: MLS Bright, VA properties over $1M"
 
 CSS = """
 @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap');
@@ -149,7 +153,7 @@ def html(p):
  <p class="s">Gimmicks secure listings. Winning strategies maximize the seller&rsquo;s return.</p></div>
  <table class="gs"><tr><th class="g">GIMMICKS &amp; BAD STRATEGIES</th><th class="s">SUCCESSFUL STRATEGIES</th></tr>{gs}</table>
  <div class="trk"><h2>The Casey Samson Team Track Record</h2><hr>
-  <div class="row">{team}</div><div class="row a">{area}</div><div class="src">Source: MLS Bright</div></div>
+  <div class="row">{team}</div><div class="row a">{area}</div><div class="src">{AREA_SOURCE}</div></div>
  <div class="tag"><p class="b">Gimmicks Win Listings. Strategies Win for Sellers.</p>
  <p class="i">Markets Change. Winning Strategies Don&rsquo;t.</p></div>
 </div>
