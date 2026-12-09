@@ -114,8 +114,13 @@ def transform(h, p):
             h = _cut(h, g, ge)
             m = h.find('id="s-market-filter"')
             sec_e = h.find("</section>", m)
-            end = h.rfind("</details>", m, sec_e)
-            end = end if end > 0 else h.rfind("</div>", m, sec_e)
+            # Casey, 9 Dec 2026: "we need Gauges in Current Market section" --
+            # under the Current Market map and list, above the Full Market
+            # Snapshot link.
+            end = h.find('<p class="rmm-mss"', m, sec_e)
+            if end < 0:
+                end = h.rfind("</details>", m, sec_e)
+                end = end if end > 0 else h.rfind("</div>", m, sec_e)
             h = h[:end] + gauges + h[end:]
     # Guide links point into the Roadmap guide; not part of this product.
     h = re.sub(r'<div class="glink-row"[^>]*>.*?</div>', "", h, flags=re.S)
