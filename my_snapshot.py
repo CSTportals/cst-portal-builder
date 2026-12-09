@@ -98,7 +98,10 @@ def transform(h, p):
     # Momentum: headlines, subheadlines, map, list, then the gauges.
     m = h.find('id="s-market-filter"')
     if m > 0:
-        h = h.replace('id="s-market-filter">Market Filter</h2>', 'id="s-market-filter">Market Momentum</h2>', 1)
+        # Casey, 9 Dec 2026: "Market momentum for your immediate Market" / "updated weekly".
+        h = h.replace('id="s-market-filter">Market Filter</h2>',
+                      'id="s-market-filter">Market Momentum for Your Immediate Market</h2>', 1)
+        h = re.sub(r'(<p class="section-sub"[^>]*>)Current Market Conditions(</p>)', r'\1Updated weekly\2', h, count=1)
         sec_e = h.find("</section>", m)
         g = h.find('<div class="cmi-wrap', m)
         if not (0 < g < sec_e):
@@ -118,6 +121,8 @@ def transform(h, p):
     h = re.sub(r'<div class="glink-row"[^>]*>.*?</div>', "", h, flags=re.S)
     h = re.sub(r"<details class=\"mf-fold\" open><summary>Current Market Conditions</summary>",
                '<details class="mf-fold" open><summary style="display:none"></summary>', h)
+    # Casey, 9 Dec 2026: "...before improvements, condition and lot analysis".
+    h = h.replace("before improvements.", "before improvements, condition and lot analysis.", 1)
     return h.replace("</body>", "<!--MY-SNAPSHOT--></body>", 1)
 
 
