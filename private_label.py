@@ -237,8 +237,38 @@ def mss_copy(folder, p):
         if src.exists():
             dst = Path(folder) / f"{slug}.html"
             shutil.copy(src, dst)
+            dst.write_text(roadmap_cta(dst.read_text(encoding="utf-8"), p), encoding="utf-8")
             return dst.name
     return None
+
+
+SAMPLE_ROADMAP = "https://samplesellerportal.netlify.app"
+
+
+def roadmap_cta(html, p):
+    """Casey, 9 Dec 2026: the Seller Roadmap block at the foot of the market
+    page reads "If you are thinking of selling, our Seller Roadmaps have
+    helped hundreds of sellers...", links to see the Sample, and adds
+    "Request a Roadmap for My Home"."""
+    import urllib.parse
+    pl = p.get("private_label") or {}
+    to = (pl.get("pricing_email") or pl.get("email") or "casey@caseysamson.com") if isinstance(pl, dict) else "casey@caseysamson.com"
+    subj = urllib.parse.quote("Request a Roadmap for My Home")
+    body = urllib.parse.quote("Please prepare a Seller Roadmap for my home.\n\nAddress:\nName:\nPhone:\n")
+    html = html.replace(
+        "<p class=\"cstf-rm-lede\">Our Seller Roadmaps have helped",
+        "<p class=\"cstf-rm-lede\">If you are thinking of selling, our Seller Roadmaps have helped", 1)
+    html = re.sub(r'(<a class="cstf-one" href=")[^"]*(" target="_blank" rel="noopener">)Explore the Gold Standard Seller Roadmap',
+                  r'\g<1>' + SAMPLE_ROADMAP + r'\g<2>See a Sample Seller Roadmap', html, count=1)
+    if "cstf-req" not in html:
+        btn = (f'<a class="cstf-one cstf-req" href="mailto:{to}?subject={subj}&amp;body={body}">'
+               'Request a Roadmap for My Home <span aria-hidden="true">&rarr;</span></a>'
+               '<style>.cstf-req{background:#FFFDF7!important;color:#8A6A2E!important;'
+               'border:2px solid #A5813B;box-shadow:none!important;margin-left:0}'
+               '@media(max-width:700px){.cstf-req{margin-left:0}}</style>')
+        html = re.sub(r'(<a class="cstf-one" href="[^"]*"[^>]*>See a Sample Seller Roadmap.*?</a>)',
+                      lambda m: m.group(1) + btn, html, count=1, flags=re.S)
+    return html
 
 
 def flier_copy(folder, p):
