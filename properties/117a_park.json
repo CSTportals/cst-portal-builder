@@ -525,7 +525,7 @@
           "mode": "walk"
         },
         {
-          "name": "Caff\u00e8 Amouri",
+          "name": "Caffè Amouri",
           "sub": "Coffee roaster on Church St",
           "lat": 38.9024734,
           "lng": -77.2657028,
@@ -542,7 +542,7 @@
         },
         {
           "name": "Bards Alley",
-          "sub": "Bookshop and caf\u00e9",
+          "sub": "Bookshop and café",
           "lat": 38.9017049,
           "lng": -77.2668085,
           "min": 8,
@@ -557,7 +557,7 @@
           "mode": "walk"
         },
         {
-          "name": "Roberto\u2019s",
+          "name": "Roberto’s",
           "sub": "Ristorante Italiano",
           "lat": 38.9010187,
           "lng": -77.2674581,
@@ -592,21 +592,21 @@
           107.1,
           [
             "Reagan National",
-            "DCA \u00b7 28 min"
+            "DCA · 28 min"
           ]
         ],
         [
           190.0,
           [
-            "Vienna Metro \u00b7 6 min",
-            "I-66 \u00b7 4 min"
+            "Vienna Metro · 6 min",
+            "I-66 · 4 min"
           ]
         ],
         [
           287.8,
           [
             "Dulles Intl",
-            "IAD \u00b7 24 min"
+            "IAD · 24 min"
           ]
         ]
       ]
@@ -627,7 +627,7 @@
             "5 min walk"
           ],
           [
-            "Caff\u00e8 Amouri",
+            "Caffè Amouri",
             "Coffee roaster on Church St",
             "6 min walk"
           ],
@@ -638,11 +638,11 @@
           ],
           [
             "Bards Alley",
-            "Bookshop and caf\u00e9",
+            "Bookshop and café",
             "8 min walk"
           ],
           [
-            "Roberto\u2019s",
+            "Roberto’s",
             "Ristorante Italiano",
             "9 min walk"
           ]
@@ -670,7 +670,7 @@
       }
     ],
     "amenities_lede": "Vienna&rsquo;s town green, its restaurants and its shops are a walk from the front door, not a drive.",
-    "list_price": 1899999,
+    "list_price": 1799000,
     "show_amenities": false,
     "open_house": {
       "when": "Sunday, October 18 &middot; 12:00&ndash;2:00 PM",
