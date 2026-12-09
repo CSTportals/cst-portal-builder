@@ -249,10 +249,11 @@ def roadmap_cta(html, p):
     """Casey, 9 Dec 2026: the Seller Roadmap block at the foot of the market
     page reads "If you are thinking of selling, our Seller Roadmaps have
     helped hundreds of sellers...", links to see the Sample, and adds
-    "Request a Roadmap for My Home"."""
+    "Request a Roadmap for My Home" -- to pricing@caseysamson.com (Casey, 9 Dec)
+    on CST pages, to the agent on a private-label page."""
     import urllib.parse
     pl = p.get("private_label") or {}
-    to = (pl.get("pricing_email") or pl.get("email") or "casey@caseysamson.com") if isinstance(pl, dict) else "casey@caseysamson.com"
+    to = (pl.get("pricing_email") or pl.get("email") or "pricing@caseysamson.com") if isinstance(pl, dict) else "pricing@caseysamson.com"
     subj = urllib.parse.quote("Request a Roadmap for My Home")
     body = urllib.parse.quote("Please prepare a Seller Roadmap for my home.\n\nAddress:\nName:\nPhone:\n")
     html = html.replace(
