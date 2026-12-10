@@ -211,7 +211,8 @@ def _plan_section(h, p):
     m = lambda x: f"${int(x):,}"
     k = lambda x: (f"${int(x) / 1e6:.3g}M" if x >= 1e6 else f"${round(int(x) / 1000):,}K")
     def card(label, lines, x, star):
-        return ('<div class="value-card"' + (' style="border:2px solid #C9A24A;"' if star else "") + '>'
+        # Same border width on every box so the prices line up (Casey, 10 Dec 2026).
+        return ('<div class="value-card" style="border:2px solid ' + ("#C9A24A" if star else "#E3DCCB") + ';">'
                 f'<h3>{label}</h3><div class="value-num">{m(x)}</div>'
                 "<ul>" + "".join(f"<li>{l}</li>" for l in lines) + "</ul></div>")
     def box(big, small):
@@ -262,9 +263,13 @@ def _plan_section(h, p):
                  "and the lot premium/discount, a Launch Strategy is developed like this:")
         step = box(f"Preview the home at {m(pv)}.",
                    "Agents and their buyers see it first, before it reaches the open market.")
-        cards = (card("Coming Soon", [f"Go Coming Soon at {m(cs)}.", "Build the buyer pool before the first showing."], cs, True)
-                 + card("Fall Back", ["A few showings, no offers.", f"Fall back to {m(fb)}."], fb, False)
-                 + card("No Showings", [f"Pull the rip cord at {m(dp)}.",
+        # Casey, 10 Dec 2026: "Coming Soon, then Less than 5 showings Go Live
+        # at ..., No showings Go Live at ...".
+        # The price is readjusted during Coming Soon, before the home goes
+        # Active -- never a fall back after it is live (Casey, 10 Dec 2026).
+        cards = (card("Coming Soon", [f"Go Coming Soon at {m(cs)}.", "Build the buyer pool before the home goes Active."], cs, True)
+                 + card("Less Than 5 Showings", ["Fewer than 5 showings during Coming Soon.", f"Go live at {m(fb)}."], fb, False)
+                 + card("No Showings", ["No showings during Coming Soon.", f"Go live at {m(dp)}.",
                                         "This should bring in the maximum buyer pool and the highest price."], dp, False))
         hi, lo = pv, dp
     s = _sec_start(h, s)

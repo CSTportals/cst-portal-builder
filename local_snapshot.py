@@ -972,8 +972,8 @@ def headline(f, flag):
                 % (flag, lead, article.title(), words, count, f["n"]))
     # Casey, 9 Dec 2026: Double Red reads "with only 17% of All".
     only = "only " if words == "Double Red Flag" else ""
-    return ('%s%s &mdash; %s %s, with ' + only + '<span class="num">%d%%</span> of All '
-            'Listings Under Contract'
+    return (('%s%s &mdash; %s %s, with ' + only + '<span class="num">%d%%</span> of All '
+             'Listings Under Contract')
             % (flag, lead, article.title(), words, f["uc_w"]))
 
 
