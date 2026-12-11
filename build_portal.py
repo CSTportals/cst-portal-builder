@@ -10159,6 +10159,11 @@ def main():
     args = ap.parse_args()
 
     p = json.loads(Path(args.property_json).read_text())
+    # Casey, 11 Dec 2026: the worksheet's Pending / Active / Withdrawn summary
+    # rows are for CST's own use -- never shown in the Appraisal-Quality comps.
+    _cm = p.get("comps") or {}
+    _cm["summary"] = [r for r in (_cm.get("summary") or [])
+                      if not re.match(r"(Pending|Active|Withdrawn|Expired|Coming Soon)\b", str(r[0]))]
     import private_label as _plr; _plr.resolve(p)
     import newhome as _nh0
     _nh0.ON = bool(p.get("new_construction"))
