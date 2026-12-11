@@ -1,0 +1,493 @@
+{
+  "address": "4908 Sinker Ct",
+  "city": "Warrenton",
+  "state": "Virginia",
+  "state_abbr": "VA",
+  "zip": "20187",
+  "county": "Fauquier County",
+  "congestion_fees": false,
+  "report_date": "Friday, December 11, 2026",
+  "prefix": "4908_Sinker",
+  "listing_url": "4908Sinker.com",
+  "portal_url": "https://4908sinker.netlify.app",
+  "include_tracker": true,
+  "property_type": "single family",
+  "asset_dir": "assets/4908_Sinker",
+  "hero_photo": "4908_Sinker_front.jpg",
+  "photos": [
+    "4908_Sinker_front.jpg"
+  ],
+  "private_label": "sean_rotbart",
+  "subject": {
+    "built": 2018,
+    "sf": 3106,
+    "lot": 10000,
+    "assessment": 820400
+  },
+  "values": {
+    "dated": 801683,
+    "customary": 890759,
+    "customary_list": null,
+    "premium": 962019,
+    "upgrades": 0,
+    "preview_override": 950000,
+    "coming_soon_override": 899000,
+    "fallback_override": 850000,
+    "deep_override": 800000,
+    "worksheet_note": "CST worksheet dated Friday, December 11, 2026 (4908 Sinker Ct, Warrenton), PL for Sean Rotbart. New listing line: Preview $950,000, Coming Soon $899,000, Fall Back $850,000, 0 Showings $800,000. Worksheet header: % under contract 50%, success rate 71%. Comps are the five shaded closed sales; the first is listed on the worksheet as \"4863 Point\" (geocoded to 4863 Point Rd). Competition customary is the worksheet's customary column. Front photo is a Google Street View image."
+  },
+  "comps": {
+    "rows": [
+      [
+        "4863 Point",
+        2020,
+        3344,
+        11761,
+        874600,
+        1037500
+      ],
+      [
+        "7471 Lake Willow Ct",
+        2019,
+        3764,
+        20173,
+        931100,
+        985000
+      ],
+      [
+        "7114 New Kensington Ct",
+        2003,
+        3090,
+        40920,
+        824200,
+        900000
+      ],
+      [
+        "4936 Pebble Run Rd",
+        2012,
+        3312,
+        32404,
+        799600,
+        885000
+      ],
+      [
+        "7550 Edington Dr",
+        2012,
+        3412,
+        33986,
+        855300,
+        839375
+      ]
+    ],
+    "customary": {
+      "4863 Point": 968127,
+      "7471 Lake Willow Ct": 1014876,
+      "7114 New Kensington Ct": 847799,
+      "4936 Pebble Run Rd": 888641,
+      "7550 Edington Dr": 924378
+    },
+    "dom": {
+      "4863 Point": 4,
+      "7471 Lake Willow Ct": 6,
+      "7114 New Kensington Ct": 5,
+      "4936 Pebble Run Rd": 6,
+      "7550 Edington Dr": 0
+    },
+    "list": {
+      "4863 Point": 975000,
+      "7471 Lake Willow Ct": 975000,
+      "7114 New Kensington Ct": 899990,
+      "4936 Pebble Run Rd": 885000,
+      "7550 Edington Dr": 850000
+    },
+    "summary": [
+      [
+        "Age &amp; Size &mdash; 3 sales",
+        2015,
+        3221,
+        23724,
+        890367,
+        944333
+      ],
+      [
+        "Price Range &mdash; 5 sales",
+        2013,
+        3384,
+        27849,
+        856960,
+        929375
+      ],
+      [
+        "Pending &mdash; 1 listing, list $999,990",
+        2014,
+        3342,
+        37949,
+        885400,
+        null
+      ],
+      [
+        "Active &mdash; 1 listing, list $840,000",
+        2012,
+        3142,
+        12798,
+        787800,
+        null
+      ],
+      [
+        "Withdrawn &mdash; 2 listings, avg list $907,000",
+        2002,
+        3068,
+        41332,
+        814100,
+        null
+      ]
+    ],
+    "summary_ppsf": {
+      "Age &amp; Size &mdash; 3 sales": {
+        "ppsf": 293
+      },
+      "Price Range &mdash; 5 sales": {
+        "ppsf": 275
+      },
+      "Pending &mdash; 1 listing, list $999,990": {
+        "ppsf": 299
+      },
+      "Active &mdash; 1 listing, list $840,000": {
+        "ppsf": 267
+      },
+      "Withdrawn &mdash; 2 listings, avg list $907,000": {
+        "ppsf": 296
+      }
+    },
+    "summary_customary": {
+      "Age &amp; Size &mdash; 3 sales": 879399,
+      "Price Range &mdash; 5 sales": 902118
+    },
+    "subject_value": 890759
+  },
+  "market": {
+    "name": "Warrenton Family Market",
+    "slug": "Warrenton_Family_Market_Snapshot",
+    "stats": null,
+    "absorption": null
+  },
+  "competition": [
+    {
+      "status": "Active Under Contract",
+      "address": "3140 Lake Wesley Ct",
+      "dom": 17,
+      "built": 2012,
+      "sf": 3142,
+      "lot": 12798,
+      "assessment": 787800,
+      "list": 840000
+    },
+    {
+      "status": "Pending",
+      "address": "4470 Spring Run Rd",
+      "dom": 34,
+      "built": 2014,
+      "sf": 3342,
+      "lot": 37949,
+      "assessment": 885400,
+      "list": 999990
+    },
+    {
+      "status": "Withdrawn",
+      "address": "7067 Kelly Rd",
+      "dom": 50,
+      "built": 2000,
+      "sf": 2512,
+      "lot": 42253,
+      "assessment": 718300,
+      "list": 815000
+    },
+    {
+      "status": "Expired",
+      "address": "6857 Emma Ct",
+      "dom": 90,
+      "built": 2003,
+      "sf": 3624,
+      "lot": 40411,
+      "assessment": 909900,
+      "list": 999000
+    }
+  ],
+  "notes": [],
+  "zillow_compare": true,
+  "market_map": {
+    "subject": [
+      38.741996967659,
+      -77.704893077958
+    ],
+    "subject_dir": "bottom",
+    "subject_dir_solds": "bottom",
+    "solds": [
+      {
+        "address": "4863 Point",
+        "sale": 1037500,
+        "list": 975000,
+        "orig_list": 975000,
+        "dom": 4,
+        "status": "Sold",
+        "lat": 38.744119318652,
+        "lng": -77.700986629731
+      },
+      {
+        "address": "7471 Lake Willow Ct",
+        "sale": 985000,
+        "list": 975000,
+        "orig_list": 975000,
+        "dom": 6,
+        "status": "Sold",
+        "lat": 38.744892188579,
+        "lng": -77.704626849398
+      },
+      {
+        "address": "7114 New Kensington Ct",
+        "sale": 900000,
+        "list": 899990,
+        "orig_list": 899990,
+        "dom": 5,
+        "status": "Sold",
+        "lat": 38.744582769843,
+        "lng": -77.710656261798
+      },
+      {
+        "address": "4936 Pebble Run Rd",
+        "sale": 885000,
+        "list": 885000,
+        "orig_list": 885000,
+        "dom": 6,
+        "status": "Sold",
+        "lat": 38.735934576169,
+        "lng": -77.694702570815
+      },
+      {
+        "address": "7550 Edington Dr",
+        "sale": 839375,
+        "list": 850000,
+        "orig_list": 850000,
+        "dom": 0,
+        "status": "Sold",
+        "lat": 38.734593005404,
+        "lng": -77.69515376568
+      }
+    ],
+    "listings": [
+      {
+        "address": "3140 Lake Wesley Ct",
+        "status": "Active Under Contract",
+        "list": 840000,
+        "dom": 17,
+        "customary": 871730,
+        "lat": 38.736548941421,
+        "lng": -77.699883629128
+      },
+      {
+        "address": "4470 Spring Run Rd",
+        "status": "Pending",
+        "list": 999990,
+        "dom": 34,
+        "customary": 946123,
+        "lat": 38.733919397574,
+        "lng": -77.701231023629
+      }
+    ]
+  },
+  "roadmap_title": "Gold Standard Seller Roadmap",
+  "buyer_portal": {
+    "live": true,
+    "display_address": "4908 Sinker Court",
+    "asset_dir": "assets/4908_Sinker/buyer",
+    "hero_photo": "4908_Sinker_front.jpg",
+    "pricing_pdf": "4908_Sinker_Buyer_Report.pdf",
+    "facts": [
+      [
+        "2018",
+        "Year built"
+      ],
+      [
+        "3,106",
+        "Above grade SF"
+      ],
+      [
+        "10,000",
+        "SF lot"
+      ],
+      [
+        "Warrenton",
+        "Fauquier County"
+      ]
+    ],
+    "url": "https://buysinker.netlify.app",
+    "deploy_to": "https://buysinker.netlify.app",
+    "list_price": 899000,
+    "status_line": "Coming Soon",
+    "contacts": {
+      "names": "Sean Rotbart",
+      "team": "Samson Properties",
+      "lines": [
+        [
+          "Sean Rotbart",
+          "719.339.4374",
+          "sean@rotbartrealty.com"
+        ]
+      ],
+      "office": "Samson Properties &middot; rotbartrealty.com"
+    },
+    "headline": "A 2018 corner-lot home with a covered front porch and two-car garage, minutes from Vint Hill Village in Warrenton.",
+    "amenities_lede": "Vint Hill Village&rsquo;s park, winery and restaurants a few minutes east; Old Town Warrenton a short drive west.",
+    "amenities": [
+      {
+        "title": "Getting Around",
+        "items": [
+          [
+            "Route 29 / I-66",
+            "Gainesville interchange",
+            "15 min"
+          ],
+          [
+            "Old Town Warrenton",
+            "Main Street",
+            "15 min"
+          ],
+          [
+            "Dulles International",
+            "IAD",
+            "40 min"
+          ]
+        ]
+      },
+      {
+        "title": "Dining",
+        "items": [
+          [
+            "Jackleg Pizza Company",
+            "Vint Hill",
+            "5 min"
+          ],
+          [
+            "Covert Cafe",
+            "Vint Hill",
+            "5 min"
+          ],
+          [
+            "Cast Iron Craft House",
+            "Old Town Warrenton",
+            "15 min"
+          ]
+        ]
+      },
+      {
+        "title": "Shopping and Every Day",
+        "items": [
+          [
+            "Harris Teeter",
+            "Fletcher Dr, Warrenton",
+            "14 min"
+          ],
+          [
+            "Giant Food",
+            "W Lee Hwy, Warrenton",
+            "14 min"
+          ],
+          [
+            "Safeway",
+            "W Lee Hwy, Warrenton",
+            "15 min"
+          ]
+        ]
+      },
+      {
+        "title": "Parks and Recreation",
+        "items": [
+          [
+            "Vint Hill Village Green",
+            "Pickleball and events",
+            "4 min"
+          ],
+          [
+            "Vint Hill Playground",
+            "",
+            "4 min"
+          ],
+          [
+            "Vint Hill Farms Park",
+            "Creek-side trail",
+            "6 min"
+          ],
+          [
+            "Vint Hill Craft Winery",
+            "Tastings",
+            "5 min"
+          ]
+        ]
+      }
+    ],
+    "locator_map": {
+      "title": "The Neighborhood",
+      "lede": "Vint Hill Village sits just east, with its green, winery and restaurants. The arrows point to everything past the edge of the map.",
+      "center": {
+        "lat": 38.741997,
+        "lng": -77.704893,
+        "label": "4908 Sinker Ct"
+      },
+      "pins": [
+        {
+          "name": "Vint Hill Village Green",
+          "sub": "Pickleball and events",
+          "lat": 38.7432529,
+          "lng": -77.6823518
+        },
+        {
+          "name": "Vint Hill Playground",
+          "sub": "Playground",
+          "lat": 38.7418006,
+          "lng": -77.6805161
+        },
+        {
+          "name": "Vint Hill Craft Winery",
+          "sub": "Tastings",
+          "lat": 38.742856,
+          "lng": -77.675806
+        },
+        {
+          "name": "Jackleg Pizza Company",
+          "sub": "Vint Hill",
+          "lat": 38.7438241,
+          "lng": -77.6754374
+        },
+        {
+          "name": "Vint Hill Farms Park",
+          "sub": "Creek-side trail",
+          "lat": 38.7545858,
+          "lng": -77.6766009
+        }
+      ],
+      "arrows": [
+        [
+          260,
+          [
+            "Old Town Warrenton",
+            "Main Street &middot; 15 min"
+          ]
+        ],
+        [
+          30,
+          [
+            "Gainesville &amp; I-66",
+            "15 min"
+          ]
+        ],
+        [
+          250,
+          [
+            "Harris Teeter &amp; Giant",
+            "14 min"
+          ]
+        ]
+      ]
+    }
+  }
+}
