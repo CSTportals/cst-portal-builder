@@ -4858,6 +4858,48 @@ def _guide_bar(p, kind, root=None):
 GUIDE_NOTES = {}
 
 
+def sales_record_section(p, cs):
+    """CST sales over or under $1.5M (templates/Luxury_Experience.html or
+    Portfolio_Under_1_5M.html, by show_luxury), sorted by list price, with
+    the homes listed within $150K of the Coming Soon price highlighted."""
+    import gimmicks_pdf as _g
+    title, period, rows = _g._sales(p)
+    if not rows or not cs:
+        return ""
+    num = lambda t: int(re.sub(r"[^\d]", "", t) or 0)
+    for r in rows:
+        r["lp"] = num(r["orig"])
+    rows.sort(key=lambda r: -r["lp"])
+    band = [r for r in rows if abs(r["lp"] - cs) <= 150_000]
+    over = [r for r in band if r["over"] > 0]
+    avg = round(sum(r["over"] for r in over) / len(over)) if over else 0
+    def m(v):
+        return ("+$" if v > 0 else "&minus;$" if v < 0 else "$") + f"{abs(v):,}"
+    td = "padding:7px 10px;border-bottom:1px solid #e6dfcf;"
+    body = ""
+    for r in rows:
+        hi = abs(r["lp"] - cs) <= 150_000
+        bg = "background:#F6EBCB;font-weight:700;" if hi else ""
+        body += (f'<tr style="{bg}"><td style="{td}text-align:left;">{r["addr"]}, {r["city"]}</td>'
+                 f'<td style="{td}text-align:right;">{r["orig"]}</td><td style="{td}text-align:right;">{r["sale"]}</td>'
+                 f'<td style="{td}text-align:right;color:{"#7a5c22" if r["over"] > 0 else "#888"};">{m(r["over"])}</td>'
+                 f'<td style="{td}text-align:right;">{r["dom"]}</td></tr>')
+    th = "padding:8px 10px;border-bottom:2px solid #A5813B;font:700 12px Georgia,serif;letter-spacing:.1em;text-transform:uppercase;color:#8A6A2E;"
+    lead = (f'{len(band)} of our sales were listed within $150K of the {money(cs)} Coming Soon price. '
+            f'{len(over)} of them sold over list, by an average of +${avg:,}.') if band else ""
+    return ('<section class="ol-sec" style="padding:56px 0 40px;"><div class="wrap" style="max-width:960px;">'
+            '<h2 class="section-title" style="margin-bottom:6px;">List Price Rarely Means Sales Price</h2>'
+            f'<p style="text-align:center;font:700 13px Georgia,serif;letter-spacing:.18em;text-transform:uppercase;color:#1F2A44;margin:0 0 8px;">{title}</p>'
+            + (f'<p style="text-align:center;font:italic 19px/1.45 Georgia,serif;color:#1F2A44;margin:0 auto 18px;max-width:760px;">{lead} '
+               'The highlighted homes show what happens when a home is priced for the buyer pool.</p>' if lead else "")
+            + '<table style="border-collapse:collapse;width:100%;font-size:15px;">'
+            f'<tr><th style="{th}text-align:left;">Home</th><th style="{th}text-align:right;">List Price</th>'
+            f'<th style="{th}text-align:right;">Sale Price</th><th style="{th}text-align:right;">Over List</th>'
+            f'<th style="{th}text-align:right;">DOM</th></tr>{body}</table>'
+            f'<p style="font-size:13px;color:#666;margin-top:8px;">{period.rstrip(".")}. Sorted by list price. Highlighted: listed within $150K of {money(cs)}. Source: MLS Bright.</p>'
+            '</div></section>')
+
+
 def build_roadmap(p, s, out):
     subj = p["subject"]
     addr, city_state = p["address"], f'{p["city"]}, {p["state"]}'
@@ -5806,6 +5848,13 @@ def build_roadmap(p, s, out):
             + _ovt.replace('font-size:0.7em', 'font-size:15px')
                   .replace('border-bottom:1px solid #ddd;"', 'border-bottom:1px solid #ddd;text-align:left;"') +
             '</div></section>') if _ovt else ""
+    # Casey, 11 Dec 2026 (trial on 6522 Spring and 4908 Sinker): in place of
+    # the CST Seller Roadmap comparison, bring in our sales over or under
+    # $1.5M sorted by list price, and highlight the homes listed within
+    # $150K of the suggested Coming Soon price -- "it will show others have
+    # dropped price and received much more".
+    elif p.get("roadmap_sales_record"):
+        _zc_seller = sales_record_section(p, _sf.get("coming_soon") or (p.get("values") or {}).get("coming_soon_override"))
     rm_lot = ""
     _bpl = (p.get("buyer_portal") or {})
     # A Roadmap with no Buyer Portal of its own (the Sample) can carry the lot
