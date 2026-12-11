@@ -31,11 +31,11 @@
     "customary_list": null,
     "premium": 972454,
     "upgrades": 0,
-    "preview_override": 950000,
-    "coming_soon_override": 899000,
-    "fallback_override": 849000,
-    "deep_override": 799000,
-    "worksheet_note": "CST worksheet dated Friday, December 11, 2026 (6522 Spring Rd, Springfield), PL for Sean Rotbart. New listing line: Preview $950,000, Coming Soon $899,000, Fall Back $849,000, 0 Showings $799,000. Recovery line blank. Comps are the five shaded closed sales. Left out: 8516 Innisfree Dr and 8625 Groveland Dr (closed, not shaded as comps); the 7409 Shady Palm Dr EXP and 7316 Walnut Knoll Dr CNL rows (earlier records of a comp and the A/C home); the 7362 Silver Pine Dr WTH row (earlier record of the active listing); 6450 Summerton Ct WTH and 8228 Running Creek Ct CNL. Competition customary is the worksheet's customary column."
+    "preview_override": 1000000,
+    "coming_soon_override": 950000,
+    "fallback_override": 900000,
+    "deep_override": 850000,
+    "worksheet_note": "CST worksheet dated Friday, December 11, 2026 (6522 Spring Rd, Springfield), PL for Sean Rotbart. New listing line: Preview $1,000,000, Coming Soon $950,000, Fall Back $900,000, 0 Showings $850,000 (revised 11 Dec 2026). Recovery line blank. Comps are the five shaded closed sales. Left out: 8516 Innisfree Dr and 8625 Groveland Dr (closed, not shaded as comps); the 7409 Shady Palm Dr EXP and 7316 Walnut Knoll Dr CNL rows (earlier records of a comp and the A/C home); the 7362 Silver Pine Dr WTH row (earlier record of the active listing); 6450 Summerton Ct WTH and 8228 Running Creek Ct CNL. Competition customary is the worksheet's customary column."
   },
   "comps": {
     "rows": [
