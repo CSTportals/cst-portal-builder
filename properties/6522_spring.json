@@ -23,83 +23,83 @@
     "built": 1989,
     "sf": 2731,
     "lot": 32000,
-    "assessment": 865000
+    "assessment": 954000
   },
   "values": {
-    "dated": 810379,
-    "customary": 900421,
+    "dated": 942151,
+    "customary": 1046834,
     "customary_list": null,
-    "premium": 972454,
+    "premium": 1130581,
     "upgrades": 0,
-    "preview_override": 1000000,
-    "coming_soon_override": 950000,
-    "fallback_override": 900000,
-    "deep_override": 850000,
-    "worksheet_note": "CST worksheet dated Friday, December 11, 2026 (6522 Spring Rd, Springfield), PL for Sean Rotbart. New listing line: Preview $1,000,000, Coming Soon $950,000, Fall Back $900,000, 0 Showings $850,000 (revised 11 Dec 2026). Recovery line blank. Comps are the five shaded closed sales. Left out: 8516 Innisfree Dr and 8625 Groveland Dr (closed, not shaded as comps); the 7409 Shady Palm Dr EXP and 7316 Walnut Knoll Dr CNL rows (earlier records of a comp and the A/C home); the 7362 Silver Pine Dr WTH row (earlier record of the active listing); 6450 Summerton Ct WTH and 8228 Running Creek Ct CNL. Competition customary is the worksheet's customary column."
+    "preview_override": 1150000,
+    "coming_soon_override": 1100000,
+    "fallback_override": 1000000,
+    "deep_override": 950000,
+    "worksheet_note": "CST worksheet dated Friday, December 11, 2026 (6522 Spring Rd, Springfield), PL for Sean Rotbart, revised the afternoon of 11 Dec. New listing line: Preview $1,150,000, Coming Soon $1,100,000, Fall Back $1,000,000, 0 Showings $950,000. Recovery line blank. Comps are the five shaded closed sales. Left out: the unshaded closed sales (7300 Oriole, 7827 Belleflower, 6812 Bluecurl, 7809 Roundabout, 7409 Shady Palm), the EXP rows for Roundabout, Shady Palm and Dickenson (earlier records of homes already listed). Competition customary is the worksheet's customary column."
   },
   "comps": {
     "rows": [
       [
-        "6812 Bluecurl Cir",
-        1983,
-        2224,
-        16500,
-        1007770,
-        1085000
+        "6906 Trillium Ln",
+        1985,
+        2466,
+        11907,
+        1213060,
+        1325000
       ],
       [
-        "7809 Roundabout Way",
-        1983,
-        2464,
-        8400,
-        866080,
-        1060750
+        "7203 Calamo St",
+        2003,
+        4957,
+        24200,
+        1184190,
+        1202000
       ],
       [
-        "7409 Shady Palm Dr",
-        1980,
-        2448,
-        10218,
-        943220,
-        1008203
+        "7830 Belleflower Dr",
+        1984,
+        2460,
+        10608,
+        1111810,
+        1200000
       ],
       [
-        "7917 Donegal Ln",
-        1987,
-        2500,
-        9148,
-        966220,
-        930000
+        "7606 Davis Field Ln",
+        1991,
+        3440,
+        8380,
+        1086710,
+        1160000
       ],
       [
-        "7610 Gralnick Pl",
-        1982,
-        2250,
-        12470,
-        956140,
-        890000
+        "8929 Mountain Ash Dr",
+        1996,
+        2900,
+        10610,
+        942050,
+        1152000
       ]
     ],
     "customary": {
-      "6812 Bluecurl Cir": 993994,
-      "7809 Roundabout Way": 941199,
-      "7409 Shady Palm Dr": 965511,
-      "7917 Donegal Ln": 1015741,
-      "7610 Gralnick Pl": 964934
+      "6906 Trillium Ln": 1184130,
+      "7203 Calamo St": 1349342,
+      "7830 Belleflower Dr": 1122844,
+      "7606 Davis Field Ln": 1234703,
+      "8929 Mountain Ash Dr": 1145006
     },
     "dom": {
-      "6812 Bluecurl Cir": 3,
-      "7809 Roundabout Way": 38,
-      "7409 Shady Palm Dr": 61,
-      "7917 Donegal Ln": 53,
-      "7610 Gralnick Pl": 6
+      "6906 Trillium Ln": 0,
+      "7203 Calamo St": 52,
+      "7830 Belleflower Dr": 1,
+      "7606 Davis Field Ln": 4,
+      "8929 Mountain Ash Dr": 2
     },
     "list": {
-      "6812 Bluecurl Cir": 1075000,
-      "7809 Roundabout Way": 1099000,
-      "7409 Shady Palm Dr": 1034900,
-      "7917 Donegal Ln": 950000,
-      "7610 Gralnick Pl": 900000
+      "6906 Trillium Ln": 1325000,
+      "7203 Calamo St": 1300000,
+      "7830 Belleflower Dr": 1150000,
+      "7606 Davis Field Ln": 1140000,
+      "8929 Mountain Ash Dr": 1150000
     },
     "summary": [
       [
@@ -111,27 +111,27 @@
         912400
       ],
       [
-        "Price Range &mdash; 4 sales",
-        1983,
-        2416,
-        10059,
-        932915,
-        972238
+        "Price Range &mdash; 7 sales",
+        1986,
+        3080,
+        16192,
+        1081943,
+        1181270
       ]
     ],
     "summary_ppsf": {
       "Age &amp; Size &mdash; 5 sales": {
-        "ppsf": 324
+        "ppsf": 358
       },
-      "Price Range &mdash; 4 sales": {
-        "ppsf": 335
+      "Price Range &mdash; 7 sales": {
+        "ppsf": 383
       }
     },
     "summary_customary": {
-      "Age &amp; Size &mdash; 5 sales": 885456,
-      "Price Range &mdash; 4 sales": 915386
+      "Age &amp; Size &mdash; 5 sales": 976561,
+      "Price Range &mdash; 7 sales": 1046834
     },
-    "subject_value": 900421
+    "subject_value": 1046834
   },
   "market": {
     "name": "Springfield Family Market",
@@ -141,44 +141,84 @@
   },
   "competition": [
     {
-      "status": "Active",
-      "address": "6912 Bethnal Ct",
-      "dom": 40,
-      "built": 1983,
-      "sf": 2552,
-      "lot": 12392,
-      "assessment": 839290,
-      "list": 999900
+      "status": "Coming Soon",
+      "address": "8645 Hillside Manor Dr",
+      "dom": 0,
+      "built": 2002,
+      "sf": 3520,
+      "lot": 9611,
+      "assessment": 1173590,
+      "list": 1299000
     },
     {
       "status": "Active",
-      "address": "7362 Silver Pine Dr",
-      "dom": 77,
-      "built": 1984,
-      "sf": 2265,
-      "lot": 8513,
-      "assessment": 861320,
-      "list": 899000
+      "address": "7212 Highland St",
+      "dom": 280,
+      "built": 2005,
+      "sf": 3840,
+      "lot": 10166,
+      "assessment": 925560,
+      "list": 1199000
     },
     {
       "status": "Active",
-      "address": "8810 Moverly Ct",
-      "dom": 47,
-      "built": 1986,
-      "sf": 2079,
-      "lot": 8687,
-      "assessment": 756960,
-      "list": 828728
+      "address": "6951 Essex Ave",
+      "dom": 152,
+      "built": 2007,
+      "sf": 2610,
+      "lot": 11002,
+      "assessment": 793360,
+      "list": 1100000
     },
     {
-      "status": "Pending",
-      "address": "7316 Walnut Knoll Dr",
-      "dom": 88,
-      "built": 1980,
-      "sf": 2716,
-      "lot": 12847,
-      "assessment": 1064720,
-      "list": 945000
+      "status": "Active",
+      "address": "5409 Easton Dr",
+      "dom": 86,
+      "built": 1956,
+      "sf": 3166,
+      "lot": 10560,
+      "assessment": 714340,
+      "list": 1280000
+    },
+    {
+      "status": "Active",
+      "address": "6295 Red Fox Estates Ct",
+      "dom": 12,
+      "built": 1998,
+      "sf": 4591,
+      "lot": 11761,
+      "assessment": 1293840,
+      "list": 1399000
+    },
+    {
+      "status": "Active",
+      "address": "7304 Dickenson St",
+      "dom": 150,
+      "built": 1954,
+      "sf": 3173,
+      "lot": 10570,
+      "assessment": 850000,
+      "list": 1035000
+    },
+    {
+      "status": "Active",
+      "address": "7608 McWeadon Ln",
+      "dom": 136,
+      "built": 2001,
+      "sf": 3336,
+      "lot": 9206,
+      "assessment": 1119420,
+      "list": 1170000
+    },
+    {
+      "status": "Active",
+      "address": "7708 Tanner Robert Ct",
+      "dom": 99,
+      "built": 2001,
+      "sf": 3644,
+      "lot": 11493,
+      "assessment": 1166630,
+      "list": 1250000
     },
     {
       "status": "Expired",
@@ -189,16 +229,6 @@
       "lot": 15345,
       "assessment": 987500,
       "list": 1099000
-    },
-    {
-      "status": "Expired",
-      "address": "7506 Irene Ct",
-      "dom": 95,
-      "built": 1989,
-      "sf": 2117,
-      "lot": 6842,
-      "assessment": 813580,
-      "list": 860000
     }
   ],
   "notes": [],
@@ -212,92 +242,128 @@
     "subject_dir_solds": "bottom",
     "solds": [
       {
-        "address": "6812 Bluecurl Cir",
-        "sale": 1085000,
-        "list": 1075000,
-        "orig_list": 1075000,
-        "dom": 3,
+        "address": "6906 Trillium Ln",
+        "sale": 1325000,
+        "list": 1325000,
+        "orig_list": 1325000,
+        "dom": 0,
         "status": "Sold",
-        "lat": 38.769437710097,
-        "lng": -77.212535935901
+        "lat": 38.765968880845,
+        "lng": -77.215610976427
       },
       {
-        "address": "7809 Roundabout Way",
-        "sale": 1060750,
-        "list": 1099000,
-        "orig_list": 1099000,
-        "dom": 38,
+        "address": "7203 Calamo St",
+        "sale": 1202000,
+        "list": 1300000,
+        "orig_list": 1300000,
+        "dom": 52,
         "status": "Sold",
-        "lat": 38.746983877338,
-        "lng": -77.228961639072
+        "lat": 38.773295434741,
+        "lng": -77.190350151099
       },
       {
-        "address": "7409 Shady Palm Dr",
-        "sale": 1008203,
-        "list": 1034900,
-        "orig_list": 1034900,
-        "dom": 61,
+        "address": "7830 Belleflower Dr",
+        "sale": 1200000,
+        "list": 1150000,
+        "orig_list": 1150000,
+        "dom": 1,
         "status": "Sold",
-        "lat": 38.754104075811,
-        "lng": -77.23463612262
+        "lat": 38.769187994515,
+        "lng": -77.213638117436
       },
       {
-        "address": "7917 Donegal Ln",
-        "sale": 930000,
-        "list": 950000,
-        "orig_list": 950000,
-        "dom": 53,
+        "address": "7606 Davis Field Ln",
+        "sale": 1160000,
+        "list": 1140000,
+        "orig_list": 1140000,
+        "dom": 4,
         "status": "Sold",
-        "lat": 38.753162075509,
-        "lng": -77.217748080445
+        "lat": 38.749562738457,
+        "lng": -77.224577987412
       },
       {
-        "address": "7610 Gralnick Pl",
-        "sale": 890000,
-        "list": 900000,
-        "orig_list": 900000,
-        "dom": 6,
+        "address": "8929 Mountain Ash Dr",
+        "sale": 1152000,
+        "list": 1150000,
+        "orig_list": 1150000,
+        "dom": 2,
         "status": "Sold",
-        "lat": 38.749991285485,
-        "lng": -77.265634036088
+        "lat": 38.748369712625,
+        "lng": -77.247661485162
       }
     ],
     "listings": [
       {
-        "address": "6912 Bethnal Ct",
-        "status": "Active",
-        "list": 999900,
-        "dom": 40,
-        "customary": 933509,
-        "lat": 38.767104269399,
-        "lng": -77.191307921618
+        "address": "8645 Hillside Manor Dr",
+        "status": "Coming Soon",
+        "list": 1299000,
+        "dom": 0,
+        "customary": 1353934,
+        "lat": 38.777823506042,
+        "lng": -77.244473352487
       },
       {
-        "address": "7362 Silver Pine Dr",
+        "address": "7212 Highland St",
         "status": "Active",
-        "list": 899000,
-        "dom": 77,
-        "customary": 926413,
-        "lat": 38.754002448401,
-        "lng": -77.236982920054
+        "list": 1199000,
+        "dom": 280,
+        "customary": 1249136,
+        "lat": 38.792590065657,
+        "lng": -77.192976519778
       },
       {
-        "address": "8810 Moverly Ct",
+        "address": "6951 Essex Ave",
         "status": "Active",
-        "list": 828728,
-        "dom": 47,
-        "customary": 861405,
-        "lat": 38.782382553596,
-        "lng": -77.248602621532
+        "list": 1100000,
+        "dom": 152,
+        "customary": 1091849,
+        "lat": 38.785833798797,
+        "lng": -77.186099053417
       },
       {
-        "address": "7316 Walnut Knoll Dr",
-        "status": "Pending",
-        "list": 945000,
-        "dom": 88,
-        "customary": 1045421,
-        "lat": 38.757865464917,
-        "lng": -77.222605679478
+        "address": "5409 Easton Dr",
+        "status": "Active",
+        "list": 1280000,
+        "dom": 86,
+        "customary": 805284,
+        "lat": 38.804537355799,
+        "lng": -77.195394089357
+      },
+      {
+        "address": "6295 Red Fox Estates Ct",
+        "status": "Active",
+        "list": 1399000,
+        "dom": 12,
+        "customary": 1399427,
+        "lat": 38.781071125922,
+        "lng": -77.246208208983
+      },
+      {
+        "address": "7304 Dickenson St",
+        "status": "Active",
+        "list": 1035000,
+        "dom": 150,
+        "customary": 867733,
+        "lat": 38.782562755984,
+        "lng": -77.194540646117
+      },
+      {
+        "address": "7608 McWeadon Ln",
+        "status": "Active",
+        "list": 1170000,
+        "dom": 136,
+        "customary": 1307506,
+        "lat": 38.763556827604,
+        "lng": -77.201446711402
+      },
+      {
+        "address": "7708 Tanner Robert Ct",
+        "status": "Active",
+        "list": 1250000,
+        "dom": 99,
+        "customary": 1349529,
+        "lat": 38.736686413279,
+        "lng": -77.210052096858
       }
     ]
   },
@@ -334,7 +400,7 @@
     ],
     "url": "https://buy6522spring.netlify.app",
     "deploy_to": "https://buy6522spring.netlify.app",
-    "list_price": 899000,
+    "list_price": 1100000,
     "status_line": "Coming Soon",
     "contacts": {
       "names": "Sean Rotbart",
