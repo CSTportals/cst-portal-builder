@@ -301,5 +301,205 @@
       }
     ]
   },
-  "roadmap_title": "Gold Standard Seller Roadmap"
+  "roadmap_title": "Gold Standard Seller Roadmap",
+  "buyer_portal": {
+    "live": true,
+    "display_address": "6522 Spring Road",
+    "asset_dir": "assets/6522_Spring/buyer",
+    "hero_photo": "6522_Spring_front.jpg",
+    "gallery": [
+      [
+        "6522_Spring_dining.jpg",
+        "Dining area open to the kitchen"
+      ]
+    ],
+    "pricing_pdf": "6522_Spring_Buyer_Report.pdf",
+    "facts": [
+      [
+        "1989",
+        "Year built"
+      ],
+      [
+        "2,731",
+        "Above grade SF"
+      ],
+      [
+        "32,000",
+        "SF lot"
+      ],
+      [
+        "Springfield",
+        "Fairfax County"
+      ]
+    ],
+    "url": "https://buyspring.netlify.app",
+    "deploy_to": "https://buyspring.netlify.app",
+    "list_price": 899000,
+    "status_line": "Coming Soon",
+    "contacts": {
+      "names": "Sean Rotbart",
+      "team": "Samson Properties",
+      "lines": [
+        [
+          "Sean Rotbart",
+          "719.339.4374",
+          "sean@rotbartrealty.com"
+        ]
+      ],
+      "office": "Samson Properties &middot; rotbartrealty.com"
+    },
+    "headline": "A 1989 colonial with a wraparound front porch on a 32,000 square foot lot in Springfield.",
+    "amenities_lede": "Springvale Park next door, Springfield Town Center and the Franconia-Springfield Metro a few minutes away.",
+    "amenities": [
+      {
+        "title": "Getting Around",
+        "items": [
+          [
+            "Franconia-Springfield Metro",
+            "Blue Line and VRE",
+            "5 min"
+          ],
+          [
+            "I-95 / I-395 / I-495",
+            "Springfield Interchange",
+            "4 min"
+          ],
+          [
+            "Reagan National",
+            "DCA",
+            "20 min"
+          ],
+          [
+            "Fort Belvoir",
+            "",
+            "15 min"
+          ]
+        ]
+      },
+      {
+        "title": "Dining",
+        "items": [
+          [
+            "Malek&rsquo;s Pizza Palace",
+            "Old Keene Mill Rd",
+            "2 min"
+          ],
+          [
+            "Milk &amp; Honey",
+            "Southern kitchen, Old Keene Mill Rd",
+            "9 min"
+          ],
+          [
+            "Pupatella",
+            "Neapolitan pizza",
+            "9 min"
+          ],
+          [
+            "Milano&rsquo;s Family Restaurant",
+            "Rolling Rd",
+            "9 min"
+          ]
+        ]
+      },
+      {
+        "title": "Shopping and Every Day",
+        "items": [
+          [
+            "Springfield Town Center",
+            "Regional mall",
+            "4 min"
+          ],
+          [
+            "Giant Food",
+            "Old Keene Mill Rd",
+            "8 min"
+          ],
+          [
+            "Trader Joe&rsquo;s",
+            "Old Keene Mill Rd",
+            "9 min"
+          ]
+        ]
+      },
+      {
+        "title": "Parks and Recreation",
+        "items": [
+          [
+            "Springvale Park",
+            "Playground and tennis courts",
+            "1 min"
+          ],
+          [
+            "Hooes Road Park",
+            "Fields and courts",
+            "4 min"
+          ]
+        ]
+      }
+    ],
+    "locator_map": {
+      "title": "The Neighborhood",
+      "lede": "Springvale Park sits next door, with Springfield Town Center and the Metro a few minutes east. The arrows point to everything past the edge of the map.",
+      "center": {
+        "lat": 38.777719,
+        "lng": -77.189085,
+        "label": "6522 Spring Rd"
+      },
+      "pins": [
+        {
+          "name": "Springvale Park",
+          "sub": "Playground and tennis",
+          "lat": 38.777033,
+          "lng": -77.189132
+        },
+        {
+          "name": "Springfield Town Center",
+          "sub": "Regional mall",
+          "lat": 38.7747989,
+          "lng": -77.1752072
+        },
+        {
+          "name": "Franconia-Springfield Metro",
+          "sub": "Blue Line and VRE",
+          "lat": 38.7661887,
+          "lng": -77.1688199
+        },
+        {
+          "name": "Malek&rsquo;s Pizza Palace",
+          "sub": "Old Keene Mill Rd",
+          "lat": 38.7790558,
+          "lng": -77.1902015
+        },
+        {
+          "name": "Hooes Road Park",
+          "sub": "Fields and courts",
+          "lat": 38.7639133,
+          "lng": -77.19332
+        }
+      ],
+      "arrows": [
+        [
+          275,
+          [
+            "Old Keene Mill shops",
+            "Giant, Trader Joe&rsquo;s &middot; 8 min"
+          ]
+        ],
+        [
+          20,
+          [
+            "Washington, DC",
+            "30 min"
+          ]
+        ],
+        [
+          160,
+          [
+            "Fort Belvoir",
+            "15 min"
+          ]
+        ]
+      ]
+    }
+  }
 }
