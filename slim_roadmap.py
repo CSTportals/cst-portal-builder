@@ -271,7 +271,8 @@ def _plan_section(h, p):
                  + card("Less Than 5 Showings", ["Fewer than 5 showings during Coming Soon.", f"Go live at {m(fb)}."], fb, False)
                  + card("No Showings", ["No showings during Coming Soon.", f"Go live at {m(dp)}.",
                                         "This should bring in the maximum buyer pool and the highest price."], dp, False))
-        hi, lo = pv, dp
+        # Casey, 11 Dec 2026: "the best way to get (Preview) is ask (Fall Back)".
+        hi, lo = pv, fb
     s = _sec_start(h, s)
     plan = (
         f'<section class="rv-plan" style="padding:56px 0 40px;"><div class="wrap">'
