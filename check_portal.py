@@ -119,6 +119,21 @@ LAUNCH_PLAN_ORDER = [
     "Condition Filter",
     "Lot Filter",
 ]
+# Casey, 11 Dec 2026 -- THE LOCKED NEW-LISTING ROADMAP. Every section must be
+# there, in this order: Appraisal-Quality comps (comp map, properties,
+# gauges), Authenticated Values, CST Pricing Strategy, Market Filter (actives
+# and contracts, gauges), Condition Filter, Marketing Plan link, Negotiating
+# Strategy link, Buyer Portal, track record with the price range highlighted.
+NEW_LISTING_LOCK = [
+    "Appraisal-Quality Comparable Analysis",
+    "Authenticated Values",
+    "CST Pricing Strategy",
+    "Market Filter",
+    "Condition Filter",
+    "Marketing",
+    "Negotiation",
+    "List Price Rarely Means Sales Price",
+]
 RECOVERY_PLAN_ORDER = [
     "Appraisal-Quality Comparable Analysis",
     "CST Recovery Plan",
@@ -348,12 +363,15 @@ def check_property(path):
         # Casey, 8 Dec 2026: a recovery with a Temp Off price runs comps,
         # Market Filter, CST Recovery Plan, then Condition and Lot.
         order = ((RECOVERY_PLAN_ORDER if (p.get("recovery") or {}).get("temp_off_price") else RECOVERY_ROADMAP_ORDER)
-                 if rec else (LAUNCH_PLAN_ORDER if "CST Launch Plan" in secs else ROADMAP_ORDER))
+                 if rec else (NEW_LISTING_LOCK if "Authenticated Values" in secs
+                              else LAUNCH_PLAN_ORDER if "CST Launch Plan" in secs else ROADMAP_ORDER))
         want = [s for s in order if s in secs]
         got = [s for s in secs if s in order]
         r.check(got == want,
                 f"{'recovery ' if rec else ''}Roadmap sections are out of "
                 "order: " + " / ".join(x.replace("&trade;", "") for x in got))
+        if not rec and p.get("listing_status") not in ("sold", "pending"):
+            lock_new_listing(r, p, h, secs)
         if rec:
             # Casey, 8 Dec 2026: a recovery with a "Lower price and go temp
             # off" price carries the CST Recovery Plan in place of the
@@ -465,6 +483,54 @@ def check_property(path):
     elif b:
         r.soft("buyer portal has not been built yet")
     return r
+
+
+def lock_new_listing(r, p, h, secs):
+    """Casey, 11 Dec 2026: the new-listing Roadmap is locked. Fail the build
+    if any main section is missing, or a value or price differs from the
+    worksheet."""
+    import re as _re
+    for must in NEW_LISTING_LOCK:
+        r.check(must in secs, f"LOCK: Roadmap has no {must} section")
+    def sec_html(title):
+        i = h.find(f">{title}</h2>")
+        if i < 0:
+            return ""
+        j = min([x for x in (h.find('<h2 class="section-title"', i + 10), len(h)) if x > 0])
+        return h[i:j]
+    money = lambda v: f"${int(v):,}"
+    # Comps: comp map, properties, gauges
+    c = sec_html("Appraisal-Quality Comparable Analysis")
+    r.check('class="rmm"' in c, "LOCK: comps have no Comparable Sales map")
+    r.check("cmi-card" in c, "LOCK: comps have no gauges")
+    # Authenticated Values = the worksheet
+    v = p.get("values") or {}
+    a = sec_html("Authenticated Values")
+    for k, lab in (("dated", "Dated"), ("customary", "Customary"), ("premium", "Premium")):
+        if v.get(k):
+            r.check(money(v[k]) in a, f"LOCK: Authenticated Values does not show {lab} {money(v[k])} from the worksheet")
+    # CST Pricing Strategy = the worksheet's new-listing line
+    ps = sec_html("CST Pricing Strategy")
+    for k, lab in (("preview_override", "Preview"), ("coming_soon_override", "Coming Soon"),
+                   ("fallback_override", "Fall Back"), ("deep_override", "0 Showings")):
+        if v.get(k):
+            r.check(money(v[k]) in ps, f"LOCK: CST Pricing Strategy does not show {lab} {money(v[k])} from the worksheet")
+    r.check("The best way to get" in ps, "LOCK: CST Pricing Strategy has no 'best way to get' line")
+    # Market Filter: actives and contracts map, gauges
+    m = sec_html("Market Filter")
+    r.check('class="rmm"' in m, "LOCK: Market Filter has no map of actives and contracts")
+    r.check("cmi-card" in m, "LOCK: Market Filter has no gauges")
+    # Marketing Plan and Negotiating Strategy links
+    r.check("Show the Marketing Strategy" in h, "LOCK: no Marketing Plan link")
+    r.check("Show the Negotiating Strategy" in h, "LOCK: no Negotiating Strategy link")
+    # Buyer Portal card
+    bp = max(h.find('class="bpv"'), h.find('class="bp-hero-card"'))
+    r.check(bp > 0, "LOCK: no Buyer Portal section")
+    r.check(bp < 0 or h.find("Show the Negotiating Strategy") < bp < h.find('class="ol-sec"'),
+            "LOCK: Buyer Portal must sit after the Negotiating Strategy and before the track record")
+    # Track record with the price range highlighted
+    t = sec_html("List Price Rarely Means Sales Price")
+    r.check("#F6EBCB" in t, "LOCK: track record has no highlighted price range")
 
 
 def main(argv):

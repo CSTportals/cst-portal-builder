@@ -197,7 +197,11 @@ CSS = """<style>
 
 
 def enabled(p):
-    return bool(p.get("roadmap_sections") or p.get("prefix") == "Sample")
+    # Casey, 11 Dec 2026: the Marketing Plan and Negotiating Strategy belong on
+    # every new-listing Roadmap (a property can still turn them off).
+    if p.get("roadmap_sections") is False:
+        return False
+    return p.get("listing_status") not in ("recovery", "sold", "pending")
 
 
 def _sec(d):

@@ -187,12 +187,16 @@ def _recovery_trim(h, p):  # the plan lineup, recovery and new listing alike
         uc = dm = ""
         if gi > 0:
             ge = _span(sec, gi)
-            for c in _cards(sec[gi:ge]):
-                if "Homes Under Contract" in c:
-                    uc = c
-                elif "Days on Market" in c:
-                    dm = c
-            sec = sec[:gi] + sec[ge:]
+            if p.get("listing_status") == "recovery":
+                for c in _cards(sec[gi:ge]):
+                    if "Homes Under Contract" in c:
+                        uc = c
+                    elif "Days on Market" in c:
+                        dm = c
+                sec = sec[:gi] + sec[ge:]
+            # Casey, 11 Dec 2026: on a new listing the Market Filter keeps its
+            # own gauges (actives, contracts, gauges); the comps carry the
+            # Success Rate.
         h = h[:ms] + h[me:]
         pi = h.find('<section class="rv-plan')
         plan_s = ""
@@ -272,9 +276,9 @@ def _plan_section(h, p):
         if pa < s:
             return h
         e = h.find("</section>", pa) + len("</section>")
-        title, kind = "CST Launch Plan", "Launch"
+        title, kind = "CST Pricing Strategy", "Launch"  # Casey, 11 Dec 2026: "CST Pricing Strategy, not launch plan"
         intro = ("After a thoughtful review of current market conditions, the condition of the home "
-                 "and the lot premium/discount, a Launch Strategy is developed like this:")
+                 "and the lot premium/discount, a Pricing Strategy is developed like this:")
         step = box(f"Preview the home at {m(pv)}.",
                    "Agents and their buyers see it first, before it reaches the open market.")
         # Casey, 10 Dec 2026: "Coming Soon, then Less than 5 showings Go Live
@@ -356,6 +360,9 @@ def apply(p, out):
     if not rm.exists():
         return None
     h = rm.read_text(encoding="utf-8")
+    import os as _os
+    if _os.environ.get("SLIM_DUMP"):
+        Path(_os.environ["SLIM_DUMP"]).write_text(h, encoding="utf-8")
     full = out / f"{pre}_Full_Roadmap.html"
     if p.get("listing_status") == "recovery":
         h = recovery(h, p)

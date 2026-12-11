@@ -5853,7 +5853,7 @@ def build_roadmap(p, s, out):
     # $1.5M sorted by list price, and highlight the homes listed within
     # $150K of the suggested Coming Soon price -- "it will show others have
     # dropped price and received much more".
-    elif p.get("roadmap_sales_record"):
+    elif p.get("roadmap_sales_record", True) and p.get("listing_status") not in ("sold", "pending"):
         _zc_seller = sales_record_section(p, _sf.get("coming_soon") or (p.get("values") or {}).get("coming_soon_override"))
     rm_lot = ""
     _bpl = (p.get("buyer_portal") or {})
