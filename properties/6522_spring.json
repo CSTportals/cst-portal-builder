@@ -1,0 +1,305 @@
+{
+  "address": "6522 Spring Rd",
+  "city": "Springfield",
+  "state": "Virginia",
+  "state_abbr": "VA",
+  "zip": "22150",
+  "county": "Fairfax County",
+  "congestion_fees": false,
+  "report_date": "Friday, December 11, 2026",
+  "prefix": "6522_Spring",
+  "listing_url": "6522Spring.com",
+  "portal_url": "https://6522spring.netlify.app",
+  "include_tracker": true,
+  "property_type": "single family",
+  "asset_dir": "assets/6522_Spring",
+  "hero_photo": "6522_Spring_front.jpg",
+  "photos": [
+    "6522_Spring_front.jpg",
+    "6522_Spring_dining.jpg"
+  ],
+  "private_label": "sean_rotbart",
+  "subject": {
+    "built": 1989,
+    "sf": 2731,
+    "lot": 32000,
+    "assessment": 865000
+  },
+  "values": {
+    "dated": 810379,
+    "customary": 900421,
+    "customary_list": null,
+    "premium": 972454,
+    "upgrades": 0,
+    "preview_override": 950000,
+    "coming_soon_override": 899000,
+    "fallback_override": 849000,
+    "deep_override": 799000,
+    "worksheet_note": "CST worksheet dated Friday, December 11, 2026 (6522 Spring Rd, Springfield), PL for Sean Rotbart. New listing line: Preview $950,000, Coming Soon $899,000, Fall Back $849,000, 0 Showings $799,000. Recovery line blank. Comps are the five shaded closed sales. Left out: 8516 Innisfree Dr and 8625 Groveland Dr (closed, not shaded as comps); the 7409 Shady Palm Dr EXP and 7316 Walnut Knoll Dr CNL rows (earlier records of a comp and the A/C home); the 7362 Silver Pine Dr WTH row (earlier record of the active listing); 6450 Summerton Ct WTH and 8228 Running Creek Ct CNL. Competition customary is the worksheet's customary column."
+  },
+  "comps": {
+    "rows": [
+      [
+        "6812 Bluecurl Cir",
+        1983,
+        2224,
+        16500,
+        1007770,
+        1085000
+      ],
+      [
+        "7809 Roundabout Way",
+        1983,
+        2464,
+        8400,
+        866080,
+        1060750
+      ],
+      [
+        "7409 Shady Palm Dr",
+        1980,
+        2448,
+        10218,
+        943220,
+        1008203
+      ],
+      [
+        "7917 Donegal Ln",
+        1987,
+        2500,
+        9148,
+        966220,
+        930000
+      ],
+      [
+        "7610 Gralnick Pl",
+        1982,
+        2250,
+        12470,
+        956140,
+        890000
+      ]
+    ],
+    "customary": {
+      "6812 Bluecurl Cir": 993994,
+      "7809 Roundabout Way": 941199,
+      "7409 Shady Palm Dr": 965511,
+      "7917 Donegal Ln": 1015741,
+      "7610 Gralnick Pl": 964934
+    },
+    "dom": {
+      "6812 Bluecurl Cir": 3,
+      "7809 Roundabout Way": 38,
+      "7409 Shady Palm Dr": 61,
+      "7917 Donegal Ln": 53,
+      "7610 Gralnick Pl": 6
+    },
+    "list": {
+      "6812 Bluecurl Cir": 1075000,
+      "7809 Roundabout Way": 1099000,
+      "7409 Shady Palm Dr": 1034900,
+      "7917 Donegal Ln": 950000,
+      "7610 Gralnick Pl": 900000
+    },
+    "summary": [
+      [
+        "Age &amp; Size &mdash; 5 sales",
+        1985,
+        2213,
+        10964,
+        890712,
+        912400
+      ],
+      [
+        "Price Range &mdash; 4 sales",
+        1983,
+        2416,
+        10059,
+        932915,
+        972238
+      ]
+    ],
+    "summary_ppsf": {
+      "Age &amp; Size &mdash; 5 sales": {
+        "ppsf": 324
+      },
+      "Price Range &mdash; 4 sales": {
+        "ppsf": 335
+      }
+    },
+    "summary_customary": {
+      "Age &amp; Size &mdash; 5 sales": 885456,
+      "Price Range &mdash; 4 sales": 915386
+    },
+    "subject_value": 900421
+  },
+  "market": {
+    "name": "Springfield Family Market",
+    "slug": "Springfield_Family_Market_Snapshot",
+    "stats": null,
+    "absorption": null
+  },
+  "competition": [
+    {
+      "status": "Active",
+      "address": "6912 Bethnal Ct",
+      "dom": 40,
+      "built": 1983,
+      "sf": 2552,
+      "lot": 12392,
+      "assessment": 839290,
+      "list": 999900
+    },
+    {
+      "status": "Active",
+      "address": "7362 Silver Pine Dr",
+      "dom": 77,
+      "built": 1984,
+      "sf": 2265,
+      "lot": 8513,
+      "assessment": 861320,
+      "list": 899000
+    },
+    {
+      "status": "Active",
+      "address": "8810 Moverly Ct",
+      "dom": 47,
+      "built": 1986,
+      "sf": 2079,
+      "lot": 8687,
+      "assessment": 756960,
+      "list": 828728
+    },
+    {
+      "status": "Pending",
+      "address": "7316 Walnut Knoll Dr",
+      "dom": 88,
+      "built": 1980,
+      "sf": 2716,
+      "lot": 12847,
+      "assessment": 1064720,
+      "list": 945000
+    },
+    {
+      "status": "Expired",
+      "address": "6355 Willowfield Way",
+      "dom": 49,
+      "built": 1999,
+      "sf": 2488,
+      "lot": 15345,
+      "assessment": 987500,
+      "list": 1099000
+    },
+    {
+      "status": "Expired",
+      "address": "7506 Irene Ct",
+      "dom": 95,
+      "built": 1989,
+      "sf": 2117,
+      "lot": 6842,
+      "assessment": 813580,
+      "list": 860000
+    }
+  ],
+  "notes": [],
+  "zillow_compare": true,
+  "market_map": {
+    "subject": [
+      38.777719394803,
+      -77.189085292543
+    ],
+    "subject_dir": "bottom",
+    "subject_dir_solds": "bottom",
+    "solds": [
+      {
+        "address": "6812 Bluecurl Cir",
+        "sale": 1085000,
+        "list": 1075000,
+        "orig_list": 1075000,
+        "dom": 3,
+        "status": "Sold",
+        "lat": 38.769437710097,
+        "lng": -77.212535935901
+      },
+      {
+        "address": "7809 Roundabout Way",
+        "sale": 1060750,
+        "list": 1099000,
+        "orig_list": 1099000,
+        "dom": 38,
+        "status": "Sold",
+        "lat": 38.746983877338,
+        "lng": -77.228961639072
+      },
+      {
+        "address": "7409 Shady Palm Dr",
+        "sale": 1008203,
+        "list": 1034900,
+        "orig_list": 1034900,
+        "dom": 61,
+        "status": "Sold",
+        "lat": 38.754104075811,
+        "lng": -77.23463612262
+      },
+      {
+        "address": "7917 Donegal Ln",
+        "sale": 930000,
+        "list": 950000,
+        "orig_list": 950000,
+        "dom": 53,
+        "status": "Sold",
+        "lat": 38.753162075509,
+        "lng": -77.217748080445
+      },
+      {
+        "address": "7610 Gralnick Pl",
+        "sale": 890000,
+        "list": 900000,
+        "orig_list": 900000,
+        "dom": 6,
+        "status": "Sold",
+        "lat": 38.749991285485,
+        "lng": -77.265634036088
+      }
+    ],
+    "listings": [
+      {
+        "address": "6912 Bethnal Ct",
+        "status": "Active",
+        "list": 999900,
+        "dom": 40,
+        "customary": 933509,
+        "lat": 38.767104269399,
+        "lng": -77.191307921618
+      },
+      {
+        "address": "7362 Silver Pine Dr",
+        "status": "Active",
+        "list": 899000,
+        "dom": 77,
+        "customary": 926413,
+        "lat": 38.754002448401,
+        "lng": -77.236982920054
+      },
+      {
+        "address": "8810 Moverly Ct",
+        "status": "Active",
+        "list": 828728,
+        "dom": 47,
+        "customary": 861405,
+        "lat": 38.782382553596,
+        "lng": -77.248602621532
+      },
+      {
+        "address": "7316 Walnut Knoll Dr",
+        "status": "Pending",
+        "list": 945000,
+        "dom": 88,
+        "customary": 1045421,
+        "lat": 38.757865464917,
+        "lng": -77.222605679478
+      }
+    ]
+  },
+  "roadmap_title": "Gold Standard Seller Roadmap"
+}
