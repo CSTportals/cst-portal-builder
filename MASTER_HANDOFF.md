@@ -235,7 +235,7 @@ The latest working version of every file is the `main` branch of CSTportals/cst-
 Never send a build that fails a `LOCK:` line in `python3 check_portal.py <Prefix>`. The lock (11–12 Dec 2026) fails a new-listing Roadmap when:
 
 - [ ] Any main section is missing or out of order: comps → Authenticated Values → CST Pricing Strategy → Market Filter → Condition Filter → Marketing → Negotiation → List Price Rarely Means Sales Price.
-- [ ] The comps have no Comparable Sales map or no gauges.
+- [ ] The comps have no Comparable Sales map, or lack any of the three gauges side by side: Success Rate, % of Homes Under Contract, Average Days on Market (12 Dec 2026).
 - [ ] Dated, Customary or Premium differs from the worksheet, or the Seller Net pull-down is missing.
 - [ ] Preview, Coming Soon, Fall Back or 0 Showings differs from the worksheet, or the "best way to get" line is missing.
 - [ ] The Market Filter has no map of actives and contracts or no gauges.

@@ -192,16 +192,18 @@ def _recovery_trim(h, p):  # the plan lineup, recovery and new listing alike
         uc = dm = ""
         if gi > 0:
             ge = _span(sec, gi)
+            for c in _cards(sec[gi:ge]):
+                if "Homes Under Contract" in c:
+                    uc = c
+                elif "Days on Market" in c:
+                    dm = c
             if p.get("listing_status") == "recovery":
-                for c in _cards(sec[gi:ge]):
-                    if "Homes Under Contract" in c:
-                        uc = c
-                    elif "Days on Market" in c:
-                        dm = c
                 sec = sec[:gi] + sec[ge:]
             # Casey, 11 Dec 2026: on a new listing the Market Filter keeps its
-            # own gauges (actives, contracts, gauges); the comps carry the
-            # Success Rate.
+            # own gauges (actives, contracts, gauges).
+            # Casey, 12 Dec 2026: the comps still carry all three gauges --
+            # Success Rate, % of Homes Under Contract, Average Days on Market
+            # -- side by side, not Success Rate alone.
         h = h[:ms] + h[me:]
         pi = h.find('<section class="rv-plan')
         plan_s = ""

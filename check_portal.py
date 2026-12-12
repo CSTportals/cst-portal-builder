@@ -503,6 +503,9 @@ def lock_new_listing(r, p, h, secs):
     c = sec_html("Appraisal-Quality Comparable Analysis")
     r.check('class="rmm"' in c, "LOCK: comps have no Comparable Sales map")
     r.check("cmi-card" in c, "LOCK: comps have no gauges")
+    # Casey, 12 Dec 2026: three gauges under the comps, side by side.
+    for g in ("Success Rate", "% of Homes Under Contract", "Average Days on Market"):
+        r.check(g in c, f"LOCK: comps gauges are missing {g}")
     # Authenticated Values = the worksheet
     v = p.get("values") or {}
     a = sec_html("Authenticated Values")
