@@ -10092,6 +10092,12 @@ def net_proceeds_html(p, tiers):
     as quick buttons. Opt-in per property with "net_proceeds": true (or a dict
     overriding listing_pct, buyer_pct, settlement, deed, admin)."""
     cfg = p.get("net_proceeds")
+    # Casey, 12 Dec 2026: "we are missing the seller net under the
+    # Authenticated Value ... make it a part of the roadmap build" -- on by
+    # default for every listing that isn't sold or a recovery; a property can
+    # still turn it off with "net_proceeds": false.
+    if cfg is None and p.get("listing_status") not in ("sold", "recovery"):
+        cfg = True
     if not cfg:
         return ""
     cfg = cfg if isinstance(cfg, dict) else {}
@@ -10118,8 +10124,10 @@ def net_proceeds_html(p, tiers):
     comm, tax = price * (lp + bp) / 100, price * 0.003
     # Casey, 21 Nov 2026: "the quick buttons are immaterial once contracts
     # come in. They are estimates, contract prices are certain." No buttons.
-    return f"""    <div class="net-proceeds" style="margin:26px auto 6px;max-width:640px;">
-      <h3 style="text-align:center;font-family:'Playfair Display',Georgia,serif;font-size:22px;margin:0 0 4px;">Estimated Seller Net Proceeds</h3>
+    # Casey, 12 Dec 2026: "as a pull down if they want it".
+    return f"""    <details class="net-proceeds np-fold" style="margin:26px auto 6px;max-width:640px;">
+      <summary style="cursor:pointer;list-style:none;text-align:center;font:700 16px Georgia,serif;letter-spacing:.06em;color:#8A6A2E;padding:12px 18px;border:1px solid #C9A24A;border-radius:8px;background:#FFFDF7;">Show Estimated Seller Net Proceeds &#9662;</summary>
+      <h3 style="text-align:center;font-family:'Playfair Display',Georgia,serif;font-size:22px;margin:16px 0 4px;">Estimated Seller Net Proceeds</h3>
       <p style="text-align:center;font-size:14px;color:#6b6252;margin:0 0 12px;">{_lead}</p>
       <div class="table-wrap"><table>
         <tbody>
@@ -10147,7 +10155,7 @@ def net_proceeds_html(p, tiers):
         el.addEventListener('blur',function(){{el.value=money(num(el.value));calc();}});
       }})();
       </script>
-    </div>
+    </details>
 """
 
 

@@ -509,6 +509,7 @@ def lock_new_listing(r, p, h, secs):
     for k, lab in (("dated", "Dated"), ("customary", "Customary"), ("premium", "Premium")):
         if v.get(k):
             r.check(money(v[k]) in a, f"LOCK: Authenticated Values does not show {lab} {money(v[k])} from the worksheet")
+    r.check("Estimated Seller Net Proceeds" in a, "LOCK: no Seller Net pull-down under the Authenticated Values")
     # CST Pricing Strategy = the worksheet's new-listing line
     ps = sec_html("CST Pricing Strategy")
     for k, lab in (("preview_override", "Preview"), ("coming_soon_override", "Coming Soon"),

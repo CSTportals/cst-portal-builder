@@ -147,6 +147,11 @@ def _recovery_trim(h, p):  # the plan lineup, recovery and new listing alike
                     lab = h.rfind('<p class="values-label"', a, g)
                     if e > 0:
                         p["_values_html"] = (h[lab:h.find("</p>", lab) + 4] if lab > 0 else "") + h[g:e]
+                        # Casey, 12 Dec 2026: the Seller Net pull-down rides under the values.
+                        n0 = h.find('<details class="net-proceeds', a, c)
+                        if n0 > 0:
+                            n1 = h.find("</details>", n0) + len("</details>")
+                            p["_values_html"] += h[n0:n1]
             h = h[:a] + h[c:]
     # 2. CST Pricing Strategy onward -> the plan (Recovery or Launch).
     h = _plan_section(h, p)

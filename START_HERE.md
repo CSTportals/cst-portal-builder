@@ -111,7 +111,7 @@ wording without Casey.
 ## Locked new-listing Roadmap (Casey, 11 Dec 2026)
 check_portal.py fails any new-listing Roadmap that breaks this lineup (lock_new_listing):
 Appraisal-Quality comps (comp map, properties, gauges) -> Authenticated Values (Dated,
-Customary, Premium = worksheet) -> CST Pricing Strategy (Preview / Coming Soon / Fall Back /
+Customary, Premium = worksheet; Seller Net pull-down) -> CST Pricing Strategy (Preview / Coming Soon / Fall Back /
 0 Showings = worksheet, "best way" line) -> Market Filter (actives and contracts map, gauges)
 -> Condition Filter -> Marketing Plan link -> Negotiating Strategy link -> Buyer Portal ->
 track record with the price range highlighted. Never send a build that fails a LOCK line.
