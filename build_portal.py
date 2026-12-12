@@ -4876,11 +4876,17 @@ def sales_record_section(p, cs):
     def m(v):
         return ("+$" if v > 0 else "&minus;$" if v < 0 else "$") + f"{abs(v):,}"
     td = "padding:7px 10px;border-bottom:1px solid #e6dfcf;"
-    body = ""
+    body, first = "", True
     for r in rows:
         hi = abs(r["lp"] - cs) <= 150_000
         bg = "background:#F6EBCB;font-weight:700;" if hi else ""
-        body += (f'<tr style="{bg}"><td style="{td}text-align:left;">{r["addr"]}, {r["city"]}</td>'
+        # Casey, 12 Dec 2026: the CST Pricing Strategy's best-way line links
+        # here -- the first highlighted row is the jump target.
+        rid = ' id="track-record-range"' if hi and first else ""
+        if hi and first:
+            bg += "scroll-margin-top:120px;"
+            first = False
+        body += (f'<tr{rid} style="{bg}"><td style="{td}text-align:left;">{r["addr"]}, {r["city"]}</td>'
                  f'<td style="{td}text-align:right;">{r["orig"]}</td><td style="{td}text-align:right;">{r["sale"]}</td>'
                  f'<td style="{td}text-align:right;color:{"#7a5c22" if r["over"] > 0 else "#888"};">{m(r["over"])}</td>'
                  f'<td style="{td}text-align:right;">{r["dom"]}</td></tr>')

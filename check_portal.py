@@ -532,6 +532,9 @@ def lock_new_listing(r, p, h, secs):
     # Track record with the price range highlighted
     t = sec_html("List Price Rarely Means Sales Price")
     r.check("#F6EBCB" in t, "LOCK: track record has no highlighted price range")
+    # Casey, 12 Dec 2026: link from the best-way line to the highlighted range.
+    r.check('href="#track-record-range"' in ps and 'id="track-record-range"' in t,
+            "LOCK: no link from the best-way line to the track record's price range")
 
 
 def main(argv):

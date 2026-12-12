@@ -64,6 +64,7 @@ Every new-listing Roadmap (`<street>.netlify.app`) runs this lineup, locked 11�
    - "Then the buyers decide the next step."
    - Three boxes, prices aligned, readjusted during Coming Soon before the home goes Active: **Coming Soon** $X ("Go Coming Soon at $X." / "Build the buyer pool before the home goes Active."); **Less Than 5 Showings** $Fall Back ("Fewer than 5 showings during Coming Soon." / "Go live at $X."); **No Showings** $0 Showings ("No showings during Coming Soon." / "Go live at $X." / "This should bring in the maximum buyer pool and the highest price.")
    - Under the boxes: "The best way to get $Preview, or more, is to ask $Fall Back. The best way to get $Fall Back is to ask $Preview."
+   - Under that line (12 Dec 2026): the link "See how our homes listed near $Coming Soon actually sold →", which jumps to the first highlighted row of the track record (`#track-record-range`).
 5. **Market Filter:** live market headline and subheadline, the map and list of actives and contracts, then the market's own gauges (% Under Contract, Avg Days on Market, etc.).
 6. **Condition Filter.** (Lot Filter follows when the lot outline exists.)
 7. **Marketing** — "Show the Marketing Strategy" link.
@@ -241,6 +242,7 @@ Never send a build that fails a `LOCK:` line in `python3 check_portal.py <Prefix
 - [ ] The Marketing or Negotiating Strategy link is missing.
 - [ ] The Buyer Portal section is missing or not between the Negotiating Strategy and the track record.
 - [ ] The track record has no highlighted price range.
+- [ ] The best-way line has no link to the track record's highlighted range.
 
 The check also covers photos, map pins (every pin needs DOM and list price), Buyer Portal sections (amenities, neighborhood map, lot, schools, features), the Buyer Report matching the Roadmap, and unique site names.
 

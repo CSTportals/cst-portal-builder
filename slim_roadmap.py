@@ -311,7 +311,16 @@ def _plan_section(h, p):
         # Casey, 8 Dec 2026: "The best way to get $950, or more, is ask $850.
         # The best way to get 850 is ask 950."
         + (f'The best way to get {k(hi)}, or more, is to ask {k(lo)}.<br>The best way to get {k(lo)} is to ask {k(hi)}.'
-           if hi != lo else "") + '</div></div></section>\n')
+           if hi != lo else "") + '</div>'
+        # Casey, 12 Dec 2026: "Add a link under [the best-way line] that takes
+        # them to price range of our track record at bottom of the page."
+        + ((f'<p class="tr-jump" style="text-align:center;margin:10px auto 0;">'
+            f'<a href="#track-record-range" onclick="var t=document.getElementById(\'track-record-range\');'
+            f'if(t){{t.scrollIntoView({{behavior:\'smooth\'}});return false;}}" '
+            f'style="font:italic 18px/1.4 Georgia,serif;color:#8A6A2E;text-decoration:underline;'
+            f'text-underline-offset:3px;">See how our homes listed near {k(cs)} actually sold &rarr;</a></p>')
+           if kind == "Launch" and 'id="track-record-range"' in h else "")
+        + '</div></section>\n')
     return h[:s] + plan + h[e:]
 
 
