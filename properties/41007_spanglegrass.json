@@ -220,7 +220,8 @@
         "dom": 17,
         "status": "Sold",
         "lat": 38.943827,
-        "lng": -77.582277
+        "lng": -77.582277,
+        "dir": "top"
       },
       {
         "address": "40452 Windyhill Farms Dr",
@@ -230,7 +231,8 @@
         "dom": 160,
         "status": "Sold",
         "lat": 38.958897,
-        "lng": -77.606778
+        "lng": -77.606778,
+        "dir": "right"
       },
       {
         "address": "25995 Lilac Oaks Pl",
@@ -251,7 +253,7 @@
         "status": "Sold",
         "lat": 38.9355,
         "lng": -77.572377,
-        "dir": "bottom"
+        "dir": "left"
       }
     ],
     "listings": [
