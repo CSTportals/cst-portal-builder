@@ -202,6 +202,16 @@
     "subject_dir_solds": "bottom",
     "solds": [
       {
+        "address": "24558 Samsara Pl",
+        "sale": 1689250,
+        "list": 1724999,
+        "orig_list": 1724999,
+        "dom": 30,
+        "status": "Sold",
+        "lat": 38.937819,
+        "lng": -77.570755
+      },
+      {
         "address": "41356 Lavender Breeze Cir",
         "sale": 1575000,
         "list": 1595000,
@@ -210,6 +220,16 @@
         "status": "Sold",
         "lat": 38.943827,
         "lng": -77.582277
+      },
+      {
+        "address": "40452 Windyhill Farms Dr",
+        "sale": 1449900,
+        "list": 1449900,
+        "orig_list": 1499900,
+        "dom": 160,
+        "status": "Sold",
+        "lat": 38.958897,
+        "lng": -77.606778
       },
       {
         "address": "25995 Lilac Oaks Pl",
@@ -241,6 +261,15 @@
         "customary": 1253636,
         "lat": 38.926388,
         "lng": -77.554394
+      },
+      {
+        "address": "40801 Foxtail Fields Dr",
+        "status": "Active Under Contract",
+        "list": 1675000,
+        "dom": 15,
+        "customary": 1527364,
+        "lat": 38.942683,
+        "lng": -77.589569
       }
     ]
   },
