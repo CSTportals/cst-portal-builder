@@ -60,16 +60,26 @@ SCRIPT = r"""<script>/* live_mss: CST Market Snapshot figures, refreshed when th
   fetch(P, {cache: 'no-store'}).then(function(r){ return r.ok ? r.text() : null; }).then(function(t){
     if (!t || t.indexOf('lms-head') < 0) return;
     var d = new DOMParser().parseFromString(t, 'text/html');
-    var T = (d.body.textContent || '').replace(/\s+/g, ' ');
+    // Text nodes joined with spaces: body.textContent runs a gauge's label
+    // into its figure ("Avg. Days on Market63"), so the gauge patterns
+    // below never matched (found 14 Dec 2026).
+    var T = '', w = d.createTreeWalker(d.body, NodeFilter.SHOW_TEXT), tn;
+    while ((tn = w.nextNode())) { var pn = tn.parentNode && tn.parentNode.nodeName; if (pn !== 'SCRIPT' && pn !== 'STYLE') T += ' ' + tn.nodeValue; }
+    T = T.replace(/\s+/g, ' ');
     function g(re){ var m = T.match(re); return m ? m[1] : null; }
     var S = {
-      uc: g(/Total (?:Town )?Homes Under Contract (\d+%%)/),
+      uc: g(/Total (?:Town )?Homes Under Contract (\d+%%)/) || g(/%% Under Contract (\d+%%)/) ||
+          g(/(\d+%%) of (?:Inventory|All Listings|Listings) Under Contract/) ||
+          (function(n){ return n ? (100 - parseInt(n, 10)) + '%%' : null; })(g(/(\d+)%% of the \d+ (?:new |town )?homes standing today have no contract/)),
       dom: g(/Avg\. Days on Market (\d+)/),
-      u30: g(/%% Listed in Last 30 Days (\d+%%)/),
-      sr: g(/Success Rate (\d+%%) \d+ sales/),
+      u30: g(/%% Listed in Last 30 Days (\d+%%)/) || g(/New Listings Under Contract (\d+%%)/) || g(/Under Contract \(Last 30 Days\) (\d+%%)/),
+      sr: g(/Success Rate (\d+%%) (?:\d+ sales|\d+ of \d+ listings)/),
       u14: g(/and (\d+%%) of the listin\w* here went under contract in the last 14 days/)
     };
-    var head = d.querySelector('.lms-head'), news = d.querySelector('.lms-news');
+    // 9 Dec 2026 package: the market name sits in .mssed-mk and the line
+    // under the headline is h3.mssed-sub (no .lms-news any more).
+    var head = d.querySelector('.lms-head'), news = d.querySelector('.lms-news') || d.querySelector('.mssed-sub');
+    var mk = d.querySelector('.mssed-mk');
     var cap = d.querySelector('.lms-cap');
     var capTxt = cap ? (cap.textContent || '').toUpperCase() : '';
     var col = cap ? (cap.classList.contains('red') ? '#B3261E' : cap.classList.contains('green') ? '#1B9E4B' : '#F2C117') : null;
@@ -79,6 +89,7 @@ SCRIPT = r"""<script>/* live_mss: CST Market Snapshot figures, refreshed when th
       var h = mc.querySelector('.mc-head');
       if (h && head) {
         var txt = head.textContent.trim();
+        if (mk && txt.toLowerCase().indexOf(mk.textContent.trim().toLowerCase()) !== 0) txt = mk.textContent.trim() + ': ' + txt;
         if (SRC && NAME) txt = txt.split(SRC).join(NAME);
         // Casey, 9 Dec 2026: a Double Red market reads "with only 17%% of all".
         txt = txt.replace(/Double Red Flag, with (?!only )/, 'Double Red Flag, with only ');
