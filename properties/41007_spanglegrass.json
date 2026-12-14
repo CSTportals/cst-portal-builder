@@ -209,7 +209,8 @@
         "dom": 30,
         "status": "Sold",
         "lat": 38.937819,
-        "lng": -77.570755
+        "lng": -77.570755,
+        "dir": "right"
       },
       {
         "address": "41356 Lavender Breeze Cir",
@@ -249,7 +250,8 @@
         "dom": 71,
         "status": "Sold",
         "lat": 38.9355,
-        "lng": -77.572377
+        "lng": -77.572377,
+        "dir": "bottom"
       }
     ],
     "listings": [
