@@ -22,6 +22,8 @@ def parse_lms(raw):
     "Total (Town) Homes Under Contract 38%", "Avg. Days on Market 39",
     "% Listed in Last 30 Days 42%"."""
     import html as _h
+    if 'class="mssed"' in raw:
+        return parse_mssed(raw)
     def one(cls):
         m = re.search(r'<(?:h2|p|div)[^>]*class="[^"]*\b' + cls + r'\b[^"]*"[^>]*>(.*?)</(?:h2|p|div)>', raw, re.S)
         return txt(m.group(1)).strip() if m else None
@@ -46,6 +48,60 @@ def parse_lms(raw):
     st["_sub"] = sub
     st["_momentum"] = caps[1][1] if len(caps) > 1 else None
     asof = grab(t, r'Week of ([A-Z][a-z]+ \d+, \d{4})')
+    return {k: v for k, v in st.items() if v}, head, cap, read, asof
+
+
+def uc_from_text(t):
+    """% of all listings under contract on the Dec 9 2026 pages: the tile
+    "% Under Contract 57%", the sub-headline "57% of Inventory Under
+    Contract", or the read "43% of the 14 homes standing today have no
+    contract" (100 - 43)."""
+    v = (grab(t, r'% Under Contract (\d+%)')
+         or grab(t, r'(\d+%) of (?:Inventory|All Listings|Listings) Under Contract'))
+    if v:
+        return v
+    nc = grab(t, r'(\d+)% of the \d+ (?:new |town )?homes standing today have no contract')
+    return f"{100 - int(nc)}%" if nc else None
+
+
+def parse_mssed(raw):
+    """The 9 Dec 2026 MSS package ("MSS_Dec9"): the band leads with
+    p.mssed-mk (market name), h2.lms-head, p.mssed-cm, h3.mssed-sub and tiles
+    (Success Rate, DOM recent contracts, DOM rest of market), then the flag
+    capsule and p.lms-read. The gauge groups are Momentum ("New Listings
+    Under Contract", "Of Those, Contingent", "Days to Contract", "Days on
+    Market, The Rest"), Current Market ("Success Rate 72% 13 of 18 listings
+    that ended", "Sold Above List Price", "Avg. Days on Market") and Year to
+    Date. There is no Total Homes Under Contract gauge any more."""
+    def one(tag, cls):
+        m = re.search(r'<' + tag + r'[^>]*class="[^"]*\b' + cls + r'\b[^"]*"[^>]*>(.*?)</' + tag + '>', raw, re.S)
+        return txt(m.group(1)).strip() if m else None
+    mk, head = one("p", "mssed-mk"), one("h2", "lms-head")
+    sub, read = one("h3", "mssed-sub"), one("p", "lms-read")
+    if mk and head and not head.lower().startswith(mk.lower()):
+        head = f"{mk}: {head}"
+    caps = [(c, txt(b).strip()) for c, b in re.findall(
+        r'<div class="lms-cap (\w+)">(.*?)</div>', raw, re.S)]
+    cap = caps[0][1] if caps else None
+    mm = re.search(r'class="cmi-gt">Momentum<.*?class="gauge-head"><span>(.*?)</span>', raw, re.S)
+    mom = txt(mm.group(1)).strip() if mm else None
+    t = txt(raw)
+    st = {
+        "under_contract": uc_from_text(t),
+        "uc_30": grab(t, r'New Listings Under Contract (\d+%)') or grab(t, r'Under Contract \(Last 30 Days\) (\d+%)'),
+        "avg_dom": grab(t, r'Avg\. Days on Market (\d+)'),
+        "success_rate": grab(t, r'Success Rate (\d+%) (?:\d+ sales|\d+ of \d+ listings)') or grab(t, r'Success Rate (\d+%)'),
+    }
+    low = " ".join(x for x in (sub, read) if x).lower().replace("’", "'")
+    ctl = ("Buyer's" if "buyer's market" in low else "Seller's" if "seller's market" in low
+           else "Neutral" if ("neutral" in low or "balanced" in low) else None)
+    if not ctl and caps:
+        ctl = {"red": "Buyer's", "green": "Seller's", "yellow": "Neutral"}.get(caps[0][0])
+    st["control"] = ctl
+    st["_sub"] = sub
+    st["_momentum"] = mom
+    st["_mssed"] = True
+    asof = grab(t, r'Week of ([A-Z][a-z]+ \d+, \d{4})') or grab(t, r'Last Updated: ([A-Z][a-z]+ \d+, \d{4})')
     return {k: v for k, v in st.items() if v}, head, cap, read, asof
 
 
@@ -93,6 +149,7 @@ def main():
     cache_f = HERE / "market_cache.json"
     cache = json.loads(cache_f.read_text())
     n = 0
+    no_uc = []
     # Casey, 24 Nov 2026: the town home MSS (csttownhomes.netlify.app) uses
     # the same page names as the detached MSS, so its pages live in
     # mss_pages_townhome/ and are cached under "TH_" + page name.
@@ -102,8 +159,11 @@ def main():
         st, head, cap, read, asof = parse(f)
         sub = st.pop("_sub", None)
         mom = st.pop("_momentum", None)
-        if not st.get("under_contract"):
+        mssed = st.pop("_mssed", False)
+        if not (st.get("under_contract") or (mssed and st.get("success_rate"))):
             continue
+        if not st.get("under_contract"):
+            no_uc.append(slug)
         e = cache.setdefault(slug, {})
         old = e.get("stats") or {}
         old.update(st)
@@ -136,6 +196,12 @@ def main():
         n += 1
     cache_f.write_text(json.dumps(cache, indent=1))
     print(f"refreshed {n} markets")
+    # Casey, 15 Dec 2026: "Two Windows for <Town> Sellers" page per resale
+    # market (mss_windows/), linked from its snapshot page.
+    import market_windows
+    market_windows.main([])
+    if no_uc:
+        print(f"{len(no_uc)} page(s) carry no % under contract (kept last value): " + ", ".join(no_uc))
 
 if __name__ == "__main__":
     main()

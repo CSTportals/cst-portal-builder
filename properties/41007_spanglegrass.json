@@ -1,0 +1,393 @@
+{
+  "address": "41007 Spanglegrass Ct",
+  "city": "Aldie",
+  "state": "Virginia",
+  "state_abbr": "VA",
+  "zip": "20105",
+  "county": "Loudoun County",
+  "congestion_fees": false,
+  "report_date": "Monday, December 14, 2026",
+  "prefix": "41007_Spanglegrass",
+  "listing_url": "41007Spanglegrass.com",
+  "portal_url": "https://41007spanglegrass.netlify.app",
+  "include_tracker": true,
+  "property_type": "single family",
+  "asset_dir": "assets/41007_Spanglegrass",
+  "hero_photo": "41007_Spanglegrass_front.jpg",
+  "photos": [
+    "41007_Spanglegrass_front.jpg"
+  ],
+  "subject": {
+    "built": 2014,
+    "sf": 4424,
+    "lot": 12800,
+    "assessment": 1468000
+  },
+  "values": {
+    "dated": 1335763,
+    "customary": 1484181,
+    "customary_list": null,
+    "premium": 1602915,
+    "upgrades": 0,
+    "preview_override": 1550000,
+    "coming_soon_override": 1500000,
+    "fallback_override": 1450000,
+    "deep_override": 1400000,
+    "worksheet_note": "CST worksheet dated Monday, December 14, 2026 (41007 Spanglegrass Ct, Aldie). Values: Dated $1,335,763, Customary $1,484,181, Premium $1,602,915, Functional Issues and Extraordinary Upgrades $0. New listing line: Preview $1,550,000, Coming Soon $1,500,000, Fall Back $1,450,000, 0 Showings $1,400,000. Recovery line blank. The worksheet's % Under contract and Success rate cells read #REF!; computed from the worksheet's market snapshot instead: Success Rate 71% (5 sold of 7 that ended: 5 sold, 1 withdrawn, 1 expired; the expired 40452 Windyhill Farms Dr listing is left out because it later sold) and % Under Contract 100% (both standing homes, 41897 White Mountain Ct and 40801 Foxtail Fields Dr, are under contract). The Roadmap gauges read the Aldie Luxury MSS (Dec 9). Online values row (RPR, Realtor.com, Zillow, Homes.com, Redfin) blank on the worksheet."
+  },
+  "comps": {
+    "rows": [
+      [
+        "24558 Samsara Pl",
+        2022,
+        4668,
+        14375,
+        1410320,
+        1689250
+      ],
+      [
+        "41356 Lavender Breeze Cir",
+        2018,
+        4272,
+        14375,
+        1581410,
+        1575000
+      ],
+      [
+        "40452 Windyhill Farms Dr",
+        2024,
+        4332,
+        67954,
+        1550360,
+        1449900
+      ],
+      [
+        "25995 Lilac Oaks Pl",
+        2017,
+        4202,
+        9583,
+        1237450,
+        1368700
+      ],
+      [
+        "24590 Lenah Crossing Dr",
+        2019,
+        4115,
+        10454,
+        1420540,
+        1299800
+      ]
+    ],
+    "customary": {
+      "24558 Samsara Pl": 1482554,
+      "41356 Lavender Breeze Cir": 1515404,
+      "40452 Windyhill Farms Dr": 1547937,
+      "25995 Lilac Oaks Pl": 1330360,
+      "24590 Lenah Crossing Dr": 1430579
+    },
+    "dom": {
+      "24558 Samsara Pl": 30,
+      "41356 Lavender Breeze Cir": 17,
+      "40452 Windyhill Farms Dr": 160,
+      "25995 Lilac Oaks Pl": 5,
+      "24590 Lenah Crossing Dr": 71
+    },
+    "list": {
+      "24558 Samsara Pl": 1724999,
+      "41356 Lavender Breeze Cir": 1595000,
+      "40452 Windyhill Farms Dr": 1449900,
+      "25995 Lilac Oaks Pl": 1407000,
+      "24590 Lenah Crossing Dr": 1399999
+    },
+    "summary": [
+      [
+        "Age &amp; Size &mdash; 3 sales",
+        2018,
+        4318,
+        14810,
+        1569187,
+        1597818
+      ],
+      [
+        "Price Range &mdash; 3 sales",
+        2020,
+        4269,
+        30637,
+        1456407,
+        1464533
+      ],
+      [
+        "Greens at Willowsford",
+        2016,
+        4210,
+        22651,
+        1505810,
+        1578342
+      ]
+    ],
+    "summary_ppsf": {
+      "Age &amp; Size &mdash; 3 sales": {
+        "ppsf": 334
+      },
+      "Price Range &mdash; 3 sales": {
+        "ppsf": 327
+      },
+      "Greens at Willowsford": {
+        "ppsf": 373
+      }
+    },
+    "summary_customary": {
+      "Age &amp; Size &mdash; 3 sales": 1476074,
+      "Price Range &mdash; 3 sales": 1447309,
+      "Greens at Willowsford": 1529159
+    },
+    "subject_value": 1484181
+  },
+  "market": {
+    "name": "Aldie Luxury Market",
+    "slug": "Aldie_Luxury_Market_Snapshot",
+    "stats": null,
+    "absorption": null
+  },
+  "competition": [
+    {
+      "status": "Active Under Contract",
+      "address": "41897 White Mountain Ct",
+      "dom": 42,
+      "built": 2006,
+      "sf": 4307,
+      "lot": 10890,
+      "assessment": 1231540,
+      "list": 1499990
+    },
+    {
+      "status": "Active Under Contract",
+      "address": "40801 Foxtail Fields Dr",
+      "dom": 15,
+      "built": 2021,
+      "sf": 4336,
+      "lot": 11326,
+      "assessment": 1552860,
+      "list": 1675000
+    },
+    {
+      "status": "Withdrawn",
+      "address": "41541 Deer Point Ct",
+      "dom": 41,
+      "built": 2015,
+      "sf": 4038,
+      "lot": 13939,
+      "assessment": 1553970,
+      "list": 1550000
+    },
+    {
+      "status": "Expired",
+      "address": "24696 Crested Butte Ct",
+      "dom": 75,
+      "built": 2019,
+      "sf": 4010,
+      "lot": 27007,
+      "assessment": 1247150,
+      "list": 1585000
+    }
+  ],
+  "notes": [],
+  "zillow_compare": true,
+  "market_map": {
+    "subject": [
+      38.927403,
+      -77.585638
+    ],
+    "subject_dir": "bottom",
+    "subject_dir_solds": "bottom",
+    "solds": [
+      {
+        "address": "24558 Samsara Pl",
+        "sale": 1689250,
+        "list": 1724999,
+        "orig_list": 1724999,
+        "dom": 30,
+        "status": "Sold",
+        "lat": 38.937819,
+        "lng": -77.570755,
+        "dir": "right"
+      },
+      {
+        "address": "41356 Lavender Breeze Cir",
+        "sale": 1575000,
+        "list": 1595000,
+        "orig_list": 1595000,
+        "dom": 17,
+        "status": "Sold",
+        "lat": 38.943827,
+        "lng": -77.582277,
+        "dir": "top"
+      },
+      {
+        "address": "40452 Windyhill Farms Dr",
+        "sale": 1449900,
+        "list": 1449900,
+        "orig_list": 1499900,
+        "dom": 160,
+        "status": "Sold",
+        "lat": 38.958897,
+        "lng": -77.606778,
+        "dir": "right"
+      },
+      {
+        "address": "25995 Lilac Oaks Pl",
+        "sale": 1368700,
+        "list": 1407000,
+        "orig_list": 1407000,
+        "dom": 5,
+        "status": "Sold",
+        "lat": 38.899455,
+        "lng": -77.557625
+      },
+      {
+        "address": "24590 Lenah Crossing Dr",
+        "sale": 1299800,
+        "list": 1399999,
+        "orig_list": 1399999,
+        "dom": 71,
+        "status": "Sold",
+        "lat": 38.9355,
+        "lng": -77.572377,
+        "dir": "left"
+      }
+    ],
+    "listings": [
+      {
+        "address": "41897 White Mountain Ct",
+        "status": "Active Under Contract",
+        "list": 1499990,
+        "dom": 42,
+        "customary": 1253636,
+        "lat": 38.926388,
+        "lng": -77.554394
+      },
+      {
+        "address": "40801 Foxtail Fields Dr",
+        "status": "Active Under Contract",
+        "list": 1675000,
+        "dom": 15,
+        "customary": 1527364,
+        "lat": 38.942683,
+        "lng": -77.589569
+      }
+    ]
+  },
+  "roadmap_title": "Gold Standard Seller Roadmap",
+  "roadmap_sales_record": true,
+  "buyer_portal": {
+    "live": true,
+    "display_address": "41007 Spanglegrass Court",
+    "asset_dir": "assets/41007_Spanglegrass/buyer",
+    "hero_photo": "41007_Spanglegrass_front.jpg",
+    "pricing_pdf": "41007_Spanglegrass_Buyer_Report.pdf",
+    "facts": [
+      [
+        "7",
+        "Bedrooms"
+      ],
+      [
+        "5.5",
+        "Baths"
+      ],
+      [
+        "4,424",
+        "Above grade SF"
+      ],
+      [
+        "2014",
+        "Year built"
+      ]
+    ],
+    "url": "https://buyspanglegrass.netlify.app",
+    "deploy_to": "https://buyspanglegrass.netlify.app",
+    "list_price": 1500000,
+    "status_line": "Coming Soon",
+    "contacts": {
+      "names": "Casey Samson",
+      "team": "The Casey Samson Team &middot; Samson Properties",
+      "lines": [
+        [
+          "Casey Samson",
+          "703-508-2535",
+          "Casey@caseysamson.com"
+        ]
+      ],
+      "office": "Samson Properties &middot; Northern Virginia"
+    },
+    "headline": "Pulte&rsquo;s Cedar model, the former Greens at Willowsford model home: 7 bedrooms, 5.5 baths and a private pool on a cul-de-sac lot backing to trees.",
+    "highlights": [
+      "Built 2014",
+      "4,424 SF above grade",
+      "7 bedrooms, 5.5 baths",
+      "Private in-ground pool"
+    ],
+    "feature_headlines": [
+      {
+        "head": "The Former Willowsford Model Home",
+        "sub": [
+          "Pulte&rsquo;s Cedar plan, built 2014",
+          "Coffered ceilings and 9-foot-plus ceilings",
+          "Crown molding, wainscoting and wood floors"
+        ]
+      },
+      {
+        "head": "A Gourmet Kitchen with a Butler&rsquo;s Pantry",
+        "sub": [
+          "Large island with table space",
+          "Cooktop, range hood and wall oven",
+          "Opens to the family room and its all-stone fireplace",
+          "Sunroom off the main living space"
+        ]
+      },
+      {
+        "head": "Room for Everyone, on Three Levels",
+        "sub": [
+          "7 bedrooms and 5.5 baths",
+          "Upstairs loft or extra bedroom",
+          "Media room with built-in cabinets",
+          "Finished lower level with a full wet bar and wine cooler"
+        ]
+      },
+      {
+        "head": "Pool, Porch and Willowsford Greens",
+        "sub": [
+          "Private in-ground pool",
+          "Wrap-around front porch",
+          "Cul-de-sac lot backing to trees",
+          "Clubhouses, lake, pool and trails in the community"
+        ]
+      }
+    ],
+    "features": {
+      "Top Features": [
+        "Pulte Cedar model, built 2014",
+        "7 bedrooms, 5.5 baths",
+        "4,424 SF above grade",
+        "Coffered and 9-foot-plus ceilings",
+        "All-stone fireplace in the family room",
+        "Gourmet kitchen with a large island",
+        "Butler&rsquo;s pantry",
+        "Sunroom",
+        "Media room with built-in cabinets",
+        "Finished lower level with wet bar"
+      ],
+      "Outside and Community": [
+        "Private in-ground pool",
+        "Wrap-around front porch",
+        "Two-car attached garage",
+        "Cul-de-sac lot backing to trees",
+        "0.29-acre lot",
+        "Willowsford Greens clubhouses",
+        "Lake for fishing and canoeing",
+        "Community outdoor pool",
+        "Walking and jogging paths",
+        "Tot lots and playgrounds"
+      ]
+    }
+  }
+}

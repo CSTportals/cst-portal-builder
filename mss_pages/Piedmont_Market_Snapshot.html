@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
-<!-- CST-FP 2026-12-02 50abcd13 (c) The Casey Samson Team LLC -->
+<!-- CST-FP 2026-12-09 a9b2a779 (c) The Casey Samson Team LLC -->
 <head>
-<meta name="cst-fp" content="2026-12-02.50abcd13">
+<meta name="cst-fp" content="2026-12-09.a9b2a779">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Piedmont Homes Market Snapshot</title>
@@ -441,6 +441,18 @@
   @media (max-width:720px){  .city-gauges .cmi-group:first-child .cmi-n{font-size:34px;}}
   .city-gauges .cmi-row.n4{grid-template-columns:repeat(2,1fr); max-width:520px;}
   @media (max-width:560px){  .city-gauges .cmi-row.n4{grid-template-columns:1fr;}}
+  .city-gauges .gauge-std{font-family:'Lora',Georgia,serif;  font-size:14px; line-height:1.5; text-align:center;  color:#6B5A33; background:rgba(190,160,100,.10);  border:1px solid rgba(190,160,100,.40); border-radius:7px;  max-width:62ch; margin:16px auto 0; padding:0;  overflow:hidden;}
+  .city-gauges .gauge-std > a,  .city-gauges .gauge-std{transition:background .15s;}
+  .city-gauges .gauge-std > a{padding:9px 18px;}
+  .city-gauges .gauge-std b{display:block; color:#8A6B2F;  letter-spacing:.06em; text-transform:uppercase;  font-size:12px; margin-bottom:3px;}
+  .city-gauges .gauge-std span{display:block;}
+  .city-gauges .gauge-std em{display:block;  font-style:italic; font-size:13px; color:#8A6B2F;  margin-top:7px; padding-top:7px;  border-top:1px solid rgba(190,160,100,.35);}
+  .city-gauges .gauge-std a{display:block;  color:inherit; text-decoration:none;}
+  .city-gauges .gauge-std a:hover{  background:rgba(190,160,100,.16);}
+  .city-gauges .gauge-std a:hover b{  text-decoration:underline;}
+  @media (max-width:640px){  .city-gauges .gauge-std{font-size:12.5px; padding:8px 12px;}}
+  .city-gauges .gauge-concl{font-family:'Lora',Georgia,serif;  font-size:15px; line-height:1.55; text-align:center;  color:#4A4035; max-width:70ch; margin:16px auto 2px;  padding:13px 20px 0; border-top:1px solid rgba(190,160,100,.35);}
+  @media (max-width:640px){  .city-gauges .gauge-concl{font-size:13.5px; padding-top:11px;}}
   .city-gauges .gauge-head{font-family:'Lora',Georgia,serif; font-weight:600; font-size:19px; line-height:1.35; text-align:center; margin:12px auto 16px; max-width:62ch; color:var(--ink); display:flex; align-items:flex-start; justify-content:center; gap:9px;}
   .city-gauges .gauge-flag{flex:none; line-height:0; margin-top:4px;}
   .city-gauges .gauge-flag.red{color:#C62828;}
@@ -452,7 +464,17 @@
   .city-gauges .cmi-bands{margin-top:3px; font-size:9px; letter-spacing:0;}
   .city-gauges .cmi-d{min-height:2.8em;}
   .city-gauges .cmi-ptr{margin-top:4px;}
-/* end mss-city-gauges *//* mss-city-header */
+/* end mss-city-gauges */  /* mss-flier-css */
+  .fl-row{margin:14px 0 0; padding-top:12px; border-top:1px solid
+    rgba(211,185,120,.45); text-align:center; font-size:12.5px;
+    letter-spacing:.04em;}
+  .fl-row a{color:var(--gold-deep,#8A6A2E); font-weight:700;
+    text-decoration:none; white-space:nowrap;}
+  .fl-row a:hover{text-decoration:underline;}
+  .fl-row .sep{opacity:.5; padding:0 8px;}
+  @media print{.fl-row{display:none;}}
+  /* end mss-flier-css */
+/* mss-city-header */
   /* Two headers, because the site has two kinds of market page. A town
      or county page opens with header.masthead - seal, name, subtitle.
      A Family or Luxury page has no masthead at all: it opens straight
@@ -484,23 +506,179 @@
         rgba(250,246,236,.97) 100%);}
   @media print{ .ch-art{display:none;} }
   /* end mss-city-header */
-  /* mss-flier-css */
-  .fl-row{margin:14px 0 0; padding-top:12px; border-top:1px solid
-    rgba(211,185,120,.45); text-align:center; font-size:12.5px;
-    letter-spacing:.04em;}
-  .fl-row a{color:var(--gold-deep,#8A6A2E); font-weight:700;
-    text-decoration:none; white-space:nowrap;}
-  .fl-row a:hover{text-decoration:underline;}
-  .fl-row .sep{opacity:.5; padding:0 8px;}
-  @media print{.fl-row{display:none;}}
-  /* end mss-flier-css */
+/* mss-homemap */
+  .hm-wrap{max-width:1000px; margin:26px auto 0; padding:0 4px;}
+  .hm-head{text-align:center; font-size:11px; font-weight:700;
+    letter-spacing:.2em; text-transform:uppercase; color:var(--gold-deep);
+    padding-bottom:9px; border-bottom:1px solid var(--gold-line);
+    margin-bottom:16px;}
+  .hm-map{height:clamp(340px,48vh,480px); border:1px solid var(--gold-line);
+    border-radius:10px; background:var(--card); z-index:0;}
+  /* The two reading boxes, 11 Dec 2026. Positioned over the map the
+     way the region map's are, inside a wrapper so Leaflet keeps the
+     map element to itself - it writes its own panes into .hm-map and
+     anything parked in there is liable to be moved. */
+  .hm-mapwrap{position:relative;}
+  /* Clear of the Leaflet credit bar in the bottom right - that
+     attribution has to stay readable, and the box sat on it. */
+  .hm-corner{position:absolute; bottom:28px; z-index:400;
+    background:rgba(252,250,245,.94); border:1px solid var(--gold-line);
+    border-radius:8px; padding:7px 11px 8px; max-width:40%;
+    font-family:'Lora',Georgia,serif; pointer-events:none;
+    box-shadow:0 1px 4px rgba(60,45,20,.12);}
+  .hm-corner-l{left:12px;}
+  .hm-corner-r{right:12px; text-align:right;}
+  .hm-corner b{display:block; font-size:26px; line-height:1.05;
+    color:#8A6B2F; font-weight:600;}
+  .hm-corner span{display:block; margin-top:3px; font-size:10.5px;
+    line-height:1.3; color:#6B5A33;}
+  @media (max-width:560px){
+    .hm-corner{max-width:46%; padding:5px 8px 6px;}
+    .hm-corner b{font-size:19px;}
+    .hm-corner span{font-size:9px;}}
+  /* The streets are context, the pins are the subject. */
+  .hm-map .leaflet-tile-pane{filter:grayscale(1) brightness(1.1)
+    contrast(.82);}
+  .hm-pin{display:flex; align-items:center; justify-content:center;
+    width:30px; height:30px; border-radius:50%; color:#fff;
+    font:700 13px 'Lora',Georgia,serif; border:2px solid #fff;
+    box-shadow:0 2px 5px rgba(0,0,0,.34);}
+  /* Casey, 3 Nov 2026: "when you mouse over numbers on map can the
+     corresponding home get larger or light up". It works both ways -
+     hover a pin and its home lights up in the list, hover the home and
+     its pin grows - because a reader coming the other way wants the
+     same answer. The pin is lifted above its neighbours while it is
+     hot, or a bigger pin in a tight cluster just hides behind one. */
+  /* The unlisted homes: same band colour, no number, small enough that
+     a hundred of them read as the shape of the market rather than as
+     clutter competing with the fifteen that are named below. */
+  /* The week-over-week player. Pins move on opacity and scale only,
+     so an unchanged pin is never repainted and never flickers. */
+  .leaflet-marker-icon{transition:opacity .55s ease, transform .55s ease;}
+  .hm-std{margin:2px auto 12px; max-width:680px; text-align:center;
+    font:400 15px/1.5 'Playfair Display',Georgia,serif; color:var(--muted);}
+  .hm-std strong{color:#8A6A2E; font-weight:700;}
+  .hm-when{display:flex; align-items:center; justify-content:center;
+     gap:12px; margin:0 0 9px; font-size:12px; letter-spacing:.14em;
+     text-transform:uppercase; color:var(--muted);}
+  .hm-when{font-size:17px;}
+  .hm-when-l{font-weight:700; color:var(--ink); font-size:17px;
+     letter-spacing:.1em;}
+  .hm-when-l.past{color:var(--muted); font-style:italic;}
+  .hm-when-l.quiet{color:var(--muted); font-weight:400;}
+  .hm-wk{font:inherit; font-size:17px; font-weight:700; letter-spacing:.1em;
+     text-transform:uppercase; color:#B4A88F; background:none; border:0;
+     padding:2px 4px; cursor:pointer; transition:color .4s ease;}
+  .hm-wk:hover{color:var(--gold-deep);}
+  .hm-wk[aria-current="true"]{color:var(--ink);
+     border-bottom:2px solid var(--gold-deep);}
+  .hm-when-sep{color:var(--gold-line); margin:0 6px;}
+  @media print{.hm-when{display:none;}}
+  /* A home on last week's map and not on this one: hollow, so it
+     reads as a listing that has left rather than one of the current
+     listings the numbered list simply did not reach. */
+  .hm-dot.gone{background:transparent !important; border-width:3px;
+    box-shadow:none; opacity:1;}
+  .hm-dot.gone.red{border-color:#C62828;}
+  .hm-dot.gone.yel{border-color:#E8B931;}
+  .hm-dot.gone.grn{border-color:#2E9B52;}
+  .hm-dot{display:block; width:14px; height:14px; border-radius:50%;
+    border:2px solid #fff; box-shadow:0 1px 3px rgba(0,0,0,.3);
+    opacity:.82;}
+  .hm-pin{transition:transform .12s ease, box-shadow .12s ease;}
+  .hm-pin.is-hot{transform:scale(1.5);
+    box-shadow:0 0 0 3px rgba(255,255,255,.95), 0 3px 10px rgba(0,0,0,.35);}
+  .leaflet-marker-icon.is-hot{z-index:10000 !important;}
+  .hm-key{transition:background .12s ease;}
+  .hm-key.is-hot{background:rgba(165,129,59,.11); border-radius:8px;
+    box-shadow:0 0 0 6px rgba(165,129,59,.11);}
+  .hm-key.is-hot .hm-addr{color:var(--gold-deep);}
+  @media (prefers-reduced-motion:reduce){
+    .hm-pin{transition:none;} .hm-pin.is-hot{transform:none;} }
+  .hm-pin.red,.hm-num.red,.hm-dot.red{background:#C62828;}
+  .hm-pin.yel,.hm-num.yel,.hm-dot.yel{background:#E8B931; color:#241B10;}
+  .hm-pin.grn,.hm-num.grn,.hm-dot.grn{background:#2E9B52;}
+  .hm-legend{display:flex; flex-wrap:wrap; gap:6px 18px;
+    justify-content:center; margin-top:11px; font-size:11.5px;
+    color:var(--muted);}
+  .hm-legend i{display:inline-block; width:10px; height:10px;
+    border-radius:50%; margin-right:6px; vertical-align:-1px;}
+  .hm-legend i.red{background:#C62828;}
+  .hm-legend i.yel{background:#E8B931;}
+  .hm-legend i.grn{background:#2E9B52;}
+  /* The details element keeps the full width of the section: shrinking
+     it to the button squeezed the rows behind it into two narrow
+     columns while the twelve above them had three wide ones. The
+     button is centred on its own instead. */
+  .hm-more{margin:14px 0 0;}
+  .hm-more > summary{list-style:none; cursor:pointer; display:block;
+    width:max-content; max-width:100%; margin:0 auto;
+    padding:8px 22px; border:1px solid rgba(165,129,59,.45);
+    border-radius:999px; background:rgba(255,253,247,.7);
+    font-family:'Playfair Display',Georgia,serif; font-size:13px;
+    font-weight:600; letter-spacing:.12em; text-transform:uppercase;
+    color:#8A6A2E; text-align:center;}
+  .hm-more > summary::-webkit-details-marker{display:none;}
+  .hm-more > summary:hover{background:#EADCBE;}
+  .hm-more .hm-more-shut{display:none;}
+  .hm-more[open] .hm-more-open{display:none;}
+  .hm-more[open] .hm-more-shut{display:inline;}
+  /* A row behind the button names a plain dot, so its marker is the
+     band colour with no number in it. */
+  .hm-num-plain{width:13px; height:13px; min-width:13px; align-self:center;}
+  .hm-keys{display:flex; flex-wrap:wrap; gap:10px 14px; margin-top:15px;
+    justify-content:center;}
+  .hm-key{display:flex; gap:9px; align-items:flex-start;
+    flex:0 1 calc((100% - 28px) / 3); min-width:0;}
+  @media (max-width:900px){ .hm-key{flex:0 1 calc((100% - 14px) / 2);} }
+  @media (max-width:620px){ .hm-key{flex:0 1 100%;} }
+  .hm-num{flex:none; display:flex; align-items:center;
+    justify-content:center; width:23px; height:23px; border-radius:50%;
+    color:#fff; font:700 11.5px 'Lora',Georgia,serif; margin-top:1px;}
+  .hm-addr{font-size:13.5px; font-weight:700; color:var(--ink);
+    line-height:1.3;}
+  .hm-a{font-size:12.5px; color:var(--gold-deep); font-weight:700;}
+  .hm-b{font-size:11px; color:var(--muted);}
+  .hm-note{text-align:center; font-size:11.5px; color:var(--muted);
+    margin:12px auto 0; max-width:64ch;}
+  /* The cap line sits between the heading and the map and has to be
+     read before anyone starts counting pins, so it carries the page's
+     body size and ink rather than the muted footnote treatment. */
+  .hm-cap{text-align:center; font-size:13px; color:var(--ink);
+    margin:0 auto 10px; max-width:64ch;}
+  .hm-cap strong{color:var(--gold-deep);}
+  /* end mss-homemap */
 /*UC30*/
 .cmi-n.uc30-n{display:block; text-align:center; margin:6px auto 2px;
   color:#8A6A2E; line-height:1.05;
   font-size:clamp(30px,3.8vw,40px); padding:0 6px;}
 .cmi-card .cmi-d.uc30-d{text-align:center; font-weight:700;
   letter-spacing:.06em; text-transform:uppercase; color:#6B5A3E;}
-/*/UC30*//*CRUMBWEEK*/
+/*/UC30*/  /* seg-switch-css */
+  .mss-picks{display:flex; gap:10px; justify-content:center;
+    flex-wrap:wrap; margin:10px auto 16px; padding:0 16px;}
+  .mss-pick{appearance:none; -webkit-appearance:none;
+    font-family:'Lora',Georgia,serif; font-weight:700; font-size:14px;
+    color:var(--gold-deep); background:var(--card);
+    border:1px solid var(--gold-line); border-radius:22px;
+    padding:9px 34px 9px 16px; min-width:150px; cursor:pointer;
+    background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%238A6B2F' stroke-width='1.6'/%3E%3C/svg%3E");
+    background-repeat:no-repeat; background-position:right 14px center;
+    background-size:10px 6px;}
+  .mss-pick:hover{border-color:var(--gold-deep);}
+  .mss-updated{text-align:center; font-size:12px; letter-spacing:.08em;
+    text-transform:uppercase; color:var(--muted); margin:0 0 14px;}
+  .mss-pick:focus-visible{outline:2px solid var(--gold);
+    outline-offset:2px;}
+  @media (max-width:560px){.mss-pick{min-width:0; flex:1 1 46%;
+    font-size:13px; padding-right:28px;}}
+  /* end seg-switch-css */
+/*LMSNEWS*/
+.lms-head{font-size:clamp(21px,2.9vw,34px); line-height:1.16;}
+.lms-news{font-family:'Lora',Georgia,serif; font-size:17px;
+  line-height:1.55; color:#5C5244; max-width:620px;
+  margin:10px auto 0; text-align:center;}
+/*/LMSNEWS*//*CRUMBWEEK*/
   .crumbbar{justify-content:flex-start;}
   .crumb-week{margin-left:auto; padding-left:18px; white-space:nowrap;
     font:600 11px/1.3 system-ui,sans-serif; letter-spacing:.1em;
@@ -511,67 +689,444 @@
      font-size:17px; font-weight:700; color:#8A6B2F; margin:0 0 4px;}
   @media (max-width:560px){.mss-call-line{font-size:15px;}}
 /* end mss-call-line */</style></style></style></style></style></style>
-</head>
-<body><nav class="crumbbar"><a href="https://cstmarketupdate.netlify.app/#">&larr; Market Snapshot</a><span class="crumb-sep">&rsaquo;</span><span class="crumb-current">Piedmont</span><span class="crumb-week">Week of December 2, 2026</span></nav><footer>
+<!-- mss-homemap-leaflet -->
+<link rel="stylesheet" href="/shared/340720efc35e.css">
+<script src="/shared/leaflet.js"></script>
+<!-- end mss-homemap-leaflet -->
+<!-- cmi-band-css --><style>/* cmi-css */
+
+  /* CST Market Gauge: one bar, three proportional bands, a black pointer.
+     Widths and positions are percentages of the bar, so every gauge is the
+     same size whatever its scale. */
+  /* The four labels wrap to different line counts, so the cards are set
+     as columns and the gauge is pushed to the bottom -- four bars on one
+     line read as a row of gauges, four at different heights do not. */
+  .mc-stat, .ps-tile{display:flex; flex-direction:column;}
+  .gauge{margin:9px auto 0; max-width:168px; width:100%; align-self:center;}
+  .mc-stat .gauge, .ps-tile .gauge{margin-top:auto; padding-top:9px;}
+  .gauge-bar{position:relative; height:8px; border-radius:4px;
+    background:#E8E1D1; overflow:hidden;
+    box-shadow:inset 0 1px 2px rgba(60,45,10,.18);}
+  .gauge-bar .g-fill{position:absolute; inset:0;}
+  .gauge-ptr{position:relative; height:7px;}
+  .gauge-ptr i{position:absolute; top:0; width:0; height:0;
+    transform:translateX(-50%); border-left:5px solid transparent;
+    border-right:5px solid transparent; border-top:7px solid #141009;}
+  .gauge-ticks{position:relative; height:12px; margin-top:3px;}
+  .gauge-ticks span{position:absolute; top:0; transform:translateX(-50%);
+    font-size:8.5px; letter-spacing:.04em; color:#8A8071; white-space:nowrap;
+    font-family:'Lora',Georgia,serif;}
+  /* The classification as a capsule rather than a line of text: it is a
+     verdict, and a verdict should look pinned on. */
+  .gauge-cls{margin-top:3px; text-align:center;}
+  .gauge-cls span{display:inline-block; font-size:8px; font-weight:700;
+    letter-spacing:.1em; text-transform:uppercase; border-radius:999px;
+    padding:2px 8px; border:1px solid transparent;}
+  .gauge-cls .red{color:#9E2118; background:#FBE9E7; border-color:#F0C8C3;}
+  .gauge-cls .yel{color:#8A6C08; background:#FBF2D8; border-color:#EEDFAE;}
+  .gauge-cls .grn{color:#136B34; background:#E6F4EA; border-color:#BFE0C9;}
+
+  /* ---- CST Market Intelligence(TM): the full card -------------------
+     Four equal cards on one row, thin gold rule, rounded, cream. Inside:
+     a gold mark and the measure's name, the figure, what it is of, the
+     instrument, and the verdict. */
+  /* Stacked two by two: strength above, momentum below. */
+  .cmi-wrap{display:grid; grid-template-columns:1fr; gap:16px;
+    max-width:720px; margin:14px auto 0;}
+  .cmi-group{display:flex; flex-direction:column;}
+  .cmi-glabel{display:flex; align-items:center; justify-content:center;
+    gap:9px; padding-bottom:6px; margin-bottom:9px;
+    border-bottom:1px solid var(--gold-line);}
+  .cmi-gt{font-size:10px; font-weight:700; letter-spacing:.17em;
+    text-transform:uppercase; color:var(--gold-deep);}
+  .cmi-gmark{display:inline-flex; align-items:center; gap:2px;}
+  .cmi-flag{width:11px; height:14px;}
+  .cmi-arw{width:15px; height:15px;}
+  .cmi-arw.up{color:#1B9E4B;} .cmi-arw.down{color:#D42A21;}
+  .cmi-arw.flat{color:#E0A800;}
+  .cmi-gscore{font-family:'Playfair Display',Georgia,serif; font-size:14px;
+    font-weight:700; color:var(--ink); display:inline-flex;
+    align-items:baseline; gap:6px;}
+  .cmi-gscore em{font-family:'Lora',Georgia,serif; font-style:normal;
+    font-size:8.5px; font-weight:700; letter-spacing:.1em;
+    text-transform:uppercase;}
+  .cmi-gscore.up em{color:#16823E;} .cmi-gscore.down em{color:#B3261E;}
+  .cmi-gscore.flat em{color:#9A7A0C;}
+  /* Both rows the same width: the strength pair was sizing to its own
+     content and coming out 70px narrower than the momentum pair under it. */
+  .cmi-wrap .cmi-row{margin:0 auto; width:100%; max-width:520px;}
+  /* screen only: a printed page is 816px wide, so a bare max-width rule
+     here stacks the two groups on paper as well as on a phone. */
+  @media screen and (max-width:860px){
+    .cmi-wrap{grid-template-columns:1fr !important;} }
+  @media print{ .cmi-wrap{gap:9px; margin-top:7px; max-width:620px;}
+    .cmi-glabel{gap:7px; padding-bottom:3px; margin-bottom:5px;}
+    .cmi-gt{font-size:8px; letter-spacing:.13em;}
+    .cmi-flag{width:9px; height:12px;} .cmi-arw{width:12px; height:12px;}
+    .cmi-gscore{font-size:12px; gap:5px;}
+    .cmi-gscore em{font-size:7px;} }
+  .cmi-row.n3{grid-template-columns:repeat(3,1fr); max-width:760px;}
+  .cmi-row.n2{grid-template-columns:repeat(2,1fr); max-width:520px;}
+  .cmi-row.n1{grid-template-columns:1fr; max-width:270px;}
+  .cmi-row{display:grid; grid-template-columns:repeat(4,1fr); gap:12px;
+    max-width:1000px; margin:14px auto 0;}
+  /* Casey, 16 Oct 2026: "Make %UC and DOM larger boxes like 30 day and 14
+     day." A one-line description made those two cards shallower than the
+     pair beneath them; every card is one height now. */
+  .cmi-card{background:#FFFDF8; border:1px solid var(--gold-line);
+    border-radius:11px; padding:13px 12px 11px; text-align:center;
+    display:flex; flex-direction:column; min-height:232px;
+    box-shadow:0 1px 4px rgba(60,45,10,.05);}
+  /* Casey, 15 Oct 2026: "LINES IN CURRENT MARKET SHOULD BE ON SAME LINE."
+     One title runs to one line and the next to two, so every row below
+     them used to start at a different height and the four bars stepped
+     down the row. The two text rows are fixed, so the figure, the bar and
+     the verdict all sit on one line across the four cards. */
+  .cmi-head{display:flex; align-items:center; justify-content:center;
+    gap:7px; height:30px;}
+  .cmi-ico{width:16px; height:16px; color:var(--gold-deep); flex:none;}
+  /* Capped so every title breaks to two lines rather than one card's
+     heading sitting a row shallower than its neighbours. */
+  .cmi-t{font-size:9.5px; font-weight:700; letter-spacing:.1em;
+    text-transform:uppercase; color:#4A4034; line-height:1.3;
+    max-width:168px;}
+  .cmi-n{font-family:'Playfair Display',Georgia,serif; font-size:34px;
+    font-weight:700; color:var(--gold-deep); line-height:1.05;
+    margin-top:5px;}
+  .cmi-d{font-size:10.5px; color:var(--muted); line-height:1.4;
+    margin-top:5px; height:30px; display:flex; align-items:center;
+    justify-content:center;}
+  .cmi-g{margin-top:9px;}
+  .cmi-ptr{position:relative; height:17px;}
+  .cmi-ptr i{position:absolute; bottom:0; transform:translateX(-50%);}
+  .cmi-ptr i b{display:block; font-family:'Lora',Georgia,serif;
+    font-size:9px; font-weight:700; color:#2B2318; margin-bottom:2px;
+    white-space:nowrap;}
+  .cmi-ptr i::after{content:""; display:block; margin:0 auto; width:0;
+    height:0; border-left:5px solid transparent;
+    border-right:5px solid transparent; border-top:7px solid #141009;}
+  .cmi-bar{position:relative; height:9px; border-radius:5px;
+    overflow:hidden; background:#E8E1D1;
+    box-shadow:inset 0 1px 2px rgba(60,45,10,.2);}
+  .cmi-bar .g-fill{position:absolute; inset:0;}
+  .cmi-scale{position:relative; height:11px; margin-top:4px;}
+  .cmi-scale span{position:absolute; top:0; transform:translateX(-50%);
+    font-size:7.5px; letter-spacing:.03em; color:#8A8071; white-space:nowrap;
+    font-family:'Lora',Georgia,serif;}
+  .cmi-scale .e.l{left:0; transform:none;}
+  .cmi-scale .e.r{right:0; left:auto; transform:none;}
+  .cmi-bands{position:relative; height:21px; margin-top:2px;}
+  .cmi-bands{height:12px;}
+  .cmi-bands span{position:absolute; top:0; font-size:8px; font-weight:700;
+    letter-spacing:.09em; text-transform:uppercase; line-height:1.2;
+    white-space:nowrap;}
+  .cmi-bands .e.l{left:0;} .cmi-bands .e.r{right:0;}
+  .cmi-bands .red{color:#B3261E;} .cmi-bands .yel{color:#9A7A0C;}
+  .cmi-bands .grn{color:#16823E;}
+  .cmi-verdict{margin-top:auto; padding-top:9px;}
+  .cmi-verdict::before{content:attr(data-v);}
+  .cmi-verdict{font-size:8.5px; font-weight:700; letter-spacing:.09em;
+    text-transform:uppercase; border-radius:999px; padding:6px 8px;
+    border:1px solid transparent;}
+  .cmi-verdict.red{color:#9E2118; background:#FBE9E7; border-color:#F0C8C3;}
+  .cmi-verdict.yel{color:#8A6C08; background:#FBF2D8; border-color:#EEDFAE;}
+  .cmi-verdict.grn{color:#136B34; background:#E6F4EA; border-color:#BFE0C9;}
+  .cmi-plain .cmi-n{margin-top:0;}
+
+  /* Casey, 2 Nov 2026: "this is too crowded." Three things were fighting
+     for the same room on the city pages. The capsule is gone (see
+     cmi_card), and these two go with it.
+
+     The title was capped at 168px, which on a card 300px wide broke
+     "AVERAGE DAYS ON MARKET (ACTIVE & PENDING)" into four lines inside a
+     30px box - so it spilled over the figure underneath and the two
+     printed on top of each other. The cap exists to stop one card's
+     heading sitting a row shallower than its neighbours; a fixed
+     two-line head does that job without the overflow, and at full width
+     every title fits those two lines.
+
+     The card then loses the capsule's height, so it is shorter rather
+     than carrying 40px of blank. */
+  .cmi-card.cmi-nv{min-height:166px; padding-bottom:13px;}
+  .cmi-nv .cmi-head{height:34px;}
+  .cmi-nv .cmi-t{max-width:none;}
+  .cmi-nv .cmi-g{margin-bottom:0;}
+  @media print{ .cmi-card.cmi-nv{min-height:0;} }
+
+  /* The one long scale, the key to every gauge above it. Same three
+     colours in the same order as the bars, blended on the same 2% so it
+     reads as the same instrument drawn wide. The thresholds move from
+     gauge to gauge, so this one carries none of them - just the
+     direction, said once instead of ten times. */
+  .cmi-legend{max-width:1000px; margin:30px auto 0; padding:0 2px;}
+  .cmi-legend-bar{height:11px; border-radius:6px;
+    box-shadow:inset 0 1px 2px rgba(60,45,10,.2);
+    background:linear-gradient(90deg,#C62828 0%,#C62828 31%,#E8B931 35%,
+      #E8B931 63%,#2E9B52 67%,#2E9B52 100%);}
+  .cmi-legend-ends{display:flex; justify-content:space-between;
+    margin-top:7px; font-size:11px; font-weight:700; letter-spacing:.16em;
+    text-transform:uppercase;}
+  .cmi-legend-ends .red{color:#B3261E;}
+  .cmi-legend-ends .mid{color:#9A7A0C;}
+  .cmi-legend-ends .grn{color:#16823E;}
+  @media (max-width:720px){
+    .cmi-legend{margin-top:16px;}
+    .cmi-legend-ends{font-size:9px; letter-spacing:.1em;} }
+
+  /* The one line that joins the market read to the pricing call. */
+  .ps-posture{max-width:760px; margin:0 auto 20px; text-align:center;
+    font-size:15.5px; line-height:1.55; color:var(--ink);}
+  .ps-posture b{color:var(--gold-deep);}
+  @media print{ .ps-posture{font-size:12.5px; margin-bottom:12px;} }
+  @media screen and (max-width:860px){ .cmi-row{grid-template-columns:repeat(2,1fr);} }
+  @media screen and (max-width:480px){ .cmi-row{grid-template-columns:1fr;} }
+  @media print{
+    /* A footer alone on a last page is the one break this document should
+       never take: it reads as a mistake. */
+    footer{break-before:avoid-page; page-break-before:avoid;}
+    .cmi-row{grid-template-columns:repeat(4,1fr) !important; gap:8px;
+      margin-top:8px;}
+    .cmi-row.n3{grid-template-columns:repeat(3,1fr) !important;}
+    .cmi-row.n2{grid-template-columns:repeat(2,1fr) !important;}
+    .cmi-card{padding:8px 7px 7px; border-radius:9px; box-shadow:none;
+      min-height:168px;}
+    .cmi-head{height:23px; gap:5px;}
+    .cmi-ico{width:13px; height:13px;}
+    .cmi-t{font-size:8px; letter-spacing:.07em; max-width:142px;}
+    .cmi-n{font-size:25px; margin-top:3px;}
+    .cmi-d{font-size:8.5px; margin-top:3px; height:23px;}
+    .cmi-g{margin-top:6px;}
+    .cmi-ptr{height:14px;} .cmi-ptr i b{font-size:7.5px; margin-bottom:1px;}
+    .cmi-bar{height:7px;}
+    .cmi-scale{height:9px; margin-top:3px;}
+    .cmi-scale span{font-size:6.5px;}
+    .cmi-bands{height:10px;} .cmi-bands span{font-size:6.8px;}
+    .cmi-verdict{font-size:7px; padding:4px 6px; padding-top:4px;}
+    .cmi-verdict{margin-top:auto;}
+  }
+  @media (max-width:640px){ .gauge{max-width:100%;} }
+  @media print{
+    .gauge{margin-top:2px !important; max-width:148px;}
+    .mc-stat .gauge, .ps-tile .gauge{padding-top:2px !important;}
+    .gauge-bar{height:6px;}
+    .gauge-ptr{height:6px;}
+    .gauge-ptr i{border-left-width:4px; border-right-width:4px;
+      border-top-width:6px;}
+    .gauge-ticks{height:8px; margin-top:1px;}
+    .gauge-ticks span{font-size:6.5px;}
+    .gauge-cls{margin-top:1px;}
+    .gauge-cls span{font-size:6.5px; padding:1px 6px; letter-spacing:.07em;}
+    .mc-stats .mc-stat{padding:8px 7px 7px;}
+    .cmi-ico{width:11px; height:11px; margin-right:4px;} }
+
+  /* ---- the Market Update band -------------------------------------- */
+  .lms-band{position:relative; overflow:hidden; background:var(--cream,#F7F2E7);
+    border-bottom:1px solid var(--gold-line); padding:26px 0 22px;}
+  .lms-photo{position:absolute; top:0; right:0; height:100%; width:24%;
+    object-fit:cover; opacity:.45; pointer-events:none;
+    -webkit-mask-image:linear-gradient(to left,#000 30%,transparent 100%);
+    mask-image:linear-gradient(to left,#000 30%,transparent 100%);}
+  .lms-bandinner{position:relative; max-width:760px; margin:0 auto;
+    padding:0 20px; text-align:center;}
+  .lms-meta{font-size:11.5px; font-weight:700; letter-spacing:.17em;
+    text-transform:uppercase; color:var(--muted); margin:16px 0 0;}
+  .lms-read{font-family:Georgia,serif; font-style:italic; font-size:17px;
+    line-height:1.55; color:var(--muted); max-width:640px;
+    margin:14px auto 0;}
+  @media (max-width:760px){ .lms-photo{display:none;} }
+
+  /* The Market Intelligence masthead: kicker, verdict capsule, headline. */
+  /* Casey, 27 Nov 2026: "More space between CST Market Intelligence
+     (make it larger), Large space between red flag headline." The
+     kicker names the whole instrument, so at 13px it was reading as
+     a caption on the line below it rather than as the banner over
+     the band. Larger, with room above and below, and the flag pushed
+     well clear of the headline it verdicts. */
+  /* Casey, 8 Dec 2026: "Small CST Market Intelligence Large Vienna
+     Va". The masthead and the town had the wrong weights - the brand
+     was set larger than the place, so every page opened by telling a
+     reader whose report it was before telling them where it was
+     about. The town is the title now and the brand sits over it. */
+  .lms-eyebrow{font-family:'Playfair Display',Georgia,serif; font-size:12px;
+    font-weight:700; letter-spacing:.26em; text-transform:uppercase;
+    color:var(--gold-deep); text-align:center; margin:8px 0 10px;
+    display:flex; align-items:center; justify-content:center; gap:14px;}
+  .lms-eyebrow:before, .lms-eyebrow:after{content:""; height:1px; width:46px;
+    background:var(--gold-line);}
+  .lms-sub2{font-family:'Playfair Display',Georgia,serif; font-size:44px;
+    font-weight:700; letter-spacing:.01em; line-height:1.08;
+    text-transform:none; color:var(--ink); margin:0 0 14px;}
+  .lms-head{font-family:'Playfair Display',Georgia,serif; font-size:35px;
+    font-weight:700; line-height:1.18; color:var(--ink); margin:0 0 13px;}
+  /* Group headings, Casey's reference: a circled mark, the name, and the
+     question the pair of cards answers. */
+  .lms-cmi .cmi-glabel{gap:13px;}
+  .lms-cmi .cmi-gring{display:inline-flex; align-items:center;
+    justify-content:center; width:40px; height:40px; border-radius:50%;
+    border:1px solid var(--gold-line); color:var(--gold-deep); flex:none;}
+  .lms-cmi .cmi-gi{width:19px; height:19px;}
+  .lms-cmi .cmi-gtw{display:flex; flex-direction:column; align-items:center;
+    gap:2px;}
+  .lms-cmi .cmi-gt{font-size:13px; letter-spacing:.14em;}
+  .lms-cmi .cmi-gq{font-family:Georgia,serif; font-style:italic;
+    font-size:12.5px; letter-spacing:0; text-transform:none;
+    color:var(--muted); white-space:nowrap;}
+  .lms-cmi .cmi-glabel{justify-content:center;}
+  .lms-cmi .cmi-gscore{margin-left:2px;}
+  /* Three names under one bar only work if they are allowed to wrap --
+     "BUYER'S MARKET" on one line is wider than a third of the bar. */
+  .lms-cmi .cmi-bands.wide{height:auto; display:flex;
+    justify-content:space-between; margin-top:4px;}
+  .lms-cmi .cmi-bands.wide span{position:static; font-size:9px;
+    line-height:1.3; white-space:normal; width:32%; text-align:center;}
+  .lms-cmi .cmi-bands.wide span:first-child{text-align:left;}
+  .lms-cmi .cmi-bands.wide span:last-child{text-align:right;}
+  .lms-cmi .cmi-bands .yel{color:#9A7A0C;}
+  .lms-eyebrow em{font-style:normal; font-size:.62em; vertical-align:.55em;
+    letter-spacing:0;}
+  .lms-head .lms-who{color:var(--gold-deep);}
+  .lms-cap{display:inline-flex; align-items:center; gap:9px;
+    padding:7px 20px; border-radius:22px; margin:0 auto 14px;
+    font-size:13px; font-weight:700; letter-spacing:.11em;
+    -webkit-print-color-adjust:exact; print-color-adjust:exact;}
+  .lms-capwrap{text-align:center; margin-top:26px;}
+  /* Two capsules sit on one line where there is room and stack where
+     there is not; the gap is the margin the single one already had. */
+  .lms-capwrap .lms-cap{margin:0 5px 14px;}
+  .lms-split{max-width:640px; margin:-4px auto 10px; font-size:15px;
+    line-height:1.5; color:var(--ink,#2B2B2B);}
+  .lms-alarm{max-width:640px; margin:0 auto 12px; font-size:13px;
+    font-weight:700; letter-spacing:.06em; text-transform:uppercase;
+    color:#B3261E;}
+  .lms-alarm strong{font-weight:700;}
+  .lms-cap .flagset{display:inline-flex; gap:2px;}
+  .lms-cap.red{background:#FBE9E7; color:#B3261E;}
+  .lms-cap.yellow{background:#F7EFD6; color:#8A6A2E;}
+  .lms-cap.green{background:#E8F1E8; color:#1B7A3D;}
+  /* The snapshot is read on a screen, not folded into a print sheet, so
+     the two groups sit side by side the way Casey's reference shows them
+     and fall back to the Roadmap's stacked 2x2 on a narrow window. */
+  /* The dashboard sits outside the page's text column: four cards need
+     more room than a column of reading width. */
+  .lms-dash{max-width:1160px; margin:0 auto; padding:0 24px;}
+  .lms-cmi{margin-bottom:28px;}
+  .lms-cmi .cmi-wrap{grid-template-columns:1fr 1fr; max-width:1120px;
+    gap:40px;}
+  .lms-cmi .cmi-wrap .cmi-row{max-width:none;}
+  @media (max-width:980px){ .lms-cmi .cmi-wrap{grid-template-columns:1fr;
+    max-width:560px; gap:18px;} }
+  @media (max-width:640px){ .lms-eyebrow{letter-spacing:.18em; font-size:10.5px;
+      gap:10px; margin:4px 0 8px;}
+    .lms-sub2{font-size:30px;}
+    .lms-eyebrow:before, .lms-eyebrow:after{width:28px;}
+    .lms-capwrap{margin-top:20px;}
+    .lms-cap{font-size:11px; letter-spacing:.07em; padding:6px 14px;} }
+
+  @media (max-width:560px){
+    .lms-dash{padding-left:16px; padding-right:16px;
+      box-sizing:border-box;}
+    .lms-dash *{max-width:100%;}
+  }
+  .cmi-bands, .cmi-verdict{display:none !important;}
+  .lms-dash{--cmi-w:1000px;}
+  .lms-dash .cmi-wrap{grid-template-columns:1fr !important;
+    max-width:var(--cmi-w);}
+  .lms-dash .cmi-wrap .cmi-row{max-width:var(--cmi-w);}
+  .lms-dash .cmi-gscore{display:none !important;}
+  .cmi-card{min-height:0 !important;}
+  .lms-dash .cmi-legend{margin:20px auto 0; padding:0;
+    max-width:var(--cmi-w); box-sizing:border-box;}
+  .cmi-legend-bar{height:7px; border-radius:4px;
+    overflow:hidden; background:linear-gradient(90deg,
+      #C62828 0%, #C62828 38%, #E8B931 42%, #E8B931 58%,
+      #2E9B52 62%, #2E9B52 100%);}
+  .cmi-legend-lbl{display:flex;
+    justify-content:space-between; margin-top:7px;
+    font-family:'Lora',Georgia,serif; font-size:11.5px;
+    font-weight:700; letter-spacing:.1em;
+    text-transform:uppercase;}
+  .cmi-legend-lbl span{flex:1;}
+  .cmi-legend-lbl .red{text-align:left; color:#C62828;}
+  .cmi-legend-lbl .yel{text-align:center; color:#8A6A2E;}
+  .cmi-legend-lbl .grn{text-align:right; color:#2E9B52;}
+  @media (max-width:560px){
+    .cmi-legend-lbl{font-size:9.5px; letter-spacing:.05em;}
+  }
+  /* end cmi-css */
+</style><!-- end cmi-band-css --></head>
+<body><nav class="crumbbar"><a href="https://cstmarketupdate.netlify.app/#">&larr; Market Snapshot</a><span class="crumb-sep">&rsaquo;</span><span class="crumb-current">Piedmont</span><span class="crumb-week">Week of December 9, 2026</span></nav>
+<div class="lms-band">
+  <div class="lms-bandinner">
+    <div class="lms-eyebrow"><span>PIEDMONTSNAPSHOT.COM</span></div>
+    <div class="lms-sub2">Piedmont VA</div><!-- seg-switch --><p class="mss-updated">Last Updated: December 9, 2026</p><!-- end seg-switch -->
+    <!--MSSED--><!--src VG9vIEZldyBOZXcgTGlzdGluZ3MgdG8gUmVhZCB0aGUgTWFya2V0IGluIFBpZWRtb250IEhvbWVzIOKAlCAxIG9mIDMgV2VudCBVbmRlciBDb250cmFjdCBIb21lcyB0aGF0IHNlbGwgaW4gdGhlIHNlbGxpbmcgd2luZG93IChmaXJzdCAzMCBkYXlzKSBnbyB1bmRlciBjb250cmFjdCBpbiAyNCBkYXlzLiBUaGUgNyBzdGlsbCBsaXN0ZWQgaGF2ZSBzYXQgNjQgZGF5cywgYW5kIHJlYWx0b3JzIGZhaWxlZCB0byBmaW5kIGJ1eWVycyBmb3IgNDIlIG9mIGxpc3RpbmdzIOKAlCBhIGZhaWxpbmcgZ3JhZGUu --><style>
+.mssed{max-width:760px;margin:0 auto 18px;text-align:center;
+  font-family:Georgia,'Times New Roman',serif;color:#222;}
+.mssed-mk{font:400 12px/1.4 Georgia,serif;letter-spacing:1px;
+  text-transform:uppercase;color:#806622;margin:0 0 6px;}
+.mssed-cm{font-style:italic;font-size:17px;line-height:1.5;margin:4px 0 14px;}
+.mssed-sub{font-family:Georgia,serif;font-size:22px;line-height:1.3;
+  font-weight:700;margin:14px 0 14px;padding-top:14px;
+  border-top:2px solid #B59A50;}
+.mssed-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:10px;margin:0 0 6px;}
+.mssed-tiles small{display:block;font-size:12px;letter-spacing:.5px;
+  text-transform:uppercase;color:#555;min-height:2.6em;}
+.mssed-tiles strong{display:block;color:#92752e;font-size:28px;line-height:1.2;}
+.mssed-tiles strong.na{font-size:16px;color:#777;}
+@media (max-width:480px){.mssed-tiles strong{font-size:22px;}
+  .mssed-sub{font-size:19px;}}
+</style><div class="mssed"><p class="mssed-mk">Piedmont Homes</p><h2 class="lms-head">33% of New Listings Went Under Contract as Buyers Continue to Pursue the Right Homes</h2><p class="mssed-cm">100% of recent contracts are contingent (1 of 1). The small sample limits conclusions about negotiating leverage.</p><h3 class="mssed-sub">With 42% of Listings Withdrawing Unsold, a Winning Pricing Strategy Is More Important Than Ever</h3><div class="mssed-tiles"><div><small>% Under Contract</small><strong>45%</strong></div><div><small>DOM — Recent Contracts</small><strong>24 Days</strong></div><div><small>DOM — Rest of Market</small><strong>64 Days</strong></div></div></div><!--/MSSED-->
+<div class="lms-capwrap"><div class="lms-cap yellow"><span class="flagset"><svg width="12" height="16" viewBox="0 0 21 27" aria-hidden="true" style="display:block"><rect x="1.5" y="0" width="1.8" height="27" rx=".9" fill="#5E5345"/><path d="M3.3 1.6 C8 0.2 13 3.4 18.6 1.8 L18.6 11.4 C13 13 8 9.8 3.3 11.2 Z" fill="#F2C117"/></svg></span><span>MOMENTUM &mdash; YELLOW FLAG</span></div><div class="lms-cap red"><span class="flagset"><svg width="12" height="16" viewBox="0 0 21 27" aria-hidden="true" style="display:block"><rect x="1.5" y="0" width="1.8" height="27" rx=".9" fill="#5E5345"/><path d="M3.3 1.6 C8 0.2 13 3.4 18.6 1.8 L18.6 11.4 C13 13 8 9.8 3.3 11.2 Z" fill="#D42A21"/></svg></span><span>CURRENT MARKET &mdash; RED FLAG</span></div><p class="lms-alarm"><strong>42%</strong> of Listings Withdrawing Unsold.</p></div>
+    <p class="lms-read">Weaker than the momentum: 42% of listings withdrew unsold — 5 of the last 12 — and 55% of the 11 homes standing today have no contract.</p>
+  </div>
+</div>
+<!-- mss-city-gauges -->
+<!-- mss-city-gauges-week December 9, 2026 -->
+<section class="wrap city-gauges">
+<!-- cst-windows --><style>.cstw{display:flex;align-items:center;gap:14px;max-width:760px;margin:18px auto 22px;padding:14px 20px;background:#FBF7EE;border:2px solid #A5813B;border-radius:12px;color:#14233F;text-decoration:none;font-family:Lora,Georgia,serif;box-shadow:0 4px 14px rgba(20,35,63,.08)}.cstw:hover{background:#F5EDDB}.cstw svg{flex:0 0 40px;width:40px;height:40px}.cstw b{display:block;font-size:19px;color:#0F1E3A}.cstw small{display:block;font:14px/1.35 "Source Sans 3","Segoe UI",Helvetica,Arial,sans-serif;color:#5B5140;margin-top:2px}.cstw em{margin-left:auto;font-style:normal;font-weight:700;color:#8A6420;font-size:22px}</style><a class="cstw" href="Piedmont_Market_Windows.html"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="2" y="6" width="16" height="28" rx="2" fill="#FFE3A0" stroke="#8A6420" stroke-width="2"/><rect x="22" y="6" width="16" height="28" rx="2" fill="#FFE3A0" stroke="#8A6420" stroke-width="2"/><path d="M2 20h16M10 6v28M22 20h16M30 6v28" stroke="#8A6420" stroke-width="1.6"/></svg><span><b>Two Windows for Piedmont Sellers</b><small>The Listing Window and the Selling Window: 33% of new listings under contract, 24 vs 64 days on market</small></span><em>&rarr;</em></a><!-- /cst-windows --><div class="cmi-wrap"><div class="cmi-group"><div class="cmi-glabel"><span class="cmi-gmark"></span><span class="cmi-gt">Momentum</span></div><h2 class="gauge-head"><span class="gauge-flag yel"><svg viewBox="0 0 21 27" width="14" height="18" aria-hidden="true" style="display:block"><rect x="1.5" y="0" width="1.8" height="27" rx=".9" fill="#5E5345"/><path d="M3.3 1.6 C8 0.2 13 3.4 18.6 1.8 L18.6 11.4 C13 13 8 9.8 3.3 11.2 Z" fill="currentColor"/></svg></span><span>Momentum is yellow because 33% of the last 30 days&rsquo; listings went under contract but 100% of those contracts are contingent.</span></h2><div class="cmi-row n4"><div class="cmi-card cmi-nv"><div class="cmi-head"><svg class="cmi-ico" viewBox="0 0 18 18" aria-hidden="true"><rect x="2.4" y="3.2" width="13.2" height="11.6" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M2.4 7h13.2M6 1.6v3M12 1.6v3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg><span class="cmi-t">New Listings Under Contract</span></div><div class="cmi-n uc30-n">33%</div><div class="cmi-d uc30-d">new listings</div><div class="cmi-g"><div class="cmi-ptr"><i style="left:47.14%"><b>33%</b></i></div><div class="cmi-bar"><span class="g-fill" style="background:linear-gradient(90deg,#C62828 0%, #C62828 33.71%, #E8B931 37.71%, #E8B931 55.14%, #2E9B52 59.14%, #2E9B52 100%)"></span></div><div class="cmi-scale"><span class="e l">0%</span><span class="e r">70%+</span><span style="left:35.71%">25%</span><span style="left:57.14%">40%</span></div></div></div><div class="cmi-card cmi-nv"><div class="cmi-head"><svg class="cmi-ico" viewBox="0 0 18 18" aria-hidden="true"><rect x="2.4" y="3.2" width="13.2" height="11.6" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M2.4 7h13.2M6 1.6v3M12 1.6v3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg><span class="cmi-t">Of Those, Contingent</span></div><div class="cmi-n">100%</div><div class="cmi-d">1 of 1 new contracts</div><div class="cmi-g"><div class="cmi-ptr"><i style="left:3%"><b>100%</b></i></div><div class="cmi-bar"><span class="g-fill" style="background:linear-gradient(90deg,#C62828 0%, #C62828 28%, #E8B931 32%, #E8B931 58%, #2E9B52 62%, #2E9B52 100%)"></span></div><div class="cmi-scale"><span class="e l">100%+</span><span class="e r">0%</span><span style="left:30%">70%</span><span style="left:60%">40%</span></div></div></div><div class="cmi-card cmi-nv"><div class="cmi-head"><svg class="cmi-ico" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="6.8" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M9 4.8V9l3 1.9" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="cmi-t">Days to Contract</span></div><div class="cmi-n">24</div><div class="cmi-d">4 homes, inside 30 days</div><div class="cmi-g"><div class="cmi-ptr"><i style="left:60%"><b>24</b></i></div><div class="cmi-bar"><span class="g-fill" style="background:linear-gradient(90deg,#C62828 0%, #C62828 48%, #E8B931 52%, #E8B931 81.33%, #2E9B52 85.33%, #2E9B52 100%)"></span></div><div class="cmi-scale"><span class="e l">60+</span><span class="e r">0</span><span style="left:50%">30</span><span style="left:83.33%">10</span></div></div></div><div class="cmi-card cmi-nv"><div class="cmi-head"><svg class="cmi-ico" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="6.8" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M9 4.8V9l3 1.9" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="cmi-t">Days on Market, The Rest</span></div><div class="cmi-n">64</div><div class="cmi-d">7 homes still listed</div><div class="cmi-g"><div class="cmi-ptr"><i style="left:36%"><b>64</b></i></div><div class="cmi-bar"><span class="g-fill" style="background:linear-gradient(90deg,#C62828 0%, #C62828 68%, #E8B931 72%, #E8B931 88%, #2E9B52 92%, #2E9B52 100%)"></span></div><div class="cmi-scale"><span class="e l">100+</span><span style="left:70%">30</span><span style="left:90%">10</span></div></div></div></div></div></div>
+<p class="gauge-std"><a href="https://samplesellerportal.netlify.app" target="_blank" rel="noopener"><b>CST Roadmap Standard</b><span>80% UC in first week, 0% Contingencies, Avg 6 DOM</span><em>CST Roadmap keeps sellers on the right track</em></a></p>
+<p class="gauge-concl">Good homes are selling. Overpriced and underprepared homes sit, and the ones that sit withdraw &mdash; a home that does not sell in its first 30 days has more than four times the chance of coming off the market unsold.</p>
+<!-- end-group:momentum -->
+<!-- mss-uc-map -->
+<section class="wrap hm-wrap">
+  <div class="hm-head">Active and Under Contract</div>
+    <p class="hm-std">Of the 11 homes listed, <strong>none</strong> meet the CST Standard &mdash; under contract in the first 10 days with no contingencies.</p>
+  <div class="hm-mapwrap"><div id="mss-uc-map-map" class="hm-map"></div><div class="hm-corner hm-corner-l"><b>33%</b><span>of homes listed in the last 30 days went under contract</span></div><div class="hm-corner hm-corner-r"><b>24/64</b><span>DOM recent listings going UC<br>DOM of those that did not</span></div></div>
+  <div class="hm-legend"><span><i class="red"></i>Active, no contract</span><span><i class="yel"></i>Contingent or 10+ days</span><span><i class="grn"></i>Meets CST Standard &mdash; pending in less than 10 days</span></div>
+  <div class="hm-keys"><div class="hm-key" data-map="mss-uc-map-map" data-n="1"><span class="hm-num yel">1</span><div><div class="hm-addr">6112 Tinley Mill Dr</div><div class="hm-a">$1,049,000 &middot; Contingent</div><div class="hm-b">24 days to contract &middot; 3,184 sq ft</div></div></div><div class="hm-key" data-map="mss-uc-map-map" data-n="2"><span class="hm-num yel">2</span><div><div class="hm-addr">5626 Mendelmore Way</div><div class="hm-a">$1,450,000 &middot; Contingent</div><div class="hm-b">17 days to contract &middot; 4,576 sq ft</div></div></div><div class="hm-key" data-map="mss-uc-map-map" data-n="3"><span class="hm-num yel">3</span><div><div class="hm-addr">6148 Michener Dr</div><div class="hm-a">$949,000 &middot; Contingent</div><div class="hm-b">95 days to contract &middot; 3,030 sq ft</div></div></div><div class="hm-key" data-map="mss-uc-map-map" data-n="4"><span class="hm-num yel">4</span><div><div class="hm-addr">5801 Serengeti Ct</div><div class="hm-a">$1,050,000 &middot; Contingent</div><div class="hm-b">27 days to contract &middot; 3,124 sq ft</div></div></div><div class="hm-key" data-map="mss-uc-map-map" data-n="5"><span class="hm-num red">5</span><div><div class="hm-addr">5856 Brandon Hill Loop</div><div class="hm-a">$1,149,000 &middot; Active</div><div class="hm-b">36 days on market &middot; 3,376 sq ft</div></div></div><div class="hm-key" data-map="mss-uc-map-map" data-n="6"><span class="hm-num red">6</span><div><div class="hm-addr">5554 Acerville Pl</div><div class="hm-a">$1,379,000 &middot; Active</div><div class="hm-b">48 days on market &middot; 3,929 sq ft</div></div></div><div class="hm-key" data-map="mss-uc-map-map" data-n="7"><span class="hm-num red">7</span><div><div class="hm-addr">13188 Piedmont Vista Dr</div><div class="hm-a">$1,100,000 &middot; Active</div><div class="hm-b">91 days on market &middot; 3,744 sq ft</div></div></div><div class="hm-key" data-map="mss-uc-map-map" data-n="8"><span class="hm-num red">8</span><div><div class="hm-addr">13160 Piedmont Vista Dr</div><div class="hm-a">$1,599,000 &middot; Active</div><div class="hm-b">107 days on market &middot; 4,664 sq ft</div></div></div><div class="hm-key" data-map="mss-uc-map-map" data-n="9"><span class="hm-num red">9</span><div><div class="hm-addr">13621 Piedmont Vista Dr</div><div class="hm-a">$1,189,900 &middot; Active</div><div class="hm-b">126 days on market &middot; 4,142 sq ft</div></div></div></div>
+  <details class="hm-more"><summary><span class="hm-more-open">More &mdash; go back 60 days (1 more)</span><span class="hm-more-shut">Show fewer</span></summary><div class="hm-keys"><div class="hm-key hm-key-rest"><span class="hm-num hm-num-plain yel"></span><div><div class="hm-addr">6032 Erinblair Loop</div><div class="hm-a">$999,900 &middot; Pending</div><div class="hm-b">26 days to contract &middot; 4,291 sq ft</div></div></div></div></details>
+  
+  <script>(window.__mss_maps=window.__mss_maps||[]).push({id:"mss-uc-map-map",pts:[{"lat":38.821621,"lon":-77.611016,"n":1,"cls":"yel","addr":"6112 Tinley Mill Dr","a":"$1,049,000 &middot; Contingent","b":"24 days to contract &middot; 3,184 sq ft","w":"s"},{"lat":38.836266,"lon":-77.619049,"n":2,"cls":"yel","addr":"5626 Mendelmore Way","a":"$1,450,000 &middot; Contingent","b":"17 days to contract &middot; 4,576 sq ft","w":"s"},{"lat":38.822204,"lon":-77.621886,"n":3,"cls":"yel","addr":"6148 Michener Dr","a":"$949,000 &middot; Contingent","b":"95 days to contract &middot; 3,030 sq ft","w":"s"},{"lat":38.823152,"lon":-77.612681,"n":4,"cls":"yel","addr":"5801 Serengeti Ct","a":"$1,050,000 &middot; Contingent","b":"27 days to contract &middot; 3,124 sq ft","w":"s"},{"lat":38.820132,"lon":-77.614396,"n":5,"cls":"red","addr":"5856 Brandon Hill Loop","a":"$1,149,000 &middot; Active","b":"36 days on market &middot; 3,376 sq ft","w":"s"},{"lat":38.833839,"lon":-77.616093,"n":6,"cls":"red","addr":"5554 Acerville Pl","a":"$1,379,000 &middot; Active","b":"48 days on market &middot; 3,929 sq ft","w":"s"},{"lat":38.829681,"lon":-77.615557,"n":7,"cls":"red","addr":"13188 Piedmont Vista Dr","a":"$1,100,000 &middot; Active","b":"91 days on market &middot; 3,744 sq ft","w":"s"},{"lat":38.829435,"lon":-77.616824,"n":8,"cls":"red","addr":"13160 Piedmont Vista Dr","a":"$1,599,000 &middot; Active","b":"107 days on market &middot; 4,664 sq ft","w":"s"},{"lat":38.822335,"lon":-77.611993,"n":9,"cls":"red","addr":"13621 Piedmont Vista Dr","a":"$1,189,900 &middot; Active","b":"126 days on market &middot; 4,142 sq ft","w":"s"}],play:1,hist:0});</script>
+</section>
+<!-- end mss-uc-map -->
+<div class="cmi-wrap"><div class="cmi-group"><div class="cmi-glabel"><span class="cmi-gmark"></span><span class="cmi-gt">Current Market</span></div><h2 class="gauge-head"><span class="gauge-flag red"><svg viewBox="0 0 21 27" width="14" height="18" aria-hidden="true" style="display:block"><rect x="1.5" y="0" width="1.8" height="27" rx=".9" fill="#5E5345"/><path d="M3.3 1.6 C8 0.2 13 3.4 18.6 1.8 L18.6 11.4 C13 13 8 9.8 3.3 11.2 Z" fill="currentColor"/></svg></span><span>Current Market is red because 58% selling and 42% withdrawing unsold and avg DOM 46.</span></h2><div class="cmi-row n2"><div class="cmi-card cmi-nv"><div class="cmi-head"><svg class="cmi-ico" viewBox="0 0 18 18" aria-hidden="true"><path d="M9 1.9l5.9 2.4v4.4c0 3.4-2.4 6-5.9 7.4-3.5-1.4-5.9-4-5.9-7.4V4.3z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><path d="M6.4 8.9l1.9 1.9 3.5-3.6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="cmi-t">Success Rate</span></div><div class="cmi-n">58%</div><div class="cmi-d">7 of 12 listings that ended</div><div class="cmi-g"><div class="cmi-ptr"><i style="left:58%"><b>58%</b></i></div><div class="cmi-bar"><span class="g-fill" style="background:linear-gradient(90deg,#C62828 0%, #C62828 58%, #E8B931 62%, #E8B931 78%, #2E9B52 82%, #2E9B52 100%)"></span></div><div class="cmi-scale"><span class="e l">0%</span><span class="e r">100%</span><span style="left:60%">60%</span><span style="left:80%">80%</span></div></div></div><div class="cmi-card cmi-nv"><div class="cmi-head"><svg class="cmi-ico" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="6.8" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M9 4.8V9l3 1.9" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="cmi-t">Avg. Days on Market</span></div><div class="cmi-n">46</div><div class="cmi-d">Average days on market across every listing, last 90 days</div><div class="cmi-g"><div class="cmi-ptr"><i style="left:61.67%"><b>46</b></i></div><div class="cmi-bar"><span class="g-fill" style="background:linear-gradient(90deg,#C62828 0%, #C62828 73%, #E8B931 77%, #E8B931 89.67%, #2E9B52 93.67%, #2E9B52 100%)"></span></div><div class="cmi-scale"><span class="e l">120+</span><span style="left:75%">30</span><span style="left:91.67%">10</span></div></div></div></div></div></div>
+<p class="gauge-std"><a href="https://samplesellerportal.netlify.app" target="_blank" rel="noopener"><b>CST Roadmap Standard</b><span>97% Success Rate, 74% sell over LP, avg DOM 6</span><em>CST Roadmap keeps sellers on the right track</em></a></p>
+<!-- end-group:current-market -->
+<!-- mss-sold-map -->
+<section class="wrap hm-wrap">
+  <div class="hm-head">Sold or Withdrawn in the Last 90 Days</div>
+    <p class="hm-std">Of the 12 homes that came off the market, <strong>none</strong> met the CST Standard &mdash; sold in the first 10 days and over list price.</p>
+  <div class="hm-mapwrap"><div id="mss-sold-map-map" class="hm-map"></div></div>
+  <div class="hm-legend"><span><i class="red"></i>Came off unsold</span><span><i class="yel"></i>Sold after 11+ days</span><span><i class="grn"></i>Meets CST Standard &mdash; sold in the first 10 days</span></div>
+  <div class="hm-keys"><div class="hm-key" data-map="mss-sold-map-map" data-n="1"><span class="hm-num yel">1</span><div><div class="hm-addr">5905 Flynnsbrooke Ter</div><div class="hm-a">$1,200,000 &middot; 96% of list</div><div class="hm-b">32 days on market &middot; 3,792 sq ft</div></div></div><div class="hm-key" data-map="mss-sold-map-map" data-n="2"><span class="hm-num yel">2</span><div><div class="hm-addr">14093 Burnley Glen Ct</div><div class="hm-a">$1,099,900 &middot; 100% of list</div><div class="hm-b">107 days on market &middot; 4,234 sq ft</div></div></div><div class="hm-key" data-map="mss-sold-map-map" data-n="3"><span class="hm-num red">3</span><div><div class="hm-addr">14970 Paloma Ct</div><div class="hm-a">$985,000 &middot; Withdrawn</div><div class="hm-b">0 days on market &middot; 3,162 sq ft</div></div></div><div class="hm-key" data-map="mss-sold-map-map" data-n="4"><span class="hm-num red">4</span><div><div class="hm-addr">14339 Chalfont Dr</div><div class="hm-a">$1,024,900 &middot; Expired</div><div class="hm-b">74 days on market &middot; 3,032 sq ft</div></div></div></div>
+  <details class="hm-more"><summary><span class="hm-more-open">More &mdash; go back 60 days (3 more)</span><span class="hm-more-shut">Show fewer</span></summary><div class="hm-keys"><div class="hm-key hm-key-rest"><span class="hm-num hm-num-plain grn"></span><div><div class="hm-addr">6448 Ashby Grove Loop</div><div class="hm-a">$725,000 &middot; 100% of list</div><div class="hm-b">8 days on market &middot; 1,792 sq ft</div></div></div><div class="hm-key hm-key-rest"><span class="hm-num hm-num-plain yel"></span><div><div class="hm-addr">5434 Sherman Oaks Ct</div><div class="hm-a">$900,000 &middot; 100% of list</div><div class="hm-b">81 days on market &middot; 3,268 sq ft</div></div></div><div class="hm-key hm-key-rest"><span class="hm-num hm-num-plain red"></span><div><div class="hm-addr">13160 Piedmont Vista Dr</div><div class="hm-a">$1,650,000 &middot; Expired</div><div class="hm-b">22 days on market &middot; 4,664 sq ft</div></div></div></div></details>
+  
+  <script>(window.__mss_maps=window.__mss_maps||[]).push({id:"mss-sold-map-map",pts:[{"lat":38.830554,"lon":-77.620592,"n":1,"cls":"yel","addr":"5905 Flynnsbrooke Ter","a":"$1,200,000 &middot; 96% of list","b":"32 days on market &middot; 3,792 sq ft","w":"s"},{"lat":38.829485,"lon":-77.610519,"n":2,"cls":"yel","addr":"14093 Burnley Glen Ct","a":"$1,099,900 &middot; 100% of list","b":"107 days on market &middot; 4,234 sq ft","w":"s"},{"lat":38.822764,"lon":-77.621574,"n":3,"cls":"red","addr":"14970 Paloma Ct","a":"$985,000 &middot; Withdrawn","b":"0 days on market &middot; 3,162 sq ft","w":"s"},{"lat":38.824868,"lon":-77.615316,"n":4,"cls":"red","addr":"14339 Chalfont Dr","a":"$1,024,900 &middot; Expired","b":"74 days on market &middot; 3,032 sq ft","w":"s"},{"lat":38.829435,"lon":-77.616824,"n":0,"cls":"red","addr":"13160 Piedmont Vista Dr","a":"$1,650,000 &middot; Expired","b":"22 days on market &middot; 4,664 sq ft","w":"s"},{"lat":38.819333,"lon":-77.627768,"n":0,"cls":"grn","addr":"6448 Ashby Grove Loop","a":"$725,000 &middot; 100% of list","b":"8 days on market &middot; 1,792 sq ft","w":"s"},{"lat":38.821339,"lon":-77.616187,"n":0,"cls":"yel","addr":"5434 Sherman Oaks Ct","a":"$900,000 &middot; 100% of list","b":"81 days on market &middot; 3,268 sq ft","w":"s"}],play:1,hist:0});</script>
+</section>
+<!-- end mss-sold-map -->
+<div class="cmi-wrap"><div class="cmi-group"><div class="cmi-glabel"><span class="cmi-gmark"></span><span class="cmi-gt">Year to Date</span></div><h2 class="gauge-head"><span>Piedmont year to date: sales up 23%, inventory up 34%, and 73% of this year&rsquo;s listings have sold</span></h2><div class="cmi-row n3"><div class="cmi-card cmi-nv"><div class="cmi-head"><svg class="cmi-ico" viewBox="0 0 18 18" aria-hidden="true"><path d="M2.6 8.2L9 2.6l6.4 5.6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M4.4 9.4v6h9.2v-6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="cmi-t">Year to Date Inventory</span></div><div class="cmi-n">+34%</div><div class="cmi-d">2026 inventory against 2025</div><div class="cmi-g"><div class="cmi-ptr"><i style="left:7.5%"><b>+34%</b></i></div><div class="cmi-bar"><span class="g-fill" style="background:linear-gradient(90deg,#C62828 0%, #C62828 35.5%, #E8B931 39.5%, #E8B931 60.5%, #2E9B52 64.5%, #2E9B52 100%)"></span></div><div class="cmi-scale"><span class="e l">40%+</span><span class="e r">-40%+</span><span style="left:37.5%">10%</span><span style="left:62.5%">-10%</span></div></div></div><div class="cmi-card cmi-nv"><div class="cmi-head"><svg class="cmi-ico" viewBox="0 0 18 18" aria-hidden="true"><rect x="2.4" y="3.2" width="13.2" height="11.6" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M2.4 7h13.2M6 1.6v3M12 1.6v3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg><span class="cmi-t">Year to Date Sales</span></div><div class="cmi-n">+23%</div><div class="cmi-d">2026 sales against 2025</div><div class="cmi-g"><div class="cmi-ptr"><i style="left:78.75%"><b>+23%</b></i></div><div class="cmi-bar"><span class="g-fill" style="background:linear-gradient(90deg,#C62828 0%, #C62828 35.5%, #E8B931 39.5%, #E8B931 60.5%, #2E9B52 64.5%, #2E9B52 100%)"></span></div><div class="cmi-scale"><span class="e l">-40%+</span><span class="e r">40%+</span><span style="left:37.5%">-10%</span><span style="left:62.5%">10%</span></div></div></div><div class="cmi-card cmi-nv"><div class="cmi-head"><svg class="cmi-ico" viewBox="0 0 18 18" aria-hidden="true"><path d="M9 1.9l5.9 2.4v4.4c0 3.4-2.4 6-5.9 7.4-3.5-1.4-5.9-4-5.9-7.4V4.3z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><path d="M6.4 8.9l1.9 1.9 3.5-3.6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="cmi-t">Year to Date Success Rate</span></div><div class="cmi-n">73%</div><div class="cmi-d">Of the homes listed this year, the share that sold</div><div class="cmi-g"><div class="cmi-ptr"><i style="left:73%"><b>73%</b></i></div><div class="cmi-bar"><span class="g-fill" style="background:linear-gradient(90deg,#C62828 0%, #C62828 68%, #E8B931 72%, #E8B931 78%, #2E9B52 82%, #2E9B52 100%)"></span></div><div class="cmi-scale"><span class="e l">0%</span><span class="e r">100%</span><span style="left:70%">70%</span><span style="left:80%">80%</span></div></div></div></div></div></div>
+<!-- end-group:year-to-date -->
+<!-- mss-closed-sales {"cs_above": "0%", "cs_lp": "98.7%"} -->
+<div class="cmi-legend"><div class="cmi-legend-bar"></div><div class="cmi-legend-ends"><span class="red">Buyers</span><span class="mid">Neutral</span><span class="grn">Sellers</span></div></div>
+</section>
+<!-- end mss-city-gauges -->
+
+
+<footer>
   <div class="wrap">
-    <!--CSTF--><div class="cstf"><div class="cstf-rm"><div class="cstf-rm-top"><i></i><svg class="cstf-rm-roof" viewBox="0 0 64 26" aria-hidden="true"><path d="M4 24 L32 3 L60 24" fill="none" stroke="#A5813B" stroke-width="2.2" stroke-linejoin="round"/><rect x="27.4" y="15.4" width="3.6" height="3.6" fill="#A5813B"/><rect x="33" y="15.4" width="3.6" height="3.6" fill="#A5813B"/><rect x="27.4" y="20.4" width="3.6" height="3.6" fill="#A5813B"/><rect x="33" y="20.4" width="3.6" height="3.6" fill="#A5813B"/></svg><i></i></div><p class="cstf-rm-k">Markets Change. Winning Strategies Don&rsquo;t.</p><p class="cstf-rm-lede">Our Seller Roadmaps have helped hundreds of sellers successfully navigate changing markets and maximize the return on their homes.</p><a class="cstf-rm-pic" href="https://samplesellerportal.netlify.app" target="_blank" rel="noopener"><img src="/roadmap_cover.jpg" width="760" height="579" loading="lazy" decoding="async" alt="The Casey Samson Team Gold Standard Seller Roadmap"></a><p class="cstf-rm-cap">The Casey Samson Team &mdash; Gold Standard Seller Roadmap<em>&trade;</em></p><a class="cstf-one" href="https://samplesellerportal.netlify.app" target="_blank" rel="noopener">Explore the Gold Standard Seller Roadmap <span aria-hidden="true">&rarr;</span></a></div><div class="cstf-card"><p class="cstf-title">The Casey Samson Team Advantage!</p><div class="cstf-row"><div class="cstf-c"><span class="n">$296.9M</span><span class="l">CST 1 Year Volume</span></div><div class="cstf-c"><span class="n">97%</span><span class="l">Success rate</span></div><div class="cstf-c"><span class="n">6</span><span class="l">Avg days on market</span></div><div class="cstf-c"><span class="n">102.4%</span><span class="l">Of original list price</span></div><div class="cstf-c"><span class="n">78%</span><span class="l">% Sold in first 10 days</span></div><div class="cstf-c"><span class="n">74%</span><span class="l">Sold above list price</span></div></div></div></div><style>
-.cstf{max-width:980px;margin:0 auto 18px;padding:16px 18px 14px;background:#fff;border:1px solid #D8C58F;border-radius:12px;text-align:center;}
-.cstf-head{font-family:'Playfair Display',Georgia,serif;font-size:clamp(18px,2.2vw,23px);font-weight:700;color:#1C1A16;margin:0 0 10px;}
-.cstf-head em{font-style:normal;font-size:.6em;vertical-align:super;}
-.cstf-card{border:1px solid #E6DCC3;border-radius:8px;padding:8px 6px;margin:0 0 12px;}
-.cstf-rm{position:relative;overflow:hidden;text-align:center;margin:16px 0 4px;padding:22px 26px 26px;border:1px solid rgba(165,129,59,.55);border-radius:4px;background:#FCF8F0;}
-.cstf-rm::before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(104deg,rgba(255,255,255,.9) 0 16%,rgba(248,240,226,0) 34%),linear-gradient(255deg,rgba(255,255,255,.85) 0 14%,rgba(248,240,226,0) 36%),radial-gradient(120% 80% at 50% 0,rgba(255,255,255,.75),rgba(255,255,255,0) 60%);}
-.cstf-rm > *{position:relative;}
-.cstf-rm-top{display:flex;align-items:center;justify-content:center;gap:14px;margin:0 auto 10px;max-width:760px;}
-.cstf-rm-top i{flex:1 1 auto;height:1px;background:rgba(165,129,59,.65);max-width:300px;}
-svg.cstf-rm-roof{flex:none;width:58px;height:24px;display:block;}
-.cstf-rm-k{font-family:'Playfair Display',Georgia,serif;font-size:clamp(16px,2vw,22px);font-weight:700;color:#1A1713;margin:0 0 6px;}
-.cstf-rm-lede{font-family:'Lora',Georgia,serif;font-size:clamp(14px,1.5vw,16.5px);line-height:1.6;max-width:680px;margin:0 auto 16px;color:#5C5244;}
-.cstf-rm-pic{display:block;width:min(100%,460px);margin:0 auto;border-radius:6px;overflow:hidden;box-shadow:0 4px 16px rgba(60,44,16,.22);}
-.cstf-rm-pic img{display:block;width:100%;height:auto;}
-.cstf-rm-pic:hover{box-shadow:0 6px 22px rgba(60,44,16,.34);}
-.cstf-rm-cap{font-family:'Playfair Display',Georgia,serif;font-size:clamp(14px,1.7vw,18px);font-weight:700;color:#8A6A2E;margin:12px 0 0;}
-.cstf-rm-cap em{font-style:normal;font-size:.55em;vertical-align:super;}
-.cstf-rm-w{font-family:'Playfair Display',Georgia,serif;font-size:clamp(34px,5.6vw,58px);font-weight:700;line-height:1.04;margin:0 0 4px;color:#9E7A2E;background:linear-gradient(176deg,#E0BF6A 4%,#C9A24A 34%,#9E7A2E 72%,#7C5E26 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;}
-.cstf-rm-w em{font-style:normal;font-size:.3em;vertical-align:super;-webkit-text-fill-color:#A5813B;color:#A5813B;}
-.cstf-rm-g{display:flex;align-items:center;justify-content:center;gap:16px;margin:2px auto 10px;max-width:860px;}
-.cstf-rm-g i{flex:1 1 auto;height:1px;background:rgba(165,129,59,.55);max-width:150px;}
-.cstf-rm-g span{flex:none;font-family:'Playfair Display',Georgia,serif;font-style:italic;font-weight:700;font-size:clamp(18px,2.9vw,31px);color:#B08A32;}
-.cstf-rm-g{margin-bottom:18px;}
-/* The two lines under the tagline came out 27 Nov 2026. Casey:
-   "we mention strategy on 5 lines" - the band alone said it four
-   times in six lines, and the two that went were the two that only
-   restated what the headline and the tagline already say. */
-.cstf-title{font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:#8A6A22;margin:0 0 6px;padding-bottom:6px;border-bottom:1px solid #E6DCC3;}
-/* Six columns, and the market name takes the first one on its own.
-   Casey, 9 Nov 2026: "The stats need to line up one over the same
-   stat." The grid was seven columns from when the team row carried a
-   sales count; with that cell removed the team row filled columns 1-6
-   and the market row - whose name spans two - started its figures at
-   column 3, so the market's success rate sat under the team's days on
-   market and every reading was one column out. The first column is
-   wider than the rest so the name still has room, the same way the
-   flier's band is built. */
-.cstf-row{display:grid;grid-template-columns:1.5fr repeat(5,1fr);}
-.cstf-row.mkt{margin-top:6px;padding-top:6px;border-top:1px dashed #E6DCC3;}
-.cstf-c{padding:4px 6px;}
-.cstf-c .n{display:block;font-family:'Playfair Display',Georgia,serif;font-size:19px;font-weight:700;color:#8A6A22;line-height:1.1;}
-.cstf-row.mkt .cstf-c .n{color:#1C1A16;}
-.cstf-c .l{display:block;font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;color:#6B6152;margin-top:3px;line-height:1.35;}
-.cstf-c.lab{display:flex;align-items:center;justify-content:center;text-align:center;font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#8A6A22;}
-.cstf-boxes{display:grid;grid-template-columns:auto repeat(3,1fr);gap:10px;align-items:center;}
-.cstf-sauce{font-family:'Playfair Display',Georgia,serif;font-size:16px;font-weight:700;color:#1C1A16;}
-a.cstf-box{display:block;background:#1B2236;border-radius:6px;padding:9px 10px;text-decoration:none;font-family:'Playfair Display',Georgia,serif;font-size:15px;font-weight:700;color:#E2C37A;}
-a.cstf-box:hover{background:#26304B;}
-a.cstf-one{display:block;margin:14px auto 0;max-width:720px;padding:15px 18px;text-align:center;background:#1B2236;border-radius:8px;text-decoration:none;font-family:'Playfair Display',Georgia,serif;font-size:16px;font-weight:700;color:#E2C37A;}
-a.cstf-one:hover{background:#26304B;}
-/* Inside the Roadmap block the button is the gold one from Casey's
-   screenshot - sized to its words, not a navy bar across the page. */
-.cstf-rm a.cstf-one{display:inline-block;margin:16px 0 0;max-width:none;padding:14px 42px;border-radius:9px;color:#FFFDF7;font-size:clamp(16px,2.1vw,24px);background:linear-gradient(180deg,#C9A24A 0%,#A5813B 52%,#8A6A2E 100%);box-shadow:0 3px 10px rgba(124,94,38,.34),inset 0 1px 0 rgba(255,255,255,.35);}
-.cstf-rm a.cstf-one:hover{background:linear-gradient(180deg,#D4AF4F 0%,#A5813B 52%,#7C5E26 100%);}
-@media (max-width:760px){.cstf-row{grid-template-columns:repeat(2,1fr);}.cstf-c.lab{grid-column:span 2;justify-content:center;padding-left:0;}.cstf-boxes{grid-template-columns:1fr;}}
-@media print{.cstf{break-inside:avoid;}}
-</style><!--/CSTF-->
+    <!--CSTF--><div class="cstf"><section class="msnap" aria-labelledby="msnap-h"><p class="msnap-eye">CST Market Intelligence<em>&trade;</em></p><h2 class="msnap-ask" id="msnap-h">How&rsquo;s the Market for My Home?</h2><div class="msnap-rule"></div><p class="msnap-brand">My Snapshot<em>&trade;</em></p><p class="msnap-tag">Your Home. Your Neighborhood. Your Market.</p><p class="msnap-lede">Get a complimentary, personalized Market Snapshot focused exclusively on homes similar to yours.</p><ul class="msnap-three"><li><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="2" y="7" width="20" height="10" rx="1.5" transform="rotate(-20 12 12)"/><path d="M7.2 9.1l1 2M10.4 7.9l1.6 3.4M13.9 6.6l1 2" transform="rotate(-20 12 12)"/></svg></span>Similar Size</li><li><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3.5 10.5L12 4l8.5 6.5V20a1 1 0 0 1-1 1h-15a1 1 0 0 1-1-1z"/></svg></span>Similar Age</li><li><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 21s7-5.3 7-11a7 7 0 1 0-14 0c0 5.7 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg></span>Your Immediate Area</li></ul><p class="msnap-lede">Discover buyer demand, market momentum, success rates, recent sales and current competition for homes like yours.</p><div class="msnap-card"><form name="my-snapshot" method="POST" data-netlify="true" action="/got_it" netlify-honeypot="company-name"><input type="hidden" name="form-name" value="my-snapshot"><p class="msnap-hp"><label>Do not fill this in <input name="company-name" tabindex="-1" autocomplete="off"></label></p><label class="msnap-lab" for="msnap-addr">Property Address</label><input class="msnap-in" id="msnap-addr" name="property-address" type="text" required autocomplete="street-address" placeholder="Street address, city, ZIP"><label class="msnap-lab" for="msnap-mail">Email Address</label><input class="msnap-in" id="msnap-mail" name="email" type="email" required autocomplete="email" placeholder="Enter your email address"><button class="msnap-go" type="submit">Request My Snapshot<em>&trade;</em> <span aria-hidden="true">&rarr;</span></button><p class="msnap-fine"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>Your email address will be used <b>ONLY</b> to deliver your My Snapshot<em>&trade;</em>. No mailing lists. No marketing emails. No obligation.</span></p></form></div><p class="msnap-trio">Complimentary <i>|</i> Confidential <i>|</i> No Obligation</p><p class="msnap-by">Powered by CSTsnapshot.com</p></section><div class="cstf-card"><p class="cstf-title">The Casey Samson Team Advantage!</p><div class="cstf-row"><div class="cstf-c"><span class="n">$296.9M</span><span class="l">CST 1 Year Volume</span></div><div class="cstf-c"><span class="n">97%</span><span class="l">Success rate</span></div><div class="cstf-c"><span class="n">6</span><span class="l">Avg days on market</span></div><div class="cstf-c"><span class="n">102.4%</span><span class="l">Of original list price</span></div><div class="cstf-c"><span class="n">78%</span><span class="l">% Sold in first 10 days</span></div><div class="cstf-c"><span class="n">74%</span><span class="l">Sold above list price</span></div></div><div class="cstf-row mkt"><div class="cstf-c lab">Rest of Piedmont Market</div><div class="cstf-c"><span class="n">58%</span><span class="l">Success rate</span></div><div class="cstf-c"><span class="n">46</span><span class="l">Avg days on market</span></div><div class="cstf-c"><span class="n">98.7%</span><span class="l">Of list price</span></div><div class="cstf-c"><span class="n">&mdash;</span><span class="l">% Sold in first 10 days</span></div><div class="cstf-c"><span class="n">0%</span><span class="l">Sold above list price</span></div></div></div></div><link rel="stylesheet" href="/shared/91d0d7008580.css">
+<!--/CSTF-->
     <style>/* mss-build */
   .mss-build{display:block; margin-top:7px; font-family:Georgia,serif;
      font-size:10px; letter-spacing:.18em; color:#C9BFAE;}
@@ -580,7 +1135,7 @@ a.cstf-one:hover{background:#26304B;}
 /* end mss-build */</style><span class="mss-build">BUILD f6d2a0</span><div class="produced">Produced by G-TEAM Realty Group, Powered by CST</div>
     <div class="mss-call-line">To find out what your home is really worth, call John&hellip;</div>
     <div class="contact-line">John Grzejka</div>
-    <div class="copy">© 2026 The Casey Samson Team LLC. All Rights Reserved.​‌​‌​​​​‌​‌​‌​‌‌‌‌​​‌‌​‌​​​‌​​‌‌</div>
+    <div class="copy">© 2026 The Casey Samson Team LLC. All Rights Reserved.‌​‌​‌​​‌‌​‌‌​​‌​‌​‌​​‌‌‌​‌‌‌‌​​‌</div>
   </div><!-- mss-flier-link --><div class="fl-row">Printable two-page flier: <a href="https://cstmarketupdate.netlify.app/piedmont_flier">Piedmont</a></div><!-- end mss-flier-link --></footer>
 
 <script>
@@ -629,5 +1184,19 @@ a.cstf-one:hover{background:#26304B;}
     });
   })();
 </script>
-<!-- end mss-segtab-js --></body>
+<!-- end mss-segtab-js -->
+
+<script src="/shared/home-map.js"></script>
+<script>/* seg-switch-js */
+(function(){
+  var w = document.querySelector('.mss-picks');
+  if (!w) return;
+  w.addEventListener('change', function(e){
+    var t = e.target;
+    if (t && t.classList.contains('mss-pick') && t.value)
+      window.location.href = t.value;
+  });
+})();
+/* end seg-switch-js */</script>
+</body>
 </html>
