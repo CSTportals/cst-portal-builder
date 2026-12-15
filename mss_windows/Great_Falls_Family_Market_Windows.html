@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Two Windows for Great Falls Sellers — Family Home Market</title>
+<meta name="description" content="Great Falls family home market: 44% of homes listed in the last 30 days went under contract, 75% of those contracts are contingent; 18 days on market for recent contracts vs 36 for the rest. December 9, 2026.">
+<link rel="stylesheet" href="flier-fonts.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#E9E4D8;font-family:'Source Sans 3','Source Sans Pro','Segoe UI',Helvetica,Arial,sans-serif;color:#14233F;padding:12px 0 40px}
+.wcard{--u:min(1px,calc((100vw - 24px)/1240));width:calc(1240*var(--u));margin:0 auto;background:#FBF7EE;
+  box-shadow:0 10px 40px rgba(20,35,63,.18);overflow:hidden}
+.u{font-size:calc(var(--s)*var(--u))}
+.w-hero{position:relative;height:calc(362*var(--u));background:radial-gradient(120% 140% at 85% 30%,#2B4470 0%,#18294A 45%,#101C35 100%);
+  color:#fff;padding:calc(30*var(--u)) calc(52*var(--u)) 0;overflow:hidden}
+.w-house{position:absolute;right:calc(4*var(--u));bottom:calc(2*var(--u));width:calc(440*var(--u));height:calc(283*var(--u))}
+.w-dom{font-weight:700;letter-spacing:.06em;color:#D9B25C;--s:30}
+.w-date{position:absolute;right:calc(32*var(--u));top:calc(26*var(--u));--s:26;font-weight:600;color:#F4EEDF}
+.w-title{font-family:'Lora',Georgia,serif;font-weight:600;line-height:1.04;margin-top:calc(14*var(--u));position:relative;
+  text-shadow:0 2px 14px rgba(0,0,0,.45)}
+.w-rule{width:calc(208*var(--u));height:calc(3*var(--u));background:linear-gradient(90deg,#B98B33,#E7C677,#B98B33);
+  margin:calc(20*var(--u)) 0 calc(12*var(--u)) calc(12*var(--u))}
+.w-subt{font-family:'Lora',Georgia,serif;font-style:italic;--s:40;color:#F6F0E2;padding-left:calc(12*var(--u))}
+.gold-bar{height:calc(7*var(--u));background:linear-gradient(90deg,#9C7428,#E3C277 30%,#B98B33 60%,#E3C277 85%,#9C7428)}
+.w-cols{display:grid;grid-template-columns:1fr 1fr;padding:calc(38*var(--u)) calc(48*var(--u)) calc(26*var(--u))}
+.w-col+.w-col{border-left:calc(1.5*var(--u)) solid #CDBF9F;padding-left:calc(32*var(--u))}
+.w-col:first-child{padding-right:calc(26*var(--u))}
+.w-eye{--s:27;font-weight:700;letter-spacing:.07em;color:#8A6420}
+.w-h{font-family:'Lora',Georgia,serif;font-weight:600;--s:56;color:#0F1E3A;line-height:1.1;margin:calc(14*var(--u)) 0 calc(10*var(--u));white-space:nowrap}
+.w-q{--s:26;white-space:nowrap;letter-spacing:-.01em;font-weight:700;color:#14233F;margin-bottom:calc(16*var(--u))}
+.w-p{--s:23;line-height:1.42;letter-spacing:-.005em;color:#2A3448}
+.w-stats{margin:calc(10*var(--u)) calc(30*var(--u)) 0;background:linear-gradient(180deg,#F1E8D6,#EADFC8);border-radius:calc(8*var(--u));
+  display:grid;grid-template-columns:repeat(4,1fr);padding:calc(18*var(--u)) 0 calc(26*var(--u))}
+.w-stat{text-align:center;position:relative}
+.w-stat+.w-stat:before{content:"";position:absolute;left:0;top:calc(52*var(--u));bottom:calc(30*var(--u));border-left:calc(1.5*var(--u)) solid #C8B48E}
+.w-stat svg{width:calc(64*var(--u));height:calc(64*var(--u));color:#8A6420;stroke:currentColor;fill:none;stroke-width:2.6;stroke-linejoin:round;stroke-linecap:round}
+.w-lab{--s:31;font-weight:600;color:#14233F;margin-top:calc(8*var(--u))}
+.w-num{font-family:'Lora',Georgia,serif;font-weight:700;--s:104;line-height:1.02;letter-spacing:-.01em;
+  background:linear-gradient(180deg,#A87A2A 0%,#7B5410 70%,#6A470C 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.w-legend{display:flex;justify-content:center;align-items:center;padding:calc(24*var(--u)) calc(30*var(--u)) calc(30*var(--u))}
+.w-legend span{--s:25;white-space:nowrap;font-weight:700;padding:calc(5*var(--u)) calc(14*var(--u));border-radius:calc(30*var(--u))}
+.w-legend span.on{background:#fff;box-shadow:0 0 0 calc(2*var(--u)) currentColor}
+.w-legend i{display:block;width:calc(1.5*var(--u));height:calc(34*var(--u));background:#B8A27A;margin:0 calc(16*var(--u))}
+.w-foot{background:#13213D;color:#fff;text-align:center;padding:calc(28*var(--u)) 0 calc(34*var(--u))}
+.w-team{display:flex;align-items:center;justify-content:center;gap:calc(36*var(--u));font-family:'Cinzel','Lora',Georgia,serif;
+  font-weight:600;--s:50;color:#E2BE6B;letter-spacing:.02em}
+.w-team:before,.w-team:after{content:"";width:calc(158*var(--u));height:calc(2*var(--u));background:#C9A055}
+.w-contact{--s:33;margin-top:calc(8*var(--u));color:#F3EEE4}
+.w-contact b{display:inline-block;width:calc(2*var(--u));height:calc(30*var(--u));background:#C9A055;margin:0 calc(30*var(--u));vertical-align:-10%}
+.w-contact a{color:inherit;text-decoration:none}
+.w-back{width:calc(1240*var(--u));margin:calc(16*var(--u)) auto 0;padding:0 8px;--s:22;font-size:max(14px,calc(22*var(--u)))}
+.w-back a{color:#8A6420;font-weight:700;text-decoration:none}
+</style></head>
+<body>
+<main class="wcard" id="windows">
+ <header class="w-hero"><svg class="w-house" viewBox="0 0 560 360" aria-hidden="true">
+<defs><radialGradient id="glow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#FFD98A" stop-opacity=".55"/><stop offset="1" stop-color="#FFD98A" stop-opacity="0"/></radialGradient>
+<linearGradient id="lit" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE7A8"/><stop offset="1" stop-color="#E9B95A"/></linearGradient></defs>
+<g fill="none" stroke="#C9A55A" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" opacity=".9">
+<path d="M70 150 L280 40 L490 150"/><path d="M95 140 V330 H465 V140"/><path d="M250 40 V20 H275 V53"/>
+<path d="M30 330 H530"/><path d="M230 330 V250 H330 V330"/><path d="M220 250 L280 205 L340 250"/>
+<path d="M240 250 V330 M320 250 V330"/><path d="M262 268 H298 V330 H262 Z"/>
+<path d="M125 175 h50 v60 h-50 z M150 175 v60 M125 205 h50"/><path d="M385 175 h50 v60 h-50 z M410 175 v60 M385 205 h50"/>
+<path d="M125 260 h50 v50 h-50 z M150 260 v50"/><path d="M385 260 h50 v50 h-50 z M410 260 v50"/>
+<path d="M118 175 v60 M182 175 v60 M378 175 v60 M442 175 v60"/>
+<path d="M255 120 a25 25 0 0 1 50 0 v18 h-50 z"/>
+</g>
+<circle cx="150" cy="205" r="70" fill="url(#glow)"/><circle cx="410" cy="205" r="70" fill="url(#glow)"/>
+<g fill="url(#lit)" opacity=".92"><rect x="127" y="177" width="21" height="26"/><rect x="152" y="177" width="21" height="26"/>
+<rect x="127" y="207" width="21" height="26"/><rect x="152" y="207" width="21" height="26"/>
+<rect x="387" y="177" width="21" height="26"/><rect x="412" y="177" width="21" height="26"/>
+<rect x="387" y="207" width="21" height="26"/><rect x="412" y="207" width="21" height="26"/></g>
+<g fill="none" stroke="#7E9A6A" stroke-width="2" opacity=".55"><path d="M500 330 C470 300 480 240 520 230 C560 240 570 300 540 330"/><path d="M520 330 V270"/>
+<path d="M40 330 C20 305 30 265 60 258 C90 265 95 305 78 330"/><path d="M60 330 V285"/></g>
+</svg>
+  <div class="w-dom u">GREATFALLSSNAPSHOT.COM</div>
+  <div class="w-date u">December 9, 2026</div>
+  <h1 class="w-title u" style="--s:70">Two Windows for<br>Great Falls Sellers</h1>
+  <div class="w-rule"></div>
+  <div class="w-subt u">Family Home Market</div>
+ </header>
+ <div class="gold-bar"></div>
+ <section class="w-cols">
+  <div class="w-col"><div class="w-eye u">BEFORE YOU LIST</div><h2 class="w-h u">The Listing Window</h2>
+   <div class="w-q u">Are buyers out?</div>
+   <p class="w-p u">Look at the percentage of homes listed in the last 30 days going under contract and the percentage of those contracts that are contingent.</p></div>
+  <div class="w-col"><div class="w-eye u">AFTER YOU LAUNCH</div><h2 class="w-h u">The Selling Window</h2>
+   <div class="w-q u">How much does the selling window matter?</div>
+   <p class="w-p u">Compare the average days on market for homes capturing the selling window with those that do not.</p></div>
+ </section>
+ <section class="w-stats"><div class="w-stat"><svg viewBox="0 0 64 64" aria-hidden="true"><g transform="scale(2.6667)" stroke-width="1"><path d="m11 17 2 2a1 1 0 1 0 3-3"/><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4"/><path d="m21 3 1 11h-2"/><path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3"/><path d="M3 4h8"/></g></svg><div class="w-lab u">Contracts</div><div class="w-num u">44%</div></div><div class="w-stat"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M14 6 H40 L50 16 V58 H14 Z" /><path d="M40 6 V16 H50" /><path d="M21 24 H42 M21 32 H42 M21 40 H32" /><path d="M30 48 L35 53 L45 42" /></svg><div class="w-lab u">Contingencies</div><div class="w-num u">75%</div></div><div class="w-stat"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="12" width="48" height="44" rx="4" /><path d="M8 24 H56 M20 6 V16 M44 6 V16" /><g stroke="none" fill="currentColor"><rect x="16" y="30" width="7" height="6"/><rect x="28.5" y="30" width="7" height="6"/><rect x="41" y="30" width="7" height="6"/><rect x="16" y="42" width="7" height="6"/><rect x="28.5" y="42" width="7" height="6"/><rect x="41" y="42" width="7" height="6"/></g></svg><div class="w-lab u">DOM Contracts</div><div class="w-num u">18</div></div><div class="w-stat"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="12" width="48" height="44" rx="4" /><path d="M8 24 H56 M20 6 V16 M44 6 V16" /><g stroke="none" fill="currentColor"><rect x="16" y="30" width="7" height="6"/><rect x="28.5" y="30" width="7" height="6"/><rect x="41" y="30" width="7" height="6"/><rect x="16" y="42" width="7" height="6"/><rect x="28.5" y="42" width="7" height="6"/><rect x="41" y="42" width="7" height="6"/></g></svg><div class="w-lab u">DOM Rest</div><div class="w-num u">36</div></div></section>
+ <div class="w-legend"><span class="u" style="color:#9B2B1F">Under 20% — Weak</span><i></i><span class="u" style="color:#8A6420">20–30% — Moderate</span><i></i><span class="u" style="color:#7A5A1E">31–39% — Active</span><i></i><span class="u on" style="color:#2F6B2A">40%+ — Open</span></div>
+ <div class="gold-bar"></div>
+ <footer class="w-foot"><div class="w-team u">THE CASEY SAMSON TEAM</div>
+  <div class="w-contact u"><a href="mailto:casey@caseysamson.com">casey@caseysamson.com</a><b></b><a href="tel:7035082535">703-508-2535</a></div></footer>
+</main>
+<p class="w-back"><a href="Great_Falls_Family_Market_Snapshot.html">&larr; Great Falls Family Market Snapshot</a></p>
+</body></html>

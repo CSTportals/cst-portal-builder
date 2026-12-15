@@ -157,8 +157,10 @@ P = sales price (starts at the Customary card; a contract or sale price replaces
 1. Unzip the package into its own folder. Unprefixed `*_Market_Snapshot.html` → `mss_pages/`; `TH_*` → `mss_pages_townhome/` without the prefix; `*_Flier.html` + `flier-fonts.css` → `mss_fliers/`.
 2. `map_embed.html` → `templates/MSS_Map.html`, `TH_map_embed.html` → `templates/MSS_Map_Townhome.html`, keeping the `?seg=` / resize snippet after the last `show('Luxury');`. Skip CO, MD and WV pages.
 3. Back up `market_cache.json`, run `python3 refresh_cache_from_mss.py`, spot-check a few markets.
-4. Run `python3 mss_cta.py <package folder>` on the CST pages before Casey uploads them.
+4. Run `python3 mss_cta.py <package folder>` on the CST pages before Casey uploads them. It also writes each resale market's `<Town>_<Seg>_Market_Windows.html` into the package and links it from the snapshot page.
 5. Commit, rebuild the Sample, send zips and a push notification.
+
+**Two Windows for <Town> Sellers** (`market_windows.py`, Casey 15 Dec 2026) — one page per resale market (Family, Luxury and single-segment detached pages; not New Homes, town homes or county overviews that lack the figures): navy hero with the market's SNAPSHOT.COM domain and date, The Listing Window / The Selling Window, Contracts % · Contingencies % · DOM Contracts · DOM Rest from the Momentum gauges, the Under 20% Weak / 20–30% Moderate / 31–39% Active / 40%+ Open legend (the market's band circled), CST footer. A market missing any figure gets no page and no link. Snapshot pages get a "Two Windows for <Town> Sellers" link above the Momentum gauges (each tab of the combined town page too). `refresh_cache_from_mss.py` rebuilds mss_windows/; `mss_cta.py` writes them into the package; `--png` renders 1240 px images to output/market_windows/. Seller-site snapshot copies drop the link (private_label.mss_copy).
 
 **Seller Roadmap block on market pages** — "If you are thinking of selling, our Seller Roadmaps have helped hundreds of sellers successfully navigate changing markets and maximize the return on their homes." + "See a Sample Seller Roadmap →" (samplesellerportal.netlify.app) + "Request a Roadmap for My Home →" (mailto Pricing@caseysamson.com). Automatic on PL market copies (`private_label.mss_copy`); `mss_cta.py` for the CST package.
 
