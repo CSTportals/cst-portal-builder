@@ -243,6 +243,7 @@
   },
   "roadmap_title": "Gold Standard Seller Roadmap",
   "roadmap_sales_record": true,
+  "story_windows": true,
   "buyer_portal": {
     "live": true,
     "display_address": "6804 Lake Anne Court",
