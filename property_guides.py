@@ -1073,6 +1073,13 @@ def build(p, which=("roadmap", "mss", "moveup", "buyer")):
     # show it and link from it (Strategy Track Record, 25 Nov 2026).
     if "roadmap" in which:
         track_record_to_roadmap(s_dir / "index.html", rm)
+        # Casey, 15 Dec 2026: the Two Windows story (market row over the CST
+        # row) opens the Roadmap -- Sample preview until approved.
+        try:
+            import roadmap_story
+            roadmap_story.to_roadmap(p, rm)
+        except Exception as e:  # never stop a build over the story block
+            print("  Two Windows story skipped:", e)
     if "roadmap" in which and (h := roadmap_guide(p, s_dir)):
         (s_dir / f"{pre}_Roadmap_Guide.html").write_text(h.replace("__BACK__", rm.name), encoding="utf-8")
         made.append("roadmap")
