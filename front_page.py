@@ -251,7 +251,8 @@ def two_windows(seg, info, mrow):
             f'<span>{esc(AGENT)} | {esc(PHONE)} | {esc(EMAIL)}</span></div></div>')
     return (f'<section class="fp-sec fp-windows">'
             f'<h2>Two Windows for Home Sellers</h2>{cols}'
-            f'<div class="fp-panel"><p class="fp-mkt">{esc(market)}</p>'
+            f'<div class="fp-panel"><div class="fp-picks" aria-label="Choose a market"></div>'
+            f'<p class="fp-mkt">{esc(market)}</p>'
             f'<p class="fp-scope">{esc(scope)}</p>{grid}{leg}{defs}</div>'
             f'<h3 class="fp-tag">The Opportunity Is Real. The Window Is Limited.</h3>'
             f'<div class="fp-c"><button type="button" class="fp-print">Print Two Windows Card</button></div>'
@@ -486,6 +487,12 @@ body{background:#F6F4EE !important;color:#142736}
 .fp-windows .fp-two>div{text-align:center}
 .fp-panel{background:#EAE3D1;padding:18px 20px;margin:18px 0}
 .fp-mkt{text-align:center;font-weight:700;font-size:18px;margin:0}
+.fp-picks{display:flex;justify-content:center;flex-wrap:wrap;gap:10px 16px;margin:0 0 14px}
+.fp-pick{display:flex;flex-direction:column;align-items:center;gap:3px}
+.fp-pick span{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#94743c}
+.fp-pick select{font:600 16px/1.2 inherit;color:#142736;background:#fff;border:1px solid #B59A50;border-radius:999px;padding:9px 34px 9px 16px;min-height:44px;-webkit-appearance:none;appearance:none;
+ background-image:url("data:image/svg+xml;charset=utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%23142736'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 13px center;background-size:10px 6px;cursor:pointer}
+.fp-pick select:focus-visible{outline:2px solid #142736;outline-offset:2px}
 .fp-stats{display:grid;gap:14px;margin:14px 0 6px}
 .fp-stats.n4{grid-template-columns:repeat(4,1fr)}.fp-stats.n3{grid-template-columns:repeat(3,1fr)}
 .fp-stats.n2{grid-template-columns:repeat(2,1fr)}.fp-stats.n1{grid-template-columns:1fr}
@@ -593,6 +600,35 @@ JS = r"""
     var b = e.target.closest && e.target.closest('.fp-print');
     if (!b) return;
     fill(); window.print();
+  });
+  // Casey, 15 Dec 2026: the market options sit right over the Two Windows
+  // table, so it is obvious the table changes with them. These selects
+  // mirror the navigator's own (State, Property Type, Market Segment) and
+  // drive them, so the map, the stories and this table all follow.
+  function mirror(){
+    var src = document.querySelectorAll('.mss-picks select');
+    document.querySelectorAll('.fp-picks').forEach(function(host){
+      host.innerHTML = '';
+      if (!src.length) { host.hidden = true; return; }
+      src.forEach(function(s){
+        var lab = document.createElement('label'); lab.className = 'fp-pick';
+        var cap = document.createElement('span');
+        cap.textContent = s.getAttribute('aria-label') || '';
+        var c = s.cloneNode(true); c.value = s.value;
+        c.addEventListener('change', function(){
+          s.value = c.value; s.dispatchEvent(new Event('change'));
+          setTimeout(mirror, 60);
+        });
+        lab.appendChild(cap); lab.appendChild(c); host.appendChild(lab);
+      });
+    });
+  }
+  function later(){ setTimeout(mirror, 0); }
+  if (document.readyState !== 'loading') later();
+  else document.addEventListener('DOMContentLoaded', later);
+  document.addEventListener('click', function(e){
+    if (e.target.closest && e.target.closest('.umap-tabs button, .umap-mx-swap'))
+      setTimeout(mirror, 60);
   });
   // Back to the map lands on the filters, not under the sticky top.
   document.addEventListener('click', function(e){
