@@ -95,21 +95,17 @@ def _stat(label, val, unit, sub):
 
 
 def _story(fig, town, seg, f30):
-    lst = f"{town} {seg.lower()} homes" if seg else f"{town} homes"
+    # Casey, 15 Dec 2026: "cut way back ... Half that" -- three short lines.
+    lst = f"{town} {seg.lower()} listings" if seg else f"{town} listings"
     c, k, du, dr = fig["contracts"], fig["contingent"], fig["dom_uc"], fig["dom_rest"]
     s = []
     if c is not None:
-        s.append(f"Of the {lst} listed in the last 30 days, {c}% are already under contract"
-                 + (f", and {k}% of those contracts carry contingencies." if k is not None else "."))
+        s.append(f"{c}% of new {lst} are under contract"
+                 + (f", {k}% of those contingent." if k is not None else "."))
     if du is not None and dr is not None:
-        s.append(f"The homes that catch the selling window go under contract in {du} days; "
-                 f"the rest of the market has been sitting {dr} days.")
-    cst = []
-    if f30:
-        cst.append(f"{f30}% of our homes go under contract in their first 30 days")
-    cst.append(f"only {CST_CONTINGENT}% with a contingency")
-    cst.append(f"and {CST_OVER_LIST}% sell over list price")
-    s.append("The Casey Samson Team listings are built to catch that window: " + ", ".join(cst) + ".")
+        s.append(f"Homes that catch the window sell in {du} days; the rest sit {dr}.")
+    s.append(f"Ours: {f30}% under contract in 30 days, {CST_OVER_LIST}% over list." if f30
+             else f"Ours: {CST_OVER_LIST}% sell over list.")
     return " ".join(s)
 
 
@@ -173,7 +169,6 @@ def block_html(p):
     rec = f"CST: MLS Bright{f', {hit} of {tot} sales under contract within 30 days' if tot else ''}."
     return f"""<!--RST--><style>{CSS}</style>
 <section class="rst" id="two-windows"><div class="rst-in">
-<div class="rst-eye">Before we talk price, read the market</div>
 <h2 class="rst-h">Two Windows for {_e(town)} Sellers</h2>
 <p class="rst-seg">{_e(seg + ' Homes' if seg else 'Resale Homes')} &middot; Single-Family Resale</p>
 <div class="rst-cols"><div><div class="rst-eye">Before you list</div><h3>The Listing Window</h3><b>Are buyers out?</b>
