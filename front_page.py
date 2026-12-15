@@ -638,7 +638,7 @@ def rewrite(s, hero_src="fp_hero.jpg"):
     legal = re.search(r"<footer>(.*?)</footer>", s, re.S)
     mast = (f'{MARK}<header class="fp-mast"><div class="fp-meta"><a class="fp-domain" href="https://cstsnapshot.com">CSTSNAPSHOT.COM</a>'
             f'<span>{esc(info0["week"])}</span></div>'
-            f'<h1><a class="mh-home" href="https://cstsnapshot.com">MARKET SNAPSHOT™</a></h1>'
+            f'<h1><a class="mh-home" href="https://cstsnapshot.com">CSTSnapshot</a></h1>'
             f'<p class="fp-news">Your Local Real Estate News Source</p>'
             f'<p class="fp-states">Virginia · Maryland · West Virginia</p>'
             f'<span class="fp-today"></span></header>'
