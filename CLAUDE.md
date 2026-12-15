@@ -18,6 +18,10 @@ source of truth for the CST portal builder.
    templates/MSS_Map_Townhome.html (keep the ?seg=/resize snippet), run
    `python3 refresh_cache_from_mss.py` (caches them as TH_<page>), commit.
    A town home property uses "market": {"slug": "TH_<page>"}; see townhome_mss.py.
+7. Front page (Casey's approved news layout, 15 Dec 2026; NOT live until Casey approves):
+   `python3 front_page.py <package_dir> [index.html ...] [--out DIR]` rewrites the package's
+   *index.html pages (masthead + CST photo, map untouched, Two Windows + 7x5 print card,
+   regional/current/local stories with CST home photos, My Snapshot, Seller Roadmap footer).
 
 ## Rules for working in this repo
 - This repo IS the builder. Never keep builder changes only in the workspace.
