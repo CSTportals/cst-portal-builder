@@ -459,7 +459,7 @@ CSS = r"""
 body{background:#F6F4EE !important;color:#142736}
 .fp-mast{background:#142736;color:#fff;text-align:center;padding:22px 28px 22px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
 .fp-mast .fp-meta{display:flex;justify-content:space-between;gap:12px;max-width:1240px;margin:0 auto;font-size:15px}
-.fp-mast .fp-meta b{color:#B59A50;font-weight:500;letter-spacing:.02em}
+.fp-mast .fp-meta .fp-domain{color:#B59A50;font-weight:500;letter-spacing:.02em;text-decoration:none}
 .fp-mast h1{font-size:clamp(28px,4.2vw,44px);font-weight:600;margin:6px 0 4px;letter-spacing:.01em}
 .fp-mast h1 a{color:#fff;text-decoration:none}
 .fp-mast .fp-news{color:#B59A50;font-size:clamp(19px,2.6vw,30px);font-weight:600;margin:0 0 10px}
@@ -636,9 +636,9 @@ def rewrite(s, hero_src="fp_hero.jpg"):
 
     # 1 masthead
     legal = re.search(r"<footer>(.*?)</footer>", s, re.S)
-    mast = (f'{MARK}<header class="fp-mast"><div class="fp-meta"><b>CSTSNAPSHOT.COM</b>'
+    mast = (f'{MARK}<header class="fp-mast"><div class="fp-meta"><a class="fp-domain" href="https://cstsnapshot.com">CSTSNAPSHOT.COM</a>'
             f'<span>{esc(info0["week"])}</span></div>'
-            f'<h1><a class="mh-home" href="{esc(info0["base"])}">MARKET SNAPSHOT™</a></h1>'
+            f'<h1><a class="mh-home" href="https://cstsnapshot.com">MARKET SNAPSHOT™</a></h1>'
             f'<p class="fp-news">Your Local Real Estate News Source</p>'
             f'<p class="fp-states">Virginia · Maryland · West Virginia</p>'
             f'<span class="fp-today"></span></header>'
@@ -696,6 +696,8 @@ def rewrite(s, hero_src="fp_hero.jpg"):
         _, end = json.JSONDecoder().raw_decode(s[k:])
         s = s[:k] + json.dumps(heads, ensure_ascii=False) + s[k + end:]
 
+    # Casey, 15 Dec 2026: "Title CSTSnapshot. link cstsnapshot.com"
+    s = re.sub(r"<title>.*?</title>", f"<title>CSTSnapshot — {esc(info0['state'])} Market Snapshot™</title>", s, count=1, flags=re.S)
     s = s.replace("</head>", CSS + "\n</head>", 1)
     s = s.replace("</body>", JS + "\n</body>", 1)
     return s
