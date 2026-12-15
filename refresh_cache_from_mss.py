@@ -196,6 +196,10 @@ def main():
         n += 1
     cache_f.write_text(json.dumps(cache, indent=1))
     print(f"refreshed {n} markets")
+    # Casey, 15 Dec 2026: "Two Windows for <Town> Sellers" page per resale
+    # market (mss_windows/), linked from its snapshot page.
+    import market_windows
+    market_windows.main([])
     if no_uc:
         print(f"{len(no_uc)} page(s) carry no % under contract (kept last value): " + ", ".join(no_uc))
 
