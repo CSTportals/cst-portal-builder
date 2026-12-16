@@ -1,0 +1,447 @@
+{
+  "address": "6804 Lake Anne Ct",
+  "city": "Warrenton",
+  "state": "Virginia",
+  "state_abbr": "VA",
+  "zip": "20187",
+  "county": "Fauquier County",
+  "congestion_fees": false,
+  "report_date": "Tuesday, December 15, 2026",
+  "prefix": "6804_Lake_Anne",
+  "listing_url": "6804LakeAnne.com",
+  "portal_url": "https://6804lakeanna.netlify.app",
+  "include_tracker": true,
+  "property_type": "single family",
+  "asset_dir": "assets/6804_Lake_Anne",
+  "hero_photo": "6804_Lake_Anne_front.jpg",
+  "photos": [
+    "6804_Lake_Anne_front.jpg"
+  ],
+  "subject": {
+    "built": 2016,
+    "sf": 2408,
+    "lot": 10498,
+    "assessment": 721100
+  },
+  "values": {
+    "dated": 682935,
+    "customary": 758816,
+    "customary_list": null,
+    "premium": 819522,
+    "upgrades": 0,
+    "preview_override": 799000,
+    "coming_soon_override": 750000,
+    "fallback_override": 725000,
+    "deep_override": 700000,
+    "worksheet_note": "CST worksheet dated Tuesday, December 15, 2026 (6804 Lake Anne Ct, Warrenton). Values: Dated $682,935, Customary $758,816, Premium $819,522, Functional Issues and Extraordinary Upgrades $0. New listing line: Preview $799,000, Coming Soon $750,000, Fall Back $725,000, 0 Showings $700,000 (Casey corrected the worksheet's $675,000 to $700,000 on 15 Dec). Worksheet header: % under contract 50%, success rate 100%. Comps are the five closed sales in the worksheet's market snapshot. Competition customary is the snapshot's customary figure (3140 Lake Wesley Ct $820,601; the Pending summary row shows $757,816). Subject facts from the Fauquier tax record (Brookside Phase 10-A, lot 84): 4 bedrooms, 3.5 baths, unfinished basement. Online values row blank on the worksheet."
+  },
+  "comps": {
+    "rows": [
+      [
+        "7550 Edington Dr",
+        2012,
+        3412,
+        33986,
+        855300,
+        839375
+      ],
+      [
+        "7136 Shepherdstown Rd",
+        2014,
+        2276,
+        7405,
+        771500,
+        825000
+      ],
+      [
+        "3104 Lake Wesley Ct",
+        2012,
+        2200,
+        12567,
+        732200,
+        777500
+      ],
+      [
+        "7438 Lake Willow Ct",
+        2018,
+        1728,
+        8542,
+        684800,
+        739500
+      ],
+      [
+        "6766 Lake Anne Ct",
+        2015,
+        1729,
+        10620,
+        643700,
+        708000
+      ]
+    ],
+    "customary": {
+      "7550 Edington Dr": 850174,
+      "7136 Shepherdstown Rd": 795505,
+      "3104 Lake Wesley Ct": 761685,
+      "7438 Lake Willow Ct": 712588,
+      "6766 Lake Anne Ct": 680874
+    },
+    "dom": {
+      "7550 Edington Dr": 0,
+      "7136 Shepherdstown Rd": 15,
+      "3104 Lake Wesley Ct": 69,
+      "7438 Lake Willow Ct": 7,
+      "6766 Lake Anne Ct": 13
+    },
+    "list": {
+      "7550 Edington Dr": 850000,
+      "7136 Shepherdstown Rd": 829000,
+      "3104 Lake Wesley Ct": 799000,
+      "7438 Lake Willow Ct": 739000,
+      "6766 Lake Anne Ct": 715000
+    },
+    "summary": [
+      [
+        "Age &amp; Size &mdash; 3 sales",
+        2015,
+        2417,
+        10832,
+        816500,
+        850833
+      ],
+      [
+        "Price Range &mdash; 5 sales",
+        2014,
+        2269,
+        14624,
+        737500,
+        777875
+      ]
+    ],
+    "summary_ppsf": {
+      "Age &amp; Size &mdash; 3 sales": {
+        "ppsf": 352
+      },
+      "Price Range &mdash; 5 sales": {
+        "ppsf": 343
+      }
+    },
+    "summary_customary": {
+      "Age &amp; Size &mdash; 3 sales": 753220,
+      "Price Range &mdash; 5 sales": 764413
+    },
+    "subject_value": 758816
+  },
+  "market": {
+    "name": "Warrenton Family Market",
+    "slug": "Warrenton_Family_Market_Snapshot",
+    "stats": null,
+    "absorption": null
+  },
+  "competition": [
+    {
+      "status": "Active Under Contract",
+      "address": "3140 Lake Wesley Ct",
+      "dom": 17,
+      "built": 2012,
+      "sf": 3142,
+      "lot": 12798,
+      "assessment": 787800,
+      "list": 840000
+    },
+    {
+      "status": "Active",
+      "address": "7197 N Starcrest Dr",
+      "dom": 4,
+      "built": 1986,
+      "sf": 1626,
+      "lot": 63323,
+      "assessment": 558900,
+      "list": 739000
+    }
+  ],
+  "notes": [],
+  "zillow_compare": true,
+  "market_map": {
+    "subject": [
+      38.746301,
+      -77.699969
+    ],
+    "subject_dir": "bottom",
+    "subject_dir_solds": "bottom",
+    "solds": [
+      {
+        "address": "7550 Edington Dr",
+        "sale": 839375,
+        "list": 850000,
+        "orig_list": 850000,
+        "dom": 0,
+        "status": "Sold",
+        "lat": 38.734593,
+        "lng": -77.695154
+      },
+      {
+        "address": "7136 Shepherdstown Rd",
+        "sale": 825000,
+        "list": 829000,
+        "orig_list": 829000,
+        "dom": 15,
+        "status": "Sold",
+        "lat": 38.743875,
+        "lng": -77.690985
+      },
+      {
+        "address": "3104 Lake Wesley Ct",
+        "sale": 777500,
+        "list": 799000,
+        "orig_list": 799000,
+        "dom": 69,
+        "status": "Sold",
+        "lat": 38.736616,
+        "lng": -77.700515
+      },
+      {
+        "address": "7438 Lake Willow Ct",
+        "sale": 739500,
+        "list": 739000,
+        "orig_list": 739000,
+        "dom": 7,
+        "status": "Sold",
+        "lat": 38.743629,
+        "lng": -77.704482
+      },
+      {
+        "address": "6766 Lake Anne Ct",
+        "sale": 708000,
+        "list": 715000,
+        "orig_list": 715000,
+        "dom": 13,
+        "status": "Sold",
+        "lat": 38.746578,
+        "lng": -77.698522
+      }
+    ],
+    "listings": [
+      {
+        "address": "3140 Lake Wesley Ct",
+        "status": "Active Under Contract",
+        "list": 840000,
+        "dom": 17,
+        "customary": 820601,
+        "lat": 38.736549,
+        "lng": -77.699884
+      },
+      {
+        "address": "7197 N Starcrest Dr",
+        "status": "Active",
+        "list": 739000,
+        "dom": 4,
+        "customary": 528895,
+        "lat": 38.738575,
+        "lng": -77.685125
+      }
+    ]
+  },
+  "roadmap_title": "Gold Standard Seller Roadmap",
+  "roadmap_sales_record": true,
+  "story_windows": true,
+  "buyer_portal": {
+    "live": true,
+    "display_address": "6804 Lake Anne Court",
+    "asset_dir": "assets/6804_Lake_Anne/buyer",
+    "hero_photo": "6804_Lake_Anne_front.jpg",
+    "pricing_pdf": "6804_Lake_Anne_Buyer_Report.pdf",
+    "facts": [
+      [
+        "4",
+        "Bedrooms"
+      ],
+      [
+        "3.5",
+        "Baths"
+      ],
+      [
+        "2,408",
+        "Above grade SF"
+      ],
+      [
+        "2016",
+        "Year built"
+      ]
+    ],
+    "url": "https://buylakeanna.netlify.app",
+    "deploy_to": "https://buylakeanna.netlify.app",
+    "list_price": 750000,
+    "status_line": "Coming Soon",
+    "contacts": {
+      "names": "Casey Samson",
+      "team": "The Casey Samson Team &middot; Samson Properties",
+      "lines": [
+        [
+          "Casey Samson",
+          "703-508-2535",
+          "Casey@caseysamson.com"
+        ]
+      ],
+      "office": "Samson Properties &middot; Northern Virginia"
+    },
+    "headline": "A 2016 Brookside colonial with 4 bedrooms, 3.5 baths and a two-car garage, minutes from Vint Hill Village in Warrenton.",
+    "amenities_lede": "Vint Hill Village&rsquo;s park, winery and restaurants a few minutes east; Old Town Warrenton a short drive west.",
+    "amenities": [
+      {
+        "title": "Getting Around",
+        "items": [
+          [
+            "Route 29 / I-66",
+            "Gainesville interchange",
+            "15 min"
+          ],
+          [
+            "Old Town Warrenton",
+            "Main Street",
+            "15 min"
+          ],
+          [
+            "Dulles International",
+            "IAD",
+            "40 min"
+          ]
+        ]
+      },
+      {
+        "title": "Dining",
+        "items": [
+          [
+            "Jackleg Pizza Company",
+            "Vint Hill",
+            "5 min"
+          ],
+          [
+            "Covert Cafe",
+            "Vint Hill",
+            "5 min"
+          ],
+          [
+            "Cast Iron Craft House",
+            "Old Town Warrenton",
+            "15 min"
+          ]
+        ]
+      },
+      {
+        "title": "Shopping and Every Day",
+        "items": [
+          [
+            "Harris Teeter",
+            "Fletcher Dr, Warrenton",
+            "14 min"
+          ],
+          [
+            "Giant Food",
+            "W Lee Hwy, Warrenton",
+            "14 min"
+          ],
+          [
+            "Safeway",
+            "W Lee Hwy, Warrenton",
+            "15 min"
+          ]
+        ]
+      },
+      {
+        "title": "Parks and Recreation",
+        "items": [
+          [
+            "Vint Hill Village Green",
+            "Pickleball and events",
+            "4 min"
+          ],
+          [
+            "Vint Hill Playground",
+            "",
+            "4 min"
+          ],
+          [
+            "Vint Hill Farms Park",
+            "Creek-side trail",
+            "6 min"
+          ],
+          [
+            "Vint Hill Craft Winery",
+            "Tastings",
+            "5 min"
+          ]
+        ]
+      }
+    ],
+    "locator_map": {
+      "title": "The Neighborhood",
+      "lede": "Vint Hill Village sits just east, with its green, winery and restaurants. The arrows point to everything past the edge of the map.",
+      "center": {
+        "lat": 38.746301,
+        "lng": -77.699969,
+        "label": "6804 Lake Anne Ct"
+      },
+      "pins": [
+        {
+          "name": "Vint Hill Village Green",
+          "sub": "Pickleball and events",
+          "lat": 38.7432529,
+          "lng": -77.6823518
+        },
+        {
+          "name": "Vint Hill Playground",
+          "sub": "Playground",
+          "lat": 38.7418006,
+          "lng": -77.6805161
+        },
+        {
+          "name": "Vint Hill Craft Winery",
+          "sub": "Tastings",
+          "lat": 38.742856,
+          "lng": -77.675806
+        },
+        {
+          "name": "Jackleg Pizza Company",
+          "sub": "Vint Hill",
+          "lat": 38.7438241,
+          "lng": -77.6754374
+        },
+        {
+          "name": "Vint Hill Farms Park",
+          "sub": "Creek-side trail",
+          "lat": 38.7545858,
+          "lng": -77.6766009
+        }
+      ],
+      "arrows": [
+        [
+          260,
+          [
+            "Old Town Warrenton",
+            "Main Street &middot; 15 min"
+          ]
+        ],
+        [
+          30,
+          [
+            "Gainesville &amp; I-66",
+            "15 min"
+          ]
+        ],
+        [
+          250,
+          [
+            "Harris Teeter &amp; Giant",
+            "14 min"
+          ]
+        ]
+      ]
+    },
+    "highlights": [
+      "Built 2016",
+      "2,408 SF above grade",
+      "4 bedrooms, 3.5 baths",
+      "Two-car garage"
+    ]
+  }
+}
