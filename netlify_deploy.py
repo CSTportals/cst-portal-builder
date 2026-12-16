@@ -8,7 +8,9 @@ Each output folder already names its site in DEPLOY.txt ("Deploy this folder
 to: https://<name>.netlify.app"), derived by the builder from the address:
 <number><street> for the Roadmap, buy<street> for the Buyer Portal, or the
 property file's override. This script reads that line -- it never invents a
-name -- creates the site if it does not exist yet, and deploys the folder.
+name -- updates that site if it already exists in the team (it is looked up
+by its netlify.app name, so no duplicate is made), creates it only when the
+name is free, and deploys the folder.
 
     python3 netlify_deploy.py properties/6522_spring.json            # both sites
     python3 netlify_deploy.py properties/6522_spring.json --roadmap  # Roadmap only
@@ -98,6 +100,12 @@ def ensure_site(name, dry=False):
     """Return (site, created). Creates the site under exactly this name."""
     code, site = _req("GET", f"/sites/{name}.netlify.app")
     if code == 200:
+        # A site that builds from a Git repo (cstmarketupdate) is never
+        # overwritten by a folder upload: its next Git build would undo it.
+        repo = (site.get("build_settings") or {}).get("repo_url")
+        if repo:
+            raise NetlifyError(f"{name}.netlify.app deploys from {repo}; not "
+                               "uploading a folder over it. Check DEPLOY.txt.")
         return site, False
     if dry and code == 401:
         return {"name": name, "id": None}, None
