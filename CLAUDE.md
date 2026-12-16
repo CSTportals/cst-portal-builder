@@ -8,6 +8,10 @@ source of truth for the CST portal builder.
 3. Build:  python3 build_portal.py properties/X.json
            python3 build_buyer_portal.py properties/X.json   (also writes <prefix>_Buyer_Small)
            python3 check_portal.py <stem>
+           python3 netlify_deploy.py properties/X.json   (publishes the Roadmap and Buyer
+           Portal to the sites named in each folder's DEPLOY.txt, creating them if new;
+           refuses on a check_portal failure; needs api.netlify.com allowed and a Netlify
+           token as a Network secret or NETLIFY_AUTH_TOKEN)
 4. After EVERY builder change: commit and push here.
 5. New MSS package each week: copy its *_Market_Snapshot.html pages into mss_pages/,
    copy its *_Flier.html pages and flier-fonts.css into mss_fliers/ (private-label homes
