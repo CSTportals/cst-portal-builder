@@ -178,7 +178,7 @@ def block_html(p):
 <div class="rst-story"><h3>{_e(head)}</h3><p>{_e(_story(fig, town, seg, f30))}</p></div>
 <div class="rst-row"><div class="rst-lab">{_e(mname)}</div><div class="rst-stats">{market}</div></div>
 <div class="rst-legend">Listing window: {legend}</div>
-<div class="rst-row cst"><div class="rst-lab">The Casey Samson Team Track Record</div><div class="rst-stats">{cst}</div></div>
+<div class="rst-row cst"><div class="rst-lab">CST Roadmap Track Record</div><div class="rst-stats">{cst}</div></div>
 <p class="rst-src">Market: CST Market Snapshot (MLS Bright){_e(date)}. {_e(rec)}</p>
 </div></section>
 <!--/RST-->
