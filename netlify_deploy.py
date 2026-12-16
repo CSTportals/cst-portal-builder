@@ -16,6 +16,7 @@ name is free, and deploys the folder.
     python3 netlify_deploy.py properties/6522_spring.json --roadmap  # Roadmap only
     python3 netlify_deploy.py properties/6522_spring.json --buyer    # Buyer Portal only
     python3 netlify_deploy.py properties/6522_spring.json --dry-run  # say what would happen
+    python3 netlify_deploy.py properties/X.json --new-site  # create even if a look-alike exists
 
 Gate: check_portal.py must pass for the property first (a LOCK failure never
 ships). Netlify keeps every earlier deploy, so a bad publish can be rolled
@@ -96,7 +97,41 @@ def target_site(folder):
     return m.group(1)
 
 
-def ensure_site(name, dry=False):
+def all_sites():
+    out, page = [], 1
+    while True:
+        code, d = _req("GET", f"/sites?filter=all&per_page=100&page={page}")
+        if code != 200 or not d:
+            return out
+        out += [x["name"] for x in d]
+        if len(d) < 100:
+            return out
+        page += 1
+
+
+def lookalikes(name, p):
+    """Existing sites that may already be this home's portal under another name.
+
+    Casey's team has published many homes by hand (4608freedman, buy1316alps,
+    15071fallenoak ...). Creating the convention name next to one of those
+    would leave two live copies, so a new site is only made when nothing in
+    the team shares this home's street number or street name on the same side
+    (buy* for the Buyer Portal, the rest for the Roadmap).
+    """
+    buyer = name.startswith("buy")
+    words = re.sub(r"[^A-Za-z0-9 ]", " ", p.get("address", "")).lower().split()
+    num = words[0] if words and words[0][:1].isdigit() else None
+    street = next((w for w in words[1:] if len(w) >= 4 and not w.isdigit()), None)
+    hits = []
+    for s in all_sites():
+        if s == name or s.startswith("buy") != buyer:
+            continue
+        if (street and street[:5] in s) or (num and not buyer and s.startswith(num)):
+            hits.append(s)
+    return hits
+
+
+def ensure_site(name, dry=False, p=None, allow_new=False):
     """Return (site, created). Creates the site under exactly this name."""
     code, site = _req("GET", f"/sites/{name}.netlify.app")
     if code == 200:
@@ -111,6 +146,13 @@ def ensure_site(name, dry=False):
         return {"name": name, "id": None}, None
     if code != 404:
         raise NetlifyError(f"Looking up {name}.netlify.app returned {code}: {site}")
+    near = lookalikes(name, p or {}) if not allow_new else []
+    if near:
+        raise NetlifyError(
+            f"{name}.netlify.app does not exist, but the team has "
+            f"{', '.join(n + '.netlify.app' for n in near)}. If one of those is this "
+            'home, set "portal_url" (Roadmap) or buyer_portal "deploy_to" on the '
+            "property file to it and rebuild. If none is, rerun with --new-site.")
     if dry:
         return {"name": name, "id": None}, True
     code, site = _req("POST", "/sites", {"name": name})
@@ -132,9 +174,9 @@ def zip_folder(folder):
     return buf.getvalue()
 
 
-def deploy(folder, dry=False):
+def deploy(folder, dry=False, p=None, allow_new=False):
     name = target_site(folder)
-    site, created = ensure_site(name, dry)
+    site, created = ensure_site(name, dry, p, allow_new)
     url = f"https://{name}.netlify.app"
     if dry:
         what = {True: "would create the site", False: "existing site, would update",
@@ -194,7 +236,8 @@ def main(argv):
     ok = True
     for f in folders:
         try:
-            print("LIVE  " + deploy(f, dry) if not dry else "PLAN  " + deploy(f, dry))
+            r = deploy(f, dry, p, "--new-site" in flags)
+            print(("PLAN  " if dry else "LIVE  ") + r)
         except NetlifyError as e:
             ok = False
             print(f"FAIL  {e}")
