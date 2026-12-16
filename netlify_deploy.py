@@ -18,9 +18,9 @@ name is free, and deploys the folder.
     python3 netlify_deploy.py properties/6522_spring.json --dry-run  # say what would happen
     python3 netlify_deploy.py properties/X.json --new-site  # create even if a look-alike exists
 
-Gate: check_portal.py must pass for the property first (a LOCK failure never
-ships). Netlify keeps every earlier deploy, so a bad publish can be rolled
-back from the site's Deploys page.
+Gate: check_portal.py runs first and a LOCK failure never ships; other
+FAIL lines are printed for the delivery note. Netlify keeps every earlier
+deploy, so a bad publish can be rolled back from the site's Deploys page.
 
 Auth: api.netlify.com must be on the environment's allowed hosts. The token
 is either a Network secret on api.netlify.com (header Authorization, value
@@ -224,10 +224,14 @@ def main(argv):
             return 1
 
     if "--skip-check" not in flags:
-        rc = subprocess.run([sys.executable, str(HERE / "check_portal.py"), prop.stem],
-                            cwd=HERE).returncode
-        if rc != 0:
-            print("NOT DEPLOYED: check_portal.py failed. Fix the build first.")
+        # Project rule: never ship a LOCK failure. Other FAILs (e.g. no lot
+        # outline yet, which needs the county GIS in a browser) are reported
+        # with the delivery, as they are for the zips, and do not hold it.
+        r = subprocess.run([sys.executable, str(HERE / "check_portal.py"), prop.stem],
+                           cwd=HERE, capture_output=True, text=True)
+        print(r.stdout.rstrip())
+        if "LOCK:" in r.stdout or "Traceback" in r.stderr or r.returncode not in (0, 1):
+            print("NOT DEPLOYED: check_portal.py has a LOCK failure. Fix the build first.")
             return 1
 
     if not dry:
