@@ -642,5 +642,14 @@
       "ask": 1500000
     }
   },
-  "listing_agent_name": "Matt"
+  "listing_agent_name": "Matt",
+  "story_figures": {
+    "contracts": 29,
+    "contingent": 50,
+    "dom_uc": 8,
+    "dom_rest": 53,
+    "oa_uc": 108,
+    "oa_rest": 104,
+    "miss_withdraw": 60
+  }
 }
