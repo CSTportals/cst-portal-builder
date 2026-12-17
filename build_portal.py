@@ -4091,12 +4091,20 @@ def build_strategy_summary(p, s, out):
             _lead = ('<b>Being worth more than the buyer pool will pay is not '
                      'the same as selling</b>, and days on market do not '
                      'close that distance.')
+        # Casey, 17 Dec 2026 (1926 Hull): "The flier needs to reflect the
+        # Pricing strategy on Roadmap." When the worksheet's recovery line is
+        # set (Temp Off, A Few Calls, No Calls), the sheet carries the
+        # Roadmap's CST Recovery Plan -- Step One and the three outcomes --
+        # and drops the computed buyer pool, which the Roadmap never shows.
+        _rv_ = p.get("recovery") or {}
+        _plan = bool(_rv_.get("temp_off_price") and _rv_.get("soft_override")
+                     and _rv_.get("hard_override"))
         rec_problem = f"""  <div class="ps-sec">
     <h2 class="ps-head">Reconciling Value and Price</h2>
     <p class="ps-body">{_lead}</p>
     <table class="ps-rows ps-rec"><tbody>
 {price_row("Current List Price", money(rec["current_list"]), _dom, mute=True)}\
-{price_row("Anticipated Buyer Pool", _pool_txt,
+{"" if _plan else price_row("Anticipated Buyer Pool", _pool_txt,
            "The pool for this age and size", mute=True)}    </tbody></table>
   </div>
 
@@ -4115,7 +4123,25 @@ def build_strategy_summary(p, s, out):
             _pool_warn = (f'    <p class="ps-body"><b>Warning:</b> the Customary '
                           f'Buyer Pool is at {abbrev(_pw_pool)}. Both relaunch '
                           f'prices sit above it.</p>\n')
-        rec_relaunch = f"""  <div class="ps-sec">
+        if _plan:
+            _t_ = int(_rv_["temp_off_price"])
+            rec_relaunch = f"""  <div class="ps-sec">
+    <h2 class="ps-head">CST Recovery Plan</h2>
+    <p class="ps-body"><b>Step One: drop the price to {money(_t_)} and go Temp
+    Off within 24 hours.</b> It dangles the home in front of a new buyer pool
+    and immediately takes it away. Then the buyers decide the next step.</p>
+    <table class="ps-rows ps-rec"><tbody>
+{price_row("Offers come in", money(_t_), "Let them bid &mdash; the market will decide the true value")}\
+{price_row("A few interested parties", money(rec["soft"]), "We are close, but not on the number &mdash; relaunch")}\
+{price_row("No one calls", money(rec["hard"]), "We are not close &mdash; pull the rip cord and relaunch")}\
+    </tbody></table>
+    <p class="ps-body" style="text-align:center;font-style:italic;"><b>The best way to get {abbrev(_t_)}, or more, is to ask {abbrev(rec["hard"])}.<br>
+    The best way to get {abbrev(rec["hard"])} is to ask {abbrev(_t_)}.</b></p>
+{_pool_warn}  </div>
+
+"""
+        else:
+          rec_relaunch = f"""  <div class="ps-sec">
     <h2 class="ps-head">The Relaunch</h2>
     <p class="ps-body"><b>Ten to fourteen days Temporarily Off Market.</b>
     During that period: inspect condition and make the necessary changes;
