@@ -4134,7 +4134,7 @@ def build_strategy_summary(p, s, out):
     Off within 24 hours.</b> It dangles the home in front of a new buyer pool
     and immediately takes it away. Then the buyers decide the next step.</p>
     <table class="ps-rows ps-rec"><tbody>
-{price_row("Offers come in", money(_t_), "Highest and best, no contingencies, preferred")}\
+{price_row("Offers come in", "", "Highest and best, no contingencies, above list price; listen to your Realtor")}\
 {price_row("A few interested parties", money(rec["soft"]), "No offers &mdash; back on the market in 7&ndash;10 days")}\
 {price_row("No one calls", money(rec["hard"]), "Not enough to generate contracts &mdash; $50,000 lower")}\
     </tbody></table>
@@ -9652,7 +9652,7 @@ def recovery_withdraw_email_html(p):
         def _price(v, gold):
             return (f'<td valign="bottom" style="width:33%;padding:6px 10px 12px;border:{"2px solid #C9A24A" if gold else "1px solid #ddd"};'
                     'border-top:none;background:#fff;text-align:center;">'
-                    f'<div style="font-size:1.25em;font-weight:bold;color:#8A6A2E;">{money(v)}</div></td>')
+                    + (f'<div style="font-size:1.25em;font-weight:bold;color:#8A6A2E;">{money(v)}</div>' if v else "&nbsp;") + "</td>")
         _plan_html = (
             '<div style="text-align:center;">'
             f"<p {T}>Here is a sample Recovery Strategy:</p>\n"
@@ -9667,7 +9667,7 @@ def recovery_withdraw_email_html(p):
             + _box("Offers Come In", _t, _RBL["offers"], True)
             + _box("A Few Interested Parties", _s, _RBL["few"], False)
             + _box("No One Calls", _h, _RBL["none"], False)
-            + "</tr><tr>" + _price(_t, True) + _price(_s, False) + _price(_h, False)
+            + "</tr><tr>" + _price(None, True) + _price(_s, False) + _price(_h, False)
             + "</tr></table>\n"
             f'<p {T[:-1]};font-style:italic;font-weight:bold;">The best way to get {_k(_bhi)}, or more, is to ask {_k(_blo)}.<br>'
             f"The best way to get {_k(_blo)} is to ask {_k(_bhi)}.</p>\n"

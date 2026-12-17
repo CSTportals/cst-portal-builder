@@ -233,7 +233,9 @@ def _recovery_trim(h, p):  # the plan lineup, recovery and new listing alike
 # shared by the Roadmap, the Pricing Strategy Summary and the Recovery Email.
 RECOVERY_BOX_LINES = {
     "offers": ["The lower price may bring in offers before the home goes back on the market.",
-               "Highest and best offers with no contingencies are preferred."],
+               "Highest and best offers with no contingencies are preferred.",
+               "Offers should be above list price to be considered.",
+               "Listen to your Realtor&rsquo;s advice."],
     "few": ["A few people call, but no offers.",
             "Bring the home back on the market after 7&ndash;10 days at the reduced price."],
     "none": ["The reduction is not enough to generate contracts.",
@@ -261,7 +263,8 @@ def _plan_section(h, p):
                 + ("#C9A24A" if star else "#E3DCCB") + ';">'
                 f'<h3>{label}</h3>'
                 "<ul>" + "".join(f"<li>{l}</li>" for l in lines) + "</ul>"
-                f'<div class="value-num" style="margin-top:auto;padding-top:14px;">{m(x)}</div></div>')
+                + (f'<div class="value-num" style="margin-top:auto;padding-top:14px;">{m(x)}</div>' if x else "")
+                + "</div>")
     def box(big, small):
         return ('<div style="max-width:860px;margin:10px auto 30px;padding:26px 28px;text-align:center;'
                 'background:#1F2A44;border:2px solid #C9A24A;border-radius:10px;">'
@@ -285,7 +288,8 @@ def _plan_section(h, p):
                    "It dangles the home in front of a new buyer pool and immediately takes it away.")
         # Casey, 17 Dec 2026 (1926 Hull): new wording for the three outcomes,
         # and the prices sit at the bottom of each box, aligned across them.
-        cards = (card_b("Offers Come In", RECOVERY_BOX_LINES["offers"], top, True)
+        # Casey, 17 Dec 2026: "First box no value".
+        cards = (card_b("Offers Come In", RECOVERY_BOX_LINES["offers"], None, True)
                  + card_b("A Few Interested Parties", RECOVERY_BOX_LINES["few"], soft, False)
                  + card_b("No One Calls", RECOVERY_BOX_LINES["none"], hard, False))
         hi, lo = top, hard
