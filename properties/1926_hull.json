@@ -22,149 +22,141 @@
   ],
   "subject": {
     "built": 1969,
-    "sf": 3400,
-    "lot": 11700,
+    "sf": 3000,
+    "lot": 11797,
     "assessment": 1300000
   },
   "values": {
-    "dated": 1426659,
-    "customary": 1585177,
+    "dated": 1405180,
+    "customary": 1561311,
     "customary_list": null,
-    "premium": 1711991,
+    "premium": 1686216,
     "upgrades": 0,
-    "preview_override": 1500000,
-    "coming_soon_override": 1450000,
-    "fallback_override": 1400000,
-    "deep_override": 1350000,
-    "worksheet_note": "CST worksheet dated Thursday, December 17, 2026 (1926 Hull Rd, Vienna). Values as on the revised worksheet (17 Dec, 9:17 AM): Dated $1,426,659, Customary $1,585,177, Premium $1,711,991; subject 3,400 SF, assessment $1,300,000 (first worksheet: $1,214,992 / $1,349,991 / $1,457,991, 2,110 SF, $1,100,000). New listing line: Preview $1,500,000, Coming Soon $1,450,000, Fall Back $1,400,000, 0 Showings $1,350,000. RECOVERY: listed at $1,600,000 (35 DOM, MLS VAFX2346504; originally $1,650,000). The worksheet's recovery row carries the labels without prices: No Calls sits under Fall Back ($1,400,000) and A Few Calls under Coming Soon ($1,450,000); Temp Off is the next step up, Preview $1,500,000 (to confirm with Casey). Worksheet SF 3,400 and lot 11,700 used as given; the listing says a 1,336 SF addition was completed in 2026 (3,254 above grade, 4,135 finished, estimated) and the tax record says 2,115 above grade and 11,797 SF lot. Market Snapshot rows 320 Ayito, 8215 Bucknell and 8422 Blevins carry one price (sale) and the customary in the Sales Price column; the worksheet's odd Customary-column figures there are ignored. Price Range = Macbeth, Swift Run, John Marshall, Birnam Wood (averages match). Subdivision row empty; #REF! cells ignored. Casey, 17 Dec 9:54 AM: A Few Calls relaunches at the reduced price ($1,500,000); No Calls is that minus $50,000 ($1,450,000). Best-way line: get $1.6M, ask $1.5M."
+    "preview_override": 1590371,
+    "coming_soon_override": 1590371,
+    "fallback_override": 1431334,
+    "deep_override": 1381334,
+    "worksheet_note": "CST worksheet dated Thursday, December 17, 2026 (1926 Hull Rd, Vienna), third revision (12:07 PM). Values: Dated $1,405,180, Customary $1,561,311, Premium $1,686,216; subject 3,000 SF, lot 11,797, assessment $1,300,000. New listing line: Preview $1,590,371, Coming Soon $1,590,371, Fall Back $1,431,334, 0 Showings $1,381,334 (no Recovery row). Worksheet % Under contract 50%, Success rate 57% (Roadmap gauges read the Vienna Family MSS). Comp groups: Age & Size (3), Price Range (4), Pending (2), Active (2), Withdrawn (3). Market Snapshot customary for non-closed rows is the Sales Price column (the Customary column there holds the difference). 8205 Westwood Mews Ct lot 0 left blank. 8302 Wolftrap Rd appears twice (Active $1,574,888 and its earlier Cancelled listing $1,599,888). RECOVERY: listed at $1,600,000 (35 DOM, MLS VAFX2346504). Recovery prices kept from Casey's 17 Dec rule: Temp Off $1,500,000, A Few Calls $1,500,000 (the reduced price), No Calls $1,450,000; best-way line get $1.6M, ask $1.5M. The listing says 3,254 above grade (4,135 finished, estimated) after a 2026 addition; tax record 2,115."
   },
   "comps": {
     "rows": [
       [
-        "1923 Saybrook Ct",
-        1972,
-        2456,
-        13630,
-        1002900,
-        1682000
+        "1964 Horse Shoe Dr",
+        1994,
+        3234,
+        8991,
+        1358140,
+        1500000
       ],
       [
-        "8122 Birnam Wood Dr",
-        1968,
-        2781,
-        15681,
-        1442960,
-        1675000
+        "103 Saratoga Way NE",
+        1974,
+        2604,
+        14375,
+        1131120,
+        1326250
       ],
       [
-        "1335 Macbeth St",
-        1967,
-        2352,
-        15313,
-        1390700,
-        1580000
+        "8205 Westwood Mews Ct",
+        1996,
+        3482,
+        null,
+        1377000,
+        1307000
       ],
       [
-        "2524 Swift Run St",
-        1963,
-        2964,
-        12000,
-        998530,
-        1385000
-      ],
-      [
-        "403 John Marshall Dr NE",
-        1959,
-        1992,
-        12735,
-        1195230,
-        1383000
-      ],
-      [
-        "320 Ayito Rd SE",
-        1968,
-        2089,
-        12501,
-        1082050,
-        1365000
-      ],
-      [
-        "8215 Bucknell Dr",
-        1963,
-        1992,
-        10631,
-        917870,
-        1289900
-      ],
-      [
-        "8422 Blevins Way Ct",
-        1979,
-        2318,
-        12708,
-        1043860,
-        1225000
+        "8518 Rehoboth Ct",
+        1985,
+        2145,
+        11425,
+        1058270,
+        1226000
       ]
     ],
     "customary": {
-      "1923 Saybrook Ct": 1403116,
-      "8122 Birnam Wood Dr": 1672583,
-      "1335 Macbeth St": 1583628,
-      "2524 Swift Run St": 1380000,
-      "403 John Marshall Dr NE": 1350407,
-      "320 Ayito Rd SE": 1361775,
-      "8215 Bucknell Dr": 1211048,
-      "8422 Blevins Way Ct": 1457829
+      "1964 Horse Shoe Dr": 1525693,
+      "103 Saratoga Way NE": 1207350,
+      "8205 Westwood Mews Ct": 1562728,
+      "8518 Rehoboth Ct": 1172548
     },
     "dom": {
-      "1923 Saybrook Ct": 5,
-      "8122 Birnam Wood Dr": 6,
-      "1335 Macbeth St": 32,
-      "2524 Swift Run St": 117,
-      "403 John Marshall Dr NE": 6,
-      "320 Ayito Rd SE": 5,
-      "8215 Bucknell Dr": 13,
-      "8422 Blevins Way Ct": 21
+      "1964 Horse Shoe Dr": 5,
+      "103 Saratoga Way NE": 13,
+      "8205 Westwood Mews Ct": 0,
+      "8518 Rehoboth Ct": 10
     },
     "list": {
-      "1923 Saybrook Ct": 1499000,
-      "8122 Birnam Wood Dr": 1675000,
-      "1335 Macbeth St": 1619000,
-      "2524 Swift Run St": 1385000,
-      "403 John Marshall Dr NE": 1299000,
-      "320 Ayito Rd SE": 1365000,
-      "8215 Bucknell Dr": 1289900,
-      "8422 Blevins Way Ct": 1225000
+      "1964 Horse Shoe Dr": 1500000,
+      "103 Saratoga Way NE": 1399000,
+      "8205 Westwood Mews Ct": 1300000,
+      "8518 Rehoboth Ct": 1260000
     },
     "summary": [
       [
-        "Age &amp; Size &mdash; 4 sales",
-        1968,
-        2783,
-        15846,
-        1341543,
-        1696779
+        "Age &amp; Size &mdash; 3 sales",
+        1979,
+        2356,
+        12836,
+        1077750,
+        1255750
       ],
       [
         "Price Range &mdash; 4 sales",
-        1964,
-        2522,
-        13932,
-        1256855,
-        1505750
+        1987,
+        2866,
+        8698,
+        1231133,
+        1339813
+      ],
+      [
+        "Pending &mdash; 2 listings, avg list $1,344,444",
+        1976,
+        3218,
+        13152,
+        1231750,
+        null
+      ],
+      [
+        "Active &mdash; 2 listings, avg list $1,412,444",
+        1986,
+        3373,
+        10617,
+        1294975,
+        null
+      ],
+      [
+        "Withdrawn &mdash; 3 listings, avg list $1,366,629",
+        1987,
+        2456,
+        11209,
+        1091133,
+        null
       ]
     ],
     "summary_ppsf": {
-      "Age &amp; Size &mdash; 4 sales": {
-        "ppsf": 479
+      "Age &amp; Size &mdash; 3 sales": {
+        "ppsf": 533
       },
       "Price Range &mdash; 4 sales": {
-        "ppsf": 453
+        "ppsf": 467
+      },
+      "Pending &mdash; 2 listings, avg list $1,344,444": {
+        "ppsf": 418
+      },
+      "Active &mdash; 2 listings, avg list $1,412,444": {
+        "ppsf": 419
+      },
+      "Withdrawn &mdash; 3 listings, avg list $1,366,629": {
+        "ppsf": 556
       }
     },
-    "subject_value": 1585177,
+    "subject_value": 1561311,
     "summary_customary": {
-      "Age &amp; Size &mdash; 4 sales": 1630057,
-      "Price Range &mdash; 4 sales": 1540297
+      "Age &amp; Size &mdash; 3 sales": 1489784,
+      "Price Range &mdash; 4 sales": 1632838,
+      "Pending &mdash; 2 listings, avg list $1,344,444": 1293505,
+      "Active &mdash; 2 listings, avg list $1,412,444": 1436996,
+      "Withdrawn &mdash; 3 listings, avg list $1,366,629": 1433884
     }
   },
   "market": {
@@ -185,6 +177,16 @@
       "list": 1250000
     },
     {
+      "status": "Active",
+      "address": "8302 Wolftrap Rd",
+      "dom": 57,
+      "built": 1997,
+      "sf": 3800,
+      "lot": 8184,
+      "assessment": 1429060,
+      "list": 1574888
+    },
+    {
       "status": "Active Under Contract",
       "address": "244 Old Courthouse Rd NE",
       "dom": 72,
@@ -195,24 +197,44 @@
       "list": 1250000
     },
     {
-      "status": "Temp Off",
-      "address": "1327 Portia Pl",
-      "dom": 21,
-      "built": 1966,
-      "sf": 2214,
-      "lot": 21829,
-      "assessment": 1404070,
-      "list": 1599900
+      "status": "Pending",
+      "address": "2206 Central Ave",
+      "dom": 43,
+      "built": 1992,
+      "sf": 3900,
+      "lot": 7403,
+      "assessment": 1347030,
+      "list": 1438888
     },
     {
-      "status": "Withdrawn",
-      "address": "1718 Larkmeade Dr",
-      "dom": 28,
-      "built": 1977,
-      "sf": 2296,
-      "lot": 12482,
-      "assessment": 1031120,
-      "list": 1495000
+      "status": "Expired",
+      "address": "7956 Parsons Grove Ct",
+      "dom": 0,
+      "built": 1982,
+      "sf": 2416,
+      "lot": 7874,
+      "assessment": 1044190,
+      "list": 1250000
+    },
+    {
+      "status": "Expired",
+      "address": "2003 Woodford Rd",
+      "dom": 67,
+      "built": 1982,
+      "sf": 1152,
+      "lot": 17570,
+      "assessment": 800150,
+      "list": 1250000
+    },
+    {
+      "status": "Cancelled",
+      "address": "8302 Wolftrap Rd",
+      "dom": 57,
+      "built": 1997,
+      "sf": 3800,
+      "lot": 8184,
+      "assessment": 1429060,
+      "list": 1599888
     }
   ],
   "notes": [],
@@ -232,84 +254,44 @@
     "subject_dir_solds": "bottom",
     "solds": [
       {
-        "address": "1923 Saybrook Ct",
-        "sale": 1682000,
-        "list": 1499000,
-        "orig_list": 1499000,
+        "address": "1964 Horse Shoe Dr",
+        "sale": 1500000,
+        "list": 1500000,
+        "orig_list": 1500000,
         "dom": 5,
         "status": "Sold",
-        "lat": 38.916046,
-        "lng": -77.268545
+        "lat": 38.911941,
+        "lng": -77.241186
       },
       {
-        "address": "8122 Birnam Wood Dr",
-        "sale": 1675000,
-        "list": 1675000,
-        "orig_list": 1675000,
-        "dom": 6,
-        "status": "Sold",
-        "lat": 38.938306,
-        "lng": -77.226793
-      },
-      {
-        "address": "1335 Macbeth St",
-        "sale": 1580000,
-        "list": 1619000,
-        "orig_list": 1619000,
-        "dom": 32,
-        "status": "Sold",
-        "lat": 38.936388,
-        "lng": -77.222837
-      },
-      {
-        "address": "2524 Swift Run St",
-        "sale": 1385000,
-        "list": 1385000,
-        "orig_list": 1385000,
-        "dom": 117,
-        "status": "Sold",
-        "lat": 38.888282,
-        "lng": -77.236502
-      },
-      {
-        "address": "403 John Marshall Dr NE",
-        "sale": 1383000,
-        "list": 1299000,
-        "orig_list": 1299000,
-        "dom": 6,
-        "status": "Sold",
-        "lat": 38.912489,
-        "lng": -77.269397
-      },
-      {
-        "address": "320 Ayito Rd SE",
-        "sale": 1365000,
-        "list": 1365000,
-        "orig_list": 1365000,
-        "dom": 5,
-        "status": "Sold",
-        "lat": 38.894916,
-        "lng": -77.244637
-      },
-      {
-        "address": "8215 Bucknell Dr",
-        "sale": 1289900,
-        "list": 1289900,
-        "orig_list": 1289900,
+        "address": "103 Saratoga Way NE",
+        "sale": 1326250,
+        "list": 1399000,
+        "orig_list": 1399000,
         "dom": 13,
         "status": "Sold",
-        "lat": 38.886657,
-        "lng": -77.228539
+        "lat": 38.914758,
+        "lng": -77.241968
       },
       {
-        "address": "8422 Blevins Way Ct",
-        "sale": 1225000,
-        "list": 1225000,
-        "orig_list": 1225000,
-        "dom": 21,
+        "address": "8205 Westwood Mews Ct",
+        "sale": 1307000,
+        "list": 1300000,
+        "orig_list": 1300000,
+        "dom": 0,
         "status": "Sold",
-        "lat": 38.900095,
-        "lng": -77.236654
+        "lat": 38.905471,
+        "lng": -77.230712
+      },
+      {
+        "address": "8518 Rehoboth Ct",
+        "sale": 1226000,
+        "list": 1260000,
+        "orig_list": 1260000,
+        "dom": 10,
+        "status": "Sold",
+        "lat": 38.906919,
+        "lng": -77.239607
       }
     ],
     "listings": [
@@ -318,27 +300,36 @@
         "status": "Active",
         "list": 1250000,
         "dom": 15,
-        "customary": 1563205,
+        "customary": 1254853,
         "lat": 38.914778,
         "lng": -77.241925
+      },
+      {
+        "address": "8302 Wolftrap Rd",
+        "status": "Active",
+        "list": 1574888,
+        "dom": 57,
+        "customary": 1605921,
+        "lat": 38.905309,
+        "lng": -77.232129
       },
       {
         "address": "244 Old Courthouse Rd NE",
         "status": "Active Under Contract",
         "list": 1250000,
         "dom": 72,
-        "customary": 1391107,
+        "customary": 1102892,
         "lat": 38.916589,
         "lng": -77.243441
       },
       {
-        "address": "1327 Portia Pl",
-        "status": "Temp Off",
-        "list": 1599900,
-        "dom": 21,
-        "customary": 1562796,
-        "lat": 38.93559,
-        "lng": -77.216937
+        "address": "2206 Central Ave",
+        "status": "Pending",
+        "list": 1438888,
+        "dom": 43,
+        "customary": 1522736,
+        "lat": 38.901421,
+        "lng": -77.230744
       }
     ]
   },
@@ -358,7 +349,7 @@
         "Full / half baths"
       ],
       [
-        "3,400",
+        "3,000",
         "Square feet"
       ],
       [
