@@ -645,7 +645,11 @@
     "exact": true,
     "soft_override": 1450000,
     "hard_override": 1400000,
-    "temp_off_price": 1500000
+    "temp_off_price": 1500000,
+    "best_way": {
+      "get": 1600000,
+      "ask": 1500000
+    }
   },
   "listing_agent_name": "Matt"
 }
