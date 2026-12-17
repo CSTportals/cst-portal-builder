@@ -82,7 +82,13 @@ def market_figures(p):
         return None, None
     raw = f.read_text(encoding="utf-8", errors="ignore")
     info = mw.market_info(f.stem, raw)
-    return mw.figures(raw), info
+    fig = mw.figures(raw)
+    # Casey, 17 Dec 2026: figures Casey gives for a home (143 Ramoth Church:
+    # Contracts 18%, Contingencies 85%) fill in or replace the page's own.
+    for k, v in ((p.get("story_figures") or {}).items()):
+        if k in fig and v is not None:
+            fig[k] = v
+    return fig, info
 
 
 def _e(s):
