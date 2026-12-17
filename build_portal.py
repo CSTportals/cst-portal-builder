@@ -10102,7 +10102,9 @@ def net_proceeds_html(p, tiers):
     # Authenticated Value ... make it a part of the roadmap build" -- on by
     # default for every listing that isn't sold or a recovery; a property can
     # still turn it off with "net_proceeds": false.
-    if cfg is None and p.get("listing_status") not in ("sold", "recovery"):
+    # Casey, 17 Dec 2026: recoveries mirror the new-listing Roadmap, so they
+    # carry it too.
+    if cfg is None and p.get("listing_status") not in ("sold",):
         cfg = True
     if not cfg:
         return ""

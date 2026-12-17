@@ -136,7 +136,9 @@ def _recovery_trim(h, p):  # the plan lineup, recovery and new listing alike
             # Casey, 11 Dec 2026: "Before CST Launch Strategy there has to be
             # Dated, Customary and Premium Values" -- a new listing keeps the
             # values grid and carries it into the Launch Plan.
-            if p.get("listing_status") != "recovery":
+            # Casey, 17 Dec 2026: "make the Recovery road maps mirror the new
+            # road maps with authenticated values below the appraisal comps".
+            if True:
                 g = h.find('<div class="values-grid', a, c)
                 if g > 0:
                     depth, e = 0, -1
@@ -303,7 +305,7 @@ def _plan_section(h, p):
         f'<section class="rv-plan" style="padding:56px 0 40px;"><div class="wrap">'
         + (('<h2 class="section-title" id="s-authenticated-values">Authenticated Values</h2>'
             + p.get("_values_html", "") + '<div style="height:44px"></div>')
-           if kind == "Launch" and p.get("_values_html") else "")
+           if p.get("_values_html") else "")
         + f'<h2 class="section-title" id="s-cst-pricing-strategy">{title}</h2>'
         f'<p class="section-sub" style="font-size:19px;">{intro}</p>'
         + step + '<p class="section-sub">Then the buyers decide the next step.</p>'
