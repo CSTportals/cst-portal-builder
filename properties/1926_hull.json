@@ -22,21 +22,21 @@
   ],
   "subject": {
     "built": 1969,
-    "sf": 2110,
+    "sf": 3400,
     "lot": 11700,
-    "assessment": 1100000
+    "assessment": 1300000
   },
   "values": {
-    "dated": 1214992,
-    "customary": 1349991,
+    "dated": 1426659,
+    "customary": 1585177,
     "customary_list": null,
-    "premium": 1457991,
+    "premium": 1711991,
     "upgrades": 0,
     "preview_override": 1500000,
     "coming_soon_override": 1450000,
     "fallback_override": 1400000,
     "deep_override": 1350000,
-    "worksheet_note": "CST worksheet dated Thursday, December 17, 2026 (1926 Hull Rd, Vienna). Values as on the worksheet: Dated $1,214,992, Customary $1,349,991, Premium $1,457,991. New listing line: Preview $1,500,000, Coming Soon $1,450,000, Fall Back $1,400,000, 0 Showings $1,350,000. RECOVERY: listed at $1,600,000 (35 DOM, MLS VAFX2346504; originally $1,650,000). The worksheet's recovery row carries the labels without prices: No Calls sits under Fall Back ($1,400,000) and A Few Calls under Coming Soon ($1,450,000); Temp Off is the next step up, Preview $1,500,000 (to confirm with Casey). Worksheet SF 2,110 and lot 11,700 used as given; the listing says a 1,336 SF addition was completed in 2026 (3,254 above grade, 4,135 finished, estimated) and the tax record says 2,115 above grade and 11,797 SF lot. Market Snapshot rows 320 Ayito, 8215 Bucknell and 8422 Blevins carry one price (sale) and the customary in the Sales Price column; the worksheet's odd Customary-column figures there are ignored. Price Range = Macbeth, Swift Run, John Marshall, Birnam Wood (averages match). Subdivision row empty; #REF! cells ignored."
+    "worksheet_note": "CST worksheet dated Thursday, December 17, 2026 (1926 Hull Rd, Vienna). Values as on the revised worksheet (17 Dec, 9:17 AM): Dated $1,426,659, Customary $1,585,177, Premium $1,711,991; subject 3,400 SF, assessment $1,300,000 (first worksheet: $1,214,992 / $1,349,991 / $1,457,991, 2,110 SF, $1,100,000). New listing line: Preview $1,500,000, Coming Soon $1,450,000, Fall Back $1,400,000, 0 Showings $1,350,000. RECOVERY: listed at $1,600,000 (35 DOM, MLS VAFX2346504; originally $1,650,000). The worksheet's recovery row carries the labels without prices: No Calls sits under Fall Back ($1,400,000) and A Few Calls under Coming Soon ($1,450,000); Temp Off is the next step up, Preview $1,500,000 (to confirm with Casey). Worksheet SF 3,400 and lot 11,700 used as given; the listing says a 1,336 SF addition was completed in 2026 (3,254 above grade, 4,135 finished, estimated) and the tax record says 2,115 above grade and 11,797 SF lot. Market Snapshot rows 320 Ayito, 8215 Bucknell and 8422 Blevins carry one price (sale) and the customary in the Sales Price column; the worksheet's odd Customary-column figures there are ignored. Price Range = Macbeth, Swift Run, John Marshall, Birnam Wood (averages match). Subdivision row empty; #REF! cells ignored."
   },
   "comps": {
     "rows": [
@@ -155,16 +155,16 @@
     ],
     "summary_ppsf": {
       "Age &amp; Size &mdash; 4 sales": {
-        "ppsf": 650
+        "ppsf": 479
       },
       "Price Range &mdash; 4 sales": {
-        "ppsf": 630
+        "ppsf": 453
       }
     },
-    "subject_value": 1349991,
+    "subject_value": 1585177,
     "summary_customary": {
-      "Age &amp; Size &mdash; 4 sales": 1371493,
-      "Price Range &mdash; 4 sales": 1328490
+      "Age &amp; Size &mdash; 4 sales": 1630057,
+      "Price Range &mdash; 4 sales": 1540297
     }
   },
   "market": {
@@ -358,8 +358,8 @@
         "Full / half baths"
       ],
       [
-        "0.27",
-        "Acres"
+        "3,400",
+        "Square feet"
       ],
       [
         "1969",
@@ -370,8 +370,8 @@
         "Car garage"
       ],
       [
-        "6",
-        "Parking spaces"
+        "0.27",
+        "Acres"
       ]
     ],
     "list_price": 1600000,
