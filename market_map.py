@@ -170,7 +170,12 @@ def _map(p, mid, title, items, kind):
                     if c.get("address") == a["address"] and c.get("dom") is not None:
                         a["dom"] = c["dom"]
             if a.get("dom") is not None:
-                vs = f'<br>{a["dom"]} day{"s" if a["dom"] != 1 else ""} on market' + vs
+                # Casey, 17 Dec 2026 (1926 Hull): "Add % of assessment to dom"
+                # -- list price over the home's assessment, beside its DOM.
+                _asm = a.get("assessment") or next((c.get("assessment") for c in p.get("competition") or []
+                                                    if c.get("address") == a["address"] and c.get("assessment")), None)
+                _oa = f' &middot; {price / _asm * 100:.0f}% of assessment' if (_asm and price) else ""
+                vs = f'<br>{a["dom"]} day{"s" if a["dom"] != 1 else ""} on market{_oa}' + vs
                 g = list_grade(st, a["dom"])
                 a["_grade"] = g
                 col = SOLD_GRADE[g][1]

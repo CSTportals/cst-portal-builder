@@ -83,6 +83,11 @@ def market_figures(p):
     raw = f.read_text(encoding="utf-8", errors="ignore")
     info = mw.market_info(f.stem, raw)
     fig = mw.figures(raw)
+    # Casey, 17 Dec 2026 (1926 Hull, from the newer MSS tiles): DOM Contracts
+    # and DOM Rest carry the group's % of assessment in parentheses, and
+    # "N% of homes that miss the window withdraw unsold" closes the row.
+    for k in ("oa_uc", "oa_rest", "miss_withdraw"):
+        fig.setdefault(k, None)
     # Casey, 17 Dec 2026: figures Casey gives for a home (143 Ramoth Church:
     # Contracts 18%, Contingencies 85%) fill in or replace the page's own.
     for k, v in ((p.get("story_figures") or {}).items()):
@@ -95,11 +100,12 @@ def _e(s):
     return _html.escape(str(s))
 
 
-def _stat(label, val, unit, sub):
+def _stat(label, val, unit, sub, oa=None):
     if val is None:
         num = '<strong class="na">Unavailable</strong>'
     else:
-        num = f"<strong>{_e(val)}{unit}</strong>"
+        _oa = f' <span class="rst-oa">({_e(oa)}%)</span>' if oa is not None else ""
+        num = f"<strong>{_e(val)}{unit}{_oa}</strong>"
     return f'<div class="rst-stat"><small>{_e(label)}</small>{num}<em>{_e(sub)}</em></div>'
 
 
@@ -145,6 +151,8 @@ CSS = """
 .rst .rst-story{margin:20px auto 0;max-width:820px;text-align:center}
 .rst .rst-story h3{font:700 24px/1.2 Georgia,serif;margin:0 0 8px;color:var(--navy)}
 .rst .rst-story p{margin:0;font-size:16.5px}
+.rst .rst-oa{font-size:.62em}
+.rst .rst-miss{text-align:center;font:700 19px/1.3 Georgia,serif;color:var(--navy);margin:12px 0 0}
 .rst .rst-src{text-align:center;font-size:11px;color:#6a6253;margin:14px 0 0}
 @media(max-width:600px){.rst h2.rst-h{font-size:25px}.rst .rst-cols{grid-template-columns:1fr;gap:12px}
   .rst .rst-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.rst .rst-stat strong{font-size:27px}
@@ -167,8 +175,14 @@ def block_html(p):
     legend = " &nbsp;|&nbsp; ".join(f"<b>{t}</b>" if i == b else t for i, t in enumerate(LEGEND))
     market = (_stat("Contracts", fig["contracts"], "%", "of new listings under contract")
               + _stat("Contingencies", fig["contingent"], "%", "of those contracts")
-              + _stat("DOM Contracts", fig["dom_uc"], "", "days to contract")
-              + _stat("DOM Rest", fig["dom_rest"], "", "days, the rest of the market"))
+              + _stat("DOM Contracts", fig["dom_uc"], "",
+                      "days \u00b7 recent contracts (% of assessment)" if fig.get("oa_uc") is not None else "days to contract",
+                      fig.get("oa_uc"))
+              + _stat("DOM Rest", fig["dom_rest"], "",
+                      "days \u00b7 rest of market (% of assessment)" if fig.get("oa_rest") is not None else "days, the rest of the market",
+                      fig.get("oa_rest")))
+    _miss = (f'<p class="rst-miss">{_e(fig["miss_withdraw"])}% of homes that miss the window withdraw unsold.</p>'
+             if fig.get("miss_withdraw") is not None else "")
     cst = (_stat("First 30 Days", f30, "%", "under contract in 30 days")
            + _stat("Contingent", CST_CONTINGENT, "%", "of our contracts")
            + _stat("Days on Market", CST_DOM, "", "average")
@@ -187,7 +201,7 @@ def block_html(p):
 <div class="rst-story"><h3>{_e(head)}</h3><p>{_e(_story(fig, town, seg, f30))}</p></div>
 <div class="rst-row"><div class="rst-lab">{_e(mname)}</div><div class="rst-stats">{market}</div></div>
 <div class="rst-legend">Listing window: {legend}</div>
-<div class="rst-row cst"><div class="rst-lab">CST Roadmap Track Record</div><div class="rst-stats">{cst}</div></div>
+{_miss}<div class="rst-row cst"><div class="rst-lab">CST Roadmap Track Record</div><div class="rst-stats">{cst}</div></div>
 <p class="rst-src">Market: CST Market Snapshot (MLS Bright){_e(date)}. {_e(rec)}</p>
 </div></section>
 <!--/RST-->
