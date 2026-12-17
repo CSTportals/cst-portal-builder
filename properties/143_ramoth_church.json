@@ -13,6 +13,7 @@
   "include_tracker": true,
   "listing_status": "recovery",
   "story_windows": true,
+  "story_figures": {"contracts": 18, "contingent": 85},
   "property_type": "single family",
   "private_label": "christie_shaw",
   "asset_dir": "assets/143_Ramoth_Church",
