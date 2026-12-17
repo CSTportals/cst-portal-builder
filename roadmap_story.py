@@ -62,10 +62,13 @@ def cst_first30():
 
 
 def wanted(p):
-    if p.get("listing_status") == "recovery" or p.get("recovery"):
-        return False
+    # An explicit flag wins. Casey, 17 Dec 2026: a recovery can carry the
+    # story too ("add the newest features", 143 Ramoth Church); recoveries
+    # stay off unless their property file says "story_windows": true.
     if "story_windows" in p:
         return bool(p["story_windows"])
+    if p.get("listing_status") == "recovery" or p.get("recovery"):
+        return False
     return p.get("prefix") == "Sample"
 
 
