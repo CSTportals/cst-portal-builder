@@ -9,7 +9,7 @@
   "report_date": "Tuesday, December 15, 2026",
   "prefix": "6804_Lake_Anne",
   "listing_url": "6804LakeAnne.com",
-  "portal_url": "https://6804lakeanne.netlify.app",
+  "portal_url": "https://6804lakeanna.netlify.app",
   "include_tracker": true,
   "property_type": "single family",
   "asset_dir": "assets/6804_Lake_Anne",
@@ -268,8 +268,8 @@
         "Year built"
       ]
     ],
-    "url": "https://buylakeanne.netlify.app",
-    "deploy_to": "https://buylakeanne.netlify.app",
+    "url": "https://buylakeanna.netlify.app",
+    "deploy_to": "https://buylakeanna.netlify.app",
     "list_price": 750000,
     "status_line": "Coming Soon",
     "contacts": {

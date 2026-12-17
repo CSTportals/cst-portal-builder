@@ -249,6 +249,29 @@ def mss_copy(folder, p):
 SAMPLE_ROADMAP = "https://samplesellerportal.netlify.app"
 
 
+RM_BLOCK = (
+    '<style>.cstf-rm{position:relative;overflow:hidden;text-align:center;margin:16px 0 4px;padding:22px 26px 26px;'
+    'border:1px solid rgba(165,129,59,.55);border-radius:4px;background:#FCF8F0}'
+    '.cstf-rm-top{display:flex;align-items:center;justify-content:center;gap:14px;margin:0 auto 10px;max-width:760px}'
+    '.cstf-rm-top i{flex:1 1 auto;height:1px;background:rgba(165,129,59,.65);max-width:300px}'
+    'svg.cstf-rm-roof{flex:none;width:58px;height:24px;display:block}'
+    ".cstf-rm-k{font-family:'Playfair Display',Georgia,serif;font-size:clamp(16px,2vw,22px);font-weight:700;color:#1A1713;margin:0 0 6px}"
+    ".cstf-rm-lede{font-family:'Lora',Georgia,serif;font-size:clamp(14px,1.5vw,16.5px);line-height:1.6;max-width:680px;margin:0 auto 6px;color:#5C5244}"
+    ".cstf-rm a.cstf-one{display:inline-block;margin:16px 6px 0;padding:14px 42px;border-radius:9px;text-decoration:none;"
+    "font-family:'Playfair Display',Georgia,serif;font-weight:700;color:#FFFDF7;font-size:clamp(16px,2.1vw,22px);"
+    'background:linear-gradient(180deg,#C9A24A 0%,#A5813B 52%,#8A6A2E 100%);box-shadow:0 3px 10px rgba(124,94,38,.34)}'
+    '</style>'
+    '<div class="cstf-rm"><div class="cstf-rm-top"><i></i><svg class="cstf-rm-roof" viewBox="0 0 64 26" aria-hidden="true">'
+    '<path d="M4 24 L32 3 L60 24" fill="none" stroke="#A5813B" stroke-width="2.2" stroke-linejoin="round"/>'
+    '<rect x="27.4" y="15.4" width="3.6" height="3.6" fill="#A5813B"/><rect x="33" y="15.4" width="3.6" height="3.6" fill="#A5813B"/>'
+    '<rect x="27.4" y="20.4" width="3.6" height="3.6" fill="#A5813B"/><rect x="33" y="20.4" width="3.6" height="3.6" fill="#A5813B"/>'
+    '</svg><i></i></div><p class="cstf-rm-k">Markets Change. Winning Strategies Don&rsquo;t.</p>'
+    '<p class="cstf-rm-lede">Our Seller Roadmaps have helped hundreds of sellers successfully navigate changing markets '
+    'and maximize the return on their homes.</p>'
+    '<a class="cstf-one" href="https://samplesellerportal.netlify.app" target="_blank" rel="noopener">'
+    'Explore the Gold Standard Seller Roadmap <span aria-hidden="true">&rarr;</span></a></div>')
+
+
 def roadmap_cta(html, p):
     """Casey, 9 Dec 2026: the Seller Roadmap block at the foot of the market
     page reads "If you are thinking of selling, our Seller Roadmaps have
@@ -258,6 +281,11 @@ def roadmap_cta(html, p):
     import urllib.parse
     # Casey, 9 Dec 2026: "All request for Roadmap go to Pricing@caseysamson.com".
     to = "Pricing@caseysamson.com"
+    # Casey, 17 Dec 2026 (143 Ramoth Church): the Dec 9 MSS pages dropped the
+    # Seller Roadmap block, so the seller site's market page had no link to a
+    # Seller Roadmap. Put the block back where the package used to carry it.
+    if "cstf-rm" not in html and '<!--CSTF--><div class="cstf">' in html:
+        html = html.replace('<!--CSTF--><div class="cstf">', '<!--CSTF--><div class="cstf">' + RM_BLOCK, 1)
     subj = urllib.parse.quote("Request a Roadmap for My Home")
     body = urllib.parse.quote("Please prepare a Seller Roadmap for my home.\n\nAddress:\nName:\nPhone:\n")
     html = html.replace(

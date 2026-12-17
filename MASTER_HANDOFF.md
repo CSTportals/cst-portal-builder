@@ -89,12 +89,13 @@ A recovery is a listing past 30 days or withdrawn (`listing_status: "recovery"`)
 
 1. Hero Reality Check: "Homes on the market over 30 days\<br>have a 4 times greater chance of being withdrawn"; "Success is a Strategy, not a Price" moves under the track record.
 2. Comps, map and list, then Success Rate / % Under Contract / DOM gauges.
+2a. **Authenticated Values** (Dated / Customary / Premium from the worksheet, Seller Net Proceeds pull-down), as on new listings (Casey, 17 Dec 2026).
 3. **CST Recovery Plan:** intro "After a thoughtful review of current market conditions, the condition of the home, buyer comments and the lot premium/discount, a Recovery Strategy is developed like this:"; Step One "Drop the price to $X and go Temp Off within 24 hours. It dangles the home in front of a new buyer pool and immediately takes it away."; then "Then the buyers decide the next step." and three boxes: **Offers Come In** (Let them bid. / The market will decide the true value.), **A Few Interested Parties** (We are close, but not on the number. / Relaunch at $X.), **No One Calls** (We are not close. / Pull the rip cord and relaunch at $X. / This should bring in the maximum buyer pool and the highest price.); then "The best way to get $temp off, or more, is to ask $no calls. The best way to get $no calls is to ask $temp off."
 4. Market Filter, Condition Filter, Lot Filter.
 5. Buyer card (photo hero card, "What Buyers And Their Agents NEED to See").
 6. "List Price Rarely Means Sales Price / 74% of CST Priced Listings Sell Over List Price" with the CST Track Record table (top 30 over list).
 
-The Price Authenticated section is not shown on a recovery.
+The rest of the Price Authenticated section is not shown on a recovery; only its values grid moves up under the comps (17 Dec 2026).
 
 **Standard Recovery Email (locked 8 Dec 2026)** — built by `recovery_withdraw_email_html`; reference copy `properties/emails/RECOVERY_EMAIL_STANDARD_2026-12-08_143_Ramoth_Church.html`. Do not reword.
 

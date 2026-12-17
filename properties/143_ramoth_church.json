@@ -12,6 +12,8 @@
   "portal_url": "https://143ramothchurch.netlify.app",
   "include_tracker": true,
   "listing_status": "recovery",
+  "story_windows": true,
+  "story_figures": {"contracts": 18, "contingent": 85},
   "property_type": "single family",
   "private_label": "christie_shaw",
   "asset_dir": "assets/143_Ramoth_Church",
@@ -398,8 +400,8 @@
         "Beds / baths"
       ]
     ],
-    "url": "https://buyramoth.netlify.app",
-    "deploy_to": "https://buyramoth.netlify.app",
+    "url": "https://buyramothchurch.netlify.app",
+    "deploy_to": "https://buyramothchurch.netlify.app",
     "list_price": 1100000,
     "status_line": "For Sale",
     "contacts": {

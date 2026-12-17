@@ -134,8 +134,11 @@ NEW_LISTING_LOCK = [
     "Negotiation",
     "List Price Rarely Means Sales Price",
 ]
+# Casey, 17 Dec 2026: recoveries mirror the new listings -- Authenticated
+# Values right under the comps.
 RECOVERY_PLAN_ORDER = [
     "Appraisal-Quality Comparable Analysis",
+    "Authenticated Values",
     "CST Recovery Plan",
     "Market Filter",
     "Condition Filter",
@@ -376,7 +379,7 @@ def check_property(path):
             # Casey, 8 Dec 2026: a recovery with a "Lower price and go temp
             # off" price carries the CST Recovery Plan in place of the
             # pricing strategy, Reconciling and The Test.
-            musts = (("CST Recovery Plan",) if (p.get("recovery") or {}).get("temp_off_price")
+            musts = (("Authenticated Values", "CST Recovery Plan") if (p.get("recovery") or {}).get("temp_off_price")
                      else ("Reconciling Value and Price", "The Test"))
             for must in musts:
                 r.check(must in secs,
