@@ -38,6 +38,8 @@ HERE = Path(__file__).resolve().parent
 # 2026): 6 average days on market, 74% sold over list, 90% with no
 # inspection -> 10% contingent (Casey, 15 Dec 2026: "% contingent 10%").
 CST_DOM = 6
+# Casey, 17 Dec 2026: "our avg % of assessment is 113%".
+CST_OA = 113
 CST_OVER_LIST = 74
 CST_CONTINGENT = 10
 SALES = ("templates/Portfolio_Under_1_5M.html", "templates/Luxury_Experience.html")
@@ -185,7 +187,7 @@ def block_html(p):
              if fig.get("miss_withdraw") is not None else "")
     cst = (_stat("First 30 Days", f30, "%", "under contract in 30 days")
            + _stat("Contingent", CST_CONTINGENT, "%", "of our contracts")
-           + _stat("Days on Market", CST_DOM, "", "average")
+           + _stat("Days on Market", CST_DOM, "", "average (% of assessment)", CST_OA)
            + _stat("Sold Over List", CST_OVER_LIST, "%", "of our sales"))
     head = HEADS[b] if b is not None else "The Listing Window"
     date = f", week of {info['date']}" if info.get("date") else ""
