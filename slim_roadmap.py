@@ -268,6 +268,11 @@ def _plan_section(h, p):
                  + card("No One Calls", ["We are not close.", f"Pull the rip cord and relaunch at {m(hard)}.",
                                          "This should bring in the maximum buyer pool and the highest price."], hard, False))
         hi, lo = top, hard
+        # Casey, 17 Dec 2026 (1926 Hull): "the best way to get $1.6 is ask
+        # $1.5" -- a property can set the best-way pair by hand.
+        _bw = (p.get("recovery") or {}).get("best_way") or {}
+        if _bw.get("get") and _bw.get("ask"):
+            hi, lo = int(_bw["get"]), int(_bw["ask"])
     else:
         # Casey, 8 Dec 2026: "Change portal lineup like Recovery" -- every new
         # listing gets the same lineup, with the worksheet's new-listing line

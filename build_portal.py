@@ -4125,6 +4125,9 @@ def build_strategy_summary(p, s, out):
                           f'prices sit above it.</p>\n')
         if _plan:
             _t_ = int(_rv_["temp_off_price"])
+            _bw_ = _rv_.get("best_way") or {}
+            _bw_hi, _bw_lo = ((int(_bw_["get"]), int(_bw_["ask"])) if _bw_.get("get") and _bw_.get("ask")
+                              else (_t_, int(rec["hard"])))
             rec_relaunch = f"""  <div class="ps-sec">
     <h2 class="ps-head">CST Recovery Plan</h2>
     <p class="ps-body"><b>Step One: drop the price to {money(_t_)} and go Temp
@@ -4135,8 +4138,8 @@ def build_strategy_summary(p, s, out):
 {price_row("A few interested parties", money(rec["soft"]), "We are close, but not on the number &mdash; relaunch")}\
 {price_row("No one calls", money(rec["hard"]), "We are not close &mdash; pull the rip cord and relaunch")}\
     </tbody></table>
-    <p class="ps-body" style="text-align:center;font-style:italic;"><b>The best way to get {abbrev(_t_)}, or more, is to ask {abbrev(rec["hard"])}.<br>
-    The best way to get {abbrev(rec["hard"])} is to ask {abbrev(_t_)}.</b></p>
+    <p class="ps-body" style="text-align:center;font-style:italic;"><b>The best way to get {abbrev(_bw_hi)}, or more, is to ask {abbrev(_bw_lo)}.<br>
+    The best way to get {abbrev(_bw_lo)} is to ask {abbrev(_bw_hi)}.</b></p>
 {_pool_warn}  </div>
 
 """
@@ -9635,6 +9638,8 @@ def recovery_withdraw_email_html(p):
     _rv = p.get("recovery") or {}
     if _rv.get("temp_off_price") and _rv.get("soft_override") and _rv.get("hard_override"):
         _t, _s, _h = int(_rv["temp_off_price"]), int(_rv["soft_override"]), int(_rv["hard_override"])
+        _bw = _rv.get("best_way") or {}
+        _bhi, _blo = ((int(_bw["get"]), int(_bw["ask"])) if _bw.get("get") and _bw.get("ask") else (_t, _h))
         _k = lambda v: (f"${v / 1e6:.3g}M" if v >= 1e6 else f"${round(v / 1000):,}K")
         def _box(lab, v, lines, gold):
             return (f'<td valign="top" style="width:33%;padding:12px 10px;border:{"2px solid #C9A24A" if gold else "1px solid #ddd"};'
@@ -9658,8 +9663,8 @@ def recovery_withdraw_email_html(p):
             + _box("No One Calls", _h, ["We are not close.", f"Pull the rip cord and relaunch at {money(_h)}.",
                                         "This should bring in the maximum buyer pool and the highest price."], False)
             + "</tr></table>\n"
-            f'<p {T[:-1]};font-style:italic;font-weight:bold;">The best way to get {_k(_t)}, or more, is to ask {_k(_h)}.<br>'
-            f"The best way to get {_k(_h)} is to ask {_k(_t)}.</p>\n"
+            f'<p {T[:-1]};font-style:italic;font-weight:bold;">The best way to get {_k(_bhi)}, or more, is to ask {_k(_blo)}.<br>'
+            f"The best way to get {_k(_blo)} is to ask {_k(_bhi)}.</p>\n"
             "</div>\n")
     # Casey, 7 Dec 2026 (4400 6th St S) -- the agent note, word for word.
     _street = re.sub(r"\s+(N|S|E|W|NE|NW|SE|SW)$", "", p["address"].strip())
