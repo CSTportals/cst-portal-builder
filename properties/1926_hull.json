@@ -9,6 +9,7 @@
   "report_date": "Thursday, December 17, 2026",
   "prefix": "1926_Hull",
   "listing_url": "1926Hull.com",
+  "portal_url": "https://1926hull.netlify.app",
   "include_tracker": true,
   "listing_status": "recovery",
   "story_windows": true,
