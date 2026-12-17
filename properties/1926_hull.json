@@ -1,0 +1,659 @@
+{
+  "address": "1926 Hull Rd",
+  "city": "Vienna",
+  "state": "Virginia",
+  "state_abbr": "VA",
+  "zip": "22182",
+  "county": "Fairfax County",
+  "congestion_fees": false,
+  "report_date": "Thursday, December 17, 2026",
+  "prefix": "1926_Hull",
+  "listing_url": "1926Hull.com",
+  "include_tracker": true,
+  "listing_status": "recovery",
+  "story_windows": true,
+  "property_type": "single family",
+  "private_label": "matt_naha",
+  "asset_dir": "assets/1926_Hull",
+  "hero_photo": "1926_Hull_front.jpg",
+  "photos": [
+    "1926_Hull_front.jpg"
+  ],
+  "subject": {
+    "built": 1969,
+    "sf": 2110,
+    "lot": 11700,
+    "assessment": 1100000
+  },
+  "values": {
+    "dated": 1214992,
+    "customary": 1349991,
+    "customary_list": null,
+    "premium": 1457991,
+    "upgrades": 0,
+    "preview_override": 1500000,
+    "coming_soon_override": 1450000,
+    "fallback_override": 1400000,
+    "deep_override": 1350000,
+    "worksheet_note": "CST worksheet dated Thursday, December 17, 2026 (1926 Hull Rd, Vienna). Values as on the worksheet: Dated $1,214,992, Customary $1,349,991, Premium $1,457,991. New listing line: Preview $1,500,000, Coming Soon $1,450,000, Fall Back $1,400,000, 0 Showings $1,350,000. RECOVERY: listed at $1,600,000 (35 DOM, MLS VAFX2346504; originally $1,650,000). The worksheet's recovery row carries the labels without prices: No Calls sits under Fall Back ($1,400,000) and A Few Calls under Coming Soon ($1,450,000); Temp Off is the next step up, Preview $1,500,000 (to confirm with Casey). Worksheet SF 2,110 and lot 11,700 used as given; the listing says a 1,336 SF addition was completed in 2026 (3,254 above grade, 4,135 finished, estimated) and the tax record says 2,115 above grade and 11,797 SF lot. Market Snapshot rows 320 Ayito, 8215 Bucknell and 8422 Blevins carry one price (sale) and the customary in the Sales Price column; the worksheet's odd Customary-column figures there are ignored. Price Range = Macbeth, Swift Run, John Marshall, Birnam Wood (averages match). Subdivision row empty; #REF! cells ignored."
+  },
+  "comps": {
+    "rows": [
+      [
+        "1923 Saybrook Ct",
+        1972,
+        2456,
+        13630,
+        1002900,
+        1682000
+      ],
+      [
+        "8122 Birnam Wood Dr",
+        1968,
+        2781,
+        15681,
+        1442960,
+        1675000
+      ],
+      [
+        "1335 Macbeth St",
+        1967,
+        2352,
+        15313,
+        1390700,
+        1580000
+      ],
+      [
+        "2524 Swift Run St",
+        1963,
+        2964,
+        12000,
+        998530,
+        1385000
+      ],
+      [
+        "403 John Marshall Dr NE",
+        1959,
+        1992,
+        12735,
+        1195230,
+        1383000
+      ],
+      [
+        "320 Ayito Rd SE",
+        1968,
+        2089,
+        12501,
+        1082050,
+        1365000
+      ],
+      [
+        "8215 Bucknell Dr",
+        1963,
+        1992,
+        10631,
+        917870,
+        1289900
+      ],
+      [
+        "8422 Blevins Way Ct",
+        1979,
+        2318,
+        12708,
+        1043860,
+        1225000
+      ]
+    ],
+    "customary": {
+      "1923 Saybrook Ct": 1403116,
+      "8122 Birnam Wood Dr": 1672583,
+      "1335 Macbeth St": 1583628,
+      "2524 Swift Run St": 1380000,
+      "403 John Marshall Dr NE": 1350407,
+      "320 Ayito Rd SE": 1361775,
+      "8215 Bucknell Dr": 1211048,
+      "8422 Blevins Way Ct": 1457829
+    },
+    "dom": {
+      "1923 Saybrook Ct": 5,
+      "8122 Birnam Wood Dr": 6,
+      "1335 Macbeth St": 32,
+      "2524 Swift Run St": 117,
+      "403 John Marshall Dr NE": 6,
+      "320 Ayito Rd SE": 5,
+      "8215 Bucknell Dr": 13,
+      "8422 Blevins Way Ct": 21
+    },
+    "list": {
+      "1923 Saybrook Ct": 1499000,
+      "8122 Birnam Wood Dr": 1675000,
+      "1335 Macbeth St": 1619000,
+      "2524 Swift Run St": 1385000,
+      "403 John Marshall Dr NE": 1299000,
+      "320 Ayito Rd SE": 1365000,
+      "8215 Bucknell Dr": 1289900,
+      "8422 Blevins Way Ct": 1225000
+    },
+    "summary": [
+      [
+        "Age &amp; Size &mdash; 4 sales",
+        1968,
+        2783,
+        15846,
+        1341543,
+        1696779
+      ],
+      [
+        "Price Range &mdash; 4 sales",
+        1964,
+        2522,
+        13932,
+        1256855,
+        1505750
+      ]
+    ],
+    "summary_ppsf": {
+      "Age &amp; Size &mdash; 4 sales": {
+        "ppsf": 650
+      },
+      "Price Range &mdash; 4 sales": {
+        "ppsf": 630
+      }
+    },
+    "subject_value": 1349991,
+    "summary_customary": {
+      "Age &amp; Size &mdash; 4 sales": 1371493,
+      "Price Range &mdash; 4 sales": 1328490
+    }
+  },
+  "market": {
+    "name": "Vienna Family Market",
+    "slug": "Vienna_Family_Market_Snapshot",
+    "stats": null,
+    "absorption": null
+  },
+  "competition": [
+    {
+      "status": "Active",
+      "address": "105 Saratoga Way NE",
+      "dom": 15,
+      "built": 1974,
+      "sf": 2946,
+      "lot": 13050,
+      "assessment": 1160890,
+      "list": 1250000
+    },
+    {
+      "status": "Active Under Contract",
+      "address": "244 Old Courthouse Rd NE",
+      "dom": 72,
+      "built": 1960,
+      "sf": 2535,
+      "lot": 18900,
+      "assessment": 1116470,
+      "list": 1250000
+    },
+    {
+      "status": "Temp Off",
+      "address": "1327 Portia Pl",
+      "dom": 21,
+      "built": 1966,
+      "sf": 2214,
+      "lot": 21829,
+      "assessment": 1404070,
+      "list": 1599900
+    },
+    {
+      "status": "Withdrawn",
+      "address": "1718 Larkmeade Dr",
+      "dom": 28,
+      "built": 1977,
+      "sf": 2296,
+      "lot": 12482,
+      "assessment": 1031120,
+      "list": 1495000
+    }
+  ],
+  "notes": [],
+  "zillow_compare": true,
+  "agent": {
+    "lookup": "Matt Naha",
+    "display": "Matt Naha",
+    "phone": "202-670-7029",
+    "email": "mattnaha@mattnaha.com"
+  },
+  "market_map": {
+    "subject": [
+      38.911988,
+      -77.233564
+    ],
+    "subject_dir": "bottom",
+    "subject_dir_solds": "bottom",
+    "solds": [
+      {
+        "address": "1923 Saybrook Ct",
+        "sale": 1682000,
+        "list": 1499000,
+        "orig_list": 1499000,
+        "dom": 5,
+        "status": "Sold",
+        "lat": 38.916046,
+        "lng": -77.268545
+      },
+      {
+        "address": "8122 Birnam Wood Dr",
+        "sale": 1675000,
+        "list": 1675000,
+        "orig_list": 1675000,
+        "dom": 6,
+        "status": "Sold",
+        "lat": 38.938306,
+        "lng": -77.226793
+      },
+      {
+        "address": "1335 Macbeth St",
+        "sale": 1580000,
+        "list": 1619000,
+        "orig_list": 1619000,
+        "dom": 32,
+        "status": "Sold",
+        "lat": 38.936388,
+        "lng": -77.222837
+      },
+      {
+        "address": "2524 Swift Run St",
+        "sale": 1385000,
+        "list": 1385000,
+        "orig_list": 1385000,
+        "dom": 117,
+        "status": "Sold",
+        "lat": 38.888282,
+        "lng": -77.236502
+      },
+      {
+        "address": "403 John Marshall Dr NE",
+        "sale": 1383000,
+        "list": 1299000,
+        "orig_list": 1299000,
+        "dom": 6,
+        "status": "Sold",
+        "lat": 38.912489,
+        "lng": -77.269397
+      },
+      {
+        "address": "320 Ayito Rd SE",
+        "sale": 1365000,
+        "list": 1365000,
+        "orig_list": 1365000,
+        "dom": 5,
+        "status": "Sold",
+        "lat": 38.894916,
+        "lng": -77.244637
+      },
+      {
+        "address": "8215 Bucknell Dr",
+        "sale": 1289900,
+        "list": 1289900,
+        "orig_list": 1289900,
+        "dom": 13,
+        "status": "Sold",
+        "lat": 38.886657,
+        "lng": -77.228539
+      },
+      {
+        "address": "8422 Blevins Way Ct",
+        "sale": 1225000,
+        "list": 1225000,
+        "orig_list": 1225000,
+        "dom": 21,
+        "status": "Sold",
+        "lat": 38.900095,
+        "lng": -77.236654
+      }
+    ],
+    "listings": [
+      {
+        "address": "105 Saratoga Way NE",
+        "status": "Active",
+        "list": 1250000,
+        "dom": 15,
+        "customary": 1563205,
+        "lat": 38.914778,
+        "lng": -77.241925
+      },
+      {
+        "address": "244 Old Courthouse Rd NE",
+        "status": "Active Under Contract",
+        "list": 1250000,
+        "dom": 72,
+        "customary": 1391107,
+        "lat": 38.916589,
+        "lng": -77.243441
+      },
+      {
+        "address": "1327 Portia Pl",
+        "status": "Temp Off",
+        "list": 1599900,
+        "dom": 21,
+        "customary": 1562796,
+        "lat": 38.93559,
+        "lng": -77.216937
+      },
+      {
+        "address": "1718 Larkmeade Dr",
+        "status": "Withdrawn",
+        "list": 1495000,
+        "dom": 28,
+        "customary": 1431967,
+        "lat": 38.923146,
+        "lng": -77.250043
+      }
+    ]
+  },
+  "buyer_portal": {
+    "live": true,
+    "display_address": "1926 Hull Road",
+    "asset_dir": "assets/1926_Hull/buyer",
+    "hero_photo": "1926_Hull_front.jpg",
+    "pricing_pdf": "1926_Hull_Buyer_Report.pdf",
+    "facts": [
+      [
+        "5",
+        "Bedrooms"
+      ],
+      [
+        "4 / 1",
+        "Full / half baths"
+      ],
+      [
+        "0.27",
+        "Acres"
+      ],
+      [
+        "1969",
+        "Year built"
+      ],
+      [
+        "2",
+        "Car garage"
+      ],
+      [
+        "6",
+        "Parking spaces"
+      ]
+    ],
+    "list_price": 1600000,
+    "status_line": "For Sale",
+    "contacts": {
+      "names": "Matt Naha",
+      "lines": [
+        [
+          "Matt Naha",
+          "202-670-7029",
+          "mattnaha@mattnaha.com"
+        ]
+      ],
+      "office": "Samson Properties",
+      "team": "Samson Properties"
+    },
+    "headline": "A renovated and expanded colonial in Villa Loring &mdash; five bedrooms, a 2026 addition, a private lower-level suite and the Greensboro Silver Line a mile away.",
+    "description": "Renovated and expanded with an addition completed in 2026, this move-in-ready home offers finished living space on three levels, one mile from the Greensboro Silver Line Metro station and minutes from Tysons&rsquo; offices, shopping and dining. The open main level has a family room, dining room and half bath. Upstairs are four bedrooms and three full baths, including two primary suites, plus a bonus play area and a second laundry room. The fully finished lower level has its own rear walk-up entrance, a bedroom, a full bath, a kitchenette and its own laundry. The new two-car garage includes an EV charging station, and the enlarged driveway brings off-street parking to six cars. Set on a 0.27-acre lot in Villa Loring with no HOA.",
+    "feature_headlines": [
+      {
+        "head": "Renovated and Expanded, 2026",
+        "sub": [
+          "Addition completed in 2026",
+          "Move-in ready on three levels",
+          "Open main level with family and dining rooms",
+          "Architectural roof 2022, HVAC 2023"
+        ]
+      },
+      {
+        "head": "Two Primary Suites Upstairs",
+        "sub": [
+          "Four bedrooms and three full baths",
+          "Bonus play area or den",
+          "Second laundry room upstairs"
+        ]
+      },
+      {
+        "head": "Private Lower-Level Suite",
+        "sub": [
+          "Rear walk-up entrance",
+          "Bedroom, full bath and kitchenette",
+          "Its own laundry &mdash; guests, extended stays or an office"
+        ]
+      },
+      {
+        "head": "Villa Loring, a Mile to the Silver Line",
+        "sub": [
+          "0.27-acre lot, no HOA",
+          "Greensboro Metro about a mile away",
+          "Freedom Hill ES, Kilmer MS, Marshall HS",
+          "Minutes to I-495, I-66, the Toll Road and Route 7"
+        ]
+      }
+    ],
+    "features": {
+      "Top Features": [
+        "5 bedrooms, 4 full and 1 half baths",
+        "Two primary suites upstairs",
+        "Open main level with family room",
+        "Separate dining room",
+        "Bonus play area or den upstairs",
+        "Lower-level suite with walk-up entrance",
+        "Lower-level kitchenette and laundry",
+        "Three laundry areas in all",
+        "Front and rear balconies, extended patio",
+        "0.27-acre lot in Villa Loring, no HOA"
+      ],
+      "Updates &amp; Improvements": [
+        "Addition and renovation (2026)",
+        "New two-car garage with EV charger (2026)",
+        "Enlarged driveway, parking for six (2026)",
+        "Luxury vinyl plank flooring (2026)",
+        "Electric water heater (2024)",
+        "High-efficiency furnace (2023)",
+        "16 SEER central AC (2023)",
+        "Architectural shingle roof (2022)",
+        "Double-pane windows",
+        "Crown moldings and built-ins"
+      ]
+    },
+    "schools": [
+      "Freedom Hill Elementary School",
+      "Kilmer Middle School",
+      "Marshall High School"
+    ],
+    "url": "https://buyhull.netlify.app",
+    "deploy_to": "https://buyhull.netlify.app",
+    "locator_map": {
+      "title": "The Neighborhood",
+      "lede": "Villa Loring, between Tysons and the Town of Vienna, with the Greensboro Silver Line station and Tysons Corner a short drive. The arrows point to everything past the edge of the map.",
+      "center": {
+        "lat": 38.911988,
+        "lng": -77.233564,
+        "label": "1926 Hull Rd"
+      },
+      "pins": [
+        {
+          "name": "Greensboro Metro",
+          "sub": "Silver Line",
+          "lat": 38.9211119,
+          "lng": -77.2340047
+        },
+        {
+          "name": "Tysons Corner Center",
+          "sub": "Shopping and dining",
+          "lat": 38.919898,
+          "lng": -77.224453
+        },
+        {
+          "name": "Tysons Galleria",
+          "sub": "Shopping and dining",
+          "lat": 38.924494,
+          "lng": -77.227281
+        },
+        {
+          "name": "Freedom Hill Park",
+          "sub": "Trails and fields",
+          "lat": 38.9162056,
+          "lng": -77.2422257
+        },
+        {
+          "name": "Kilmer Middle School",
+          "sub": "Fairfax County Public Schools",
+          "lat": 38.902662,
+          "lng": -77.225017
+        },
+        {
+          "name": "Marshall High School",
+          "sub": "Fairfax County Public Schools",
+          "lat": 38.907765,
+          "lng": -77.212674
+        }
+      ],
+      "arrows": [
+        [
+          316.2,
+          [
+            "Wolf Trap",
+            "Filene Center &middot; 2.44 mi"
+          ]
+        ],
+        [
+          295.9,
+          [
+            "Reston Town Center",
+            "Shops, dining and events &middot; 7.37 mi"
+          ]
+        ],
+        [
+          283.4,
+          [
+            "Dulles International",
+            "IAD &middot; 12.31 mi"
+          ]
+        ],
+        [
+          111.9,
+          [
+            "Reagan National",
+            "DCA &middot; 11.22 mi"
+          ]
+        ],
+        [
+          95.3,
+          [
+            "Washington, DC",
+            "Downtown &middot; 10.64 mi"
+          ]
+        ]
+      ]
+    },
+    "amenities_lede": "Tysons a few minutes north, the Greensboro Silver Line station about a mile away, and the Town of Vienna just west.",
+    "amenities": [
+      {
+        "title": "Getting Around",
+        "items": [
+          [
+            "Greensboro Metro",
+            "Silver Line",
+            0.63
+          ],
+          [
+            "Dulles International",
+            "IAD",
+            12.31
+          ],
+          [
+            "Reagan National",
+            "DCA",
+            11.22
+          ],
+          [
+            "Washington, DC",
+            "Downtown",
+            10.64
+          ]
+        ]
+      },
+      {
+        "title": "Shopping and Dining",
+        "items": [
+          [
+            "Tysons Corner Center",
+            "Shopping and dining",
+            0.73
+          ],
+          [
+            "Tysons Galleria",
+            "Shopping and dining",
+            0.93
+          ],
+          [
+            "Vienna Town Green",
+            "Concerts, markets, Viva Vienna",
+            1.76
+          ],
+          [
+            "Mosaic District",
+            "Dining, cinema and shops",
+            2.83
+          ]
+        ]
+      },
+      {
+        "title": "Schools and Parks",
+        "items": [
+          [
+            "Freedom Hill Elementary",
+            "Fairfax County Public Schools",
+            0.19
+          ],
+          [
+            "Kilmer Middle School",
+            "Fairfax County Public Schools",
+            0.79
+          ],
+          [
+            "Marshall High School",
+            "Fairfax County Public Schools",
+            1.16
+          ],
+          [
+            "Freedom Hill Park",
+            "Trails and fields",
+            0.55
+          ],
+          [
+            "Wolf Trap",
+            "Filene Center",
+            2.44
+          ]
+        ]
+      }
+    ],
+    "gallery": [
+      [
+        "1926_Hull_front.jpg",
+        "Front of the home at dusk with the new two-car garage"
+      ]
+    ],
+    "lot": {
+      "pin": "0391 10010018B",
+      "area_sf": 11797,
+      "source": "Fairfax County tax record (Tax ID 0391 10010018B, Villa Loring Lot 18-B, Block 1; 0.2708 acres). Parcel outline not yet on file."
+    }
+  },
+  "roadmap_title": "Gold Standard Seller Roadmap",
+  "current_list": 1600000,
+  "days_on_market": 35,
+  "recovery": {
+    "exact": true,
+    "soft_override": 1450000,
+    "hard_override": 1400000,
+    "temp_off_price": 1500000
+  },
+  "listing_agent_name": "Matt"
+}
