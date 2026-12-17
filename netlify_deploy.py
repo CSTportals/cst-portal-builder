@@ -17,6 +17,14 @@ name is free, and deploys the folder.
     python3 netlify_deploy.py properties/6522_spring.json --buyer    # Buyer Portal only
     python3 netlify_deploy.py properties/6522_spring.json --dry-run  # say what would happen
     python3 netlify_deploy.py properties/X.json --new-site  # create even if a look-alike exists
+    python3 netlify_deploy.py properties/X.json --go-public # publish the reviewed previews
+    python3 netlify_deploy.py properties/X.json --live      # skip review: straight to production
+
+Casey, 17 Dec 2026: "I thought I am just reviewing these pages, when I
+approve I have a go public button and then you publish." A plain run makes
+DRAFT deploys only: preview URLs (https://<id>--<site>.netlify.app) that
+leave the live site alone. Their ids are kept in output/<prefix>_previews.json.
+After Casey approves, --go-public publishes exactly those deploys.
 
 Gate: check_portal.py runs first and a LOCK failure never ships; other
 FAIL lines are printed for the delivery note. Netlify keeps every earlier
@@ -174,7 +182,7 @@ def zip_folder(folder):
     return buf.getvalue()
 
 
-def deploy(folder, dry=False, p=None, allow_new=False):
+def deploy(folder, dry=False, p=None, allow_new=False, draft=True):
     name = target_site(folder)
     site, created = ensure_site(name, dry, p, allow_new)
     url = f"https://{name}.netlify.app"
@@ -185,7 +193,8 @@ def deploy(folder, dry=False, p=None, allow_new=False):
     if not (folder / "index.html").exists():
         raise NetlifyError(f"{folder.name}: no index.html; not deploying.")
     payload = zip_folder(folder)
-    code, d = _req("POST", f'/sites/{site["id"]}/deploys', payload, "application/zip")
+    q = "?draft=true" if draft else ""
+    code, d = _req("POST", f'/sites/{site["id"]}/deploys{q}', payload, "application/zip")
     if code not in (200, 201):
         raise NetlifyError(f"Deploy of {folder.name} to {url} failed ({code}: {d}).")
     for _ in range(90):
@@ -196,8 +205,29 @@ def deploy(folder, dry=False, p=None, allow_new=False):
     if d.get("state") != "ready":
         raise NetlifyError(f"Deploy of {folder.name} to {url} ended as "
                            f"{d.get('state')}: {d.get('error_message')}")
+    if draft:
+        prev = d.get("deploy_ssl_url") or f"https://{d['id']}--{name}.netlify.app"
+        return (f"{folder.name} -> PREVIEW {prev}  (live {url} unchanged, "
+                f"{len(payload) / 1e6:.1f} MB, deploy {d['id']})", (site["id"], d["id"], prev, url))
     return (f"{folder.name} -> {url}  ({'new site' if created else 'updated'}, "
-            f"{len(payload) / 1e6:.1f} MB, deploy {d['id']})")
+            f"{len(payload) / 1e6:.1f} MB, deploy {d['id']})", None)
+
+
+def go_public(prefix):
+    """Publish the draft deploys Casey reviewed (output/<prefix>_previews.json)."""
+    f = OUT / f"{prefix}_previews.json"
+    if not f.exists():
+        print(f"FAIL  no previews on file ({f.name}); run without --go-public first.")
+        return 1
+    ok = True
+    for folder, (sid, did, prev, url) in json.loads(f.read_text()).items():
+        code, d = _req("POST", f"/sites/{sid}/deploys/{did}/restore")
+        if code in (200, 201):
+            print(f"LIVE  {folder} -> {url}  (published preview {did})")
+        else:
+            ok = False
+            print(f"FAIL  {folder}: publish of {did} failed ({code}: {d})")
+    return 0 if ok else 1
 
 
 def main(argv):
@@ -210,6 +240,10 @@ def main(argv):
     p = json.loads(prop.read_text())
     prefix = p.get("prefix") or re.sub(r"[^A-Za-z0-9]+", "_", p["address"]).strip("_")
     dry = "--dry-run" in flags
+    if "--go-public" in flags:
+        check_auth()
+        return go_public(prefix)
+    draft = "--live" not in flags
     want_r = "--buyer" not in flags or "--roadmap" in flags
     want_b = "--roadmap" not in flags or "--buyer" in flags
 
@@ -237,14 +271,22 @@ def main(argv):
     if not dry:
         u = check_auth()
         print(f"Netlify account: {u.get('full_name') or u.get('slug') or 'ok'}")
-    ok = True
+    ok, previews = True, {}
     for f in folders:
         try:
-            r = deploy(f, dry, p, "--new-site" in flags)
-            print(("PLAN  " if dry else "LIVE  ") + r)
+            if dry:
+                print("PLAN  " + deploy(f, dry, p, "--new-site" in flags))
+                continue
+            r, prev = deploy(f, dry, p, "--new-site" in flags, draft)
+            print(("DRAFT " if draft else "LIVE  ") + r)
+            if prev:
+                previews[f.name] = prev
         except NetlifyError as e:
             ok = False
             print(f"FAIL  {e}")
+    if previews:
+        (OUT / f"{prefix}_previews.json").write_text(json.dumps(previews, indent=1))
+        print("Review the previews; publish them with --go-public once Casey approves.")
     return 0 if ok else 1
 
 
