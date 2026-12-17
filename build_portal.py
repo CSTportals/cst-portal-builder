@@ -5940,7 +5940,7 @@ def build_roadmap(p, s, out):
                           '<div class="rm-subj-t">Subject</div><div class="rm-subj-row">'
                           + "".join(f'<div class="rm-subj-f"><span class="n">{n}</span>'
                                     f'<span class="l">{l}</span></div>' for n, l in _subj4)
-                          + "</div>" + _sch.row_html(p) + "</div></div></section>\n")
+                          + "</div>" + _sch.row_html(p) + _flier_link_html(p) + "</div></div></section>\n")
         _facts = []
     if _facts:
         # Casey, 23 Nov 2026: "Give it the same look" as the Seller Portal --
@@ -10086,6 +10086,23 @@ def render_pdfs(out, prefix):
 
     asyncio.run(go())
 
+
+
+def _flier_link_html(p):
+    """Casey, 17 Dec 2026: "It should be right under the home stats" -- a link
+    from the Subject card to the home's market flier (the branded copy that
+    private-label homes carry; its QR codes point at this home's sites)."""
+    if not p.get("private_label"):
+        return ""
+    slug = (p.get("market") or {}).get("slug") or ""
+    name = slug.replace("_Market_Snapshot", "_Flier")
+    if not slug or not (Path(__file__).resolve().parent / "mss_fliers" / f"{name}.html").exists():
+        return ""
+    label = name.replace("_Flier", "").replace("_", " ")
+    return (f'<p class="rm-flier" style="text-align:center;margin:10px 0 2px;">'
+            f'<a href="{name}.html" target="_blank" rel="noopener" style="font:italic 700 17px/1.4 Georgia,serif;'
+            f'color:#8A6A2E;text-decoration:underline;text-underline-offset:3px;">'
+            f'See the {label} Market Flier &rarr;</a></p>')
 
 
 def net_proceeds_html(p, tiers):
