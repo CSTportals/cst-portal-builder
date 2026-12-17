@@ -334,7 +334,7 @@ def market_snapshot_url(p):
     slug = (p.get("market") or {}).get("slug")
     # Casey, 1 Dec 2026: private label -- the market page is a branded copy
     # in the agent's seller site (private_label.mss_copy).
-    if slug and p.get("private_label") and (seller_host(p) or p.get("portal_url")):
+    if slug and p.get("private_label") and p.get("mss_local") and (seller_host(p) or p.get("portal_url")):
         return f'{(seller_host(p) or p.get("portal_url")).rstrip("/")}/{slug}.html'
     if not slug:
         note('Market Snapshot card: no "slug" on the market block, so there '
@@ -10439,9 +10439,13 @@ def main():
     # Casey, 9 Nov 2026: private label -- another agent, powered by CST Pricing.
     if p.get("private_label"):
         import private_label as _pl
-        _mss_local = _pl.mss_copy(out, p)
+        # Casey, 17 Dec 2026 (1926 Hull): "shouldn't the root be
+        # cstmarketupdate? not hull st" -- the market snapshot is linked on the
+        # MSS site, not copied into the seller site. "mss_local": true keeps
+        # the old branded copy for a property that needs it.
+        _mss_local = _pl.mss_copy(out, p) if p.get("mss_local") else None
         _flier = _pl.flier_copy(out, p)
-        if _mss_local:
+        if _mss_local or _flier:
             _pl.mss_relink(out, _mss_local, seller_host(p) or p.get("portal_url"), flier=_flier)
         _pl.apply_dir(out, p["private_label"])
         _pl.add_letterhead(out, p["private_label"])

@@ -241,6 +241,11 @@ def mss_copy(folder, p):
             # The Two Windows link (market_windows.py) points at a page on the
             # MSS site, not in this seller site, so the copy leaves it out.
             h = re.sub(r'<!-- cst-windows -->.*?<!-- /cst-windows -->', '', h, flags=re.S)
+            # Casey, 17 Dec 2026 (1926 Hull, "terrible"): the Dec 9 package
+            # moved the page's CSS, Leaflet and map script into /shared/ on the
+            # MSS site. A seller site has no /shared/, so the copy came out
+            # unstyled. Point those root-relative files at the MSS site.
+            h = re.sub(r'((?:href|src)=")/(shared/[^"]+")', r'\1https://cstmarketupdate.netlify.app/\2', h)
             dst.write_text(h, encoding="utf-8")
             return dst.name
     return None
@@ -320,7 +325,11 @@ def flier_copy(folder, p):
     # point at this home's own sites instead of CST's.
     root = (p.get("portal_url") or "").rstrip("/")
     buyer = ((p.get("buyer_portal") or {}).get("url") or "").rstrip("/")
-    targets = {"market update": f"{root}/{slug}.html" if root else None,
+    # Casey, 17 Dec 2026: the market update lives on cstmarketupdate, not on
+    # the home's site, unless the property keeps a local copy ("mss_local").
+    _mu = (f"{root}/{slug}.html" if root else None) if p.get("mss_local") else \
+        f"https://cstmarketupdate.netlify.app/{slug.lower()}"
+    targets = {"market update": _mu,
                "seller roadmap": f"{root}/" if root else None,
                "buyer roadmap": f"{buyer}/" if buyer else None}
     try:
@@ -369,6 +378,8 @@ def mss_relink(folder, local, root=None, files=None, flier=None):
     def _target(base):
         def f(m):
             to = flier if (flier and m.group(0).lower().rstrip("/").split("?")[0].removesuffix(".html").endswith("_flier")) else local
+            if not to:      # no local market page: MSS links stay on the MSS site
+                return m.group(0)
             return f"{base}{to}"
         return f
     for f in (files or Path(folder).glob("*.html")):

@@ -2670,7 +2670,9 @@ def build(p, out):
         # copy in the seller site, not the CST MSS site.
         _slug = (p.get("market") or {}).get("slug")
         _root = (p.get("portal_url") or "").rstrip("/")
-        if _slug and _root:
+        # Casey, 17 Dec 2026: only when the property keeps a local copy
+        # ("mss_local"); otherwise the links stay on cstmarketupdate.
+        if _slug and _root and p.get("mss_local"):
             html = _pl._MSS_LINK.sub(f"{_root}/{_slug}.html", html)
         _pl.copy_assets(out, p["private_label"])
         for _l in _pl.leftovers(html)[:3]:
