@@ -36,7 +36,7 @@
     "coming_soon_override": 1450000,
     "fallback_override": 1400000,
     "deep_override": 1350000,
-    "worksheet_note": "CST worksheet dated Thursday, December 17, 2026 (1926 Hull Rd, Vienna). Values as on the revised worksheet (17 Dec, 9:17 AM): Dated $1,426,659, Customary $1,585,177, Premium $1,711,991; subject 3,400 SF, assessment $1,300,000 (first worksheet: $1,214,992 / $1,349,991 / $1,457,991, 2,110 SF, $1,100,000). New listing line: Preview $1,500,000, Coming Soon $1,450,000, Fall Back $1,400,000, 0 Showings $1,350,000. RECOVERY: listed at $1,600,000 (35 DOM, MLS VAFX2346504; originally $1,650,000). The worksheet's recovery row carries the labels without prices: No Calls sits under Fall Back ($1,400,000) and A Few Calls under Coming Soon ($1,450,000); Temp Off is the next step up, Preview $1,500,000 (to confirm with Casey). Worksheet SF 3,400 and lot 11,700 used as given; the listing says a 1,336 SF addition was completed in 2026 (3,254 above grade, 4,135 finished, estimated) and the tax record says 2,115 above grade and 11,797 SF lot. Market Snapshot rows 320 Ayito, 8215 Bucknell and 8422 Blevins carry one price (sale) and the customary in the Sales Price column; the worksheet's odd Customary-column figures there are ignored. Price Range = Macbeth, Swift Run, John Marshall, Birnam Wood (averages match). Subdivision row empty; #REF! cells ignored."
+    "worksheet_note": "CST worksheet dated Thursday, December 17, 2026 (1926 Hull Rd, Vienna). Values as on the revised worksheet (17 Dec, 9:17 AM): Dated $1,426,659, Customary $1,585,177, Premium $1,711,991; subject 3,400 SF, assessment $1,300,000 (first worksheet: $1,214,992 / $1,349,991 / $1,457,991, 2,110 SF, $1,100,000). New listing line: Preview $1,500,000, Coming Soon $1,450,000, Fall Back $1,400,000, 0 Showings $1,350,000. RECOVERY: listed at $1,600,000 (35 DOM, MLS VAFX2346504; originally $1,650,000). The worksheet's recovery row carries the labels without prices: No Calls sits under Fall Back ($1,400,000) and A Few Calls under Coming Soon ($1,450,000); Temp Off is the next step up, Preview $1,500,000 (to confirm with Casey). Worksheet SF 3,400 and lot 11,700 used as given; the listing says a 1,336 SF addition was completed in 2026 (3,254 above grade, 4,135 finished, estimated) and the tax record says 2,115 above grade and 11,797 SF lot. Market Snapshot rows 320 Ayito, 8215 Bucknell and 8422 Blevins carry one price (sale) and the customary in the Sales Price column; the worksheet's odd Customary-column figures there are ignored. Price Range = Macbeth, Swift Run, John Marshall, Birnam Wood (averages match). Subdivision row empty; #REF! cells ignored. Casey, 17 Dec 9:54 AM: A Few Calls relaunches at the reduced price ($1,500,000); No Calls is that minus $50,000 ($1,450,000). Best-way line: get $1.6M, ask $1.5M."
   },
   "comps": {
     "rows": [
@@ -643,8 +643,8 @@
   "days_on_market": 35,
   "recovery": {
     "exact": true,
-    "soft_override": 1450000,
-    "hard_override": 1400000,
+    "soft_override": 1500000,
+    "hard_override": 1450000,
     "temp_off_price": 1500000,
     "best_way": {
       "get": 1600000,
