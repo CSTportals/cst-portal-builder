@@ -4134,9 +4134,9 @@ def build_strategy_summary(p, s, out):
     Off within 24 hours.</b> It dangles the home in front of a new buyer pool
     and immediately takes it away. Then the buyers decide the next step.</p>
     <table class="ps-rows ps-rec"><tbody>
-{price_row("Offers come in", money(_t_), "Let them bid &mdash; the market will decide the true value")}\
-{price_row("A few interested parties", money(rec["soft"]), "We are close, but not on the number &mdash; relaunch")}\
-{price_row("No one calls", money(rec["hard"]), "We are not close &mdash; pull the rip cord and relaunch")}\
+{price_row("Offers come in", money(_t_), "Highest and best, no contingencies, preferred")}\
+{price_row("A few interested parties", money(rec["soft"]), "No offers &mdash; back on the market in 7&ndash;10 days")}\
+{price_row("No one calls", money(rec["hard"]), "Not enough to generate contracts &mdash; $50,000 lower")}\
     </tbody></table>
     <p class="ps-body" style="text-align:center;font-style:italic;"><b>The best way to get {abbrev(_bw_hi)}, or more, is to ask {abbrev(_bw_lo)}.<br>
     The best way to get {abbrev(_bw_lo)} is to ask {abbrev(_bw_hi)}.</b></p>
@@ -9641,12 +9641,18 @@ def recovery_withdraw_email_html(p):
         _bw = _rv.get("best_way") or {}
         _bhi, _blo = ((int(_bw["get"]), int(_bw["ask"])) if _bw.get("get") and _bw.get("ask") else (_t, _h))
         _k = lambda v: (f"${v / 1e6:.3g}M" if v >= 1e6 else f"${round(v / 1000):,}K")
+        from slim_roadmap import RECOVERY_BOX_LINES as _RBL
+        # Casey, 17 Dec 2026: wording from RECOVERY_BOX_LINES; the prices sit
+        # in their own row at the foot of the boxes so they line up.
         def _box(lab, v, lines, gold):
-            return (f'<td valign="top" style="width:33%;padding:12px 10px;border:{"2px solid #C9A24A" if gold else "1px solid #ddd"};'
-                    'background:#fff;text-align:center;">'
-                    f'<div style="font-size:0.7em;letter-spacing:.08em;text-transform:uppercase;color:#555;">{lab}</div>'
-                    f'<div style="font-size:1.25em;font-weight:bold;color:#8A6A2E;margin:4px 0 6px;">{money(v)}</div>'
+            return (f'<td valign="top" style="width:33%;padding:12px 10px 4px;border:{"2px solid #C9A24A" if gold else "1px solid #ddd"};'
+                    'border-bottom:none;background:#fff;text-align:center;">'
+                    f'<div style="font-size:0.7em;letter-spacing:.08em;text-transform:uppercase;color:#555;margin-bottom:6px;">{lab}</div>'
                     + "".join(f'<div style="font-size:0.75em;color:#444;margin:3px 0;">{x}</div>' for x in lines) + "</td>")
+        def _price(v, gold):
+            return (f'<td valign="bottom" style="width:33%;padding:6px 10px 12px;border:{"2px solid #C9A24A" if gold else "1px solid #ddd"};'
+                    'border-top:none;background:#fff;text-align:center;">'
+                    f'<div style="font-size:1.25em;font-weight:bold;color:#8A6A2E;">{money(v)}</div></td>')
         _plan_html = (
             '<div style="text-align:center;">'
             f"<p {T}>Here is a sample Recovery Strategy:</p>\n"
@@ -9657,11 +9663,11 @@ def recovery_withdraw_email_html(p):
             '<div style="font-style:italic;font-size:0.85em;">It dangles the home in front of a new buyer pool and immediately takes it away.</div>'
             '</td></tr></table>\n'
             f'<p {T}>Then the buyers decide the next step.</p>\n'
-            '<table cellpadding="0" cellspacing="8" style="width:100%;max-width:620px;border-collapse:separate;margin:0 auto 6px;"><tr>'
-            + _box("Offers Come In", _t, ["Let them bid.", "The market will decide the true value."], True)
-            + _box("A Few Interested Parties", _s, ["We are close, but not on the number.", f"Relaunch at {money(_s)}."], False)
-            + _box("No One Calls", _h, ["We are not close.", f"Pull the rip cord and relaunch at {money(_h)}.",
-                                        "This should bring in the maximum buyer pool and the highest price."], False)
+            '<table cellpadding="0" cellspacing="0" style="width:100%;max-width:620px;border-collapse:separate;border-spacing:8px 0;margin:0 auto 6px;"><tr>'
+            + _box("Offers Come In", _t, _RBL["offers"], True)
+            + _box("A Few Interested Parties", _s, _RBL["few"], False)
+            + _box("No One Calls", _h, _RBL["none"], False)
+            + "</tr><tr>" + _price(_t, True) + _price(_s, False) + _price(_h, False)
             + "</tr></table>\n"
             f'<p {T[:-1]};font-style:italic;font-weight:bold;">The best way to get {_k(_bhi)}, or more, is to ask {_k(_blo)}.<br>'
             f"The best way to get {_k(_blo)} is to ask {_k(_bhi)}.</p>\n"

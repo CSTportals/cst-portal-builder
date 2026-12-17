@@ -229,6 +229,18 @@ def _recovery_trim(h, p):  # the plan lineup, recovery and new listing alike
     return h
 
 
+# Casey, 17 Dec 2026: the three recovery outcomes, word for word in spirit --
+# shared by the Roadmap, the Pricing Strategy Summary and the Recovery Email.
+RECOVERY_BOX_LINES = {
+    "offers": ["The lower price may bring in offers before the home goes back on the market.",
+               "Highest and best offers with no contingencies are preferred."],
+    "few": ["A few people call, but no offers.",
+            "Bring the home back on the market after 7&ndash;10 days at the reduced price."],
+    "none": ["The reduction is not enough to generate contracts.",
+             "Relaunch $50,000 under the reduced price."],
+}
+
+
 def _plan_section(h, p):
     """Replace CST Pricing Strategy (through The Test on a recovery, through
     Predictive Analysis on a new listing) with the plan: a Step One box,
@@ -242,6 +254,14 @@ def _plan_section(h, p):
         return ('<div class="value-card" style="border:2px solid ' + ("#C9A24A" if star else "#E3DCCB") + ';">'
                 f'<h3>{label}</h3><div class="value-num">{m(x)}</div>'
                 "<ul>" + "".join(f"<li>{l}</li>" for l in lines) + "</ul></div>")
+    def card_b(label, lines, x, star):
+        # Price at the foot of the box; the grid stretches the boxes to one
+        # height, so the three prices line up (Casey, 17 Dec 2026).
+        return ('<div class="value-card" style="display:flex;flex-direction:column;border:2px solid '
+                + ("#C9A24A" if star else "#E3DCCB") + ';">'
+                f'<h3>{label}</h3>'
+                "<ul>" + "".join(f"<li>{l}</li>" for l in lines) + "</ul>"
+                f'<div class="value-num" style="margin-top:auto;padding-top:14px;">{m(x)}</div></div>')
     def box(big, small):
         return ('<div style="max-width:860px;margin:10px auto 30px;padding:26px 28px;text-align:center;'
                 'background:#1F2A44;border:2px solid #C9A24A;border-radius:10px;">'
@@ -263,10 +283,11 @@ def _plan_section(h, p):
         # Casey, 8 Dec 2026 -- Step One, the three outcomes and their bullets.
         step = box(f"Drop the price to {m(top)}<br>and go Temp Off within 24 hours.",
                    "It dangles the home in front of a new buyer pool and immediately takes it away.")
-        cards = (card("Offers Come In", ["Let them bid.", "The market will decide the true value."], top, True)
-                 + card("A Few Interested Parties", ["We are close, but not on the number.", f"Relaunch at {m(soft)}."], soft, False)
-                 + card("No One Calls", ["We are not close.", f"Pull the rip cord and relaunch at {m(hard)}.",
-                                         "This should bring in the maximum buyer pool and the highest price."], hard, False))
+        # Casey, 17 Dec 2026 (1926 Hull): new wording for the three outcomes,
+        # and the prices sit at the bottom of each box, aligned across them.
+        cards = (card_b("Offers Come In", RECOVERY_BOX_LINES["offers"], top, True)
+                 + card_b("A Few Interested Parties", RECOVERY_BOX_LINES["few"], soft, False)
+                 + card_b("No One Calls", RECOVERY_BOX_LINES["none"], hard, False))
         hi, lo = top, hard
         # Casey, 17 Dec 2026 (1926 Hull): "the best way to get $1.6 is ask
         # $1.5" -- a property can set the best-way pair by hand.
