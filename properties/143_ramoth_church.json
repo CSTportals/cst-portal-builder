@@ -849,5 +849,28 @@
     "hard_override": 850000,
     "temp_off_price": 950000
   },
-  "listing_agent_name": "Christie"
+  "listing_agent_name": "Christie",
+  "story_market": {
+    "contracts": 0,
+    "contingent": 57,
+    "dom_uc": 90,
+    "dom_rest": 78,
+    "subs": {
+      "contracts": "0 of 4 new listings under contract",
+      "contingent": "4 of 7 contracts, last 30 days",
+      "dom_uc": "days to contract, 7 contracts, last 30 days",
+      "dom_rest": "days, 23 homes still listed"
+    },
+    "counts": {
+      "new": 4,
+      "new_uc": 0,
+      "recent": 7,
+      "active": 23
+    },
+    "town": "Stafford",
+    "seg": null,
+    "date": "December 17, 2026",
+    "source": "MLS Bright export, 81 detached homes near 143 Ramoth Church Rd",
+    "csv": "data/local_mls/143_Ramoth_Church_2026-12-17.csv"
+  }
 }
