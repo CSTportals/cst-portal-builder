@@ -33,7 +33,7 @@
   "coming_soon_override": 675000,
   "fallback_override": 650000,
   "deep_override": null,
-  "worksheet_note": "CST worksheet dated Thursday, December 17, 2026 (5990 Norham, Alexandria, Kingstowne). Values: Functional Issues $0, Dated $618,168, Customary $686,853, Premium $741,801, Extraordinary Upgrades $0. New listing line: Preview $700,000, Coming Soon $675,000, Fall Back $650,000; 0 Showings blank on the worksheet. Recovery line labels only (no prices). Comps: the five shaded closed sales; summary rows Age & Size 5 / Price Range 6 as on the worksheet. The Kingstowne subdivision row is empty (#DIV/0!) and is left out. 7469 Digby Grn, 6203 Roudsby Ln and 5569 Jowett Ct are listed CLS but carry no sale price (their sale column holds the customary figure), so they are not used as comps. % under contract and success rate show #REF! on the worksheet. Subject lot (1,923 SF), beds and baths from the Agent 360 tax record (Kingstowne Sec 22, lot 38): 3 bedrooms, 2 full and 2 half baths, one-car garage. Two Windows % of assessment (Casey asked 17 Dec; the town home MSS page has none): averages of the worksheet market snapshot %OA column. Contracts = the 8 closed sales plus the A/C and PND homes (99%); rest = the 5 actives, 2 withdrawn and 2 expired (102%); the Coming Soon home is left out."
+  "worksheet_note": "CST worksheet dated Thursday, December 17, 2026 (5990 Norham, Alexandria, Kingstowne). Values: Functional Issues $0, Dated $618,168, Customary $686,853, Premium $741,801, Extraordinary Upgrades $0. New listing line: Preview $700,000, Coming Soon $675,000, Fall Back $650,000; 0 Showings blank on the worksheet. Recovery line labels only (no prices). Comps: the five shaded closed sales; summary rows Age & Size 5 / Price Range 6 as on the worksheet. The Kingstowne subdivision row is empty (#DIV/0!) and is left out. 7469 Digby Grn, 6203 Roudsby Ln and 5569 Jowett Ct are listed CLS but carry no sale price (their sale column holds the customary figure), so they are not used as comps. % under contract and success rate show #REF! on the worksheet. Subject lot (1,923 SF), beds and baths from the Agent 360 tax record (Kingstowne Sec 22, lot 38): 3 bedrooms, 2 full and 2 half baths, one-car garage. Two Windows % of assessment: builder default from the worksheet market snapshot (closed comps + A/C + PND = 99%; actives, withdrawn, expired = 102%)."
  },
  "comps": {
   "rows": [
@@ -634,9 +634,5 @@
     ]
    ]
   }
- },
- "story_figures": {
-  "oa_uc": 99,
-  "oa_rest": 102
  }
 }
