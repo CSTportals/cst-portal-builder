@@ -1,0 +1,474 @@
+{
+ "address": "5990 Norham Dr",
+ "city": "Alexandria",
+ "state": "Virginia",
+ "state_abbr": "VA",
+ "zip": "22315",
+ "county": "Fairfax County",
+ "report_date": "Thursday, December 17, 2026",
+ "prefix": "5990_Norham",
+ "listing_url": "5990Norham.com",
+ "portal_url": "https://5990norham.netlify.app",
+ "include_tracker": true,
+ "listing_status": "new",
+ "property_type": "townhome",
+ "asset_dir": "assets/5990_Norham",
+ "hero_photo": "5990_Norham_front.jpg",
+ "photos": [
+  "5990_Norham_front.jpg"
+ ],
+ "subject": {
+  "built": 1988,
+  "sf": 1690,
+  "lot": 1923,
+  "assessment": 692000
+ },
+ "values": {
+  "dated": 618168,
+  "customary": 686853,
+  "customary_list": null,
+  "premium": 741801,
+  "upgrades": 0,
+  "preview_override": 700000,
+  "coming_soon_override": 675000,
+  "fallback_override": 650000,
+  "deep_override": null,
+  "worksheet_note": "CST worksheet dated Thursday, December 17, 2026 (5990 Norham, Alexandria, Kingstowne). Values: Functional Issues $0, Dated $618,168, Customary $686,853, Premium $741,801, Extraordinary Upgrades $0. New listing line: Preview $700,000, Coming Soon $675,000, Fall Back $650,000; 0 Showings blank on the worksheet. Recovery line labels only (no prices). Comps: the five shaded closed sales; summary rows Age & Size 5 / Price Range 6 as on the worksheet. The Kingstowne subdivision row is empty (#DIV/0!) and is left out. 7469 Digby Grn, 6203 Roudsby Ln and 5569 Jowett Ct are listed CLS but carry no sale price (their sale column holds the customary figure), so they are not used as comps. % under contract and success rate show #REF! on the worksheet. Subject lot (1,923 SF), beds and baths from the Agent 360 tax record (Kingstowne Sec 22, lot 38): 3 bedrooms, 2 full and 2 half baths, one-car garage."
+ },
+ "comps": {
+  "rows": [
+   [
+    "5556 Jowett Ct",
+    1996,
+    1678,
+    2178,
+    740720,
+    745000
+   ],
+   [
+    "5978 Wescott Hills Way",
+    1989,
+    1716,
+    2013,
+    666790,
+    728500
+   ],
+   [
+    "5928 Wescott Hills Way",
+    1990,
+    1732,
+    1650,
+    674190,
+    706875
+   ],
+   [
+    "5960 Wescott Hills Way",
+    1990,
+    1716,
+    2013,
+    667220,
+    692125
+   ],
+   [
+    "6631 Thurlton Dr",
+    1993,
+    1862,
+    1752,
+    752060,
+    650000
+   ]
+  ],
+  "customary": {
+   "5556 Jowett Ct": 724557,
+   "5978 Wescott Hills Way": 666910,
+   "5928 Wescott Hills Way": 675239,
+   "5960 Wescott Hills Way": 670542,
+   "6631 Thurlton Dr": 733247
+  },
+  "dom": {
+   "5556 Jowett Ct": 33,
+   "5978 Wescott Hills Way": 8,
+   "5928 Wescott Hills Way": 3,
+   "5960 Wescott Hills Way": 54,
+   "6631 Thurlton Dr": 94
+  },
+  "list": {
+   "5556 Jowett Ct": 753000,
+   "5978 Wescott Hills Way": 735000,
+   "5928 Wescott Hills Way": 720000,
+   "5960 Wescott Hills Way": 725000,
+   "6631 Thurlton Dr": 679000
+  },
+  "orig_list": {
+   "5556 Jowett Ct": 753000,
+   "5978 Wescott Hills Way": 735000,
+   "5928 Wescott Hills Way": 720000,
+   "5960 Wescott Hills Way": 725000,
+   "6631 Thurlton Dr": 679000
+  },
+  "summary": [
+   [
+    "Age &amp; Size &mdash; 5 sales",
+    1991,
+    1721,
+    2030,
+    684496,
+    689500
+   ],
+   [
+    "Price Range &mdash; 6 sales",
+    1991,
+    1702,
+    2003,
+    681722,
+    681250
+   ]
+  ],
+  "summary_ppsf": {
+   "Age &amp; Size &mdash; 5 sales": {
+    "ppsf": 408
+   },
+   "Price Range &mdash; 6 sales": {
+    "ppsf": 405
+   }
+  },
+  "summary_customary": {
+   "Age &amp; Size &mdash; 5 sales": 689963,
+   "Price Range &mdash; 6 sales": 683743
+  },
+  "subject_value": 686853
+ },
+ "market": {
+  "name": "Alexandria Family Town Home Market",
+  "slug": "TH_Alexandria_Family_Market_Snapshot",
+  "stats": null,
+  "absorption": null
+ },
+ "competition": [
+  {
+   "status": "Coming Soon",
+   "address": "6480 Waterfield Rd",
+   "dom": 0,
+   "built": 2000,
+   "sf": 1842,
+   "lot": 1633,
+   "assessment": 748520,
+   "list": 774950
+  },
+  {
+   "status": "Active",
+   "address": "6615 Kelsey Point Cir",
+   "dom": 29,
+   "built": 1994,
+   "sf": 1618,
+   "lot": 1760,
+   "assessment": 723470,
+   "list": 677770
+  },
+  {
+   "status": "Active",
+   "address": "5944 Norham Dr",
+   "dom": 134,
+   "built": 1988,
+   "sf": 1700,
+   "lot": 1826,
+   "assessment": 660450,
+   "list": 675000
+  },
+  {
+   "status": "Active",
+   "address": "5201 Ballycastle Cir",
+   "dom": 142,
+   "built": 1997,
+   "sf": 1656,
+   "lot": 2969,
+   "assessment": 743100,
+   "list": 699900
+  },
+  {
+   "status": "Active",
+   "address": "5524 Jowett Ct",
+   "dom": 7,
+   "built": 1996,
+   "sf": 1520,
+   "lot": 1695,
+   "assessment": 712510,
+   "list": 674900
+  },
+  {
+   "status": "Active",
+   "address": "6510 Kelsey Point Cir",
+   "dom": 109,
+   "built": 1994,
+   "sf": 1596,
+   "lot": 1760,
+   "assessment": 622790,
+   "list": 700000
+  },
+  {
+   "status": "Active Under Contract",
+   "address": "6240 Windham Hill Run",
+   "dom": 47,
+   "built": 1996,
+   "sf": 1864,
+   "lot": 2048,
+   "assessment": 767260,
+   "list": 759900
+  },
+  {
+   "status": "Pending",
+   "address": "5121 Ballycastle Cir",
+   "dom": 49,
+   "built": 1998,
+   "sf": 1776,
+   "lot": 1744,
+   "assessment": 742990,
+   "list": 649950
+  },
+  {
+   "status": "Withdrawn",
+   "address": "7051 Chesley Search Way",
+   "dom": 10,
+   "built": 1989,
+   "sf": 1688,
+   "lot": 1600,
+   "assessment": 664470,
+   "list": 690000
+  },
+  {
+   "status": "Withdrawn",
+   "address": "7512 Oldham Way",
+   "dom": 82,
+   "built": 1989,
+   "sf": 1624,
+   "lot": 2475,
+   "assessment": 671060,
+   "list": 770000
+  },
+  {
+   "status": "Expired",
+   "address": "5916 Wescott Hills Way",
+   "dom": 21,
+   "built": 1989,
+   "sf": 1549,
+   "lot": 2475,
+   "assessment": 684770,
+   "list": 724900
+  },
+  {
+   "status": "Expired",
+   "address": "6614 Thurlton Dr",
+   "dom": 119,
+   "built": 1993,
+   "sf": 1883,
+   "lot": 1797,
+   "assessment": 755970,
+   "list": 740000
+  }
+ ],
+ "notes": [],
+ "zillow_compare": true,
+ "market_map": {
+  "subject": [
+   38.756699799737,
+   -77.145084702425
+  ],
+  "subject_dir": "bottom",
+  "subject_dir_solds": "bottom",
+  "solds": [
+   {
+    "address": "5556 Jowett Ct",
+    "sale": 745000,
+    "list": 753000,
+    "orig_list": 753000,
+    "dom": 33,
+    "status": "Sold",
+    "assessment": 740720,
+    "lat": 38.77941640361,
+    "lng": -77.130014707001
+   },
+   {
+    "address": "5978 Wescott Hills Way",
+    "sale": 728500,
+    "list": 735000,
+    "orig_list": 735000,
+    "dom": 8,
+    "status": "Sold",
+    "assessment": 666790,
+    "lat": 38.762238783234,
+    "lng": -77.142148530254
+   },
+   {
+    "address": "5928 Wescott Hills Way",
+    "sale": 706875,
+    "list": 720000,
+    "orig_list": 720000,
+    "dom": 3,
+    "status": "Sold",
+    "assessment": 674190,
+    "lat": 38.761644774411,
+    "lng": -77.141436362569
+   },
+   {
+    "address": "5960 Wescott Hills Way",
+    "sale": 692125,
+    "list": 725000,
+    "orig_list": 725000,
+    "dom": 54,
+    "status": "Sold",
+    "assessment": 667220,
+    "lat": 38.762136978055,
+    "lng": -77.141747112403
+   },
+   {
+    "address": "6631 Thurlton Dr",
+    "sale": 650000,
+    "list": 679000,
+    "orig_list": 679000,
+    "dom": 94,
+    "status": "Sold",
+    "assessment": 752060,
+    "lat": 38.773522316994,
+    "lng": -77.141890885549
+   }
+  ],
+  "listings": [
+   {
+    "address": "6480 Waterfield Rd",
+    "status": "Coming Soon",
+    "list": 774950,
+    "dom": 0,
+    "customary": 754811,
+    "assessment": 748520,
+    "lat": 38.77815067272,
+    "lng": -77.136879544537
+   },
+   {
+    "address": "6615 Kelsey Point Cir",
+    "status": "Active",
+    "list": 677770,
+    "dom": 29,
+    "customary": 703763,
+    "assessment": 723470,
+    "lat": 38.776342961647,
+    "lng": -77.131192893453
+   },
+   {
+    "address": "5944 Norham Dr",
+    "status": "Active",
+    "list": 675000,
+    "dom": 134,
+    "customary": 659099,
+    "assessment": 660450,
+    "lat": 38.755681786396,
+    "lng": -77.143939516972
+   },
+   {
+    "address": "5201 Ballycastle Cir",
+    "status": "Active",
+    "list": 699900,
+    "dom": 142,
+    "customary": 727156,
+    "assessment": 743100,
+    "lat": 38.779945627289,
+    "lng": -77.123409287657
+   },
+   {
+    "address": "5524 Jowett Ct",
+    "status": "Active",
+    "list": 674900,
+    "dom": 7,
+    "customary": 694817,
+    "assessment": 712510,
+    "lat": 38.779542909495,
+    "lng": -77.128762047941
+   },
+   {
+    "address": "6510 Kelsey Point Cir",
+    "status": "Active",
+    "list": 700000,
+    "dom": 109,
+    "customary": 651347,
+    "assessment": 622790,
+    "lat": 38.778538029598,
+    "lng": -77.131819879032
+   },
+   {
+    "address": "6240 Windham Hill Run",
+    "status": "Active Under Contract",
+    "list": 759900,
+    "dom": 47,
+    "customary": 751510,
+    "assessment": 767260,
+    "lat": 38.749873370175,
+    "lng": -77.157601607243
+   },
+   {
+    "address": "5121 Ballycastle Cir",
+    "status": "Pending",
+    "list": 649950,
+    "dom": 49,
+    "customary": 740465,
+    "assessment": 742990,
+    "lat": 38.779905932096,
+    "lng": -77.125373962834
+   }
+  ]
+ },
+ "roadmap_title": "Gold Standard Seller Roadmap",
+ "roadmap_sales_record": true,
+ "story_windows": true,
+ "buyer_portal": {
+  "live": true,
+  "display_address": "5990 Norham Drive",
+  "asset_dir": "assets/5990_Norham/buyer",
+  "hero_photo": "5990_Norham_front.jpg",
+  "pricing_pdf": "5990_Norham_Buyer_Report.pdf",
+  "facts": [
+   [
+    "3",
+    "Bedrooms"
+   ],
+   [
+    "2 / 2",
+    "Full / half baths"
+   ],
+   [
+    "1,690",
+    "Above grade SF"
+   ],
+   [
+    "1988",
+    "Year built"
+   ],
+   [
+    "1",
+    "Car garage"
+   ]
+  ],
+  "url": "https://buynorham.netlify.app",
+  "deploy_to": "https://buynorham.netlify.app",
+  "list_price": 675000,
+  "status_line": "Coming Soon",
+  "contacts": {
+   "names": "Casey Samson",
+   "team": "The Casey Samson Team &middot; Samson Properties",
+   "lines": [
+    [
+     "Casey Samson",
+     "703-508-2535",
+     "Casey@caseysamson.com"
+    ]
+   ],
+   "office": "Samson Properties &middot; Northern Virginia"
+  },
+  "headline": "A 1988 Kingstowne town home with 3 bedrooms, 2 full and 2 half baths, a finished daylight lower level and a one-car garage, backing to trees.",
+  "highlights": [
+   "Built 1988",
+   "1,690 SF above grade",
+   "3 bedrooms, 2 full and 2 half baths",
+   "One-car garage",
+   "Backs to trees"
+  ]
+ }
+}
