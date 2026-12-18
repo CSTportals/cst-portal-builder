@@ -212,10 +212,18 @@ def _recovery_trim(h, p):  # the plan lineup, recovery and new listing alike
         if pi > 0:
             pe = h.find("</section>", pi) + len("</section>")
             plan_s = h[pi:pe]; h = h[:pi] + h[pe:]
-        gauges = "".join(x for x in (sr, uc, dm) if x)
+        # Casey, 18 Dec 2026: "the first set of gauges should be % under
+        # contract with header Buyer's, Neutral or Seller's market in first
+        # box, DOM of all market, success rate last".
+        uc, dm, sr = _comps_gauges(p, uc, dm, sr)
+        order = [x for x in (uc, dm, sr) if x]
+        gauges = "".join(order)
         if gauges:
-            gauges = ('<div class="cmi-wrap cmi-three" style="margin-top:28px;"><div class="cmi-group">'
-                      f'<div class="cmi-row n{len([x for x in (sr, uc, dm) if x])}">{gauges}</div></div></div>')
+            gauges = ('<style>.cmi-mkt{font:700 13px Georgia,serif;letter-spacing:.06em;text-transform:uppercase;'
+                      'height:20px;margin:-2px 0 4px;}.cmi-mkt.red{color:#B3261E}.cmi-mkt.yel{color:#9A7A0C}'
+                      '.cmi-mkt.grn{color:#16823E}</style>'
+                      '<div class="cmi-wrap cmi-three" style="margin-top:28px;"><div class="cmi-group">'
+                      f'<div class="cmi-row n{len(order)}">{gauges}</div></div></div>')
         ai = h.find(">Appraisal-Quality Comparable Analysis</h2>")
         ci = h.find(">Condition Filter</h2>")
         if ai > 0 and ci > ai:
@@ -227,6 +235,48 @@ def _recovery_trim(h, p):  # the plan lineup, recovery and new listing alike
             cs = _sec_start(h, ci)
             h = h[:cs] + plan_s + "\n" + sec + "\n" + h[cs:]
     return h
+
+
+def _comps_gauges(p, uc, dm, sr):
+    """The three gauges under the comps (Casey, 18 Dec 2026):
+    1. % of Homes Under Contract, headed Buyer's / Neutral / Seller's Market
+       (the gauge's own bands: under 40% Buyer's, 40-60% Neutral, over 60%
+       Seller's);
+    2. Average Days on Market for the whole market (the MSS figure for the
+       home's market), falling back to the local Active & Pending card;
+    3. Success Rate.
+    The other two cards get an empty header row so the bars stay level."""
+    def head(card, text="&nbsp;", cls=""):
+        i = card.find('<div class="cmi-head"')
+        return card if i < 0 else card[:i] + f'<div class="cmi-mkt {cls}">{text}</div>' + card[i:]
+    if uc:
+        m = re.search(r'<div class="cmi-n">\s*([\d.]+)%', uc)
+        if m:
+            v = float(m.group(1))
+            text, cls = (("Buyer&rsquo;s Market", "red") if v < 40 else
+                         ("Neutral Market", "yel") if v <= 60 else ("Seller&rsquo;s Market", "grn"))
+            uc = head(uc, text, cls)
+    mk = p.get("market") or {}
+    try:
+        import json
+        cache = json.loads((Path(__file__).resolve().parent / "market_cache.json").read_text())
+        avg = ((cache.get(mk.get("slug") or "") or {}).get("stats") or {}).get("avg_dom")
+        avg = int(float(str(avg).strip())) if avg not in (None, "") else None
+    except (ValueError, OSError):
+        avg = None
+    if avg is not None:
+        import build_portal as _bp
+        card = _bp.cmi_card("dom", avg, shared=True)
+        card = card.replace("Average Days on Market (Active &amp; Pending)", "Average Days on Market (All Homes)")
+        name = mk.get("name") or "this market"
+        card = re.sub(r'<div class="cmi-d">.*?</div>', '<div class="cmi-d">All homes in this market</div>', card, count=1)
+        if "cmi-head" in card:
+            dm = card
+    if dm:
+        dm = head(dm)
+    if sr:
+        sr = head(sr)
+    return uc, dm, sr
 
 
 # Casey, 17 Dec 2026: the three recovery outcomes, word for word in spirit --
