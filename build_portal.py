@@ -5930,6 +5930,8 @@ def build_roadmap(p, s, out):
         # Inspections), then the share of current listings that meet it.
         _steps = ("Sell in<br>First Week", "Sell Over<br>List", "No<br>Inspections")
         _where = _cst_std_where(p).replace(" homes currently listed in ", " home listings in ")
+        # Town home markets read "Town Home home listings" otherwise (5990 Norham, 17 Dec 2026).
+        _where = _where.replace("Town Home home listings", "town home listings")
         _pct = _cst_std_pct(p)
         # Casey, 5 Dec 2026: on a Recovery Roadmap the Standard band is the
         # "Recovery Strategy: Remove, Review, Relaunch".
