@@ -102,7 +102,49 @@ def market_figures(p):
     for k, v in ((p.get("story_figures") or {}).items()):
         if k in fig and v is not None:
             fig[k] = v
+    # Casey, 17 Dec 2026 (5990 Norham): "All future roadmaps need those
+    # numbers". When neither the MSS page nor the property gives them, the
+    # % of assessment comes from the home's own worksheet market snapshot.
+    oa_uc, oa_rest = worksheet_oa(p)
+    if fig.get("oa_uc") is None and oa_uc is not None:
+        fig["oa_uc"] = oa_uc
+    if fig.get("oa_rest") is None and oa_rest is not None:
+        fig["oa_rest"] = oa_rest
     return fig, info
+
+
+CONTRACT_ST = {"active under contract", "a/c", "contingent", "pending", "pnd", "contract/show"}
+REST_ST = {"active", "act", "withdrawn", "wth", "expired", "exp", "cancelled", "cnl", "temp off", "t/o"}
+
+
+def worksheet_oa(p):
+    """(recent contracts, rest of market) % of assessment from the worksheet
+    rows on the property file, each the average of the homes' own ratios:
+      contracts = the closed comps (sale / assessment) and the A/C and
+                  Pending homes (list / assessment);
+      rest      = Active, Withdrawn, Expired, Cancelled and Temp Off homes
+                  (list / assessment).
+    Coming Soon homes are left out, and so is a ratio under 50% or over 200%
+    (a lot-only or missing assessment, e.g. new construction). None for a
+    group with no homes."""
+    uc, rest = [], []
+    for r in (p.get("comps") or {}).get("rows") or []:
+        try:
+            if r[4] and r[5] and 0.5 <= r[5] / r[4] <= 2:
+                uc.append(r[5] / r[4])
+        except (IndexError, TypeError):
+            pass
+    for c in p.get("competition") or []:
+        st = str(c.get("status") or "").strip().lower()
+        a, lp = c.get("assessment"), c.get("list")
+        if not (a and lp) or not 0.5 <= lp / a <= 2:
+            continue
+        if st in CONTRACT_ST:
+            uc.append(lp / a)
+        elif st in REST_ST:
+            rest.append(lp / a)
+    avg = lambda xs: round(100 * sum(xs) / len(xs)) if xs else None
+    return avg(uc), avg(rest)
 
 
 def _e(s):
