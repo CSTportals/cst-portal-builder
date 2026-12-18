@@ -469,6 +469,170 @@
    "3 bedrooms, 2 full and 2 half baths",
    "One-car garage",
    "Backs to trees"
-  ]
+  ],
+  "amenities_lede": "Kingstowne&rsquo;s shops and restaurants are a few minutes north, with two Metro stations and the Springfield Interchange close by.",
+  "amenities": [
+   {
+    "title": "Getting Around",
+    "items": [
+     [
+      "Franconia-Springfield Metro",
+      "Blue Line and VRE",
+      "7 min"
+     ],
+     [
+      "Van Dorn Street Metro",
+      "Blue Line",
+      "14 min"
+     ],
+     [
+      "I-95 / I-395 / I-495",
+      "Springfield Interchange",
+      "8 min"
+     ]
+    ]
+   },
+   {
+    "title": "Dining",
+    "items": [
+     [
+      "Bonefish Grill",
+      "Kingstowne Village Pkwy",
+      "6 min"
+     ],
+     [
+      "Osaka Japanese Steakhouse",
+      "Kingstowne Village Pkwy",
+      "7 min"
+     ],
+     [
+      "Pho Ngon",
+      "S Van Dorn St",
+      "7 min"
+     ]
+    ]
+   },
+   {
+    "title": "Shopping and Every Day",
+    "items": [
+     [
+      "Safeway",
+      "Kingstowne Village Pkwy",
+      "6 min"
+     ],
+     [
+      "Giant Food",
+      "Kingstowne Blvd",
+      "7 min"
+     ],
+     [
+      "Wegmans",
+      "Hilltop Village Center",
+      "7 min"
+     ],
+     [
+      "Springfield Town Center",
+      "Loisdale Rd",
+      "10 min"
+     ]
+    ]
+   },
+   {
+    "title": "Parks and Recreation",
+    "items": [
+     [
+      "Kingstowne community",
+      "Pools, fitness centers, tennis and trails",
+      "On site"
+     ],
+     [
+      "Hayfield Park",
+      "Fields and courts",
+      "4 min"
+     ],
+     [
+      "Huntley Meadows Park",
+      "Boardwalk and wetland trails",
+      "10 min"
+     ],
+     [
+      "Kingstowne Library",
+      "Silver Lake Blvd",
+      "5 min"
+     ]
+    ]
+   }
+  ],
+  "locator_map": {
+   "title": "The Neighborhood",
+   "lede": "Kingstowne&rsquo;s shopping and dining sit just north. The arrows point to everything past the edge of the map.",
+   "center": {
+    "lat": 38.7566998,
+    "lng": -77.1450847,
+    "label": "5990 Norham Dr"
+   },
+   "pins": [
+    {
+     "name": "Safeway",
+     "sub": "Kingstowne Village Pkwy",
+     "lat": 38.7700207,
+     "lng": -77.1413998
+    },
+    {
+     "name": "Giant Food",
+     "sub": "Kingstowne Blvd",
+     "lat": 38.7727055,
+     "lng": -77.1370627
+    },
+    {
+     "name": "Bonefish Grill",
+     "sub": "Kingstowne Village Pkwy",
+     "lat": 38.7722193,
+     "lng": -77.1388142
+    },
+    {
+     "name": "Hayfield Park",
+     "sub": "Fields and courts",
+     "lat": 38.7512885,
+     "lng": -77.1376316
+    },
+    {
+     "name": "Kingstowne Library",
+     "sub": "Silver Lake Blvd",
+     "lat": 38.7634454,
+     "lng": -77.1555346
+    }
+   ],
+   "arrows": [
+    [
+     290,
+     [
+      "Franconia-Springfield Metro",
+      "7 min"
+     ]
+    ],
+    [
+     20,
+     [
+      "Van Dorn Street Metro",
+      "14 min"
+     ]
+    ],
+    [
+     100,
+     [
+      "Huntley Meadows Park",
+      "10 min"
+     ]
+    ],
+    [
+     230,
+     [
+      "Wegmans",
+      "Hilltop &middot; 7 min"
+     ]
+    ]
+   ]
+  }
  }
 }
