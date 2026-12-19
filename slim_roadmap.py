@@ -253,7 +253,38 @@ def _recovery_trim(h, p):  # the plan lineup, recovery and new listing alike
             ci = h.find(">Condition Filter</h2>")
             cs = _sec_start(h, ci)
             h = h[:cs] + plan_s + "\n" + moved + sec + "\n" + h[cs:]
+    if p.get("needle_after_values"):
+        h = _needle_up(h, p)
     return h
+
+
+NEEDLE_SUB = "Preparing the home can return 7 to 10 times the investment."
+
+
+def _needle_up(h, p):
+    """Casey, 18 Dec 2026: "Take moving the needle called 'Moving The
+    Needle', subheadline 'Preparing the home can return 7 to 10 times the
+    investment', and put it between authenticated value and Pricing
+    strategy." The Condition Filter section (the needle up / down frame)
+    becomes Moving The Needle and moves inside the plan, after the values.
+    Sample only for now ("needle_after_values": true)."""
+    i = h.find('id="s-condition-filter"')
+    t = h.find('<h2 class="section-title" id="s-cst-pricing-strategy">')
+    if i < 0 or t < 0:
+        return h
+    s = _sec_start(h, i)
+    e = h.find("</section>", i) + len("</section>")
+    sec = h[s:e]
+    w0 = sec.find('<div class="wrap">') + len('<div class="wrap">')
+    w1 = sec.rfind("</div>")
+    body = sec[w0:w1]
+    body = body.replace('id="s-condition-filter">Condition Filter</h2>',
+                        'id="s-moving-the-needle">Moving The Needle</h2>', 1)
+    body = re.sub(r'<p class="needle-lede">.*?</p>',
+                  f'<p class="needle-lede">{NEEDLE_SUB}</p>', body, count=1, flags=re.S)
+    h = h[:s] + h[e:]
+    t = h.find('<h2 class="section-title" id="s-cst-pricing-strategy">')
+    return h[:t] + body + '<div style="height:44px"></div>' + h[t:]
 
 
 def _comps_gauges(p, uc, dm, sr):

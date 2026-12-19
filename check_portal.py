@@ -368,6 +368,12 @@ def check_property(path):
         order = ((RECOVERY_PLAN_ORDER if (p.get("recovery") or {}).get("temp_off_price") else RECOVERY_ROADMAP_ORDER)
                  if rec else (NEW_LISTING_LOCK if "Authenticated Values" in secs
                               else LAUNCH_PLAN_ORDER if "CST Launch Plan" in secs else ROADMAP_ORDER))
+        if p.get("needle_after_values") and "Moving The Needle" in secs:
+            # Casey, 18 Dec 2026: Moving The Needle (was the Condition
+            # Filter) sits between Authenticated Values and the plan.
+            order = [x for x in order if x != "Condition Filter"]
+            _k = next((j for j, x in enumerate(order) if x in ("CST Pricing Strategy", "CST Recovery Plan")), len(order))
+            order = order[:_k] + ["Moving The Needle"] + order[_k:]
         want = [s for s in order if s in secs]
         got = [s for s in secs if s in order]
         r.check(got == want,
@@ -494,6 +500,8 @@ def lock_new_listing(r, p, h, secs):
     worksheet."""
     import re as _re
     for must in NEW_LISTING_LOCK:
+        if must == "Condition Filter" and p.get("needle_after_values"):
+            must = "Moving The Needle"
         r.check(must in secs, f"LOCK: Roadmap has no {must} section")
     def sec_html(title):
         i = h.find(f">{title}</h2>")
