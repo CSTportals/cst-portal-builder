@@ -263,27 +263,27 @@ CSS = """
 .rst .rst-miss{text-align:center;font:700 19px/1.3 Georgia,serif;color:var(--navy);margin:12px 0 0}
 .rst .rst-src{text-align:center;font-size:11px;color:#6a6253;margin:14px 0 0}
 .rst .rst-in.wide{max-width:1180px}
-.rst .rst-pan{background:#e8e2d3;padding:38px 40px 30px;margin:30px 0 0;text-align:center}
-.rst .rst-pan h3.rst-pt{font:700 34px/1.2 'Playfair Display',Georgia,serif;color:var(--navy);margin:0;letter-spacing:0;text-transform:none}
-.rst .rst-pan .rst-ps{font:italic 500 19px 'Playfair Display',Georgia,serif;color:#6a6253;margin:6px 0 0}
+.rst .rst-pan{background:#efeadf;padding:34px 40px 28px;margin:30px 0 0;text-align:center}
+.rst .rst-pan h3.rst-pt{font:600 26px/1.25 'Playfair Display',Georgia,serif;color:var(--navy);margin:0;letter-spacing:0;text-transform:none}
+.rst .rst-pan .rst-ps{font:italic 500 16px 'Playfair Display',Georgia,serif;color:#6a6253;margin:6px 0 0}
 .rst .rst-wins{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px;margin:30px 0 0}
-.rst .rst-wb{background:#fff;border:3px solid var(--navy);padding:38px 24px 36px}
-.rst .rst-wb h4{font:700 32px/1.2 'Playfair Display',Georgia,serif;color:var(--navy);margin:0 0 26px;letter-spacing:0;text-transform:none}
+.rst .rst-wb{background:#fff;border:1px solid #cfc5ae;padding:30px 24px 28px}
+.rst .rst-wb h4{font:500 22px/1.25 'Playfair Display',Georgia,serif;color:#2a3644;margin:0 0 20px;letter-spacing:0;text-transform:none}
 .rst .rst-wn{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:16px}
-.rst .rst-wn strong{display:block;font:600 58px/1.1 'Playfair Display',Georgia,serif;color:#94743c}
-.rst .rst-wn span{display:block;font:500 20px/1.3 'Playfair Display',Georgia,serif;color:var(--navy);margin-top:10px}
+.rst .rst-wn strong{display:block;font:500 38px/1.1 'Playfair Display',Georgia,serif;color:#a48a57}
+.rst .rst-wn span{display:block;font:15px/1.3 Arial,Helvetica,sans-serif;color:#6a6253;margin-top:6px}
 .rst .rst-wn .rst-oa{font-size:.6em}
-.rst .rst-pl{font:500 19px/1.5 'Playfair Display',Georgia,serif;color:#4a4a4a;margin:26px 0 0}
-.rst .rst-pl b{color:var(--navy)}
+.rst .rst-pl{font:14px/1.5 Arial,Helvetica,sans-serif;color:#6a6253;margin:20px 0 0}
+.rst .rst-pl b{color:#2a3644;font-weight:600}
 .rst .rst-wn.five{display:flex}.rst .rst-wn.five>div{flex:1 1 0}
-.rst .rst-pan.cst{margin-top:28px}.rst .rst-pan.cst .rst-wb h4{font-size:34px}
+.rst .rst-pan.cst{margin-top:28px}.rst .rst-pan.cst .rst-wb h4{font-size:22px}
 @media(max-width:600px){.rst h2.rst-h{font-size:25px}.rst .rst-cols{grid-template-columns:1fr;gap:12px}
   .rst .rst-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.rst .rst-stat strong{font-size:27px}
   .rst .rst-story h3{font-size:20px}.rst .rst-legend{font-size:10.5px}
-  .rst .rst-pan{padding:24px 14px 20px}.rst .rst-pan h3.rst-pt{font-size:24px}.rst .rst-pan .rst-ps{font-size:15px}
+  .rst .rst-pan{padding:24px 14px 20px}.rst .rst-pan h3.rst-pt{font-size:21px}.rst .rst-pan .rst-ps{font-size:15px}
   .rst .rst-wins{grid-template-columns:1fr;gap:20px;margin-top:20px}.rst .rst-wb{padding:24px 10px 22px}
-  .rst .rst-wb h4,.rst .rst-pan.cst .rst-wb h4{font-size:23px;margin-bottom:16px}.rst .rst-wn strong{font-size:38px}.rst .rst-wn span{font-size:15px;margin-top:6px}
-  .rst .rst-wn.five{display:flex;flex-wrap:wrap;justify-content:center;column-gap:0;row-gap:20px}.rst .rst-wn.five>div{flex:0 0 33.3%}.rst .rst-wn.five span{font-size:14px;white-space:nowrap}.rst .rst-pl{font-size:13px}}
+  .rst .rst-wb h4,.rst .rst-pan.cst .rst-wb h4{font-size:19px;margin-bottom:14px}.rst .rst-wn strong{font-size:29px}.rst .rst-wn span{font-size:13px;margin-top:4px}
+  .rst .rst-wn.five{display:flex;flex-wrap:wrap;justify-content:center;column-gap:0;row-gap:20px}.rst .rst-wn.five>div{flex:0 0 33.3%}.rst .rst-wn.five span{font-size:12.5px;white-space:nowrap}.rst .rst-pl{font-size:12px}}
 """
 
 LEGEND = ["Under 20% — Weak", "20–30% — Moderate", "31–39% — Active", "40%+ — Open"]
@@ -322,7 +322,8 @@ def block_html(p):
     white = bool(p.get("story_white_windows"))
     market_panel = ""
     if white:
-        # Casey, 19 Dec 2026: the market row looks exactly like the
+        # Casey, 19 Dec 2026 (toned down the same day: "screaming at the
+        # viewer"): the market row looks like the
         # front-page Two Windows (beige panel, "<Town> <Seg> Homes · Resales",
         # two white windows with big gold numbers, the % Sold in first 30
         # legend), and the CST track record in the same format under it.
