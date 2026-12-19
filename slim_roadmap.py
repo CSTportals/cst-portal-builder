@@ -151,14 +151,22 @@ def _recovery_trim(h, p):  # the plan lineup, recovery and new listing alike
                         p["_values_html"] = (h[lab:h.find("</p>", lab) + 4] if lab > 0 else "") + h[g:e]
                         # Casey, 19 Dec 2026 (Sample): "Put a SOLD $2.305M under
                         # these boxes" -- property "sold_under_values".
+                        # Casey, 19 Dec 2026: "Listed for $2.15M, Sold $2.305M No
+                        # Contingencies" -- a number, or {"sold", "listed", "note"}.
                         _su = p.get("sold_under_values")
                         if _su:
-                            _st = (f"${_su / 1e6:.3f}".rstrip("0").rstrip(".") + "M") if isinstance(_su, (int, float)) else str(_su)
+                            _d = _su if isinstance(_su, dict) else {"sold": _su}
+                            _mm = lambda x: (f"${x / 1e6:.3f}".rstrip("0").rstrip(".") + "M") if isinstance(x, (int, float)) else str(x)
+                            _sm = "font:500 15px/1.4 Arial,Helvetica,sans-serif;letter-spacing:.02em;color:#2F6B3A;"
                             p["_values_html"] += (
                                 '<div class="sold-under" style="text-align:center;margin:26px auto 6px;">'
-                                '<span style="display:inline-block;border:2px solid #2F6B3A;color:#2F6B3A;'
-                                "border-radius:8px;padding:8px 26px;font:600 24px/1.2 'Playfair Display',Georgia,serif;"
-                                f'letter-spacing:.06em;background:#f3f8f2;">SOLD {_st}</span></div>')
+                                '<div style="display:inline-block;border:2px solid #2F6B3A;color:#2F6B3A;'
+                                'border-radius:8px;padding:10px 28px;background:#f3f8f2;">'
+                                + (f'<div style="{_sm}">Listed for {_mm(_d["listed"])}</div>' if _d.get("listed") else "")
+                                + "<div style=\"font:600 24px/1.25 'Playfair Display',Georgia,serif;letter-spacing:.06em;\">"
+                                f'SOLD {_mm(_d["sold"])}</div>'
+                                + (f'<div style="{_sm}">{_d["note"]}</div>' if _d.get("note") else "")
+                                + '</div></div>')
                         # Casey, 12 Dec 2026: the Seller Net pull-down rides under the values.
                         n0 = h.find('<details class="net-proceeds', a, c)
                         if n0 > 0:
