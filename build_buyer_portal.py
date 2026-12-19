@@ -1275,7 +1275,10 @@ def lot_map(b, addr):
         'REF="https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}",'
         'ATT="Imagery &copy; Esri, Maxar, Earthstar Geographics";\n'
         'function t(u,a){return L.tileLayer(u,{maxZoom:21,maxNativeZoom:19,attribution:a||""});}\n'
-        'var V={a:{layers:function(){return[t(IMG,ATT)]},fit:true},'
+        # Casey, 18 Dec 2026 (Sample): "use this zoom" -- a lot can set the
+        # satellite view's zoom ("zoom" on the lot) instead of fitting the lines.
+        'var Z=' + (str(float(lot["zoom"])) if lot.get("zoom") else "0") + ';\n'
+        'var V={a:{layers:function(){return[t(IMG,ATT)]},fit:!Z,zoom:Z||undefined},'
         'b:{layers:function(){return[t(IMG,ATT),t(ROADS),t(REF)]},zoom:18},'
         'c:{layers:function(){return[t(IMG,ATT),t(ROADS)]},zoom:17},'
         'd:{layers:function(){return[L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:21,maxNativeZoom:19,'
@@ -1288,8 +1291,13 @@ def lot_map(b, addr):
         ' if(dim)D.sides.forEach(function(s){L.tooltip({permanent:true,direction:"center",className:"lot-dim"})'
         '.setLatLng([s[0],s[1]]).setContent(s[2]+" ft").addTo(m);});\n'
         ' L.control.scale({imperial:true,metric:false}).addTo(m);\n'
-        ' if(v.fit)m.fitBounds(D.lot,{padding:[60,60]});else m.setView(L.polygon(D.lot).getBounds().getCenter(),v.zoom);\n'
-        ' made[k]=m;}\n'
+        ' function home(){if(v.fit)m.fitBounds(D.lot,{padding:[60,60]});else m.setView(L.polygon(D.lot).getBounds().getCenter(),v.zoom);}\n'
+        ' home();m._home=home;made[k]=m;}\n'
+        # A fixed zoom set while the Lot Filter is folded shut is set on an
+        # empty box; re-center once the fold opens.
+        'if(Z)document.querySelectorAll("details").forEach(function(d){if(!d.querySelector(".lot-tabs"))return;'
+        'd.addEventListener("toggle",function(){if(!d.open)return;Object.keys(made).forEach(function(k){'
+        'made[k].invalidateSize();made[k]._home();});});});\n'
         'var bt=document.querySelectorAll(".lot-tabs button");\n'
         'bt.forEach(function(b){b.addEventListener("click",function(){var k=b.dataset.v;\n'
         ' bt.forEach(function(x){x.classList.toggle("on",x===b)});\n'
