@@ -484,7 +484,9 @@ def slim(h, full_name, p=None):
     # headlines gauges, maps and listings."
     h = _fold(h, r'<h2 class="section-title" id="s-market-filter">.*?</h2>', "Current Market Conditions", open_=True)
     # Casey, 2 Dec 2026: the heading stays "Lot Filter" (not "The Lot").
-    h = _fold(h, r'<h2 class="section-title">Lot Filter</h2>', "Show the Lot Filter", open_=rec)
+    # Casey, 18 Dec 2026 (Sample): "you can show the lot window open" ("lot_open": true).
+    h = _fold(h, r'<h2 class="section-title">Lot Filter</h2>', "Show the Lot Filter",
+              open_=rec or bool((p or {}).get("lot_open")))
     h = _fold(h, r'<h2 class="section-title">Marketing</h2>', "Show the Marketing Strategy")
     h = _fold(h, r'<h2 class="section-title">Negotiation</h2>', "Show the Negotiating Strategy")
     if "mf-fold" in h:
