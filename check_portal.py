@@ -504,6 +504,14 @@ def lock_new_listing(r, p, h, secs):
     money = lambda v: f"${int(v):,}"
     # Comps: comp map, properties, gauges
     c = sec_html("Appraisal-Quality Comparable Analysis")
+    # Casey, 18 Dec 2026: with "comps_after_plan" the map, list and gauges sit
+    # under Authenticated Values and the CST Pricing Strategy instead.
+    if p.get("comps_after_plan"):
+        _i = h.find('class="rm-comps-after"')
+        c = h[_i:h.find("</section>", _i)] if _i > 0 else ""
+        r.check(_i > h.find(">CST Pricing Strategy</h2>") > 0
+                and (h.find('id="s-market-filter"') < 0 or _i < h.find('id="s-market-filter"')),
+                "LOCK: comps map and gauges must sit between the CST Pricing Strategy and the Market Filter")
     r.check('class="rmm"' in c, "LOCK: comps have no Comparable Sales map")
     r.check("cmi-card" in c, "LOCK: comps have no gauges")
     # Casey, 12 Dec 2026: three gauges under the comps, side by side.

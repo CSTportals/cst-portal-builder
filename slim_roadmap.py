@@ -231,9 +231,28 @@ def _recovery_trim(h, p):  # the plan lineup, recovery and new listing alike
             # gauges at the foot of the comps section, after the homes and map
             close = h.rfind("</div>", ai, ae)
             h = h[:close] + gauges + h[close:]
+            # Casey, 18 Dec 2026: "move maps and stats under authenticated
+            # values and Pricing strategy" -- the Comparable Sales map, its
+            # list, the Full Market Snapshot link and the three gauges leave
+            # the comps (the table stays) and follow the plan. Sample first
+            # ("comps_after_plan": true) until Casey approves it for others.
+            moved = ""
+            if p.get("comps_after_plan"):
+                ae = h.find("</section>", ai)
+                m0 = h.find("<!--RMMs-->", ai, ae)
+                m1 = h.find("<!--/RMMs-->", ai, ae)
+                if 0 < m0 < m1:
+                    m1 += len("<!--/RMMs-->")
+                    g0 = h.find(gauges, m1, ae) if gauges else -1
+                    moved = h[m0:m1] + (gauges if g0 >= 0 else "")
+                    if g0 >= 0:
+                        h = h[:g0] + h[g0 + len(gauges):]
+                    h = h[:m0] + h[m1:]
+                    moved = ('<section class="rm-comps-after" style="padding:8px 0 40px;"><div class="wrap">'
+                             + moved + "</div></section>\n")
             ci = h.find(">Condition Filter</h2>")
             cs = _sec_start(h, ci)
-            h = h[:cs] + plan_s + "\n" + sec + "\n" + h[cs:]
+            h = h[:cs] + plan_s + "\n" + moved + sec + "\n" + h[cs:]
     return h
 
 
