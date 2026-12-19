@@ -11,6 +11,7 @@
   "prefix": "Sample",
   "cst_row_label": "Track record of these CST Roadmaps",
   "story_white_windows": true,
+  "market_pull": "market_pulls/502_MacArthur.txt",
   "needle_after_values": true,
   "lot_open": true,
   "listing_url": "SampleListing.com",
