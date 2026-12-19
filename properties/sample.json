@@ -11,6 +11,7 @@
   "prefix": "Sample",
   "cst_row_label": "Track record of these CST Roadmaps",
   "needle_after_values": true,
+  "lot_open": true,
   "listing_url": "SampleListing.com",
   "include_tracker": true,
   "asset_dir": "assets/Sample",
