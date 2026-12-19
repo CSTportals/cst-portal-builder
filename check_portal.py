@@ -506,7 +506,7 @@ def lock_new_listing(r, p, h, secs):
     c = sec_html("Appraisal-Quality Comparable Analysis")
     # Casey, 18 Dec 2026: with "comps_after_plan" the map, list and gauges sit
     # under Authenticated Values and the CST Pricing Strategy instead.
-    if p.get("comps_after_plan"):
+    if p.get("comps_after_plan", True):
         _i = h.find('class="rm-comps-after"')
         c = h[_i:h.find("</section>", _i)] if _i > 0 else ""
         r.check(_i > h.find(">CST Pricing Strategy</h2>") > 0

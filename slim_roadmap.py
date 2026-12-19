@@ -234,10 +234,10 @@ def _recovery_trim(h, p):  # the plan lineup, recovery and new listing alike
             # Casey, 18 Dec 2026: "move maps and stats under authenticated
             # values and Pricing strategy" -- the Comparable Sales map, its
             # list, the Full Market Snapshot link and the three gauges leave
-            # the comps (the table stays) and follow the plan. Sample first
-            # ("comps_after_plan": true) until Casey approves it for others.
+            # the comps (the table stays) and follow the plan. Sample first;
+            # Casey approved it for every home (18 Dec); "comps_after_plan": false opts out.
             moved = ""
-            if p.get("comps_after_plan"):
+            if p.get("comps_after_plan", True):
                 ae = h.find("</section>", ai)
                 m0 = h.find("<!--RMMs-->", ai, ae)
                 m1 = h.find("<!--/RMMs-->", ai, ae)
