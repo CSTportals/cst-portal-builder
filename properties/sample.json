@@ -9,7 +9,7 @@
   "congestion_fees": true,
   "report_date": "Thursday, August 27, 2026",
   "prefix": "Sample",
-  "cst_row_label": "Track record of these CST Roadmaps",
+  "cst_row_label": "Track record of CST Roadmaps",
   "story_white_windows": true,
   "market_pull": "market_pulls/502_MacArthur.txt",
   "needle_after_values": true,
