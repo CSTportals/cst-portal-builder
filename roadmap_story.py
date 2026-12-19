@@ -160,6 +160,13 @@ def _stat(label, val, unit, sub, oa=None):
     return f'<div class="rst-stat"><small>{_e(label)}</small>{num}<em>{_e(sub)}</em></div>'
 
 
+def _wstat(label, val, unit, sub, oa=None):
+    """One figure in the white-window CST row: big gold number, serif label."""
+    _oa = f' <span class="rst-oa">({_e(oa)}%)</span>' if oa is not None else ""
+    return (f'<div><strong>{_e(val)}{unit}{_oa}</strong><span class="l">{_e(label)}</span>'
+            f'<em>{_e(sub)}</em></div>')
+
+
 def _story(fig, town, seg, f30, th=False):
     # Casey, 15 Dec 2026: "cut way back ... Half that" -- three short lines.
     lst = f"{town} {seg.lower()} listings" if seg else f"{town} listings"
@@ -207,9 +214,18 @@ CSS = """
 .rst .rst-oa{font-size:.62em}
 .rst .rst-miss{text-align:center;font:700 19px/1.3 Georgia,serif;color:var(--navy);margin:12px 0 0}
 .rst .rst-src{text-align:center;font-size:11px;color:#6a6253;margin:14px 0 0}
+.rst .rst-win{background:#eae3d1;padding:22px 24px;margin:18px 0 0}
+.rst .rst-win .rst-box{background:#fff;border:3px solid var(--navy);padding:22px 18px 20px;text-align:center}
+.rst .rst-win h3{font:700 28px/1.2 Georgia,serif;color:var(--navy);margin:0 0 14px;letter-spacing:0;text-transform:none}
+.rst .rst-win .rst-wst{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.rst .rst-win .rst-wst strong{display:block;font:bold 52px/1.1 Georgia,serif;color:var(--gold2)}
+.rst .rst-win .rst-wst span.l{display:block;font:17px/1.3 Georgia,serif;color:var(--navy);margin-top:4px}
+.rst .rst-win .rst-wst em{display:block;font-style:normal;font-size:12px;color:#6a6253;line-height:1.3;margin-top:2px}
 @media(max-width:600px){.rst h2.rst-h{font-size:25px}.rst .rst-cols{grid-template-columns:1fr;gap:12px}
   .rst .rst-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.rst .rst-stat strong{font-size:27px}
-  .rst .rst-story h3{font-size:20px}.rst .rst-legend{font-size:10.5px}}
+  .rst .rst-story h3{font-size:20px}.rst .rst-legend{font-size:10.5px}
+  .rst .rst-win{padding:14px 12px}.rst .rst-win .rst-box{padding:16px 10px}.rst .rst-win h3{font-size:21px}
+  .rst .rst-win .rst-wst{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:16px}.rst .rst-win .rst-wst strong{font-size:38px}}
 """
 
 LEGEND = ["Under 20% — Weak", "20–30% — Moderate", "31–39% — Active", "40%+ — Open"]
@@ -242,6 +258,20 @@ def block_html(p):
            + _stat("Contingent", CST_CONTINGENT, "%", "of our contracts")
            + _stat("Days on Market", CST_DOM, "", "average (% of assessment)", CST_OA)
            + _stat("Sold Over List", CST_OVER_LIST, "%", "of our sales"))
+    label = p.get("cst_row_label") or "CST Roadmap Track Record"
+    if p.get("cst_row_window"):
+        # Casey, 19 Dec 2026: the CST row as a white window (dark border,
+        # serif title, big gold numbers) on a beige panel, like the
+        # front-page Two Windows boxes. Sample only for now.
+        w = (_wstat("First 30 Days", f30, "%", "under contract in 30 days")
+             + _wstat("Contingent", CST_CONTINGENT, "%", "of our contracts")
+             + _wstat("Days on Market", CST_DOM, "", "average (% of assessment)", CST_OA)
+             + _wstat("Sold Over List", CST_OVER_LIST, "%", "of our sales"))
+        cst_row = (f'<div class="rst-win"><div class="rst-box"><h3>{_e(label)}</h3>'
+                   f'<div class="rst-wst">{w}</div></div></div>')
+    else:
+        cst_row = (f'<div class="rst-row cst"><div class="rst-lab">{_e(label)}</div>'
+                   f'<div class="rst-stats">{cst}</div></div>')
     head = HEADS[b] if b is not None else "The Listing Window"
     date = f", week of {info['date']}" if info.get("date") else ""
     rec = f"CST: MLS Bright{f', {hit} of {tot} sales under contract within 30 days' if tot else ''}."
@@ -256,7 +286,7 @@ def block_html(p):
 <div class="rst-story"><h3>{_e(head)}</h3><p>{_e(_story(fig, town, seg, f30, th))}</p></div>
 <div class="rst-row"><div class="rst-lab">{_e(mname)}</div><div class="rst-stats">{market}</div></div>
 <div class="rst-legend">Listing window: {legend}</div>
-{_miss}<div class="rst-row cst"><div class="rst-lab">{_e(p.get("cst_row_label") or "CST Roadmap Track Record")}</div><div class="rst-stats">{cst}</div></div>
+{_miss}{cst_row}
 <p class="rst-src">Market: CST Market Snapshot (MLS Bright){_e(date)}. {_e(rec)}</p>
 </div></section>
 <!--/RST-->
