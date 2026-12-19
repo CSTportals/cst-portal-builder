@@ -149,6 +149,16 @@ def _recovery_trim(h, p):  # the plan lineup, recovery and new listing alike
                     lab = h.rfind('<p class="values-label"', a, g)
                     if e > 0:
                         p["_values_html"] = (h[lab:h.find("</p>", lab) + 4] if lab > 0 else "") + h[g:e]
+                        # Casey, 19 Dec 2026 (Sample): "Put a SOLD $2.305M under
+                        # these boxes" -- property "sold_under_values".
+                        _su = p.get("sold_under_values")
+                        if _su:
+                            _st = (f"${_su / 1e6:.3f}".rstrip("0").rstrip(".") + "M") if isinstance(_su, (int, float)) else str(_su)
+                            p["_values_html"] += (
+                                '<div class="sold-under" style="text-align:center;margin:26px auto 6px;">'
+                                '<span style="display:inline-block;border:2px solid #2F6B3A;color:#2F6B3A;'
+                                "border-radius:8px;padding:8px 26px;font:600 24px/1.2 'Playfair Display',Georgia,serif;"
+                                f'letter-spacing:.06em;background:#f3f8f2;">SOLD {_st}</span></div>')
                         # Casey, 12 Dec 2026: the Seller Net pull-down rides under the values.
                         n0 = h.find('<details class="net-proceeds', a, c)
                         if n0 > 0:
