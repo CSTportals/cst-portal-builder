@@ -442,6 +442,7 @@
   "strategy_track_record": true,
   "roadmap_title": "Gold Standard Seller Roadmap",
   "roadmap_lot": {
+    "zoom": 18.75,
     "pin": "0382 03 0003",
     "area_sf": 13470,
     "plat_lot": "Lot 3, Ayr Hill Heights",
