@@ -368,9 +368,8 @@ def block_html(p):
                         f'<div class="rst-wn">{win1}</div></div>'
                         f'<div class="rst-wb"><h4>Listings Missing Window</h4><div class="rst-wn">{win2}</div></div></div>'
                         f'<p class="rst-pl">% Sold in first 30: {pleg}</p></div>')
-        cnums = nums((f30, "%", "First 30 Days"), (CST_DOM, "", "Avg. DOM"), (CST_OA, "%", "% of Assess"),
-                     (CST_CONTINGENT, "%", "Contingent"), (CST_OVER_LIST, "%", "Sold Over List"),
-                     (CST_VOLUME, "", CST_VOLUME_LABEL))
+        cnums = nums((CST_VOLUME, "", CST_VOLUME_LABEL), (f30, "%", "First 30 Days"), (CST_DOM, "", "Avg. DOM"), (CST_OA, "%", "% of Assess"),
+                     (CST_CONTINGENT, "%", "Contingent"), (CST_OVER_LIST, "%", "Sold Over List"))
         cst_row = (f'<div class="rst-pan cst"><div class="rst-wb"><h4>{_e(label)}</h4>'
                    f'<div class="rst-wn five">{cnums}</div></div></div>')
         _miss = ""
