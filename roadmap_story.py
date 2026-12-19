@@ -160,11 +160,22 @@ def _stat(label, val, unit, sub, oa=None):
     return f'<div class="rst-stat"><small>{_e(label)}</small>{num}<em>{_e(sub)}</em></div>'
 
 
-def _wstat(label, val, unit, sub, oa=None):
-    """One figure in the white-window CST row: big gold number, serif label."""
+def _wnum(val, unit, label, oa=None):
+    """One number in a white window: big gold figure over a serif label."""
     _oa = f' <span class="rst-oa">({_e(oa)}%)</span>' if oa is not None else ""
-    return (f'<div><strong>{_e(val)}{unit}{_oa}</strong><span class="l">{_e(label)}</span>'
-            f'<em>{_e(sub)}</em></div>')
+    return f'<div><strong>{_e(val)}{unit}{_oa}</strong><span>{_e(label)}</span></div>'
+
+
+def _success_rate(p):
+    """The market's Success Rate from the MSS cache (e.g. "64%"), or None."""
+    try:
+        import json
+        c = json.loads((HERE / "market_cache.json").read_text())
+        v = ((c.get(((p.get("market") or {}).get("slug") or "")) or {}).get("stats") or {}).get("success_rate")
+        m = re.match(r"\s*(\d+)", str(v or ""))
+        return int(m.group(1)) if m else None
+    except Exception:
+        return None
 
 
 def _story(fig, town, seg, f30, th=False):
@@ -214,18 +225,27 @@ CSS = """
 .rst .rst-oa{font-size:.62em}
 .rst .rst-miss{text-align:center;font:700 19px/1.3 Georgia,serif;color:var(--navy);margin:12px 0 0}
 .rst .rst-src{text-align:center;font-size:11px;color:#6a6253;margin:14px 0 0}
-.rst .rst-win{background:#eae3d1;padding:22px 24px;margin:18px 0 0}
-.rst .rst-win .rst-box{background:#fff;border:3px solid var(--navy);padding:22px 18px 20px;text-align:center}
-.rst .rst-win h3{font:700 28px/1.2 Georgia,serif;color:var(--navy);margin:0 0 14px;letter-spacing:0;text-transform:none}
-.rst .rst-win .rst-wst{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
-.rst .rst-win .rst-wst strong{display:block;font:bold 52px/1.1 Georgia,serif;color:var(--gold2)}
-.rst .rst-win .rst-wst span.l{display:block;font:17px/1.3 Georgia,serif;color:var(--navy);margin-top:4px}
-.rst .rst-win .rst-wst em{display:block;font-style:normal;font-size:12px;color:#6a6253;line-height:1.3;margin-top:2px}
+.rst .rst-pan{background:#e8e2d3;padding:26px 22px 20px;margin:22px 0 0;text-align:center}
+.rst .rst-pan h3.rst-pt{font:700 30px/1.2 'Playfair Display',Georgia,serif;color:var(--navy);margin:0;letter-spacing:0;text-transform:none}
+.rst .rst-pan .rst-ps{font:italic 500 18px 'Playfair Display',Georgia,serif;color:#6a6253;margin:6px 0 0}
+.rst .rst-wins{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin:22px 0 0}
+.rst .rst-wb{background:#fff;border:3px solid var(--navy);padding:24px 14px 22px}
+.rst .rst-wb h4{font:700 26px/1.2 'Playfair Display',Georgia,serif;color:var(--navy);margin:0 0 14px;letter-spacing:0;text-transform:none}
+.rst .rst-wn{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px}
+.rst .rst-wn strong{display:block;font:600 46px/1.1 'Playfair Display',Georgia,serif;color:#94743c}
+.rst .rst-wn span{display:block;font:500 17px/1.3 'Playfair Display',Georgia,serif;color:var(--navy);margin-top:6px}
+.rst .rst-wn .rst-oa{font-size:.6em}
+.rst .rst-pl{font:500 16px/1.4 'Playfair Display',Georgia,serif;color:#4a4a4a;margin:16px 0 0}
+.rst .rst-pl b{color:var(--navy)}
+.rst .rst-wn.five{display:flex}.rst .rst-wn.five>div{flex:1 1 0}
+.rst .rst-pan.cst{margin-top:18px}.rst .rst-pan.cst .rst-wb h4{font-size:28px}
 @media(max-width:600px){.rst h2.rst-h{font-size:25px}.rst .rst-cols{grid-template-columns:1fr;gap:12px}
   .rst .rst-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.rst .rst-stat strong{font-size:27px}
   .rst .rst-story h3{font-size:20px}.rst .rst-legend{font-size:10.5px}
-  .rst .rst-win{padding:14px 12px}.rst .rst-win .rst-box{padding:16px 10px}.rst .rst-win h3{font-size:21px}
-  .rst .rst-win .rst-wst{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:16px}.rst .rst-win .rst-wst strong{font-size:38px}}
+  .rst .rst-pan{padding:18px 12px 14px}.rst .rst-pan h3.rst-pt{font-size:22px}.rst .rst-pan .rst-ps{font-size:15px}
+  .rst .rst-wins{grid-template-columns:1fr;gap:14px;margin-top:16px}.rst .rst-wb{padding:16px 8px}
+  .rst .rst-wb h4,.rst .rst-pan.cst .rst-wb h4{font-size:21px}.rst .rst-wn strong{font-size:34px}.rst .rst-wn span{font-size:14px}
+  .rst .rst-wn.five{display:flex;flex-wrap:wrap;justify-content:center;row-gap:14px}.rst .rst-wn.five>div{flex:0 0 31%}.rst .rst-pl{font-size:13px}}
 """
 
 LEGEND = ["Under 20% — Weak", "20–30% — Moderate", "31–39% — Active", "40%+ — Open"]
@@ -259,19 +279,37 @@ def block_html(p):
            + _stat("Days on Market", CST_DOM, "", "average (% of assessment)", CST_OA)
            + _stat("Sold Over List", CST_OVER_LIST, "%", "of our sales"))
     label = p.get("cst_row_label") or "CST Roadmap Track Record"
-    if p.get("cst_row_window"):
-        # Casey, 19 Dec 2026: the CST row as a white window (dark border,
-        # serif title, big gold numbers) on a beige panel, like the
-        # front-page Two Windows boxes. Sample only for now.
-        w = (_wstat("First 30 Days", f30, "%", "under contract in 30 days")
-             + _wstat("Contingent", CST_CONTINGENT, "%", "of our contracts")
-             + _wstat("Days on Market", CST_DOM, "", "average (% of assessment)", CST_OA)
-             + _wstat("Sold Over List", CST_OVER_LIST, "%", "of our sales"))
-        cst_row = (f'<div class="rst-win"><div class="rst-box"><h3>{_e(label)}</h3>'
-                   f'<div class="rst-wst">{w}</div></div></div>')
-    else:
-        cst_row = (f'<div class="rst-row cst"><div class="rst-lab">{_e(label)}</div>'
-                   f'<div class="rst-stats">{cst}</div></div>')
+    cst_row = (f'<div class="rst-row cst"><div class="rst-lab">{_e(label)}</div>'
+               f'<div class="rst-stats">{cst}</div></div>')
+    white = bool(p.get("story_white_windows"))
+    market_panel = ""
+    if white:
+        # Casey, 19 Dec 2026: the market row looks exactly like the
+        # front-page Two Windows (beige panel, "<Town> <Seg> Homes · Resales",
+        # two white windows with big gold numbers, the % Sold in first 30
+        # legend), and the CST track record in the same format under it.
+        def nums(*xs):
+            return "".join(_wnum(*x) for x in xs if x[0] is not None)
+        sr = _success_rate(p)
+        win1 = nums((fig["contracts"], "%", "Last 30"), (fig["dom_uc"], "", "Avg. DOM"),
+                    (fig.get("oa_uc"), "%", "% of Assess"))
+        win2 = nums((sr, "%", "Success Rate"), (fig["dom_rest"], "", "Avg. DOM"),
+                    (fig.get("oa_rest"), "%", "% of Assess"))
+        pleg = " &middot; ".join(f"<b>{t}</b>" if i == b else t for i, t in enumerate(LEGEND))
+        kind = "Town Homes" if th else "Homes"
+        ptitle = f"{town} {seg + ' ' if seg else ''}{kind} \u00b7 Resales"
+        psub = town + (f" \u00b7 week of {info['date']}" if info.get("date") else "")
+        market_panel = (f'<div class="rst-pan"><h3 class="rst-pt">{_e(ptitle)}</h3>'
+                        f'<p class="rst-ps">{_e(psub)}</p>'
+                        f'<div class="rst-wins"><div class="rst-wb"><h4>Contracts in First 30 Days</h4>'
+                        f'<div class="rst-wn">{win1}</div></div>'
+                        f'<div class="rst-wb"><h4>Listings Missing Window</h4><div class="rst-wn">{win2}</div></div></div>'
+                        f'<p class="rst-pl">% Sold in first 30: {pleg}</p></div>')
+        cnums = nums((f30, "%", "First 30 Days"), (CST_DOM, "", "Avg. DOM"), (CST_OA, "%", "% of Assess"),
+                     (CST_CONTINGENT, "%", "Contingent"), (CST_OVER_LIST, "%", "Sold Over List"))
+        cst_row = (f'<div class="rst-pan cst"><div class="rst-wb"><h4>{_e(label)}</h4>'
+                   f'<div class="rst-wn five">{cnums}</div></div></div>')
+        _miss = ""
     head = HEADS[b] if b is not None else "The Listing Window"
     date = f", week of {info['date']}" if info.get("date") else ""
     rec = f"CST: MLS Bright{f', {hit} of {tot} sales under contract within 30 days' if tot else ''}."
@@ -284,8 +322,7 @@ def block_html(p):
 <div><div class="rst-eye">After you launch</div><h3>The Selling Window</h3><b>How much does the selling window matter?</b>
 <p>Compare the average days on market for homes capturing the selling window with those that do not.</p></div></div>
 <div class="rst-story"><h3>{_e(head)}</h3><p>{_e(_story(fig, town, seg, f30, th))}</p></div>
-<div class="rst-row"><div class="rst-lab">{_e(mname)}</div><div class="rst-stats">{market}</div></div>
-<div class="rst-legend">Listing window: {legend}</div>
+{market_panel or f'<div class="rst-row"><div class="rst-lab">{_e(mname)}</div><div class="rst-stats">{market}</div></div>' + chr(10) + f'<div class="rst-legend">Listing window: {legend}</div>'}
 {_miss}{cst_row}
 <p class="rst-src">Market: CST Market Snapshot (MLS Bright){_e(date)}. {_e(rec)}</p>
 </div></section>
