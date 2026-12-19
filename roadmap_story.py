@@ -75,6 +75,16 @@ def wanted(p):
     return p.get("prefix") == "Sample"
 
 
+def market_raw(p):
+    """The home's MSS page HTML, or None."""
+    slug = ((p.get("market") or {}).get("slug") or "").strip()
+    if not slug:
+        return None
+    th = slug.upper().startswith("TH_")
+    f = (HERE / "mss_pages_townhome" / f"{slug[3:]}.html") if th else (HERE / "mss_pages" / f"{slug}.html")
+    return f.read_text(encoding="utf-8", errors="ignore") if f.exists() else None
+
+
 def market_figures(p):
     """(figures, info) for the home's own market, or (None, None)."""
     slug = ((p.get("market") or {}).get("slug") or "").strip()
@@ -197,10 +207,12 @@ def _stat(label, val, unit, sub, oa=None):
     return f'<div class="rst-stat"><small>{_e(label)}</small>{num}<em>{_e(sub)}</em></div>'
 
 
-def _wnum(val, unit, label, oa=None):
-    """One number in a white window: big gold figure over a serif label."""
+def _wnum(val, unit, label, oa=None, count=None):
+    """One number in a white window: gold figure over its label, and the
+    count behind it, e.g. "(2 of 6)", under that when given."""
     _oa = f' <span class="rst-oa">({_e(oa)}%)</span>' if oa is not None else ""
-    return f'<div><strong>{_e(val)}{unit}{_oa}</strong><span>{_e(label)}</span></div>'
+    _c = f'<small>({_e(count)})</small>' if count else ""
+    return f'<div><strong>{_e(val)}{unit}{_oa}</strong><span>{_e(label)}</span>{_c}</div>'
 
 
 def _success_rate(p):
@@ -273,6 +285,7 @@ CSS = """
 .rst .rst-wn strong{display:block;font:500 38px/1.1 'Playfair Display',Georgia,serif;color:#a48a57}
 .rst .rst-wn span{display:block;font:15px/1.3 Arial,Helvetica,sans-serif;color:#6a6253;margin-top:6px}
 .rst .rst-wn .rst-oa{font-size:.6em}
+.rst .rst-wn small{display:block;font:13px/1.3 Arial,Helvetica,sans-serif;color:#8a8170;margin-top:2px}
 .rst .rst-pl{font:14px/1.5 Arial,Helvetica,sans-serif;color:#6a6253;margin:20px 0 0}
 .rst .rst-pl b{color:#2a3644;font-weight:600}
 .rst .rst-wn.five{display:flex}.rst .rst-wn.five>div{flex:1 1 0}
@@ -330,7 +343,15 @@ def block_html(p):
         def nums(*xs):
             return "".join(_wnum(*x) for x in xs if x[0] is not None)
         sr = _success_rate(p)
-        win1 = nums((fig["contracts"], "%", "Last 30"), (fig["dom_uc"], "", "Avg. DOM"),
+        # Casey, 19 Dec 2026: "show numbers (1 of 5) under last 30 days" --
+        # the new listings under contract out of the new listings, from the
+        # snapshot's own card ("2 of 6 new listings").
+        _raw = market_raw(p)
+        _d = (mw._card(_raw, "New Listings Under Contract")[1] or "") if _raw else ""
+        _m = re.match(r"\s*(\d+)\s+of\s+(\d+)", _d)
+        c30 = (f"{_m.group(1)} of {_m.group(2)}" if _m and fig["contracts"] is not None
+               and "contracts" not in (p.get("story_figures") or {}) else None)
+        win1 = nums((fig["contracts"], "%", "Last 30", None, c30), (fig["dom_uc"], "", "Avg. DOM"),
                     (fig.get("oa_uc"), "%", "% of Assess"))
         win2 = nums((sr, "%", "Success Rate"), (fig["dom_rest"], "", "Avg. DOM"),
                     (fig.get("oa_rest"), "%", "% of Assess"))
