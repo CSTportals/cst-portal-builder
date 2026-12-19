@@ -10,6 +10,7 @@
   "report_date": "Thursday, August 27, 2026",
   "prefix": "Sample",
   "cst_row_label": "Track record of these CST Roadmaps",
+  "cst_row_window": true,
   "needle_after_values": true,
   "lot_open": true,
   "listing_url": "SampleListing.com",
