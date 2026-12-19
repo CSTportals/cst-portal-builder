@@ -43,6 +43,9 @@ CST_DOM = 6
 CST_OA = 113
 CST_OVER_LIST = 74
 CST_CONTINGENT = 10
+# Casey, 19 Dec 2026: "In track record Add $296M under it 2026 Volume".
+CST_VOLUME = "$296M"
+CST_VOLUME_LABEL = "2026 Volume"
 SALES = ("templates/Portfolio_Under_1_5M.html", "templates/Luxury_Experience.html")
 
 
@@ -366,7 +369,8 @@ def block_html(p):
                         f'<div class="rst-wb"><h4>Listings Missing Window</h4><div class="rst-wn">{win2}</div></div></div>'
                         f'<p class="rst-pl">% Sold in first 30: {pleg}</p></div>')
         cnums = nums((f30, "%", "First 30 Days"), (CST_DOM, "", "Avg. DOM"), (CST_OA, "%", "% of Assess"),
-                     (CST_CONTINGENT, "%", "Contingent"), (CST_OVER_LIST, "%", "Sold Over List"))
+                     (CST_CONTINGENT, "%", "Contingent"), (CST_OVER_LIST, "%", "Sold Over List"),
+                     (CST_VOLUME, "", CST_VOLUME_LABEL))
         cst_row = (f'<div class="rst-pan cst"><div class="rst-wb"><h4>{_e(label)}</h4>'
                    f'<div class="rst-wn five">{cnums}</div></div></div>')
         _miss = ""
