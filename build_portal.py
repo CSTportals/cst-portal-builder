@@ -5966,9 +5966,14 @@ def build_roadmap(p, s, out):
         if not _sch.schools_of(p):
             note("Schools: none on file -- add buyer_portal.schools "
                  "[elementary, middle, high] so they show on the Roadmap and Buyer Portal.")
+        # Casey, 19 Dec 2026 (Sample): "Instead of subject, bring in Property
+        # address" -- property "subject_title_address": true.
+        import html as _h
+        _subj_title = (_h.escape(p.get("hero_address") or p.get("address") or "Subject")
+                       if p.get("subject_title_address") else "Subject")
         if _subj4:
             rm_subject = ('<section class="rm-subj"><div class="wrap"><div class="rm-subj-card">'
-                          '<div class="rm-subj-t">Subject</div><div class="rm-subj-row">'
+                          f'<div class="rm-subj-t">{_subj_title}</div><div class="rm-subj-row">'
                           + "".join(f'<div class="rm-subj-f"><span class="n">{n}</span>'
                                     f'<span class="l">{l}</span></div>' for n, l in _subj4)
                           + "</div>" + _sch.row_html(p) + _flier_link_html(p) + "</div></div></section>\n")
