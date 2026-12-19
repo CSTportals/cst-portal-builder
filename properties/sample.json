@@ -9,6 +9,7 @@
   "congestion_fees": true,
   "report_date": "Thursday, August 27, 2026",
   "prefix": "Sample",
+  "comps_after_plan": true,
   "listing_url": "SampleListing.com",
   "include_tracker": true,
   "asset_dir": "assets/Sample",
