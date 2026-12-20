@@ -237,7 +237,11 @@ def mss_copy(folder, p):
         if src.exists():
             dst = Path(folder) / f"{slug}.html"
             shutil.copy(src, dst)
-            dst.write_text(roadmap_cta(dst.read_text(encoding="utf-8"), p), encoding="utf-8")
+            h = roadmap_cta(dst.read_text(encoding="utf-8"), p)
+            # The Two Windows link (market_windows.py) points at a page on the
+            # MSS site, not in this seller site, so the copy leaves it out.
+            h = re.sub(r'<!-- cst-windows -->.*?<!-- /cst-windows -->', '', h, flags=re.S)
+            dst.write_text(h, encoding="utf-8")
             return dst.name
     return None
 
