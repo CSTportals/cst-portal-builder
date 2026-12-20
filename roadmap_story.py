@@ -197,35 +197,44 @@ def _pull_ratios(p):
     return uc, rest
 
 
-def missed_window(p, info=None):
+def missed_window(p, info=None, fig=None):
     """(times, less, withdraw) for the missed-window line, or None.
     Casey, 20 Dec 2026: "This should be at the bottom of every window stats
     on roadmaps: Chantilly homes that miss the 30 day selling window take 6
-    times longer to sell for 2% less and have a 44% chance of withdrawing."
-    Figures are Casey's, kept in data/missed_window.json by MSS slug or by
-    town; a property's story_figures (miss_times / miss_less /
-    miss_withdraw) win. Nothing is worked out: no full set, no line."""
+    times longer to sell for 2% less and have a 44% chance of withdrawing"
+    (the figures were an example; each market gets its own):
+      times    = DOM Rest / DOM Contracts, as on the tiles (rounded, 2+)
+      less     = % of assessment, DOM Contracts minus DOM Rest (must be > 0)
+      withdraw = withdrawn / homes that missed the 30-day window, from the
+                 weekly MSS raw statistics (data/missed_window.json, loaded
+                 by missed_window_import.py)
+    A property's story_figures miss_times / miss_less / miss_withdraw win.
+    Any figure missing (or no gap in the right direction): no line."""
     import json
-    if info is None:
-        info = market_figures(p)[1] or {}
+    if fig is None or info is None:
+        fig, info = market_figures(p)
+    fig, info = fig or {}, info or {}
     slug = ((p.get("market") or {}).get("slug") or "").strip()
     try:
         tab = json.loads((HERE / "data" / "missed_window.json").read_text())
     except Exception:
         tab = {}
-    d = dict(tab.get(info.get("town") or "", {}) if not info.get("th") else {})
-    d.update(tab.get(slug, {}))
+    d = {"withdraw": (tab.get(slug) or {}).get("withdraw")}
+    du, dr, ou, orr = fig.get("dom_uc"), fig.get("dom_rest"), fig.get("oa_uc"), fig.get("oa_rest")
+    d["times"] = round(dr / du) if du and dr else None
+    d["less"] = ou - orr if ou is not None and orr is not None else None
     sf = p.get("story_figures") or {}
     for k in ("times", "less", "withdraw"):
         if sf.get("miss_" + k) is not None:
             d[k] = sf["miss_" + k]
-    if all(d.get(k) is not None for k in ("times", "less", "withdraw")):
-        return d["times"], d["less"], d["withdraw"]
-    return None
+    t, l, w = d["times"], d["less"], d["withdraw"]
+    if t is None or l is None or w is None or t < 2 or l <= 0 or not 0 < w <= 100:
+        return None
+    return t, l, w
 
 
-def missed_line(p, info):
-    m = missed_window(p, info)
+def missed_line(p, info, fig=None):
+    m = missed_window(p, info, fig)
     if not m:
         return ""
     t, l, w = m
@@ -365,7 +374,7 @@ def block_html(p):
               + _stat("DOM Rest", fig["dom_rest"], "",
                       "days \u00b7 rest of market (% of assessment)" if fig.get("oa_rest") is not None else "days, the rest of the market",
                       fig.get("oa_rest")))
-    _mw = missed_line(p, info)
+    _mw = missed_line(p, info, fig)
     _miss = _mw or (f'<p class="rst-miss">{_e(fig["miss_withdraw"])}% of homes that miss the window withdraw unsold.</p>'
                     if fig.get("miss_withdraw") is not None else "")
     cst = (_stat("First 30 Days", f30, "%", "under contract in 30 days")

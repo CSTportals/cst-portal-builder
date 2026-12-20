@@ -1,4 +1,464 @@
 {
-  "_about": "Missed-window line at the foot of the Roadmap window stats (Casey, 20 Dec 2026). Keyed by MSS slug or by town; a slug wins over its town. times = how many times longer to sell, less = % less, withdraw = % chance of withdrawing. A property's story_figures miss_times / miss_less / miss_withdraw win over these.",
-  "Chantilly": {"times": 6, "less": 2, "withdraw": 44}
+ "_about": "Load the missed-window withdrawal rate from the weekly MSS raw Data date: December 16, 2026. Source: s.xlsx.",
+ "_week": "December 16, 2026",
+ "Aldie_Family_Market_Snapshot": {
+  "withdraw": 24,
+  "withdrawn": 5,
+  "missed": 21
+ },
+ "Aldie_Luxury_Market_Snapshot": {
+  "withdraw": 41,
+  "withdrawn": 7,
+  "missed": 17
+ },
+ "Alexandria_Family_Market_Snapshot": {
+  "withdraw": 50,
+  "withdrawn": 148,
+  "missed": 295
+ },
+ "Alexandria_Luxury_Market_Snapshot": {
+  "withdraw": 34,
+  "withdrawn": 10,
+  "missed": 29
+ },
+ "Annandale_Family_Market_Snapshot": {
+  "withdraw": 37,
+  "withdrawn": 21,
+  "missed": 57
+ },
+ "Annandale_Luxury_Market_Snapshot": {
+  "withdraw": 20,
+  "withdrawn": 1,
+  "missed": 5
+ },
+ "Arlington_County_Market_Snapshot": {
+  "withdraw": 45,
+  "withdrawn": 90,
+  "missed": 198
+ },
+ "Arlington_Family_Market_Snapshot": {
+  "withdraw": 45,
+  "withdrawn": 72,
+  "missed": 160
+ },
+ "Arlington_Luxury_Market_Snapshot": {
+  "withdraw": 47,
+  "withdrawn": 18,
+  "missed": 38
+ },
+ "Arlington_New_Homes_Market_Snapshot": {
+  "withdraw": 41,
+  "withdrawn": 38,
+  "missed": 93
+ },
+ "Ashburn_Family_Market_Snapshot": {
+  "withdraw": 63,
+  "withdrawn": 22,
+  "missed": 35
+ },
+ "Ashburn_Luxury_Market_Snapshot": {
+  "withdraw": 57,
+  "withdrawn": 17,
+  "missed": 30
+ },
+ "Centreville_Family_Market_Snapshot": {
+  "withdraw": 40,
+  "withdrawn": 12,
+  "missed": 30
+ },
+ "Centreville_Luxury_Market_Snapshot": {
+  "withdraw": 67,
+  "withdrawn": 6,
+  "missed": 9
+ },
+ "Chantilly_Family_Market_Snapshot": {
+  "withdraw": 36,
+  "withdrawn": 9,
+  "missed": 25
+ },
+ "Chantilly_Luxury_Market_Snapshot": {
+  "withdraw": 80,
+  "withdrawn": 4,
+  "missed": 5
+ },
+ "Fairfax_City_Family_Market_Snapshot": {
+  "withdraw": 47,
+  "withdrawn": 42,
+  "missed": 89
+ },
+ "Fairfax_City_Luxury_Market_Snapshot": {
+  "withdraw": 64,
+  "withdrawn": 14,
+  "missed": 22
+ },
+ "Fairfax_County_Overview_Market_Snapshot": {
+  "withdraw": 47,
+  "withdrawn": 560,
+  "missed": 1194
+ },
+ "Fairfax_Station_Family_Market_Snapshot": {
+  "withdraw": 70,
+  "withdrawn": 7,
+  "missed": 10
+ },
+ "Fairfax_Station_Luxury_Market_Snapshot": {
+  "withdraw": 40,
+  "withdrawn": 4,
+  "missed": 10
+ },
+ "Falls_Church_Family_Market_Snapshot": {
+  "withdraw": 51,
+  "withdrawn": 48,
+  "missed": 95
+ },
+ "Falls_Church_Luxury_Market_Snapshot": {
+  "withdraw": 57,
+  "withdrawn": 20,
+  "missed": 35
+ },
+ "Fauquier_County_Market_Snapshot": {
+  "withdraw": 41,
+  "withdrawn": 53,
+  "missed": 129
+ },
+ "Great_Falls_Family_Market_Snapshot": {
+  "withdraw": 59,
+  "withdrawn": 19,
+  "missed": 32
+ },
+ "Great_Falls_Luxury_Market_Snapshot": {
+  "withdraw": 33,
+  "withdrawn": 20,
+  "missed": 60
+ },
+ "Haymarket_Family_Market_Snapshot": {
+  "withdraw": 47,
+  "withdrawn": 23,
+  "missed": 49
+ },
+ "Haymarket_Luxury_Market_Snapshot": {
+  "withdraw": 43,
+  "withdrawn": 15,
+  "missed": 35
+ },
+ "Herndon_Family_Market_Snapshot": {
+  "withdraw": 46,
+  "withdrawn": 32,
+  "missed": 70
+ },
+ "Herndon_Luxury_Market_Snapshot": {
+  "withdraw": 50,
+  "withdrawn": 4,
+  "missed": 8
+ },
+ "Leesburg_Family_Market_Snapshot": {
+  "withdraw": 42,
+  "withdrawn": 36,
+  "missed": 85
+ },
+ "Leesburg_Luxury_Market_Snapshot": {
+  "withdraw": 43,
+  "withdrawn": 30,
+  "missed": 69
+ },
+ "Loudoun_County_Market_Snapshot": {
+  "withdraw": 42,
+  "withdrawn": 175,
+  "missed": 412
+ },
+ "McLean_Family_Market_Snapshot": {
+  "withdraw": 51,
+  "withdrawn": 27,
+  "missed": 53
+ },
+ "McLean_Luxury_Market_Snapshot": {
+  "withdraw": 41,
+  "withdrawn": 36,
+  "missed": 87
+ },
+ "McLean_New_Homes_Market_Snapshot": {
+  "withdraw": 44,
+  "withdrawn": 37,
+  "missed": 85
+ },
+ "Oakton_Family_Market_Snapshot": {
+  "withdraw": 18,
+  "withdrawn": 2,
+  "missed": 11
+ },
+ "Oakton_Luxury_Market_Snapshot": {
+  "withdraw": 38,
+  "withdrawn": 5,
+  "missed": 13
+ },
+ "Prince_William_County_Market_Snapshot": {
+  "withdraw": 45,
+  "withdrawn": 38,
+  "missed": 84
+ },
+ "Purcellville_Family_Market_Snapshot": {
+  "withdraw": 26,
+  "withdrawn": 8,
+  "missed": 31
+ },
+ "Purcellville_Luxury_Market_Snapshot": {
+  "withdraw": 40,
+  "withdrawn": 6,
+  "missed": 15
+ },
+ "Reston_Family_Market_Snapshot": {
+  "withdraw": 41,
+  "withdrawn": 17,
+  "missed": 41
+ },
+ "Reston_Luxury_Market_Snapshot": {
+  "withdraw": 33,
+  "withdrawn": 1,
+  "missed": 3
+ },
+ "Round_Hill_Family_Market_Snapshot": {
+  "withdraw": 35,
+  "withdrawn": 9,
+  "missed": 26
+ },
+ "Round_Hill_Luxury_Market_Snapshot": {
+  "withdraw": 50,
+  "withdrawn": 2,
+  "missed": 4
+ },
+ "Springfield_Family_Market_Snapshot": {
+  "withdraw": 48,
+  "withdrawn": 55,
+  "missed": 114
+ },
+ "Springfield_Luxury_Market_Snapshot": {
+  "withdraw": 25,
+  "withdrawn": 2,
+  "missed": 8
+ },
+ "Sterling_Family_Market_Snapshot": {
+  "withdraw": 40,
+  "withdrawn": 29,
+  "missed": 73
+ },
+ "Sterling_Luxury_Market_Snapshot": {
+  "withdraw": 67,
+  "withdrawn": 4,
+  "missed": 6
+ },
+ "TH_Aldie_Family_Market_Snapshot": {
+  "withdraw": 49,
+  "withdrawn": 17,
+  "missed": 35
+ },
+ "TH_Aldie_Luxury_Market_Snapshot": {
+  "withdraw": 65,
+  "withdrawn": 11,
+  "missed": 17
+ },
+ "TH_Alexandria_Family_Market_Snapshot": {
+  "withdraw": 50,
+  "withdrawn": 195,
+  "missed": 393
+ },
+ "TH_Alexandria_Luxury_Market_Snapshot": {
+  "withdraw": 51,
+  "withdrawn": 20,
+  "missed": 39
+ },
+ "TH_Annandale_Family_Market_Snapshot": {
+  "withdraw": 48,
+  "withdrawn": 12,
+  "missed": 25
+ },
+ "TH_Arlington_County_Market_Snapshot": {
+  "withdraw": 46,
+  "withdrawn": 52,
+  "missed": 113
+ },
+ "TH_Arlington_Family_Market_Snapshot": {
+  "withdraw": 45,
+  "withdrawn": 45,
+  "missed": 101
+ },
+ "TH_Arlington_Luxury_Market_Snapshot": {
+  "withdraw": 58,
+  "withdrawn": 7,
+  "missed": 12
+ },
+ "TH_Ashburn_Family_Market_Snapshot": {
+  "withdraw": 48,
+  "withdrawn": 55,
+  "missed": 114
+ },
+ "TH_Ashburn_Luxury_Market_Snapshot": {
+  "withdraw": 45,
+  "withdrawn": 38,
+  "missed": 84
+ },
+ "TH_Centreville_Family_Market_Snapshot": {
+  "withdraw": 33,
+  "withdrawn": 28,
+  "missed": 85
+ },
+ "TH_Chantilly_Family_Market_Snapshot": {
+  "withdraw": 42,
+  "withdrawn": 30,
+  "missed": 72
+ },
+ "TH_Chantilly_Luxury_Market_Snapshot": {
+  "withdraw": 44,
+  "withdrawn": 4,
+  "missed": 9
+ },
+ "TH_Fairfax_City_Family_Market_Snapshot": {
+  "withdraw": 55,
+  "withdrawn": 78,
+  "missed": 141
+ },
+ "TH_Fairfax_City_Luxury_Market_Snapshot": {
+  "withdraw": 26,
+  "withdrawn": 5,
+  "missed": 19
+ },
+ "TH_Fairfax_County_Overview_Market_Snapshot": {
+  "withdraw": 44,
+  "withdrawn": 430,
+  "missed": 967
+ },
+ "TH_Falls_Church_Family_Market_Snapshot": {
+  "withdraw": 36,
+  "withdrawn": 21,
+  "missed": 58
+ },
+ "TH_Falls_Church_Luxury_Market_Snapshot": {
+  "withdraw": 60,
+  "withdrawn": 3,
+  "missed": 5
+ },
+ "TH_Fauquier_County_Market_Snapshot": {
+  "withdraw": 50,
+  "withdrawn": 5,
+  "missed": 10
+ },
+ "TH_Haymarket_Family_Market_Snapshot": {
+  "withdraw": 59,
+  "withdrawn": 16,
+  "missed": 27
+ },
+ "TH_Haymarket_Luxury_Market_Snapshot": {
+  "withdraw": 33,
+  "withdrawn": 1,
+  "missed": 3
+ },
+ "TH_Leesburg_Family_Market_Snapshot": {
+  "withdraw": 50,
+  "withdrawn": 39,
+  "missed": 78
+ },
+ "TH_Leesburg_Luxury_Market_Snapshot": {
+  "withdraw": 39,
+  "withdrawn": 19,
+  "missed": 49
+ },
+ "TH_Loudoun_County_Market_Snapshot": {
+  "withdraw": 49,
+  "withdrawn": 264,
+  "missed": 534
+ },
+ "TH_McLean_Family_Market_Snapshot": {
+  "withdraw": 41,
+  "withdrawn": 11,
+  "missed": 27
+ },
+ "TH_McLean_Luxury_Market_Snapshot": {
+  "withdraw": 0,
+  "withdrawn": 0,
+  "missed": 6
+ },
+ "TH_Oakton_Family_Market_Snapshot": {
+  "withdraw": 43,
+  "withdrawn": 3,
+  "missed": 7
+ },
+ "TH_Oakton_Luxury_Market_Snapshot": {
+  "withdraw": 0,
+  "withdrawn": 0,
+  "missed": 1
+ },
+ "TH_Prince_William_County_Market_Snapshot": {
+  "withdraw": 57,
+  "withdrawn": 17,
+  "missed": 30
+ },
+ "TH_Purcellville_Family_Market_Snapshot": {
+  "withdraw": 33,
+  "withdrawn": 2,
+  "missed": 6
+ },
+ "TH_Purcellville_Luxury_Market_Snapshot": {
+  "withdraw": 50,
+  "withdrawn": 3,
+  "missed": 6
+ },
+ "TH_Reston_Family_Market_Snapshot": {
+  "withdraw": 44,
+  "withdrawn": 41,
+  "missed": 94
+ },
+ "TH_Reston_Luxury_Market_Snapshot": {
+  "withdraw": 57,
+  "withdrawn": 4,
+  "missed": 7
+ },
+ "TH_Round_Hill_Family_Market_Snapshot": {
+  "withdraw": 0,
+  "withdrawn": 0,
+  "missed": 1
+ },
+ "TH_Springfield_Family_Market_Snapshot": {
+  "withdraw": 45,
+  "withdrawn": 45,
+  "missed": 99
+ },
+ "TH_Springfield_Luxury_Market_Snapshot": {
+  "withdraw": 0,
+  "withdrawn": 0,
+  "missed": 1
+ },
+ "TH_Sterling_Family_Market_Snapshot": {
+  "withdraw": 57,
+  "withdrawn": 73,
+  "missed": 128
+ },
+ "TH_Sterling_Luxury_Market_Snapshot": {
+  "withdraw": 44,
+  "withdrawn": 7,
+  "missed": 16
+ },
+ "TH_Vienna_Family_Market_Snapshot": {
+  "withdraw": 31,
+  "withdrawn": 10,
+  "missed": 32
+ },
+ "TH_Vienna_Luxury_Market_Snapshot": {
+  "withdraw": 33,
+  "withdrawn": 2,
+  "missed": 6
+ },
+ "Vienna_Family_Market_Snapshot": {
+  "withdraw": 60,
+  "withdrawn": 33,
+  "missed": 55
+ },
+ "Vienna_Luxury_Market_Snapshot": {
+  "withdraw": 50,
+  "withdrawn": 17,
+  "missed": 34
+ },
+ "Vienna_New_Homes_Market_Snapshot": {
+  "withdraw": 40,
+  "withdrawn": 19,
+  "missed": 47
+ }
 }
