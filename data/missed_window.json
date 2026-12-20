@@ -1,0 +1,4 @@
+{
+  "_about": "Missed-window line at the foot of the Roadmap window stats (Casey, 20 Dec 2026). Keyed by MSS slug or by town; a slug wins over its town. times = how many times longer to sell, less = % less, withdraw = % chance of withdrawing. A property's story_figures miss_times / miss_less / miss_withdraw win over these.",
+  "Chantilly": {"times": 6, "less": 2, "withdraw": 44}
+}

@@ -197,6 +197,43 @@ def _pull_ratios(p):
     return uc, rest
 
 
+def missed_window(p, info=None):
+    """(times, less, withdraw) for the missed-window line, or None.
+    Casey, 20 Dec 2026: "This should be at the bottom of every window stats
+    on roadmaps: Chantilly homes that miss the 30 day selling window take 6
+    times longer to sell for 2% less and have a 44% chance of withdrawing."
+    Figures are Casey's, kept in data/missed_window.json by MSS slug or by
+    town; a property's story_figures (miss_times / miss_less /
+    miss_withdraw) win. Nothing is worked out: no full set, no line."""
+    import json
+    if info is None:
+        info = market_figures(p)[1] or {}
+    slug = ((p.get("market") or {}).get("slug") or "").strip()
+    try:
+        tab = json.loads((HERE / "data" / "missed_window.json").read_text())
+    except Exception:
+        tab = {}
+    d = dict(tab.get(info.get("town") or "", {}) if not info.get("th") else {})
+    d.update(tab.get(slug, {}))
+    sf = p.get("story_figures") or {}
+    for k in ("times", "less", "withdraw"):
+        if sf.get("miss_" + k) is not None:
+            d[k] = sf["miss_" + k]
+    if all(d.get(k) is not None for k in ("times", "less", "withdraw")):
+        return d["times"], d["less"], d["withdraw"]
+    return None
+
+
+def missed_line(p, info):
+    m = missed_window(p, info)
+    if not m:
+        return ""
+    t, l, w = m
+    kind = "town homes" if info.get("th") else "homes"
+    return (f'<p class="rst-mw">{_e(info["town"])} {kind} that miss the 30 day selling window take '
+            f'{_e(t)} times longer to sell for {_e(l)}% less and have a {_e(w)}% chance of withdrawing.</p>')
+
+
 def _e(s):
     return _html.escape(str(s))
 
@@ -276,6 +313,8 @@ CSS = """
 .rst .rst-story p{margin:0;font-size:16.5px}
 .rst .rst-oa{font-size:.62em}
 .rst .rst-miss{text-align:center;font:700 19px/1.3 Georgia,serif;color:var(--navy);margin:12px 0 0}
+.rst .rst-mw{text-align:center;font:600 17px/1.4 Georgia,serif;color:var(--navy);margin:16px auto 0;max-width:820px}
+.rst .rst-pan .rst-mw{margin-top:18px}
 .rst .rst-src{text-align:center;font-size:11px;color:#6a6253;margin:14px 0 0}
 .rst .rst-in.wide{max-width:1180px}
 .rst .rst-pan{background:#efeadf;padding:34px 40px 28px;margin:30px 0 0;text-align:center}
@@ -293,7 +332,7 @@ CSS = """
 .rst .rst-pl b{color:#2a3644;font-weight:600}
 .rst .rst-wn.five{display:flex}.rst .rst-wn.five>div{flex:1 1 0}
 .rst .rst-pan.cst{margin-top:28px}.rst .rst-pan.cst .rst-wb h4{font-size:22px}
-@media(max-width:600px){.rst h2.rst-h{font-size:25px}.rst .rst-cols{grid-template-columns:1fr;gap:12px}
+@media(max-width:600px){.rst .rst-mw{font-size:15px}.rst h2.rst-h{font-size:25px}.rst .rst-cols{grid-template-columns:1fr;gap:12px}
   .rst .rst-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.rst .rst-stat strong{font-size:27px}
   .rst .rst-story h3{font-size:20px}.rst .rst-legend{font-size:10.5px}
   .rst .rst-pan{padding:24px 14px 20px}.rst .rst-pan h3.rst-pt{font-size:21px}.rst .rst-pan .rst-ps{font-size:15px}
@@ -326,8 +365,9 @@ def block_html(p):
               + _stat("DOM Rest", fig["dom_rest"], "",
                       "days \u00b7 rest of market (% of assessment)" if fig.get("oa_rest") is not None else "days, the rest of the market",
                       fig.get("oa_rest")))
-    _miss = (f'<p class="rst-miss">{_e(fig["miss_withdraw"])}% of homes that miss the window withdraw unsold.</p>'
-             if fig.get("miss_withdraw") is not None else "")
+    _mw = missed_line(p, info)
+    _miss = _mw or (f'<p class="rst-miss">{_e(fig["miss_withdraw"])}% of homes that miss the window withdraw unsold.</p>'
+                    if fig.get("miss_withdraw") is not None else "")
     cst = (_stat("First 30 Days", f30, "%", "under contract in 30 days")
            + _stat("Contingent", CST_CONTINGENT, "%", "of our contracts")
            + _stat("Days on Market", CST_DOM, "", "average (% of assessment)", CST_OA)
@@ -367,7 +407,7 @@ def block_html(p):
                         f'<div class="rst-wins"><div class="rst-wb"><h4>Contracts in First 30 Days</h4>'
                         f'<div class="rst-wn">{win1}</div></div>'
                         f'<div class="rst-wb"><h4>Listings Missing Window</h4><div class="rst-wn">{win2}</div></div></div>'
-                        f'<p class="rst-pl">% Sold in first 30: {pleg}</p></div>')
+                        f'<p class="rst-pl">% Sold in first 30: {pleg}</p>{_mw}</div>')
         cnums = nums((CST_VOLUME, "", CST_VOLUME_LABEL), (f30, "%", "First 30 Days"), (CST_DOM, "", "Avg. DOM"), (CST_OA, "%", "% of Assess"),
                      (CST_CONTINGENT, "%", "Contingent"), (CST_OVER_LIST, "%", "Sold Over List"))
         cst_row = (f'<div class="rst-pan cst"><div class="rst-wb"><h4>{_e(label)}</h4>'
