@@ -205,28 +205,23 @@ def missed_window(p, info=None, fig=None):
     (the figures were an example; each market gets its own):
       times    = DOM Rest / DOM Contracts, as on the tiles (rounded, 2+)
       less     = % of assessment, DOM Contracts minus DOM Rest (must be > 0)
-      withdraw = withdrawn / homes that missed the 30-day window, from the
-                 weekly MSS raw statistics (data/missed_window.json, loaded
-                 by missed_window_import.py)
-    A property's story_figures miss_times / miss_less / miss_withdraw win.
+      withdraw = 100% minus the market's Success Rate (Casey, 20 Dec 2026:
+                 "The % chance of withdrawing is 100%- Success rate")
+    A property's story_figures miss_times / miss_less / miss_chance win
+    (miss_withdraw belongs to the older "withdraw unsold" line).
     Any figure missing (or no gap in the right direction): no line."""
-    import json
     if fig is None or info is None:
         fig, info = market_figures(p)
     fig, info = fig or {}, info or {}
-    slug = ((p.get("market") or {}).get("slug") or "").strip()
-    try:
-        tab = json.loads((HERE / "data" / "missed_window.json").read_text())
-    except Exception:
-        tab = {}
-    d = {"withdraw": (tab.get(slug) or {}).get("withdraw")}
+    sr = _success_rate(p)
+    d = {"withdraw": 100 - sr if sr is not None else None}
     du, dr, ou, orr = fig.get("dom_uc"), fig.get("dom_rest"), fig.get("oa_uc"), fig.get("oa_rest")
     d["times"] = round(dr / du) if du and dr else None
     d["less"] = ou - orr if ou is not None and orr is not None else None
     sf = p.get("story_figures") or {}
-    for k in ("times", "less", "withdraw"):
-        if sf.get("miss_" + k) is not None:
-            d[k] = sf["miss_" + k]
+    for k, key in (("times", "miss_times"), ("less", "miss_less"), ("withdraw", "miss_chance")):
+        if sf.get(key) is not None:
+            d[k] = sf[key]
     t, l, w = d["times"], d["less"], d["withdraw"]
     if t is None or l is None or w is None or t < 2 or l <= 0 or not 0 < w <= 100:
         return None
