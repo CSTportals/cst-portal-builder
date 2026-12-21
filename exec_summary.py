@@ -185,9 +185,7 @@ def windows_html(p):
                             _fig(micro["miss_dom"], "", "Avg. DOM"), _fig(micro["miss_oa"], "%", "% of Assess")], gold=True)
     line = rs.missed_line(p, info, fig).replace('class="rst-mw"', 'class="es-mw"')
     date = f" &middot; week of {_e(info['date'])}" if info.get("date") else ""
-    mnote = (f" Micro market: the {micro['n']} homes in this home&rsquo;s pricing-model MLS pull, "
-             f"the home itself left out; In 30 Days counts the homes under contract within 30 days on market."
-             if micro else "")
+    # Casey, 21 Dec 2026: the source note "can be pulled" (it is on the Detailed Roadmap).
     one = "" if micro else " one"
     return f"""<section class="es-sec es-win"><div class="es-sh"><span>1</span>Two Windows{date}</div>
 <h3 class="es-rt">Contracts in First 30 Days</h3>
@@ -195,7 +193,6 @@ def windows_html(p):
 <h3 class="es-rt">Consequences of Missing the Window</h3>
 <div class="es-pair{one}">{mk2}{mi2}</div>
 {line}
-<p class="es-src">Market: CST Market Snapshot (MLS Bright); 30 day DOM is from homes under contract in their first 30 days.{mnote}</p>
 </section>"""
 
 
