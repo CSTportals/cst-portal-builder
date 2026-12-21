@@ -498,6 +498,9 @@ def header_html(p):
 CSS = """
 /* Casey, 21 Dec 2026: the view switch stays pinned at the top while the
    Roadmap scrolls (above the Leaflet maps, which use z-index up to 1000). */
+.es-printrow{text-align:center;margin:22px 0 8px}
+.es-print{font:700 14px Georgia,serif;letter-spacing:.08em;text-transform:uppercase;color:#fff;background:#142736;border:2px solid #B59A50;border-radius:6px;padding:10px 30px;cursor:pointer}
+.es-print:hover{background:#B59A50;color:#142736}
 .es-bar{position:sticky;top:0;z-index:5000;background:#142736;padding:8px 12px;text-align:center;font-family:Georgia,serif;box-shadow:0 2px 8px rgba(0,0,0,.25)}
 .es-tabs{display:inline-flex;border:1px solid #B59A50;border-radius:999px;overflow:hidden}
 .es-tabs button{all:unset;cursor:pointer;padding:9px 22px;font:600 15px Georgia,serif;letter-spacing:.03em;color:#E9DDBE}
@@ -588,7 +591,7 @@ body.es-on #es-view{display:block}
  /* Casey, 21 Dec 2026: two printed pages in every browser. No CSS zoom
     (Safari and older Firefox print it at full size): print sizes are set
     explicitly instead. */
- .es-bar{display:none!important}
+ .es-bar,.es-printrow{display:none!important}
  body:not(.es-on) #es-view{display:none!important}
  body.es-on>*:not(.es-bar):not(#es-view){display:none!important}
  body.es-on{background:#fff!important}
@@ -679,7 +682,7 @@ def summary_html(p, h):
     # symmetrical" -- each printed page is a column that fills the sheet.
     pg1 = "".join(x for x in (header_html(p), windows_html(p), values_html(h)) if x)
     pg2 = "".join(x for x in (needle_html(p, h), pricing_html(p, h), track_html(p), contact_html(p, h)) if x)
-    parts = [f'<div class="es-page">{pg1}</div>', f'<div class="es-page es-p2">{pg2}</div>']
+    parts = [f'<div class="es-page">{pg1}</div>', f'<div class="es-page es-p2">{pg2}</div>', PRINT_BTN]
     bar = ('<div class="es-bar"><div class="es-tabs" role="group" aria-label="Roadmap view">'
            '<button type="button" data-es="0" aria-pressed="true">Detailed Roadmap</button>'
            '<button type="button" data-es="1" aria-pressed="false">Executive Summary</button></div></div>')
@@ -719,7 +722,11 @@ def apply(p, out):
     return done
 
 
-def _pdf(src, dst, hash_=""):
+PRINT_BTN = ('<div class="es-printrow"><button type="button" class="es-print" onclick="window.print()">'
+             '&#128424;&#xFE0E; Print</button></div>')
+
+
+def _pdf(src, dst, hash_="", css=""):
     from playwright.sync_api import sync_playwright
     with sync_playwright() as pw:
         b = pw.chromium.launch()
@@ -727,6 +734,8 @@ def _pdf(src, dst, hash_=""):
         pg.goto(Path(src).resolve().as_uri() + hash_, wait_until="load")
         pg.wait_for_timeout(1200)
         pg.emulate_media(media="print")
+        if css:
+            pg.add_style_tag(content=css)
         pg.pdf(path=str(dst), format="Letter", print_background=True, prefer_css_page_size=True)
         b.close()
 

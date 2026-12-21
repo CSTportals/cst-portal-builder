@@ -98,17 +98,20 @@ def comps_html(p, homes=True):
 
 
 def values_html(p):
+    """Authenticated Values: navy title band and tall value cards (Casey, 21 Dec)."""
     v = p.get("values") or {}
     sj = p.get("subject") or {}
-    cards = "".join(f'<div class="bs-v"><small>{lab}</small><b>{_money(v[k])}</b></div>'
+    ass = sj.get("assessment")
+    pct = lambda n: (f'<em>{round(n / ass * 100)}% of assessment</em>' if ass else "")
+    cards = "".join(f'<div class="bs-v bs-v-{k}"><small>{lab}</small><b>{_money(v[k])}</b>{pct(v[k])}</div>'
                     for k, lab in (("customary", "Customary Value"), ("premium", "Premium Value")) if v.get(k))
     if not cards:
         return ""
     meta = " &middot; ".join(x for x in (f"Built {sj['built']}" if sj.get("built") else "",
                                           f"{int(sj['sf']):,} SF" if sj.get("sf") else "",
-                                          f"Assessment {_money(sj['assessment'])}" if sj.get("assessment") else "") if x)
-    return f"""<section class="es-sec bs-vals"><div class="es-sh">Authenticated Values&trade;</div>
-<p class="bs-lede">{meta}</p><div class="bs-vs">{cards}</div></section>"""
+                                          f"Assessment {_money(ass)}" if ass else "") if x)
+    return f"""<section class="es-sec bs-vals"><div class="bs-vband"><span class="bs-vk">Authenticated by CST Pricing LLC</span>
+<span class="bs-vt">Authenticated Values&trade;</span><span class="bs-vm">{meta}</span></div><div class="bs-vs">{cards}</div></section>"""
 
 
 def distances_html(b, n):
@@ -175,10 +178,16 @@ CSS = """
 .bs-t th{font:700 11px Georgia,serif;letter-spacing:.08em;text-transform:uppercase;color:#8A6A2E;border-bottom:2px solid #B59A50;padding:6px}
 .bs-t td{padding:6px;border-bottom:1px solid #EEE8DA}.bs-t td:first-child{text-align:left}
 .bs-t tr.subj td{font-weight:700;background:#F6F0E2}.bs-t tr.avg td{font-weight:700;background:#FAF6EC}
-.bs-vs{display:grid;grid-template-columns:1fr 1fr;gap:18px;max-width:640px;margin:0 auto}
-.bs-v{border:1px solid #E3DCCB;border-radius:8px;padding:14px;text-align:center}.bs-v:last-child{border-color:#C9A24A}
-.bs-v small{display:block;font:700 12px Georgia,serif;letter-spacing:.12em;text-transform:uppercase;color:#6b6252}
-.bs-v b{display:block;font:700 32px 'Playfair Display',Georgia,serif;color:#957A3E;margin-top:4px}
+.bs-vband{background:#142736;border-bottom:3px solid #B59A50;color:#fff;text-align:center;padding:12px 16px 10px}
+.bs-vk{display:block;font:700 11px Georgia,serif;letter-spacing:.2em;text-transform:uppercase;color:#D9BE7A}
+.bs-vt{display:block;font:700 24px/1.2 'Playfair Display',Georgia,serif;color:#fff;margin:3px 0 2px}
+.bs-vm{display:block;font:italic 13.5px Georgia,serif;color:#C9D2DA}
+.bs-vs{display:grid;grid-template-columns:1fr 1fr;gap:18px;background:#F6F0E2;border:1px solid #E3DCCB;border-top:0;padding:16px 40px}
+.bs-v{background:#fff;border:1px solid #E3DCCB;border-top:3px solid #8A9AA8;border-radius:6px;padding:22px 14px;text-align:center}
+.bs-v-premium{border-color:#C9A24A;border-top-color:#B59A50;box-shadow:0 0 0 1px #C9A24A inset}
+.bs-v small{display:block;font:700 12px Georgia,serif;letter-spacing:.14em;text-transform:uppercase;color:#6b6252}
+.bs-v b{display:block;font:700 36px 'Playfair Display',Georgia,serif;color:#957A3E;margin:8px 0 4px}
+.bs-v em{display:block;font:italic 13px Georgia,serif;color:#6b6252}
 .bs-2col{columns:2;column-gap:28px;margin:0;padding:0;list-style:none;font:14px/1.45 Georgia,serif;color:#142736}
 .bs-2col li{break-inside:avoid;border-bottom:1px solid #EEE8DA;padding:4px 0}
 .bs-2col li.bs-shd{font:700 12px Georgia,serif;letter-spacing:.12em;text-transform:uppercase;color:#8A6A2E;border:0;padding-top:8px}
@@ -190,15 +199,22 @@ CSS = """
 .bs-dg li{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid #EEE8DA;padding:4px 0}.bs-dg li b{white-space:nowrap;color:#957A3E}
 @media (max-width:700px){.bs-t{min-width:560px}.bs-facts{grid-template-columns:repeat(4,1fr);row-gap:8px}.bs-fhs,.bs-vs,.bs-dgs{grid-template-columns:1fr!important}.bs-2col{columns:1}.bs-t{font-size:12px}}
 @media print{
+ /* each page centred top to bottom on the sheet (Casey, 21 Dec); 9.35 in is the tallest
+    box Safari's sheet is known to hold, and the PDF re-centres on Chrome's full 10.2 in */
+ #es-view .es-page{min-height:9.35in;display:flex;flex-direction:column;justify-content:center}
+ #es-view .es-page>:first-child{margin-top:0!important}
  /* sized so each page fits Safari's letter sheet (about 9.3 in) with every comp home in */
  #es-view .es-sec{margin-top:20px}
- .es-page:not(.es-p2) .es-head{min-height:150px}
+ .es-page:not(.es-p2) .es-sec{margin-top:13px!important}
+ .es-page:not(.es-p2) .es-head{min-height:118px}
  .es-sh{font-size:19px!important;margin-bottom:6px!important}
  .bs-facts b{font-size:17px}.bs-facts span{font-size:9.5px}.bs-facts{padding:8px 0}
- .bs-fh h4{font-size:15.5px;margin-bottom:2px}.bs-fh p{font-size:13.5px;line-height:1.42}.bs-fhs{gap:14px 22px}.bs-fh{padding-top:6px}
+ .bs-fh h4{font-size:15.5px;margin-bottom:2px}.bs-fh p{font-size:12.5px;line-height:1.36}.bs-fhs{gap:9px 22px}.bs-fh{padding-top:6px}
  .bs-lede{font-size:13px;margin-bottom:5px}
- .bs-t{font-size:13.5px}.bs-t th{font-size:10.5px;padding:6px 5px}.bs-t td{padding:6px 5px}
- .bs-v{padding:12px}.bs-v small{font-size:11px}.bs-v b{font-size:30px;margin-top:2px}.bs-vs{gap:14px}
+ .bs-t{font-size:13.5px}.bs-t th{font-size:10.5px;padding:6px 5px}.bs-t td{padding:4px 5px}
+ .bs-v{padding:15px 12px}.bs-v small{font-size:11.5px}.bs-v b{font-size:34px}.bs-vs{gap:18px;padding:12px 36px}
+ .bs-vband{padding:10px 16px 8px}.bs-vt{font-size:22px}.bs-vm{font-size:12.5px}
+ .bs-vband,.bs-vs{-webkit-print-color-adjust:exact;print-color-adjust:exact}
  .bs-2col{font-size:13.5px;line-height:1.4}.bs-2col li{padding:3px 0}.bs-2col li.bs-shd{padding-top:5px}
  .bs-love li{margin:4px 0;padding:1px 0 1px 10px}
  .bs-dg ul{font-size:13.5px;line-height:1.4}.bs-dg li{padding:4px 0}.bs-dgs{gap:10px 22px}
@@ -217,7 +233,7 @@ def summary_html(p, h, homes=True, dist=0):
            '<button type="button" data-es="1" aria-pressed="false">Buyer Summary</button></div></div>')
     js = es.JS.replace("executive-summary", "buyer-summary")
     return (f'<!--ES--><style>{es.CSS}{CSS}</style>{bar}\n<div id="es-view"><div class="es-in">'
-            f'<div class="es-page">{pg1}</div><div class="es-page es-p2">{pg2}</div>'
+            f'<div class="es-page">{pg1}</div><div class="es-page es-p2">{pg2}</div>{es.PRINT_BTN}'
             f"</div></div>{js}<!--/ES-->\n")
 
 
@@ -238,6 +254,7 @@ def _heights(f):
             pg.goto(Path(f).resolve().as_uri() + "#buyer-summary")
             pg.wait_for_timeout(800)
             pg.emulate_media(media="print")
+            pg.add_style_tag(content="#es-view .es-page{min-height:0!important}")   # content, not the centring box
             pg.wait_for_timeout(200)
             out.append(pg.evaluate("[...document.querySelectorAll('#es-view .es-page')]"
                                    ".map(e=>e.getBoundingClientRect().height/96)"))
@@ -293,7 +310,7 @@ def apply(p, out):
     done = [f.name]
     pdf = (p.get("buyer_portal") or {}).get("pricing_pdf") or f"{p['prefix']}_Buyer_Summary.pdf"
     try:
-        es._pdf(f, out / pdf, "#buyer-summary")
+        es._pdf(f, out / pdf, "#buyer-summary", "#es-view .es-page{min-height:10.15in!important}")
         done.append(pdf)
     except Exception as e:
         print("  !! Buyer Summary PDF skipped --", e)
