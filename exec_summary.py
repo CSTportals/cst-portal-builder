@@ -419,8 +419,13 @@ def track_html(p):
     # Casey, 21 Dec 2026: "End with no Track record summary, just link to
     # Track record of CST Roadmaps".
     link = f'{p["prefix"]}_Track_Record.pdf'
+    # Casey, 21 Dec 2026: "Add 'What Buyers see' link at bottom of roadmap
+    # executive summary going to buy sample" -- the home's Buyer Portal.
+    buy = p.get("buyer_host_url")
+    buy = (f'\n<p class="es-more"><a href="{_e(buy)}" target="_blank" rel="noopener">What Buyers See &rarr;</a></p>'
+           if buy else "")
     return f"""<section class="es-sec es-trk">
-<p class="es-more"><a href="{_e(link)}" target="_blank" rel="noopener">{_e(label)} &rarr;</a></p></section>"""
+<p class="es-more"><a href="{_e(link)}" target="_blank" rel="noopener">{_e(label)} &rarr;</a></p>{buy}</section>"""
 
 
 def contact_html(p, h):
