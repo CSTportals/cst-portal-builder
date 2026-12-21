@@ -77,7 +77,7 @@ def features_html(b):
     return f'<section class="es-sec bs-feat"><div class="bs-fhs">{boxes}</div></section>'
 
 
-def comps_html(p):
+def comps_html(p, homes=True):
     c = p.get("comps") or {}
     rows = c.get("rows") or []
     if not rows:
@@ -88,7 +88,9 @@ def comps_html(p):
     tr = lambda r, cls="": (f'<tr class="{cls}"><td>{_raw(r[0])}</td><td>{r[1]}</td><td>{int(r[2]):,}</td><td>{lot(r[3])}</td>'
                             f'<td>{_money(r[4]) if r[4] else "&ndash;"}</td><td>{_money(r[5]) if r[5] else "&ndash;"}</td></tr>')
     subj = [b.get("display_address") or p.get("address"), sj.get("built", ""), sj.get("sf") or 0, sj.get("lot"), sj.get("assessment"), None]
-    body = tr(subj, "subj") + "".join(tr(r) for r in rows) + "".join(tr(r, "avg") for r in c.get("summary") or [])
+    # homes=False: page 1 ran over, so only the subject and the averages stay (Casey, 21 Dec).
+    body = (tr(subj, "subj") + ("".join(tr(r) for r in rows) if homes else "")
+            + "".join(tr(r, "avg") for r in c.get("summary") or []))
     return f"""<section class="es-sec bs-comps"><div class="es-sh">Comparable Property Analysis</div>
 <p class="bs-lede">These qualified comparable properties authenticate the Casey Samson Team value range below.</p>
 <div class="bs-tw"><table class="bs-t"><thead><tr><th>Property</th><th>Built</th><th>Finished SF</th><th>Lot</th><th>Assessment</th><th>Sales Price</th></tr></thead>
@@ -107,6 +109,22 @@ def values_html(p):
                                           f"Assessment {_money(sj['assessment'])}" if sj.get("assessment") else "") if x)
     return f"""<section class="es-sec bs-vals"><div class="es-sh">Authenticated Values&trade;</div>
 <p class="bs-lede">{meta}</p><div class="bs-vs">{cards}</div></section>"""
+
+
+def distances_html(b, n):
+    """Distances from the Buyer Portal's amenities, n places per group.
+
+    Fills what is left of page 2 (Casey, 21 Dec): apply() picks the largest n
+    that still prints on two pages."""
+    groups = [g for g in (b.get("amenities") or []) if g.get("items")]
+    if not groups or n < 1:
+        return ""
+    cols = "".join(
+        f'<div class="bs-dg"><h5>{_raw(g["title"])}</h5><ul>'
+        + "".join(f'<li><span>{_raw(it[0])}</span><b>{_raw(it[-1])}</b></li>' for it in g["items"][:n])
+        + "</ul></div>" for g in groups)
+    return f"""<section class="es-sec bs-dist"><div class="es-sh">Distances</div>
+<div class="bs-dgs" style="grid-template-columns:repeat({len(groups)},1fr)">{cols}</div></section>"""
 
 
 def upgrades_html(b):
@@ -166,7 +184,11 @@ CSS = """
 .bs-2col li.bs-shd{font:700 12px Georgia,serif;letter-spacing:.12em;text-transform:uppercase;color:#8A6A2E;border:0;padding-top:8px}
 .bs-love li{border-left:2px solid #E3DCCB;border-bottom:0;padding:3px 0 3px 10px;margin:3px 0}
 .bs-tw{overflow-x:auto}
-@media (max-width:700px){.bs-t{min-width:560px}.bs-facts{grid-template-columns:repeat(4,1fr);row-gap:8px}.bs-fhs,.bs-vs{grid-template-columns:1fr}.bs-2col{columns:1}.bs-t{font-size:12px}}
+.bs-dgs{display:grid;gap:14px 24px}
+.bs-dg h5{font:700 12px Georgia,serif;letter-spacing:.12em;text-transform:uppercase;color:#8A6A2E;margin:0 0 4px;border-bottom:2px solid #B59A50;padding-bottom:4px}
+.bs-dg ul{list-style:none;margin:0;padding:0;font:14px/1.4 Georgia,serif;color:#142736}
+.bs-dg li{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid #EEE8DA;padding:4px 0}.bs-dg li b{white-space:nowrap;color:#957A3E}
+@media (max-width:700px){.bs-t{min-width:560px}.bs-facts{grid-template-columns:repeat(4,1fr);row-gap:8px}.bs-fhs,.bs-vs,.bs-dgs{grid-template-columns:1fr!important}.bs-2col{columns:1}.bs-t{font-size:12px}}
 @media print{
  /* sized so each page fills about 8.5 in (Chrome) / 9 in (Safari) */
  #es-view .es-sec{margin-top:22px}
@@ -179,15 +201,17 @@ CSS = """
  .bs-v{padding:16px}.bs-v small{font-size:12px}.bs-v b{font-size:32px}
  .bs-2col{font-size:13.5px}.bs-2col li{padding:4px 0}
  .bs-love li{margin:5px 0}
- .es-page:not(.es-p2) .bs-t td{padding:9px 5px}.es-page:not(.es-p2) .bs-fh p{font-size:14.5px}
+ .bs-dg ul{font-size:13px}.bs-dg li{padding:3px 0}
  .es-p2 .es-foot{margin-top:24px;padding:14px}.es-p2 .es-fh{font-size:12px}.es-p2 .es-fc{font-size:15px}.es-p2 .es-fco{font-size:11px}
 }"""
 
 
-def summary_html(p, h):
+def summary_html(p, h, homes=True, dist=0):
     b = p.get("buyer_portal") or {}
-    pg1 = "".join(x for x in (header_html(p, b), facts_html(b), features_html(b), comps_html(p)) if x)
-    pg2 = "".join(x for x in (values_html(p), upgrades_html(b), loves_html(b), contact_html(p, b, h)) if x)
+    pg1 = "".join(x for x in (header_html(p, b), facts_html(b), features_html(b), comps_html(p, homes),
+                              values_html(p)) if x)
+    pg2 = "".join(x for x in (upgrades_html(b), loves_html(b), distances_html(b, dist),
+                              contact_html(p, b, h)) if x)
     bar = ('<div class="es-bar"><div class="es-tabs" role="group" aria-label="Portal view">'
            '<button type="button" data-es="0" aria-pressed="true">Buyer Portal</button>'
            '<button type="button" data-es="1" aria-pressed="false">Buyer Summary</button></div></div>')
@@ -195,6 +219,57 @@ def summary_html(p, h):
     return (f'<!--ES--><style>{es.CSS}{CSS}</style>{bar}\n<div id="es-view"><div class="es-in">'
             f'<div class="es-page">{pg1}</div><div class="es-page es-p2">{pg2}</div>'
             f"</div></div>{js}<!--/ES-->\n")
+
+
+PAGE_IN = 9.35   # tallest printed page that still fits Safari's letter sheet
+
+
+def _heights(f):
+    """Printed .es-page heights (in) in every engine on hand (Safari's WebKit too)."""
+    from playwright.sync_api import sync_playwright
+    out = []
+    with sync_playwright() as pw:
+        for eng in ("webkit", "chromium"):
+            try:
+                br = getattr(pw, eng).launch()
+            except Exception:
+                continue
+            pg = br.new_page(viewport={"width": 720, "height": 1000})
+            pg.goto(Path(f).resolve().as_uri() + "#buyer-summary")
+            pg.wait_for_timeout(800)
+            pg.emulate_media(media="print")
+            pg.wait_for_timeout(200)
+            out.append(pg.evaluate("[...document.querySelectorAll('#es-view .es-page')]"
+                                   ".map(e=>e.getBoundingClientRect().height/96)"))
+            br.close()
+    return out
+
+
+def fit(p, h, at, out):
+    """Keep the comp homes if page 1 fits, then add distances until page 2 is full."""
+    b = p.get("buyer_portal") or {}
+    most = max([len(g.get("items") or []) for g in b.get("amenities") or []] or [0])
+    tmp = out / "_bs_fit.html"
+    try:
+        def tall(homes, dist):
+            tmp.write_text(h[:at] + summary_html(p, h, homes, dist) + h[at:], encoding="utf-8")
+            hs = _heights(tmp)
+            return [max(x[i] for x in hs) for i in range(2)] if hs else None
+        r = tall(True, most)
+        if r is None:
+            return True, min(most, 3)
+        homes = r[0] <= PAGE_IN
+        dist = most
+        while dist > 0 and (r := tall(homes, dist))[1] > PAGE_IN:
+            dist -= 1
+        print(f"  Buyer Summary: comp homes {'kept' if homes else 'left out (page 1 full)'}, "
+              f"{dist} distances per group; pages {r[0]:.2f} / {r[1]:.2f} in")
+        return homes, dist
+    except Exception as e:
+        print("  !! Buyer Summary fit skipped --", e)
+        return True, min(most, 3)
+    finally:
+        tmp.unlink(missing_ok=True)
 
 
 def apply(p, out):
@@ -210,7 +285,8 @@ def apply(p, out):
     m = re.search(r"<body[^>]*>", h)
     if not m:
         return []
-    h = h[:m.end()] + "\n" + summary_html(p, h) + h[m.end():]
+    homes, dist = fit(p, h, m.end(), out)
+    h = h[:m.end()] + "\n" + summary_html(p, h, homes, dist) + h[m.end():]
     f.write_text(h, encoding="utf-8")
     done = [f.name]
     pdf = (p.get("buyer_portal") or {}).get("pricing_pdf") or f"{p['prefix']}_Buyer_Summary.pdf"
