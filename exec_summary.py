@@ -316,6 +316,15 @@ def pricing_html(h):
     if not s:
         return ""
     s = re.sub(r'<h2 class="section-title"[^>]*>.*?</h2>', "", s, count=1, flags=re.S)
+    # Casey, 21 Dec 2026: the summary's best-way line is "the best way to
+    # get <Preview> is ask <Coming Soon>" (Sample: $2.3M / $2.15M).
+    pv = re.search(r"Preview the home at \$([\d,]+)", s)
+    cs = re.search(r"Go Coming Soon at \$([\d,]+)", s)
+    if pv and cs:
+        k = lambda x: (f"${x / 1e6:.3g}M" if x >= 1e6 else f"${round(x / 1000):,}K")
+        a, b = int(pv.group(1).replace(",", "")), int(cs.group(1).replace(",", ""))
+        s = re.sub(r'(<div class="want-ask"[^>]*>).*?(</div>)',
+                   lambda m: f"{m.group(1)}The best way to get {k(a)} is to ask {k(b)}.{m.group(2)}", s, count=1, flags=re.S)
     # Casey, 21 Dec 2026: "Pull this too" -- the "After a thoughtful review
     # ..." intro stays on the Detailed Roadmap only.
     s = re.sub(r'<p class="section-sub"[^>]*>\s*After a thoughtful review.*?</p>', "", s, count=1, flags=re.S)
