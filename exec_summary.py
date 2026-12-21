@@ -19,9 +19,11 @@ micro market (right, gold), and the missed-window line under them.
 The micro market is the MLS pull behind the home's pricing model (the
 property's "market_pull", the same file the Local Market Snapshot and the %
 of assessment fallback read), the subject itself left out:
-  In 30 Days     = homes that went under contract within 30 days on market,
-                   out of every listing in the pull; their average DOM and
-                   price (sale, else list) / assessment.
+  Last 30        = of the homes listed in the 30 days before the pull's latest
+                   date, the share under contract (Casey, 21 Dec: the micro
+                   market must be smaller than the local market, so it is
+                   counted the way the MSS counts its Last 30); their
+                   average DOM and price (sale, else list) / assessment.
   Success Rate   = homes that reached a contract, out of those that did or
                    withdrew / expired / cancelled (actives still undecided);
                    Avg. DOM and % of assessment of every home that missed
@@ -80,6 +82,20 @@ def _pull_rows(p):
         return list(csv.DictReader(fh, delimiter="\t" if pth.suffix == ".txt" else ","))
 
 
+# Close Date is left out: a pending home carries its scheduled (future) closing.
+DATE_COLS = ("Listing Entry Date", "Agreement of Sale/Signed Lease Date", "Off Market Date")
+
+
+def _date(v):
+    import datetime as _dt
+    for fmt in ("%m/%d/%Y", "%m/%d/%y"):
+        try:
+            return _dt.datetime.strptime(str(v or "").strip(), fmt).date()
+        except ValueError:
+            pass
+    return None
+
+
 def _key(addr):
     w = re.sub(r"[^a-z0-9 ]", "", str(addr or "").lower()).split()
     return " ".join(w[:2])
@@ -108,19 +124,26 @@ def micro_figures(p):
             continue
         a = _num(r.get("Tax Assessed Value"))
         v = (_num(r.get("Close Price")) if st == "CLS" else 0) or _num(r.get("List Price"))
-        homes[k] = {"st": st, "dom": dom, "oa": (v / a if a and v and 0.5 <= v / a <= 2 else None)}
+        homes[k] = {"st": st, "dom": dom, "oa": (v / a if a and v and 0.5 <= v / a <= 2 else None),
+                    "listed": _date(r.get("Listing Entry Date"))}
     hs = list(homes.values())
     if not hs:
         return None
-    win = [h for h in hs if h["st"] in CONTRACT and h["dom"] <= 30]
-    miss = [h for h in hs if h not in win]
+    # Casey, 21 Dec 2026: "The micro market should be smaller than the
+    # Local Market" -- the micro Last 30 counts what the market's does: the
+    # homes listed in the last 30 days (of the pull) and how many of those
+    # are under contract, not every home in the pull.
+    ref = max((d for r in rows for d in (_date(r.get(c)) for c in DATE_COLS) if d), default=None)
+    new = [h for h in hs if ref and h["listed"] and 0 <= (ref - h["listed"]).days <= 30]
+    win = [h for h in new if h["st"] in CONTRACT]
+    miss = [h for h in hs if not (h["st"] in CONTRACT and h["dom"] <= 30)]
     won = [h for h in hs if h["st"] in CONTRACT]
     decided = won + [h for h in hs if h["st"] in FAILED]
     avg = lambda xs: round(sum(xs) / len(xs)) if xs else None
     oa = lambda g: avg([100 * h["oa"] for h in g if h["oa"]])
     return {
-        "n": len(hs),
-        "win_pct": round(100 * len(win) / len(hs)), "win_n": len(win),
+        "n": len(hs), "new_n": len(new),
+        "win_pct": round(100 * len(win) / len(new)) if new else None, "win_n": len(win),
         "win_dom": avg([h["dom"] for h in win]), "win_oa": oa(win),
         "sr": round(100 * len(won) / len(decided)) if decided else None,
         "sr_n": len(won), "sr_of": len(decided),
@@ -178,7 +201,7 @@ def windows_html(p):
     mi1 = mi2 = ""
     mname2 = f"{addr} Micro Market"
     if micro:
-        mi1 = _box(mname2, [_fig(micro["win_pct"], "%", "In 30 Days", f"{micro['win_n']} out of {micro['n']}"),
+        mi1 = _box(mname2, [_fig(micro["win_pct"], "%", "Last 30", f"{micro['win_n']} out of {micro['new_n']}" if micro["new_n"] else None),
                             _fig(micro["win_dom"], "", "Avg. DOM"), _fig(micro["win_oa"], "%", "% of Assess")], gold=True)
         mi2 = _box(mname2, [_fig(micro["sr"], "%", "Success Rate",
                                  f"{micro['sr_n']} out of {micro['sr_of']}" if micro["sr_of"] else None),
