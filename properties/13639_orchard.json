@@ -143,7 +143,8 @@
    "sf": null,
    "lot": null,
    "assessment": null,
-   "list": 319000
+   "list": 319000,
+   "from": "mss"
   },
   {
    "status": "Active Under Contract",
@@ -153,7 +154,8 @@
    "sf": null,
    "lot": null,
    "assessment": null,
-   "list": 269999
+   "list": 269999,
+   "from": "mss"
   },
   {
    "status": "Active",
@@ -163,7 +165,8 @@
    "sf": null,
    "lot": null,
    "assessment": null,
-   "list": 339000
+   "list": 339000,
+   "from": "mss"
   },
   {
    "status": "Active",
@@ -173,7 +176,8 @@
    "sf": null,
    "lot": null,
    "assessment": null,
-   "list": 255000
+   "list": 255000,
+   "from": "mss"
   },
   {
    "status": "Active",
@@ -183,7 +187,8 @@
    "sf": null,
    "lot": null,
    "assessment": null,
-   "list": 325000
+   "list": 325000,
+   "from": "mss"
   },
   {
    "status": "Active",
@@ -193,7 +198,8 @@
    "sf": null,
    "lot": null,
    "assessment": null,
-   "list": 299900
+   "list": 299900,
+   "from": "mss"
   },
   {
    "status": "Active",
@@ -203,7 +209,8 @@
    "sf": null,
    "lot": null,
    "assessment": null,
-   "list": 385000
+   "list": 385000,
+   "from": "mss"
   },
   {
    "status": "Active",
@@ -213,7 +220,8 @@
    "sf": null,
    "lot": null,
    "assessment": null,
-   "list": 299990
+   "list": 299990,
+   "from": "mss"
   },
   {
    "status": "Active",
@@ -223,7 +231,8 @@
    "sf": null,
    "lot": null,
    "assessment": null,
-   "list": 239900
+   "list": 239900,
+   "from": "mss"
   },
   {
    "status": "Active",
@@ -233,7 +242,8 @@
    "sf": null,
    "lot": null,
    "assessment": null,
-   "list": 329900
+   "list": 329900,
+   "from": "mss"
   },
   {
    "status": "Active",
@@ -243,7 +253,8 @@
    "sf": null,
    "lot": null,
    "assessment": null,
-   "list": 350000
+   "list": 350000,
+   "from": "mss"
   },
   {
    "status": "Active",
@@ -253,7 +264,8 @@
    "sf": null,
    "lot": null,
    "assessment": null,
-   "list": 279990
+   "list": 279990,
+   "from": "mss"
   },
   {
    "status": "Active",
@@ -263,7 +275,8 @@
    "sf": null,
    "lot": null,
    "assessment": null,
-   "list": 295000
+   "list": 295000,
+   "from": "mss"
   },
   {
    "status": "Active",
@@ -273,7 +286,8 @@
    "sf": null,
    "lot": null,
    "assessment": null,
-   "list": 359800
+   "list": 359800,
+   "from": "mss"
   }
  ],
  "notes": [],
