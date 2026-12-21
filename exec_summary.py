@@ -392,10 +392,45 @@ def track_html(p):
             (rs.CST_OA, "%", "% of Assess"), (rs.CST_CONTINGENT, "%", "Contingent"), (rs.CST_OVER_LIST, "%", "Sold Over List")]
     label = p.get("cst_row_label") or "CST Roadmap Track Record"
     band = "".join(_fig(v, u, l) for v, u, l in figs if v is not None)
-    pages = "".join(_tr_page(fn, t) for fn, t in TR_PAGES)
+    # Casey, 21 Dec 2026: "This is just a link to the Track record page. It
+    # should be a printable 2 page document" -- the sales pages are their own
+    # document (<prefix>_Track_Record.pdf, track_record_doc), linked here.
+    link = f'{p["prefix"]}_Track_Record.pdf'
     return f"""<section class="es-sec es-trk"><div class="es-box es-trband"><h4>{_e(label)}</h4>
-<div class="es-figs six">{band}</div></div></section>
-{pages}"""
+<div class="es-figs six">{band}</div></div>
+<p class="es-more"><a href="{_e(link)}" target="_blank" rel="noopener">CST Roadmap Track Record: Homes Sold Under and Over $1.5M (printable) &rarr;</a></p></section>"""
+
+
+FONTS = ("@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500;1,700"
+         "&display=swap');")
+
+
+def track_record_doc(p, out):
+    """<prefix>_Track_Record.html and .pdf: the CST Roadmap Track Record, two
+    letter pages -- homes sold under $1.5M, then over $1.5M -- every sale
+    listed (Casey, 21 Dec 2026)."""
+    pages = "".join(_tr_page(fn, t) for fn, t in TR_PAGES).replace('<section class="es-trp">', '<section class="es-trp open">')
+    pages = re.sub(r'<button type="button" class="es-trb".*?</button>\n', "", pages, flags=re.S)
+    if not pages:
+        return None
+    css = FONTS + CSS[CSS.index(".es-trp{"):CSS.index("@media (max-width:700px)")]
+    doc = f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CST Roadmap Track Record &mdash; The Casey Samson Team</title>
+<style>{css}
+body{{margin:0;background:#fff;color:#142736;font-family:Georgia,'Times New Roman',serif}}
+.doc{{max-width:960px;margin:0 auto;padding:28px 24px 40px}}
+.es-trp+.es-trp{{margin-top:48px}}
+.tr-top{{background:#142736;color:#E9C77B;text-align:center;font:700 12px Georgia,serif;letter-spacing:.24em;text-transform:uppercase;padding:12px}}
+@media (max-width:700px){{.es-trt{{grid-template-columns:repeat(3,1fr);row-gap:10px}}.es-trp table{{font-size:11.5px}}}}
+@media print{{@page{{size:letter;margin:.4in}}.doc{{padding:0;max-width:none;zoom:.8}}.es-trp+.es-trp{{break-before:page;margin-top:0}}
+.tr-top{{display:none}}.es-trp td{{padding:2px 6px}}*{{-webkit-print-color-adjust:exact;print-color-adjust:exact}}}}
+</style></head><body><div class="tr-top">The Casey Samson Team &middot; CST Roadmap Track Record</div>
+<div class="doc">{pages}</div></body></html>"""
+    html = Path(out) / f"{p['prefix']}_Track_Record.html"
+    html.write_text(doc, encoding="utf-8")
+    _pdf(html, Path(out) / f"{p['prefix']}_Track_Record.pdf")
+    return html.name
 
 
 def header_html(p):
@@ -558,15 +593,30 @@ def apply(p, out):
         f.write_text(h, encoding="utf-8")
         done.append(f.name)
     if done:
+        tr = track_record_doc(p, out)
+        if tr:
+            done.append(tr.replace(".html", ".pdf"))
         pdf = render_pdf(p, out)
         if pdf:
             done.append(pdf)
     return done
 
 
+def _pdf(src, dst, hash_=""):
+    from playwright.sync_api import sync_playwright
+    with sync_playwright() as pw:
+        b = pw.chromium.launch()
+        pg = b.new_page()
+        pg.goto(Path(src).resolve().as_uri() + hash_, wait_until="load")
+        pg.wait_for_timeout(1200)
+        pg.emulate_media(media="print")
+        pg.pdf(path=str(dst), format="Letter", print_background=True, prefer_css_page_size=True)
+        b.close()
+
+
 def render_pdf(p, out):
-    """Print the Executive Summary (4 letter pages: summary, track record
-    under and over $1.5M) to <prefix>_Executive_Summary.pdf. Casey, 21 Dec
+    """Print the Executive Summary (2 letter pages; the track record is its
+    own 2-page document) to <prefix>_Executive_Summary.pdf. Casey, 21 Dec
     2026: "this takes the place of document Seller Pricing Summary", so the
     same PDF is written over <prefix>_Pricing_Strategy_Summary.pdf and every
     link and email that sends the Pricing Summary now sends this."""
@@ -574,15 +624,7 @@ def render_pdf(p, out):
     rm = Path(out) / f"{p['prefix']}_Roadmap.html"
     dst = Path(out) / f"{p['prefix']}_Executive_Summary.pdf"
     try:
-        from playwright.sync_api import sync_playwright
-        with sync_playwright() as pw:
-            b = pw.chromium.launch()
-            pg = b.new_page()
-            pg.goto(rm.resolve().as_uri() + "#executive-summary", wait_until="load")
-            pg.wait_for_timeout(1200)
-            pg.emulate_media(media="print")
-            pg.pdf(path=str(dst), format="Letter", print_background=True, prefer_css_page_size=True)
-            b.close()
+        _pdf(rm, dst, "#executive-summary")
     except Exception as e:
         print("  !! Executive Summary PDF skipped --", e)
         return None
