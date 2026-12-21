@@ -245,7 +245,8 @@ def values_html(h):
 def needle_html(p, h):
     v = p.get("values") or {}
     lo, mid, hi = v.get("dated"), v.get("customary"), v.get("premium")
-    frame = _slice(h, r'<div class="needle-frame">', r'<p class="needle-note">')
+    # Casey, 21 Dec 2026: the needle up / down lists are cut here ("See More
+    # on Detail sheet"); they stay on the Detailed Roadmap.
     if not (lo and hi and hi > lo):
         return ""
     pos = 50 if not mid else max(4, min(96, round(100 * (mid - lo) / (hi - lo))))
@@ -257,7 +258,7 @@ def needle_html(p, h):
     return f"""<section class="es-sec es-ndl"><div class="es-sh"><span>3</span>Moving the Needle</div>
 <p class="es-lede">Preparing the home can return 7 to 10 times the investment.</p>
 {bar}
-{_unid(frame)}
+<p class="es-more"><a href="#s-moving-the-needle">See More on Detail sheet &rarr;</a></p>
 </section>"""
 
 
@@ -336,7 +337,7 @@ body.es-on #es-view{display:block}
 .es-nmark i{display:block;margin:0 auto;width:4px;height:32px;background:#142736;border-radius:2px}
 .es-nmark small{font:italic 12px Georgia,serif;color:#142736}
 .es-ngap{position:absolute;left:0;right:0;bottom:-20px;text-align:center;font:italic 13px Georgia,serif;color:#5b5446}
-.es-ndl .needle-frame{margin-top:26px}
+.es-more{text-align:center;margin:26px 0 0}.es-more a{font:italic 16px Georgia,serif;color:#8A6A2E;text-decoration:underline;text-underline-offset:3px}
 .es-ps .section-sub{margin-top:0}
 @media (max-width:700px){
  .es-head{padding:110px 18px 16px;min-height:0;justify-content:flex-start}.es-ht{width:auto;text-align:left}
