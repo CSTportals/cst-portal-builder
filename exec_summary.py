@@ -243,6 +243,9 @@ def pricing_html(h):
     if not s:
         return ""
     s = re.sub(r'<h2 class="section-title"[^>]*>.*?</h2>', "", s, count=1, flags=re.S)
+    # Casey, 21 Dec 2026: "Pull this too" -- the "After a thoughtful review
+    # ..." intro stays on the Detailed Roadmap only.
+    s = re.sub(r'<p class="section-sub"[^>]*>\s*After a thoughtful review.*?</p>', "", s, count=1, flags=re.S)
     return f"""<section class="es-sec es-ps"><div class="es-sh"><span>4</span>CST Pricing Strategy</div>
 {_unid(s)}
 </section>"""
