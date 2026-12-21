@@ -324,6 +324,12 @@ def pricing_html(p, h):
     s = re.sub(r'<h2 class="section-title"[^>]*>.*?</h2>', "", s, count=1, flags=re.S)
     # Casey, 21 Dec 2026: the summary's best-way line is "the best way to
     # get <Preview> is ask <Coming Soon>" (Sample: $2.3M / $2.15M).
+    # Casey, 21 Dec 2026: no "See how our homes listed near ... actually
+    # sold" link here (it went over two pages).
+    s = re.sub(r'<p class="tr-jump".*?</p>', "", s, count=1, flags=re.S)
+    # Casey, 21 Dec 2026: "Pull out Step 1" -- the STEP ONE eyebrow over
+    # the Preview box.
+    s = re.sub(r'<div style="[^"]*">Step One</div>', "", s, count=1)
     pv = re.search(r"Preview the home at \$([\d,]+)", s)
     cs = re.search(r"Go Coming Soon at \$([\d,]+)", s)
     if pv and cs:
@@ -447,8 +453,10 @@ body{{margin:0;background:#fff;color:#142736;font-family:Georgia,'Times New Roma
 .es-trp+.es-trp{{margin-top:48px}}
 .tr-top{{background:#142736;color:#E9C77B;text-align:center;font:700 12px Georgia,serif;letter-spacing:.24em;text-transform:uppercase;padding:12px}}
 @media (max-width:700px){{.es-trt{{grid-template-columns:repeat(3,1fr);row-gap:10px}}.es-trp table{{font-size:11.5px}}}}
-@media print{{@page{{size:letter;margin:.4in}}.doc{{padding:0;max-width:none;zoom:.8}}.es-trp+.es-trp{{break-before:page;margin-top:0}}
-.tr-top{{display:none}}.es-trp td{{padding:2px 6px}}*{{-webkit-print-color-adjust:exact;print-color-adjust:exact}}}}
+@media print{{@page{{size:letter;margin:.4in}}.doc{{padding:0;max-width:none}}.es-trp+.es-trp{{break-before:page;margin-top:0}}
+.tr-top{{display:none}}.es-trp h3{{font-size:16px}}.es-trs{{font-size:11px;margin:2px 0 6px}}.es-trt{{padding:5px 0}}
+.es-trt b{{font-size:15px}}.es-trt span{{font-size:9.5px}}.es-trp table{{font-size:10px;margin-top:6px}}.es-trp th{{font-size:9px;padding:3px 5px}}
+.es-trp td{{padding:1.5px 5px}}*{{-webkit-print-color-adjust:exact;print-color-adjust:exact}}}}
 </style></head><body><div class="tr-top">The Casey Samson Team &middot; CST Roadmap Track Record</div>
 <div class="doc">{pages}</div></body></html>"""
     html = Path(out) / f"{p['prefix']}_Track_Record.html"
@@ -527,6 +535,10 @@ body.es-on #es-view{display:block}
 .es-ndl .needle-frame{margin-top:26px}
 .es-more{text-align:center;margin:16px 0 0}.es-more a{font:italic 16px Georgia,serif;color:#8A6A2E;text-decoration:underline;text-underline-offset:3px}
 .es-ps .section-sub{margin-top:0}
+/* Casey, 21 Dec 2026: the Preview box, not as tall. */
+#es-view .es-ps>div[style*="max-width:860px"]{margin:6px auto 14px!important;padding:12px 20px!important}
+#es-view .es-ps>div[style*="max-width:860px"]>div:nth-child(1){font-size:26px!important}
+#es-view .es-ps>div[style*="max-width:860px"]>div:nth-child(2){font-size:16px!important;margin-top:4px!important}
 .es-ex{text-align:center;font:italic 17px/1.45 Georgia,serif;color:#142736;max-width:760px;margin:8px auto 0}
 .es-trk{margin-top:18px}
 .es-foot{margin-top:26px;background:#142736;color:#F2EDE2;text-align:center;padding:16px 12px;border-top:3px solid #B59A50}
@@ -553,27 +565,51 @@ body.es-on #es-view{display:block}
  .es-needle{flex-wrap:wrap}.es-ntrack{order:3;flex-basis:100%}.es-nend{width:auto}
 }
 @media print{
+ /* Casey, 21 Dec 2026: two printed pages in every browser. No CSS zoom
+    (Safari and older Firefox print it at full size): print sizes are set
+    explicitly instead. */
  .es-bar{display:none!important}
  body:not(.es-on) #es-view{display:none!important}
  body.es-on{background:#fff!important}
  @page{size:letter;margin:.4in}
- #es-view .es-in{padding:0;max-width:none;zoom:.8}
- .es-ndl{break-before:page;margin-top:0!important}
- #es-view .needle-frame{display:grid!important;grid-template-columns:3fr 2fr!important;gap:14px;margin-top:22px}
- #es-view .needle-cols{grid-template-columns:1fr 1fr!important}
- #es-view .needle-col{padding:10px 12px}
- #es-view .needle-rail li{margin:3px 0}
- .es-ps{margin-top:12px!important}
- .es-ps .value-card{padding:10px 12px!important}
- .es-ps>div[style*="max-width:860px"]{margin:6px auto 14px!important;padding:16px 20px!important}
- .es-head{min-height:110px;padding:12px 22px 12px 0}.es-head h1{font-size:25px}
- .es-sec{margin-top:16px}
- #es-view .value-card ul,#es-view .needle-col li,#es-view .needle-rail li{font-size:12.5px}
- #es-view .value-card{padding:14px 14px}
  #es-view *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
- .es-trk{margin-top:14px!important;break-inside:avoid}
- .es-trp{break-before:page;margin-top:0}.es-trp table{display:table!important;font-size:11.5px}
- .es-trp td{padding:2px 6px}.es-trb{display:none!important}
+ #es-view .es-in{padding:0;max-width:none}
+ #es-view .es-sec{margin-top:10px}
+ .es-head{min-height:84px;padding:8px 18px 8px 0}.es-head h1{font-size:20px;margin:2px 0 3px}
+ .es-eye{font-size:8.5px}.es-addr{font-size:14px}.es-place{font-size:11px}.es-by{font-size:11px;margin-top:2px}
+ .es-sh{font-size:15px;padding-bottom:3px;margin-bottom:6px}.es-sh span{width:20px;height:20px;font-size:11px}.es-wk{font-size:11px}
+ .es-rt{font-size:14px;margin:6px 0 5px}
+ .es-pair{gap:12px}.es-box{padding:7px 6px 5px;border-width:2px}.es-box h4{font-size:13px;margin-bottom:3px}
+ .es-f strong{font-size:22px}.es-f span{font-size:10px;margin-top:1px}.es-f em{font-size:9px;min-height:11px}
+ .es-mw{font-size:12px;margin:8px auto 0}
+ #es-view .values-grid{grid-template-columns:repeat(3,1fr)!important;gap:12px;max-width:none}
+ #es-view .value-card{padding:8px 10px!important}
+ #es-view .value-card h3{font-size:10px!important;margin:0 0 2px}
+ #es-view .value-stars{font-size:10px}
+ #es-view .value-num{font-size:19px!important;margin-bottom:4px!important}
+ #es-view .value-card ul{font-size:9.5px!important}#es-view .value-card li{margin-bottom:2px}
+ .es-pos{font-size:12px;margin-top:6px}
+ .es-ndl{break-before:page;margin-top:0!important}
+ .es-lede{font-size:12px;margin-bottom:6px}
+ .es-needle{margin:2px 0 10px}.es-nend{width:100px}.es-nend small{font-size:8.5px}.es-nend b{font-size:15px}
+ .es-ntrack{height:46px}.es-nbar{top:10px;height:9px}.es-nmark i{height:26px}.es-nmark small{font-size:9.5px}.es-ngap{font-size:10px;bottom:-14px}
+ #es-view .needle-frame{display:grid!important;grid-template-columns:3fr 2fr!important;gap:10px;margin-top:18px}
+ #es-view .needle-cols{grid-template-columns:1fr 1fr!important}
+ #es-view .needle-col{padding:6px 10px}
+ #es-view .needle-dir{font-size:9px;margin:0 0 3px}
+ #es-view .needle-col h4,#es-view .needle-rail h4{font-size:9px;margin:0 0 4px}
+ #es-view .needle-col li,#es-view .needle-rail li{font-size:10px;margin:2px 0}
+ #es-view .rail-in{padding:6px 10px}
+ .es-more{margin-top:8px}.es-more a{font-size:11.5px}
+ .es-ps .section-sub{font-size:11px!important;margin:4px 0!important}
+ .es-ps>div[style*="max-width:860px"]{margin:2px auto 6px!important;padding:7px 14px!important}
+ #es-view .es-ps>div[style*="max-width:860px"]>div:nth-child(1){font-size:19px!important}
+ #es-view .es-ps>div[style*="max-width:860px"]>div:nth-child(2){font-size:11.5px!important;margin-top:2px!important}
+ .es-ps .values-grid{margin-top:4px!important}
+ .es-ps .want-ask{font-size:16px!important;margin:12px auto 2px!important}
+ .es-ex{font-size:11.5px;margin-top:4px}
+ .es-trk{margin-top:6px!important}
+ .es-foot{margin-top:12px;padding:8px}.es-fh{font-size:9px;margin-bottom:2px}.es-fc{font-size:12px}.es-fco{font-size:9px;margin-top:2px}
 }
 """
 
