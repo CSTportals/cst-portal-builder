@@ -141,7 +141,7 @@ def micro_figures(p):
     decided = won + [h for h in hs if h["st"] in FAILED]
     avg = lambda xs: round(sum(xs) / len(xs)) if xs else None
     oa = lambda g: avg([100 * h["oa"] for h in g if h["oa"]])
-    return {
+    out = {
         "n": len(hs), "new_n": len(new),
         "win_pct": round(100 * len(win) / len(new)) if new else None, "win_n": len(win),
         "win_dom": avg([h["dom"] for h in win]), "win_oa": oa(win),
@@ -151,6 +151,12 @@ def micro_figures(p):
         "miss_n": len(miss),
         "win_oa_n": len([h for h in win if h["oa"]]), "miss_oa_n": len([h for h in miss if h["oa"]]),
     }
+    # Casey, 21 Dec 2026: "for the purpose of the Sample use 4 DOM on 30 day
+    # contracts and 96 on missed window" -- hard-wired figures, set in the
+    # property file as "exec_summary": {"micro_override": {"win_dom": 4, "miss_dom": 96}}.
+    es = p.get("exec_summary") if isinstance(p.get("exec_summary"), dict) else {}
+    out.update(es.get("micro_override") or {})
+    return out
 
 
 def _market_counts(p):
