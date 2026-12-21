@@ -142,5 +142,15 @@
     "address": "9801 Washingtonian Blvd, Suite 600, Gaithersburg, MD 20878",
     "phone": "202-670-7029",
     "email": "mattnaha@mattnaha.com"
+  },
+  "billy_samson": {
+    "name": "Billy Samson",
+    "title": "REALTOR&reg;",
+    "office": "Samson Properties",
+    "phone": "703-380-0255",
+    "accolades": [
+      "Sekas Homes",
+      "#1 Agent By Volume 2025"
+    ]
   }
 }

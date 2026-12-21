@@ -1,0 +1,743 @@
+{
+ "address": "13639 Orchard Dr",
+ "city": "Clifton",
+ "state": "Virginia",
+ "state_abbr": "VA",
+ "zip": "20124",
+ "county": "Fairfax County",
+ "report_date": "Monday, December 21, 2026",
+ "prefix": "13639_Orchard",
+ "listing_url": "13639Orchard.com",
+ "portal_url": "https://13639orchard.netlify.app",
+ "include_tracker": true,
+ "listing_status": "new",
+ "property_type": "condo",
+ "private_label": "billy_samson",
+ "asset_dir": "assets/13639_Orchard",
+ "hero_photo": "13639_Orchard_living.jpg",
+ "photos": [
+  "13639_Orchard_living.jpg"
+ ],
+ "subject": {
+  "built": 1989,
+  "sf": 831,
+  "lot": null,
+  "assessment": 276000
+ },
+ "values": {
+  "dated": 245336,
+  "customary": 272596,
+  "customary_list": null,
+  "premium": 294403,
+  "upgrades": 0,
+  "preview_override": 275000,
+  "coming_soon_override": 250000,
+  "fallback_override": 225000,
+  "deep_override": null,
+  "worksheet_note": "CST worksheet dated Monday, December 21, 2026 (13639 Orchard Dr, Clifton, The Ponds; PL Billy Samson). Values: Functional Issues $0, Dated $245,336, Customary $272,596, Premium $294,403, Extraordinary Upgrades $0. New listing line: Preview $275,000, Coming Soon $250,000, Fall Back $225,000; 0 Showings blank. Recovery line labels only (no prices), so built as a new listing: the prior listing (VAFX2344346, $296,000, 39 DOM) was canceled 11/10/26 per the Agent 360. Subject assessment $276,000 as on the worksheet's subject row (tax record $276,480). Lots are 0 (condo), left blank. The Ponds summary row is empty (#DIV/0!) and left out; % under contract and success rate show #REF!, so the gauges read the MSS. Summary rows average 13644, 13634 and 13513; all four closed sales are listed. The CNL row is the subject's own prior listing and is not used as competition. COMPETITION: none on the worksheet; the actives and contracts are the 14 condos on the Centreville Family Condos MSS page (December 9, 2026). That page labels year built as 'sq ft', so sizes are left blank."
+ },
+ "comps": {
+  "rows": [
+   [
+    "13551 Orchard Dr #3551",
+    1989,
+    1092,
+    null,
+    367890,
+    370500
+   ],
+   [
+    "13644 Orchard Dr #3644",
+    1989,
+    971,
+    null,
+    372360,
+    365000
+   ],
+   [
+    "13634 Orchard Dr #3634",
+    1989,
+    1043,
+    null,
+    364090,
+    347802
+   ],
+   [
+    "13513 Orchard Dr #3513",
+    1989,
+    889,
+    null,
+    323780,
+    340000
+   ]
+  ],
+  "customary": {
+   "13551 Orchard Dr #3551": 365403,
+   "13644 Orchard Dr #3644": 360583,
+   "13634 Orchard Dr #3634": 361063,
+   "13513 Orchard Dr #3513": 329821
+  },
+  "dom": {
+   "13551 Orchard Dr #3551": 5,
+   "13644 Orchard Dr #3644": 26,
+   "13634 Orchard Dr #3634": 11,
+   "13513 Orchard Dr #3513": 34
+  },
+  "list": {
+   "13551 Orchard Dr #3551": 385000,
+   "13644 Orchard Dr #3644": 385000,
+   "13634 Orchard Dr #3634": 354900,
+   "13513 Orchard Dr #3513": 339000
+  },
+  "orig_list": {
+   "13551 Orchard Dr #3551": 385000,
+   "13644 Orchard Dr #3644": 385000,
+   "13634 Orchard Dr #3634": 354900,
+   "13513 Orchard Dr #3513": 339000
+  },
+  "summary": [
+   [
+    "Age &amp; Size &mdash; 3 sales",
+    1989,
+    968,
+    null,
+    353410,
+    350934
+   ],
+   [
+    "Price Range &mdash; 3 sales",
+    1989,
+    968,
+    null,
+    353410,
+    350934
+   ]
+  ],
+  "summary_ppsf": {
+   "Age &amp; Size &mdash; 3 sales": {
+    "ppsf": 328
+   },
+   "Price Range &mdash; 3 sales": {
+    "ppsf": 328
+   }
+  },
+  "summary_customary": {
+   "Age &amp; Size &mdash; 3 sales": 272596,
+   "Price Range &mdash; 3 sales": 272596
+  },
+  "subject_value": 272596
+ },
+ "market": {
+  "name": "Centreville Family Condo Market",
+  "slug": "CO_Centreville_Family_Market_Snapshot",
+  "stats": null,
+  "absorption": null
+ },
+ "competition": [
+  {
+   "status": "Pending",
+   "address": "14439 Golden Oak Rd",
+   "dom": 45,
+   "built": 1972,
+   "sf": null,
+   "lot": null,
+   "assessment": null,
+   "list": 319000
+  },
+  {
+   "status": "Active Under Contract",
+   "address": "6160 Strasburg Dr #62A",
+   "dom": 7,
+   "built": 1972,
+   "sf": null,
+   "lot": null,
+   "assessment": null,
+   "list": 269999
+  },
+  {
+   "status": "Active",
+   "address": "14483 Turin Ln",
+   "dom": 8,
+   "built": 1971,
+   "sf": null,
+   "lot": null,
+   "assessment": null,
+   "list": 339000
+  },
+  {
+   "status": "Active",
+   "address": "14322 Climbing Rose Way #203",
+   "dom": 28,
+   "built": 1992,
+   "sf": null,
+   "lot": null,
+   "assessment": null,
+   "list": 255000
+  },
+  {
+   "status": "Active",
+   "address": "14300 Rosy Ln #23",
+   "dom": 40,
+   "built": 1993,
+   "sf": null,
+   "lot": null,
+   "assessment": null,
+   "list": 325000
+  },
+  {
+   "status": "Active",
+   "address": "14419 Saint Germain Dr",
+   "dom": 42,
+   "built": 1971,
+   "sf": null,
+   "lot": null,
+   "assessment": null,
+   "list": 299900
+  },
+  {
+   "status": "Active",
+   "address": "5936 Havener House Way",
+   "dom": 42,
+   "built": 1986,
+   "sf": null,
+   "lot": null,
+   "assessment": null,
+   "list": 385000
+  },
+  {
+   "status": "Active",
+   "address": "14502 Golden Oak Rd #105A",
+   "dom": 48,
+   "built": 1973,
+   "sf": null,
+   "lot": null,
+   "assessment": null,
+   "list": 299990
+  },
+  {
+   "status": "Active",
+   "address": "14321 Climbing Rose Way #302",
+   "dom": 48,
+   "built": 1991,
+   "sf": null,
+   "lot": null,
+   "assessment": null,
+   "list": 239900
+  },
+  {
+   "status": "Active",
+   "address": "14365 St Germain Dr",
+   "dom": 51,
+   "built": 1971,
+   "sf": null,
+   "lot": null,
+   "assessment": null,
+   "list": 329900
+  },
+  {
+   "status": "Active",
+   "address": "5605 Willoughby Newton Dr #22",
+   "dom": 88,
+   "built": 1993,
+   "sf": null,
+   "lot": null,
+   "assessment": null,
+   "list": 350000
+  },
+  {
+   "status": "Active",
+   "address": "14409 Turin Ln",
+   "dom": 110,
+   "built": 1971,
+   "sf": null,
+   "lot": null,
+   "assessment": null,
+   "list": 279990
+  },
+  {
+   "status": "Active",
+   "address": "14901 Rydell Rd #101",
+   "dom": 119,
+   "built": 1987,
+   "sf": null,
+   "lot": null,
+   "assessment": null,
+   "list": 295000
+  },
+  {
+   "status": "Active",
+   "address": "14492 Rustling Leaves Ln #117C",
+   "dom": 146,
+   "built": 1973,
+   "sf": null,
+   "lot": null,
+   "assessment": null,
+   "list": 359800
+  }
+ ],
+ "notes": [],
+ "zillow_compare": true,
+ "agent": {
+  "lookup": "Billy Samson",
+  "display": "Billy Samson",
+  "phone": "703-380-0255"
+ },
+ "market_map": {
+  "subject": [
+   38.830871,
+   -77.415411
+  ],
+  "subject_dir": "bottom",
+  "subject_dir_solds": "bottom",
+  "solds": [
+   {
+    "address": "13551 Orchard Dr #3551",
+    "sale": 370500,
+    "list": 385000,
+    "orig_list": 385000,
+    "dom": 5,
+    "status": "Sold",
+    "assessment": 367890,
+    "lat": 38.831539,
+    "lng": -77.41447
+   },
+   {
+    "address": "13644 Orchard Dr #3644",
+    "sale": 365000,
+    "list": 385000,
+    "orig_list": 385000,
+    "dom": 26,
+    "status": "Sold",
+    "assessment": 372360,
+    "lat": 38.831009,
+    "lng": -77.415373
+   },
+   {
+    "address": "13634 Orchard Dr #3634",
+    "sale": 347802,
+    "list": 354900,
+    "orig_list": 354900,
+    "dom": 11,
+    "status": "Sold",
+    "assessment": 364090,
+    "lat": 38.830946,
+    "lng": -77.415297
+   },
+   {
+    "address": "13513 Orchard Dr #3513",
+    "sale": 340000,
+    "list": 339000,
+    "orig_list": 339000,
+    "dom": 34,
+    "status": "Sold",
+    "assessment": 323780,
+    "lat": 38.831967,
+    "lng": -77.415085
+   }
+  ],
+  "listings": [
+   {
+    "address": "14439 Golden Oak Rd",
+    "status": "Pending",
+    "list": 319000,
+    "dom": 45,
+    "lat": 38.833768,
+    "lng": -77.44572
+   },
+   {
+    "address": "6160 Strasburg Dr #62A",
+    "status": "Active Under Contract",
+    "list": 269999,
+    "dom": 7,
+    "lat": 38.833961,
+    "lng": -77.444787
+   },
+   {
+    "address": "14483 Turin Ln",
+    "status": "Active",
+    "list": 339000,
+    "dom": 8,
+    "lat": 38.836547,
+    "lng": -77.445801
+   },
+   {
+    "address": "14322 Climbing Rose Way #203",
+    "status": "Active",
+    "list": 255000,
+    "dom": 28,
+    "lat": 38.834528,
+    "lng": -77.442359
+   },
+   {
+    "address": "14300 Rosy Ln #23",
+    "status": "Active",
+    "list": 325000,
+    "dom": 40,
+    "lat": 38.835348,
+    "lng": -77.440572
+   },
+   {
+    "address": "14419 Saint Germain Dr",
+    "status": "Active",
+    "list": 299900,
+    "dom": 42,
+    "lat": 38.835965,
+    "lng": -77.447062
+   },
+   {
+    "address": "5936 Havener House Way",
+    "status": "Active",
+    "list": 385000,
+    "dom": 42,
+    "lat": 38.843375,
+    "lng": -77.443453
+   },
+   {
+    "address": "14502 Golden Oak Rd #105A",
+    "status": "Active",
+    "list": 299990,
+    "dom": 48,
+    "lat": 38.833991,
+    "lng": -77.446368
+   },
+   {
+    "address": "14321 Climbing Rose Way #302",
+    "status": "Active",
+    "list": 239900,
+    "dom": 48,
+    "lat": 38.834492,
+    "lng": -77.441994
+   },
+   {
+    "address": "14365 St Germain Dr",
+    "status": "Active",
+    "list": 329900,
+    "dom": 51,
+    "lat": 38.837169,
+    "lng": -77.442428
+   },
+   {
+    "address": "5605 Willoughby Newton Dr #22",
+    "status": "Active",
+    "list": 350000,
+    "dom": 88,
+    "lat": 38.844204,
+    "lng": -77.429864
+   },
+   {
+    "address": "14409 Turin Ln",
+    "status": "Active",
+    "list": 279990,
+    "dom": 110,
+    "lat": 38.835457,
+    "lng": -77.444693
+   },
+   {
+    "address": "14901 Rydell Rd #101",
+    "status": "Active",
+    "list": 295000,
+    "dom": 119,
+    "lat": 38.831292,
+    "lng": -77.459369
+   },
+   {
+    "address": "14492 Rustling Leaves Ln #117C",
+    "status": "Active",
+    "list": 359800,
+    "dom": 146,
+    "lat": 38.834925,
+    "lng": -77.447107
+   }
+  ]
+ },
+ "roadmap_title": "Gold Standard Seller Roadmap",
+ "roadmap_sales_record": true,
+ "story_windows": true,
+ "buyer_portal": {
+  "live": true,
+  "display_address": "13639 Orchard Drive",
+  "asset_dir": "assets/13639_Orchard/buyer",
+  "hero_photo": "13639_Orchard_living.jpg",
+  "pricing_pdf": "13639_Orchard_Buyer_Report.pdf",
+  "facts": [
+   [
+    "1",
+    "Bedroom"
+   ],
+   [
+    "1",
+    "Full bath"
+   ],
+   [
+    "831",
+    "Square feet"
+   ],
+   [
+    "1989",
+    "Year built"
+   ]
+  ],
+  "url": "https://buyorchard.netlify.app",
+  "deploy_to": "https://buyorchard.netlify.app",
+  "list_price": 250000,
+  "status_line": "Coming Soon",
+  "contacts": {
+   "names": "Billy Samson",
+   "team": "Samson Properties",
+   "lines": [
+    [
+     "Billy Samson",
+     "703-380-0255",
+     ""
+    ]
+   ],
+   "office": "Samson Properties"
+  },
+  "headline": "A one-bedroom condo at The Ponds in Clifton &mdash; 831 square feet on one level, with a living room that opens through sliding glass doors.",
+  "highlights": [
+   "Built 1989",
+   "831 SF on one level",
+   "1 bedroom, 1 full bath",
+   "Living room with sliding glass doors",
+   "The Ponds community"
+  ],
+  "feature_headlines": [
+   {
+    "head": "One-Level Living, 831 Square Feet",
+    "sub": [
+     "One bedroom and one full bath",
+     "Single-story floor plan",
+     "Built in 1989"
+    ]
+   },
+   {
+    "head": "A Living Room That Opens Outside",
+    "sub": [
+     "Sliding glass doors to the outdoors",
+     "Wood-look flooring",
+     "Room for a full seating area"
+    ]
+   },
+   {
+    "head": "The Ponds Community",
+    "sub": [
+     "Outdoor pool and clubhouse",
+     "Fitness center and tennis courts",
+     "Ponds and walking trails"
+    ]
+   },
+   {
+    "head": "Minutes to Union Mill and Centreville",
+    "sub": [
+     "Colonnade at Union Mill shops close by",
+     "Union Mill ES, Liberty MS, Centreville HS",
+     "Historic Town of Clifton to the southeast"
+    ]
+   }
+  ],
+  "features": {
+   "Top Features": [
+    "1 bedroom, 1 full bath",
+    "831 square feet on one level",
+    "Living room with sliding glass doors",
+    "Wood-look flooring in the living room",
+    "Central air and heat pump",
+    "Built 1989"
+   ],
+   "The Ponds Community": [
+    "Outdoor pool",
+    "Clubhouse",
+    "Fitness center",
+    "Tennis courts",
+    "Playground",
+    "Ponds and walking trails"
+   ]
+  },
+  "schools": [
+   "Union Mill Elementary School",
+   "Liberty Middle School",
+   "Centreville High School"
+  ],
+  "gallery": [
+   [
+    "13639_Orchard_living.jpg",
+    "Living room (virtually staged)"
+   ]
+  ],
+  "amenities_lede": "Shops at the Colonnade at Union Mill are around the corner, with Centreville&rsquo;s shopping to the west and the historic Town of Clifton to the southeast.",
+  "amenities": [
+   {
+    "title": "Getting Around",
+    "items": [
+     [
+      "Burke Centre VRE",
+      "Commuter rail",
+      5.29
+     ],
+     [
+      "Dulles International",
+      "IAD",
+      8.73
+     ],
+     [
+      "Vienna Metro",
+      "Orange Line",
+      8.37
+     ]
+    ]
+   },
+   {
+    "title": "Dining",
+    "items": [
+     [
+      "Starbucks",
+      "Union Mill Rd",
+      0.28
+     ],
+     [
+      "Trattoria Villagio",
+      "Main Street, Clifton",
+      3.8
+     ],
+     [
+      "Main Street Pub",
+      "Main Street, Clifton",
+      3.79
+     ]
+    ]
+   },
+   {
+    "title": "Shopping and Every Day",
+    "items": [
+     [
+      "Colonnade at Union Mill",
+      "Neighborhood shopping",
+      0.23
+     ],
+     [
+      "Giant",
+      "Centrewood Plaza",
+      1.28
+     ],
+     [
+      "Centreville Square",
+      "Shops and dining",
+      1.33
+     ],
+     [
+      "Centreville Regional Library",
+      "Saint Germain Dr",
+      1.44
+     ]
+    ]
+   },
+   {
+    "title": "Schools and Parks",
+    "items": [
+     [
+      "Union Mill Elementary",
+      "Fairfax County Public Schools",
+      0.74
+     ],
+     [
+      "Liberty Middle School",
+      "Fairfax County Public Schools",
+      1.72
+     ],
+     [
+      "Centreville High School",
+      "Fairfax County Public Schools",
+      0.49
+     ],
+     [
+      "Historic Centreville Park",
+      "County park",
+      0.98
+     ],
+     [
+      "Bull Run Regional Park",
+      "Trails and fields",
+      3.68
+     ]
+    ]
+   }
+  ],
+  "locator_map": {
+   "title": "The Neighborhood",
+   "lede": "The Ponds sits just off Union Mill Road, with shops and schools close by. The arrows point to everything past the edge of the map.",
+   "center": {
+    "lat": 38.830871,
+    "lng": -77.415411,
+    "label": "13639 Orchard Dr"
+   },
+   "pins": [
+    {
+     "name": "Colonnade at Union Mill",
+     "sub": "Shopping",
+     "lat": 38.8337441,
+     "lng": -77.4134182
+    },
+    {
+     "name": "Starbucks",
+     "sub": "Union Mill Rd",
+     "lat": 38.83444,
+     "lng": -77.4130131
+    },
+    {
+     "name": "Centreville High School",
+     "sub": "Fairfax County Public Schools",
+     "lat": 38.8248788,
+     "lng": -77.4105487
+    },
+    {
+     "name": "Union Mill Elementary",
+     "sub": "Fairfax County Public Schools",
+     "lat": 38.8202794,
+     "lng": -77.4178159
+    },
+    {
+     "name": "Historic Centreville Park",
+     "sub": "County park",
+     "lat": 38.8428974,
+     "lng": -77.425221
+    },
+    {
+     "name": "Giant",
+     "sub": "Centrewood Plaza",
+     "lat": 38.8362287,
+     "lng": -77.4382228
+    }
+   ],
+   "arrows": [
+    [
+     156.1,
+     [
+      "Town of Clifton",
+      "Main Street &middot; 3.8 mi"
+     ]
+    ],
+    [
+     345.4,
+     [
+      "Dulles International",
+      "IAD &middot; 8.73 mi"
+     ]
+    ],
+    [
+     67.3,
+     [
+      "Vienna Metro",
+      "Orange Line &middot; 8.37 mi"
+     ]
+    ],
+    [
+     244.1,
+     [
+      "Bull Run Regional Park",
+      "3.68 mi"
+     ]
+    ]
+   ]
+  }
+ }
+}
