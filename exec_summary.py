@@ -279,7 +279,9 @@ def values_html(h):
 
 
 # Items kept per list: Presentation, Buyer Confidence, What Buyers Discount For.
-NEEDLE_KEEP = (2, 3, 3)
+# Casey, 21 Dec 2026 (later): full up lists, and the down list "cut at
+# level" -- it stops where the up columns end (no "See More" line).
+NEEDLE_KEEP = (99, 99, 6)
 
 
 def _short_lists(frame):
@@ -303,7 +305,7 @@ def needle_html(p, h):
     # Casey, 21 Dec 2026 (later): "bring back full move the needle
     # selections" -- the whole lists, no "See More" line (_short_lists kept
     # for when space is short again).
-    frame = _slice(h, r'<div class="needle-frame">', r'<p class="needle-note">')
+    frame = _short_lists(_slice(h, r'<div class="needle-frame">', r'<p class="needle-note">'))
     if not (lo and hi and hi > lo):
         return ""
     pos = 50 if not mid else max(4, min(96, round(100 * (mid - lo) / (hi - lo))))
@@ -596,8 +598,9 @@ body.es-on #es-view{display:block}
  #es-view .value-num{font-size:23.2px!important;margin-bottom:4px!important}
  #es-view .value-card ul{font-size:11.6px!important}#es-view .value-card li{margin-bottom:2px}
  .es-pos{font-size:14.6px;margin-top:6px}
- .es-page{display:flex;flex-direction:column;justify-content:space-between;height:10.1in;overflow:hidden}
- .es-page>*{margin-top:0!important}
+ /* Safari prints a shorter sheet than Chrome (its own margins and header
+    lines), so no fixed page height: each page's content is sized to about
+    9 inches and page 2 starts on its own sheet. */
  .es-p2{break-before:page}
  /* page 1 carries less, so it prints larger to fill its sheet */
  .es-page:not(.es-p2) .es-head{min-height:130px}
@@ -611,6 +614,14 @@ body.es-on #es-view{display:block}
  .es-page:not(.es-p2) .value-card{padding:12px 14px!important}
  .es-page:not(.es-p2) .value-card h3{font-size:13px!important}.es-page:not(.es-p2) .value-num{font-size:27px!important}
  .es-page:not(.es-p2) .value-card ul{font-size:12.5px!important}.es-page:not(.es-p2) .es-pos{font-size:16px}
+ .es-p2 .es-ps .value-card{padding:6px 10px!important}
+ .es-p2 .es-ps .value-card li{margin-bottom:1px}
+ .es-p2 .es-ps .want-ask{margin:8px auto 2px!important}
+ .es-p2 .es-foot{margin-top:8px}
+ .es-p2 .es-needle{margin:0 0 6px}.es-p2 .es-lede{margin-bottom:2px}
+ .es-p2 .es-ps .section-sub{margin:2px 0!important}
+ .es-p2 .es-ps>div[style*="max-width:860px"]{margin:2px auto 4px!important;padding:6px 14px!important}
+ .es-p2 #es-view .needle-frame,.es-p2 .needle-frame{margin-top:12px!important}
  .es-nend{width:125px!important}.es-ntrack{height:54px!important}.es-ngap{bottom:-10px!important}
  .es-lede{font-size:14.6px;margin-bottom:6px}
  .es-needle{margin:2px 0 10px}.es-nend{width:100px}.es-nend small{font-size:10.4px}.es-nend b{font-size:18.3px}
