@@ -148,6 +148,8 @@ def micro_figures(p):
         "sr": round(100 * len(won) / len(decided)) if decided else None,
         "sr_n": len(won), "sr_of": len(decided),
         "miss_dom": avg([h["dom"] for h in miss]), "miss_oa": oa(miss),
+        "miss_n": len(miss),
+        "win_oa_n": len([h for h in win if h["oa"]]), "miss_oa_n": len([h for h in miss if h["oa"]]),
     }
 
 
@@ -169,6 +171,34 @@ def _market_counts(p):
     except Exception:
         pass
     return last30, sr
+
+
+def missed_line(p, info, fig, micro):
+    """Casey, 21 Dec 2026: the "homes that miss the 30 day selling window"
+    line uses the Micro Market stats "unless there is less than 2, then use
+    Market" -- each figure falls back to the market when its micro group has
+    fewer than 2 homes. Same arithmetic as roadmap_story.missed_window:
+    times = DOM missed / DOM in window, less = % of assessment gap,
+    chance = 100% minus Success Rate."""
+    base = rs.missed_window(p, info, fig) or (None, None, None)
+    m = micro or {}
+    ok = lambda *ns: all((x or 0) >= 2 for x in ns)
+    used = False
+    t, l, w = base
+    if ok(m.get("win_n"), m.get("miss_n")) and m.get("win_dom") and m.get("miss_dom"):
+        t, used = round(m["miss_dom"] / m["win_dom"]), True
+    if ok(m.get("win_oa_n"), m.get("miss_oa_n")) and m.get("win_oa") is not None and m.get("miss_oa") is not None:
+        l, used = m["win_oa"] - m["miss_oa"], True
+    if ok(m.get("sr_of")) and m.get("sr") is not None:
+        w, used = 100 - m["sr"], True
+    if t is None or l is None or w is None or t < 2 or l <= 0 or not 0 < w <= 100:
+        return ""
+    kind = "town homes" if info.get("th") else "homes"
+    who = (f"{p.get('hero_address') or p.get('address')} micro market {kind}" if used
+           else f"{info['town']} {kind}")
+    who = who[0].upper() + who[1:]
+    return (f'<p class="es-mw">{_e(who)} that miss the 30 day selling window take {_e(t)} times longer '
+            f'to sell for {_e(l)}% less and have a {_e(w)}% chance of withdrawing.</p>')
 
 
 # ------------------------------------------------------------ the sections
@@ -206,7 +236,7 @@ def windows_html(p):
         mi2 = _box(mname2, [_fig(micro["sr"], "%", "Success Rate",
                                  f"{micro['sr_n']} out of {micro['sr_of']}" if micro["sr_of"] else None),
                             _fig(micro["miss_dom"], "", "Avg. DOM"), _fig(micro["miss_oa"], "%", "% of Assess")], gold=True)
-    line = rs.missed_line(p, info, fig).replace('class="rst-mw"', 'class="es-mw"')
+    line = missed_line(p, info, fig, micro)
     date = f" &middot; week of {_e(info['date'])}" if info.get("date") else ""
     # Casey, 21 Dec 2026: the source note "can be pulled" (it is on the Detailed Roadmap).
     one = "" if micro else " one"
