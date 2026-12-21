@@ -317,7 +317,7 @@ def needle_html(p, h):
 </section>"""
 
 
-def pricing_html(h):
+def pricing_html(p, h):
     s = _slice(h, r'<h2 class="section-title" id="s-cst-pricing-strategy">', r"</div></section>")
     if not s:
         return ""
@@ -329,8 +329,19 @@ def pricing_html(h):
     if pv and cs:
         k = lambda x: (f"${x / 1e6:.3g}M" if x >= 1e6 else f"${round(x / 1000):,}K")
         a, b = int(pv.group(1).replace(",", "")), int(cs.group(1).replace(",", ""))
+        # Casey, 21 Dec 2026: "finish the saying If you want $2.3, ask for
+        # $2.15. If you want $2.15 ask $2.3."
         s = re.sub(r'(<div class="want-ask"[^>]*>).*?(</div>)',
-                   lambda m: f"{m.group(1)}The best way to get {k(a)} is to ask {k(b)}.{m.group(2)}", s, count=1, flags=re.S)
+                   lambda m: (f"{m.group(1)}If you want {k(a)}, ask for {k(b)}.<br>"
+                              f"If you want {k(b)}, ask {k(a)}.{m.group(2)}"), s, count=1, flags=re.S)
+        # The proof under it is the property's own words (Sample: "This home
+        # was listed at $2.15M and sold for $2.3M in the first weekend ..."),
+        # "exec_summary": {"best_way_example": "..."}; none when unset.
+        es = p.get("exec_summary") if isinstance(p.get("exec_summary"), dict) else {}
+        ex = es.get("best_way_example")
+        if ex:
+            s = re.sub(r'(<div class="want-ask"[^>]*>.*?</div>)',
+                       lambda m: m.group(1) + f'<p class="es-ex">{_e(ex)}</p>', s, count=1, flags=re.S)
     # Casey, 21 Dec 2026: "Pull this too" -- the "After a thoughtful review
     # ..." intro stays on the Detailed Roadmap only.
     s = re.sub(r'<p class="section-sub"[^>]*>\s*After a thoughtful review.*?</p>', "", s, count=1, flags=re.S)
@@ -503,6 +514,7 @@ body.es-on #es-view{display:block}
 .es-ndl .needle-frame{margin-top:26px}
 .es-more{text-align:center;margin:16px 0 0}.es-more a{font:italic 16px Georgia,serif;color:#8A6A2E;text-decoration:underline;text-underline-offset:3px}
 .es-ps .section-sub{margin-top:0}
+.es-ex{text-align:center;font:italic 17px/1.45 Georgia,serif;color:#142736;max-width:760px;margin:8px auto 0}
 .es-trk{margin-top:22px}.es-trband{border-color:#957A3E}.es-figs.six{grid-template-columns:repeat(6,1fr)}
 .es-trband .es-f strong{font-size:28px}
 .es-trp{margin-top:26px;text-align:center}
@@ -562,7 +574,7 @@ if(/executive-summary/.test(location.hash))set(true,false);
 
 
 def summary_html(p, h):
-    parts = [windows_html(p), values_html(h), needle_html(p, h), pricing_html(h), track_html(p)]
+    parts = [windows_html(p), values_html(h), needle_html(p, h), pricing_html(p, h), track_html(p)]
     bar = ('<div class="es-bar"><div class="es-tabs" role="group" aria-label="Roadmap view">'
            '<button type="button" data-es="0" aria-pressed="true">Detailed Roadmap</button>'
            '<button type="button" data-es="1" aria-pressed="false">Executive Summary</button></div></div>')

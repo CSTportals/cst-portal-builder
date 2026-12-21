@@ -15,7 +15,7 @@
   "sold_under_values": {"listed": 2150000, "sold": 2305000, "note": "No Contingencies"},
   "market_pull": "market_pulls/502_MacArthur.txt",
   "needle_after_values": true,
-  "exec_summary": {"prepared_for": "John and Mary", "micro_override": {"win_dom": 4, "miss_dom": 96, "win_oa": 118}},
+  "exec_summary": {"prepared_for": "John and Mary", "micro_override": {"win_dom": 4, "miss_dom": 96, "win_oa": 118}, "best_way_example": "This home was listed at $2.15M and sold for $2.3M in the first weekend, in a market of homes averaging 45 DOM."},
   "lot_open": true,
   "listing_url": "SampleListing.com",
   "include_tracker": true,
