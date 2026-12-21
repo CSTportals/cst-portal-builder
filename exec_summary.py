@@ -431,6 +431,7 @@ def contact_html(p, h):
     first = name.split()[0]
     return f"""<footer class="es-foot"><div class="es-fh">Contact {_e(first)}</div>
 <div class="es-fc">{" <span>|</span> ".join(bits)}</div>
+<div class="es-fpl">The Casey Samson Team creates Private Label Roadmaps for sellers and Samson agents &middot; <a href="https://workwithcst.netlify.app" target="_blank" rel="noopener">workwithCST.com</a></div>
 <div class="es-fco">The Casey Samson Team &middot; Samson Properties</div>
 <div class="es-fco">{copy}</div></footer>"""
 
@@ -552,7 +553,9 @@ body.es-on #es-view{display:block}
 .es-foot{margin-top:26px;background:#142736;color:#F2EDE2;text-align:center;padding:16px 12px;border-top:3px solid #B59A50}
 .es-fh{font:700 12px Georgia,serif;letter-spacing:.24em;text-transform:uppercase;color:#E9C77B;margin-bottom:6px}
 .es-fc{font:16px Georgia,serif}.es-fc a{color:#F2EDE2;text-decoration:none}.es-fc span{color:#B59A50;margin:0 6px}
-.es-fco{font:12px Georgia,serif;color:#C9C2B0;margin-top:4px}.es-trband{border-color:#957A3E}.es-figs.six{grid-template-columns:repeat(6,1fr)}
+.es-fco{font:12px Georgia,serif;color:#C9C2B0;margin-top:4px}
+/* Casey, 21 Dec 2026: the Private Label line with workwithCST.com. */
+.es-fpl{font:italic 14px Georgia,serif;color:#F2EDE2;margin-top:6px}.es-fpl a{color:#E9C77B;font-style:normal;font-weight:700}.es-trband{border-color:#957A3E}.es-figs.six{grid-template-columns:repeat(6,1fr)}
 .es-trband .es-f strong{font-size:28px}
 .es-trp{margin-top:26px;text-align:center}
 #es-view section.es-trp{padding:0!important;border:0!important;max-width:none}
@@ -618,6 +621,7 @@ body.es-on #es-view{display:block}
  .es-p2 .es-ps .value-card li{margin-bottom:1px}
  .es-p2 .es-ps .want-ask{margin:8px auto 2px!important}
  .es-p2 .es-foot{margin-top:8px}
+ .es-fpl{font-size:11px;margin-top:3px}
  .es-p2 .es-needle{margin:0 0 6px}.es-p2 .es-lede{margin-bottom:2px}
  .es-p2 .es-ps .section-sub{margin:2px 0!important}
  .es-p2 .es-ps>div[style*="max-width:860px"]{margin:2px auto 4px!important;padding:6px 14px!important}
