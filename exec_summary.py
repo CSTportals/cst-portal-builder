@@ -398,18 +398,31 @@ def _tr_page(fn, title):
 
 
 def track_html(p):
-    f30, hit, tot = rs.cst_first30()
-    figs = [(rs.CST_VOLUME, "", rs.CST_VOLUME_LABEL), (f30, "%", "First 30 Days"), (rs.CST_DOM, "", "Avg. DOM"),
-            (rs.CST_OA, "%", "% of Assess"), (rs.CST_CONTINGENT, "%", "Contingent"), (rs.CST_OVER_LIST, "%", "Sold Over List")]
     label = p.get("cst_row_label") or "CST Roadmap Track Record"
-    band = "".join(_fig(v, u, l) for v, u, l in figs if v is not None)
-    # Casey, 21 Dec 2026: "This is just a link to the Track record page. It
-    # should be a printable 2 page document" -- the sales pages are their own
-    # document (<prefix>_Track_Record.pdf, track_record_doc), linked here.
+    # Casey, 21 Dec 2026: "End with no Track record summary, just link to
+    # Track record of CST Roadmaps".
     link = f'{p["prefix"]}_Track_Record.pdf'
-    return f"""<section class="es-sec es-trk"><div class="es-box es-trband"><h4>{_e(label)}</h4>
-<div class="es-figs six">{band}</div></div>
-<p class="es-more"><a href="{_e(link)}" target="_blank" rel="noopener">CST Roadmap Track Record: Homes Sold Under and Over $1.5M (printable) &rarr;</a></p></section>"""
+    return f"""<section class="es-sec es-trk">
+<p class="es-more"><a href="{_e(link)}" target="_blank" rel="noopener">{_e(label)} &rarr;</a></p></section>"""
+
+
+def contact_html(p, h):
+    """Casey, 21 Dec 2026: "close with Contact Casey and copyright info" --
+    the agent's contact line and the Roadmap footer's copyright."""
+    a = p.get("agent") or {}
+    name, phone, email = a.get("display") or "Casey Samson", a.get("phone"), a.get("email")
+    m = re.search(r'<div class="copy">(.*?)</div>', h, re.S)
+    copy = m.group(1).strip() if m else "&copy; The Casey Samson Team LLC. All Rights Reserved."
+    bits = [f"<b>{_e(name)}</b>"]
+    if phone:
+        bits.append(f'<a href="tel:{_e(re.sub(r"[^0-9+]", "", phone))}">{_e(phone)}</a>')
+    if email:
+        bits.append(f'<a href="mailto:{_e(email)}">{_e(email)}</a>')
+    first = name.split()[0]
+    return f"""<footer class="es-foot"><div class="es-fh">Contact {_e(first)}</div>
+<div class="es-fc">{" <span>|</span> ".join(bits)}</div>
+<div class="es-fco">The Casey Samson Team &middot; Samson Properties</div>
+<div class="es-fco">{copy}</div></footer>"""
 
 
 FONTS = ("@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500;1,700"
@@ -515,7 +528,11 @@ body.es-on #es-view{display:block}
 .es-more{text-align:center;margin:16px 0 0}.es-more a{font:italic 16px Georgia,serif;color:#8A6A2E;text-decoration:underline;text-underline-offset:3px}
 .es-ps .section-sub{margin-top:0}
 .es-ex{text-align:center;font:italic 17px/1.45 Georgia,serif;color:#142736;max-width:760px;margin:8px auto 0}
-.es-trk{margin-top:22px}.es-trband{border-color:#957A3E}.es-figs.six{grid-template-columns:repeat(6,1fr)}
+.es-trk{margin-top:18px}
+.es-foot{margin-top:26px;background:#142736;color:#F2EDE2;text-align:center;padding:16px 12px;border-top:3px solid #B59A50}
+.es-fh{font:700 12px Georgia,serif;letter-spacing:.24em;text-transform:uppercase;color:#E9C77B;margin-bottom:6px}
+.es-fc{font:16px Georgia,serif}.es-fc a{color:#F2EDE2;text-decoration:none}.es-fc span{color:#B59A50;margin:0 6px}
+.es-fco{font:12px Georgia,serif;color:#C9C2B0;margin-top:4px}.es-trband{border-color:#957A3E}.es-figs.six{grid-template-columns:repeat(6,1fr)}
 .es-trband .es-f strong{font-size:28px}
 .es-trp{margin-top:26px;text-align:center}
 #es-view section.es-trp{padding:0!important;border:0!important;max-width:none}
@@ -574,7 +591,7 @@ if(/executive-summary/.test(location.hash))set(true,false);
 
 
 def summary_html(p, h):
-    parts = [windows_html(p), values_html(h), needle_html(p, h), pricing_html(p, h), track_html(p)]
+    parts = [windows_html(p), values_html(h), needle_html(p, h), pricing_html(p, h), track_html(p), contact_html(p, h)]
     bar = ('<div class="es-bar"><div class="es-tabs" role="group" aria-label="Roadmap view">'
            '<button type="button" data-es="0" aria-pressed="true">Detailed Roadmap</button>'
            '<button type="button" data-es="1" aria-pressed="false">Executive Summary</button></div></div>')
