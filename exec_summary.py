@@ -243,16 +243,15 @@ def windows_html(p):
                                  f"{micro['sr_n']} out of {micro['sr_of']}" if micro["sr_of"] else None),
                             _fig(micro["miss_dom"], "", "Avg. DOM"), _fig(micro["miss_oa"], "%", "% of Assess")], gold=True)
     line = missed_line(p, info, fig, micro)
-    date = f" &middot; week of {_e(info['date'])}" if info.get("date") else ""
+    date = f'<em class="es-wk">week of {_e(info["date"])}</em>' if info.get("date") else ""
     # Casey, 21 Dec 2026: the source note "can be pulled" (it is on the Detailed Roadmap).
     one = "" if micro else " one"
-    return f"""<section class="es-sec es-win"><div class="es-sh"><span>1</span>Two Windows{date}</div>
+    return f"""<section class="es-sec es-win"><div class="es-sh"><span>1</span>Market Stats from CSTSnapshot.com{date}</div>
 <h3 class="es-rt">Contracts in First 30 Days</h3>
 <div class="es-pair{one}">{mk1}{mi1}</div>
 <h3 class="es-rt">Consequences of Missing the Window</h3>
 <div class="es-pair{one}">{mk2}{mi2}</div>
 {line}
-<p class="es-credit">Market Stats by CSTSnapshot.com</p>
 </section>"""
 
 
@@ -273,10 +272,9 @@ def values_html(h):
     grid = _slice(h, r'<div class="values-grid" id="s-css-values-grid">', r'</div>\s*<div class="sold-under"|</div>\s*<details|</div>\s*<div style="height:44px">')
     if not grid:
         return ""
-    return f"""<section class="es-sec es-vals"><div class="es-sh"><span>2</span>Authenticated Values</div>
+    return f"""<section class="es-sec es-vals"><div class="es-sh"><span>2</span>Pricing Authentication by CST Pricing LLC</div>
 {_unid(grid)}</div>
 <p class="es-pos">Professional Realtor determines position based on Condition, Upgrades and Lot.</p>
-<p class="es-credit">Authenticated Values by CST Pricing LLC</p>
 </section>"""
 
 
@@ -338,7 +336,6 @@ def pricing_html(h):
     s = re.sub(r'<p class="section-sub"[^>]*>\s*After a thoughtful review.*?</p>', "", s, count=1, flags=re.S)
     return f"""<section class="es-sec es-ps"><div class="es-sh"><span>4</span>CST Pricing Strategy</div>
 {_unid(s)}
-<p class="es-credit">CST Pricing Strategy by CST Pricing LLC</p>
 </section>"""
 
 
@@ -449,7 +446,10 @@ body.es-on #es-view{display:block}
 .es-f span{display:block;font:700 13.5px Georgia,serif;margin-top:3px;color:#142736}
 .es-f em{display:block;font:italic 12px Georgia,serif;color:#5b5446;margin-top:2px;min-height:15px}
 .es-mw{text-align:center;font:17px/1.45 Georgia,serif;margin:14px auto 4px;max-width:780px;color:#142736}
-/* Casey, 21 Dec 2026: source credits under sections 1 and 2. */
+/* Casey, 21 Dec 2026: section headings carry the credits ("Market Stats
+   from CSTSnapshot.com", "Pricing Authentication by CST Pricing LLC"), the
+   market week flush right on section 1's line. */
+.es-wk{margin-left:auto;font:italic 400 14px Georgia,serif;color:#5b5446}
 .es-credit{text-align:center;font:italic 12px Georgia,serif;color:#6b6252;margin:6px 0 0;letter-spacing:.02em}
 .es-src{text-align:center;font:11.5px/1.45 Georgia,serif;color:#6b6252;margin:6px auto 0;max-width:820px}
 .es-vals .values-grid{margin-top:4px}
