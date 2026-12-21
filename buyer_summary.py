@@ -222,16 +222,28 @@ CSS = """
 }"""
 
 
+# Same switch as the Roadmap's, but the summary is the default view: the
+# detail view has its own hash (#buyer-portal-detail) so links can open it.
+JS = (es.JS
+      .replace("history.replaceState(null,'',on?'#executive-summary':location.pathname+location.search)",
+               "history.replaceState(null,'',on?location.pathname+location.search:'#buyer-portal-detail')")
+      .replace("if(/executive-summary/.test(location.hash))set(true,false);",
+               "set(!/buyer-portal-detail|^#(?!buyer-summary)[A-Za-z]/.test(location.hash),false);"))
+assert "buyer-portal-detail" in JS and "executive-summary" not in JS
+
+
 def summary_html(p, h, homes=True, dist=0):
     b = p.get("buyer_portal") or {}
     pg1 = "".join(x for x in (header_html(p, b), facts_html(b), features_html(b), comps_html(p, homes),
                               values_html(p)) if x)
     pg2 = "".join(x for x in (upgrades_html(b), loves_html(b), distances_html(b, dist),
                               contact_html(p, b, h)) if x)
+    # Casey, 21 Dec: the Buyer Portal opens on the Buyer Summary; the full
+    # portal is the other tab, "Buyer Portal Detail".
     bar = ('<div class="es-bar"><div class="es-tabs" role="group" aria-label="Portal view">'
-           '<button type="button" data-es="0" aria-pressed="true">Buyer Portal</button>'
-           '<button type="button" data-es="1" aria-pressed="false">Buyer Summary</button></div></div>')
-    js = es.JS.replace("executive-summary", "buyer-summary")
+           '<button type="button" data-es="1" aria-pressed="true">Buyer Summary</button>'
+           '<button type="button" data-es="0" aria-pressed="false">Buyer Portal Detail</button></div></div>')
+    js = JS
     return (f'<!--ES--><style>{es.CSS}{CSS}</style>{bar}\n<div id="es-view"><div class="es-in">'
             f'<div class="es-page">{pg1}</div><div class="es-page es-p2">{pg2}</div>{es.PRINT_BTN}'
             f"</div></div>{js}<!--/ES-->\n")
