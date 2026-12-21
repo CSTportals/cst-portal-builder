@@ -300,7 +300,10 @@ def needle_html(p, h):
     # Casey, 21 Dec 2026: "stop list at the point I cut and add see more on
     # detail" -- the first items of each needle list, then the link to the
     # whole lists on the Detailed Roadmap.
-    frame = _short_lists(_slice(h, r'<div class="needle-frame">', r'<p class="needle-note">'))
+    # Casey, 21 Dec 2026 (later): "bring back full move the needle
+    # selections" -- the whole lists, no "See More" line (_short_lists kept
+    # for when space is short again).
+    frame = _slice(h, r'<div class="needle-frame">', r'<p class="needle-note">')
     if not (lo and hi and hi > lo):
         return ""
     pos = 50 if not mid else max(4, min(96, round(100 * (mid - lo) / (hi - lo))))
@@ -313,7 +316,6 @@ def needle_html(p, h):
 <p class="es-lede">Preparing the home can return 7 to 10 times the investment.</p>
 {bar}
 {_unid(frame)}
-<p class="es-more"><a href="#s-moving-the-needle">See More on Detail sheet &rarr;</a></p>
 </section>"""
 
 
@@ -580,41 +582,56 @@ body.es-on #es-view{display:block}
  #es-view *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
  #es-view .es-in{padding:0;max-width:none}
  #es-view .es-sec{margin-top:10px}
- .es-head{min-height:84px;padding:8px 18px 8px 0}.es-head h1{font-size:20px;margin:2px 0 3px}
- .es-eye{font-size:8.5px}.es-addr{font-size:14px}.es-place{font-size:11px}.es-by{font-size:11px;margin-top:2px}
- .es-sh{font-size:15px;padding-bottom:3px;margin-bottom:6px}.es-sh span{width:20px;height:20px;font-size:11px}.es-wk{font-size:11px}
- .es-rt{font-size:14px;margin:6px 0 5px}
- .es-pair{gap:12px}.es-box{padding:7px 6px 5px;border-width:2px}.es-box h4{font-size:13px;margin-bottom:3px}
- .es-f strong{font-size:22px}.es-f span{font-size:10px;margin-top:1px}.es-f em{font-size:9px;min-height:11px}
- .es-mw{font-size:12px;margin:8px auto 0}
+ .es-head{min-height:84px;padding:8px 18px 8px 0}.es-head h1{font-size:24.4px;margin:2px 0 3px}
+ .es-eye{font-size:10.4px}.es-addr{font-size:17.1px}.es-place{font-size:13.4px}.es-by{font-size:13.4px;margin-top:2px}
+ .es-sh{font-size:18.3px;padding-bottom:3px;margin-bottom:6px}.es-sh span{width:20px;height:20px;font-size:13.4px}.es-wk{font-size:13.4px}
+ .es-rt{font-size:17.1px;margin:6px 0 5px}
+ .es-pair{gap:12px}.es-box{padding:7px 6px 5px;border-width:2px}.es-box h4{font-size:15.9px;margin-bottom:3px}
+ .es-f strong{font-size:26.8px}.es-f span{font-size:12.2px;margin-top:1px}.es-f em{font-size:11px;min-height:11px}
+ .es-mw{font-size:14.6px;margin:8px auto 0}
  #es-view .values-grid{grid-template-columns:repeat(3,1fr)!important;gap:12px;max-width:none}
  #es-view .value-card{padding:8px 10px!important}
- #es-view .value-card h3{font-size:10px!important;margin:0 0 2px}
- #es-view .value-stars{font-size:10px}
- #es-view .value-num{font-size:19px!important;margin-bottom:4px!important}
- #es-view .value-card ul{font-size:9.5px!important}#es-view .value-card li{margin-bottom:2px}
- .es-pos{font-size:12px;margin-top:6px}
- .es-ndl{break-before:page;margin-top:0!important}
- .es-lede{font-size:12px;margin-bottom:6px}
- .es-needle{margin:2px 0 10px}.es-nend{width:100px}.es-nend small{font-size:8.5px}.es-nend b{font-size:15px}
- .es-ntrack{height:46px}.es-nbar{top:10px;height:9px}.es-nmark i{height:26px}.es-nmark small{font-size:9.5px}.es-ngap{font-size:10px;bottom:-14px}
+ #es-view .value-card h3{font-size:12.2px!important;margin:0 0 2px}
+ #es-view .value-stars{font-size:12.2px}
+ #es-view .value-num{font-size:23.2px!important;margin-bottom:4px!important}
+ #es-view .value-card ul{font-size:11.6px!important}#es-view .value-card li{margin-bottom:2px}
+ .es-pos{font-size:14.6px;margin-top:6px}
+ .es-page{display:flex;flex-direction:column;justify-content:space-between;height:10.1in;overflow:hidden}
+ .es-page>*{margin-top:0!important}
+ .es-p2{break-before:page}
+ /* page 1 carries less, so it prints larger to fill its sheet */
+ .es-page:not(.es-p2) .es-head{min-height:130px}
+ .es-page:not(.es-p2) .es-head h1{font-size:30px}.es-page:not(.es-p2) .es-addr{font-size:20px}
+ .es-page:not(.es-p2) .es-by,.es-page:not(.es-p2) .es-place{font-size:15px}
+ .es-page:not(.es-p2) .es-sh{font-size:21px}
+ .es-page:not(.es-p2) .es-rt{font-size:19px;margin:10px 0 8px}
+ .es-page:not(.es-p2) .es-box{padding:12px 8px 9px}.es-page:not(.es-p2) .es-box h4{font-size:18px;margin-bottom:6px}
+ .es-page:not(.es-p2) .es-f strong{font-size:34px}.es-page:not(.es-p2) .es-f span{font-size:13.5px}.es-page:not(.es-p2) .es-f em{font-size:12px}
+ .es-page:not(.es-p2) .es-mw{font-size:16px}
+ .es-page:not(.es-p2) .value-card{padding:12px 14px!important}
+ .es-page:not(.es-p2) .value-card h3{font-size:13px!important}.es-page:not(.es-p2) .value-num{font-size:27px!important}
+ .es-page:not(.es-p2) .value-card ul{font-size:12.5px!important}.es-page:not(.es-p2) .es-pos{font-size:16px}
+ .es-nend{width:125px!important}.es-ntrack{height:54px!important}.es-ngap{bottom:-10px!important}
+ .es-lede{font-size:14.6px;margin-bottom:6px}
+ .es-needle{margin:2px 0 10px}.es-nend{width:100px}.es-nend small{font-size:10.4px}.es-nend b{font-size:18.3px}
+ .es-ntrack{height:46px}.es-nbar{top:10px;height:9px}.es-nmark i{height:26px}.es-nmark small{font-size:11.6px}.es-ngap{font-size:12.2px;bottom:-14px}
  #es-view .needle-frame{display:grid!important;grid-template-columns:3fr 2fr!important;gap:10px;margin-top:18px}
  #es-view .needle-cols{grid-template-columns:1fr 1fr!important}
  #es-view .needle-col{padding:6px 10px}
- #es-view .needle-dir{font-size:9px;margin:0 0 3px}
- #es-view .needle-col h4,#es-view .needle-rail h4{font-size:9px;margin:0 0 4px}
- #es-view .needle-col li,#es-view .needle-rail li{font-size:10px;margin:2px 0}
+ #es-view .needle-dir{font-size:11px;margin:0 0 3px}
+ #es-view .needle-col h4,#es-view .needle-rail h4{font-size:11px;margin:0 0 4px}
+ #es-view .needle-col li,#es-view .needle-rail li{font-size:12.2px;margin:2px 0}
  #es-view .rail-in{padding:6px 10px}
- .es-more{margin-top:8px}.es-more a{font-size:11.5px}
- .es-ps .section-sub{font-size:11px!important;margin:4px 0!important}
+ .es-more{margin-top:8px}.es-more a{font-size:14px}
+ .es-ps .section-sub{font-size:13.4px!important;margin:4px 0!important}
  .es-ps>div[style*="max-width:860px"]{margin:2px auto 6px!important;padding:7px 14px!important}
- #es-view .es-ps>div[style*="max-width:860px"]>div:nth-child(1){font-size:19px!important}
- #es-view .es-ps>div[style*="max-width:860px"]>div:nth-child(2){font-size:11.5px!important;margin-top:2px!important}
+ #es-view .es-ps>div[style*="max-width:860px"]>div:nth-child(1){font-size:23.2px!important}
+ #es-view .es-ps>div[style*="max-width:860px"]>div:nth-child(2){font-size:14px!important;margin-top:2px!important}
  .es-ps .values-grid{margin-top:4px!important}
- .es-ps .want-ask{font-size:16px!important;margin:12px auto 2px!important}
- .es-ex{font-size:11.5px;margin-top:4px}
+ .es-ps .want-ask{font-size:19.5px!important;margin:12px auto 2px!important}
+ .es-ex{font-size:14px;margin-top:4px}
  .es-trk{margin-top:6px!important}
- .es-foot{margin-top:12px;padding:8px}.es-fh{font-size:9px;margin-bottom:2px}.es-fc{font-size:12px}.es-fco{font-size:9px;margin-top:2px}
+ .es-foot{margin-top:12px;padding:8px}.es-fh{font-size:11px;margin-bottom:2px}.es-fc{font-size:14.6px}.es-fco{font-size:11px;margin-top:2px}
 }
 """
 
@@ -633,11 +650,15 @@ if(/executive-summary/.test(location.hash))set(true,false);
 
 
 def summary_html(p, h):
-    parts = [windows_html(p), values_html(h), needle_html(p, h), pricing_html(p, h), track_html(p), contact_html(p, h)]
+    # Casey, 21 Dec 2026: "balance the two pages that print so they are
+    # symmetrical" -- each printed page is a column that fills the sheet.
+    pg1 = "".join(x for x in (header_html(p), windows_html(p), values_html(h)) if x)
+    pg2 = "".join(x for x in (needle_html(p, h), pricing_html(p, h), track_html(p), contact_html(p, h)) if x)
+    parts = [f'<div class="es-page">{pg1}</div>', f'<div class="es-page es-p2">{pg2}</div>']
     bar = ('<div class="es-bar"><div class="es-tabs" role="group" aria-label="Roadmap view">'
            '<button type="button" data-es="0" aria-pressed="true">Detailed Roadmap</button>'
            '<button type="button" data-es="1" aria-pressed="false">Executive Summary</button></div></div>')
-    return (f'<!--ES--><style>{CSS}</style>{bar}\n<div id="es-view"><div class="es-in">{header_html(p)}'
+    return (f'<!--ES--><style>{CSS}</style>{bar}\n<div id="es-view"><div class="es-in">'
             + "\n".join(x for x in parts if x) + f"</div></div>{JS}<!--/ES-->\n")
 
 
