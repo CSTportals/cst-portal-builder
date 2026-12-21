@@ -246,6 +246,7 @@ def windows_html(p):
 <h3 class="es-rt">Consequences of Missing the Window</h3>
 <div class="es-pair{one}">{mk2}{mi2}</div>
 {line}
+<p class="es-credit">Market Stats by CSTSnapshot.com</p>
 </section>"""
 
 
@@ -269,6 +270,7 @@ def values_html(h):
     return f"""<section class="es-sec es-vals"><div class="es-sh"><span>2</span>Authenticated Values</div>
 {_unid(grid)}</div>
 <p class="es-pos">Professional Realtor determines position based on Condition, Upgrades and Lot.</p>
+<p class="es-credit">Authenticated Values by CST Pricing LLC</p>
 </section>"""
 
 
@@ -381,6 +383,8 @@ body.es-on #es-view{display:block}
 .es-f span{display:block;font:700 13.5px Georgia,serif;margin-top:3px;color:#142736}
 .es-f em{display:block;font:italic 12px Georgia,serif;color:#5b5446;margin-top:2px;min-height:15px}
 .es-mw{text-align:center;font:17px/1.45 Georgia,serif;margin:14px auto 4px;max-width:780px;color:#142736}
+/* Casey, 21 Dec 2026: source credits under sections 1 and 2. */
+.es-credit{text-align:center;font:italic 12px Georgia,serif;color:#6b6252;margin:6px 0 0;letter-spacing:.02em}
 .es-src{text-align:center;font:11.5px/1.45 Georgia,serif;color:#6b6252;margin:6px auto 0;max-width:820px}
 .es-vals .values-grid{margin-top:4px}
 .es-pos{text-align:center;font:italic 700 17px 'Playfair Display',Georgia,serif;color:#8A6A2E;margin:12px 0 0}
