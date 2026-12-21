@@ -31,10 +31,11 @@
   "premium": 294403,
   "upgrades": 0,
   "preview_override": 275000,
-  "coming_soon_override": 250000,
-  "fallback_override": 225000,
+  "coming_soon_override": 275000,
+  "fallback_override": 250000,
   "deep_override": null,
-  "worksheet_note": "CST worksheet dated Monday, December 21, 2026 (13639 Orchard Dr, Clifton, The Ponds; PL Billy Samson). Values: Functional Issues $0, Dated $245,336, Customary $272,596, Premium $294,403, Extraordinary Upgrades $0. New listing line: Preview $275,000, Coming Soon $250,000, Fall Back $225,000; 0 Showings blank. Recovery line labels only (no prices), so built as a new listing: the prior listing (VAFX2344346, $296,000, 39 DOM) was canceled 11/10/26 per the Agent 360. Subject assessment $276,000 as on the worksheet's subject row (tax record $276,480). Lots are 0 (condo), left blank. The Ponds summary row is empty (#DIV/0!) and left out; % under contract and success rate show #REF!, so the gauges read the MSS. Summary rows average 13644, 13634 and 13513; all four closed sales are listed. The CNL row is the subject's own prior listing and is not used as competition. COMPETITION: none on the worksheet; the actives and contracts are the 14 condos on the Centreville Family Condos MSS page (December 9, 2026). That page labels year built as 'sq ft', so sizes are left blank."
+  "worksheet_note": "CST worksheet dated Monday, December 21, 2026 (13639 Orchard Dr, Clifton, The Ponds; PL Billy Samson). Values: Functional Issues $0, Dated $245,336, Customary $272,596, Premium $294,403, Extraordinary Upgrades $0. New listing line: Preview $275,000, Coming Soon $250,000, Fall Back $225,000; 0 Showings blank. Recovery line labels only (no prices), so built as a new listing: the prior listing (VAFX2344346, $296,000, 39 DOM) was canceled 11/10/26 per the Agent 360. Subject assessment $276,000 as on the worksheet's subject row (tax record $276,480). Lots are 0 (condo), left blank. The Ponds summary row is empty (#DIV/0!) and left out; % under contract and success rate show #REF!, so the gauges read the MSS. Summary rows average 13644, 13634 and 13513; all four closed sales are listed. The CNL row is the subject's own prior listing and is not used as competition. COMPETITION: none on the worksheet; the actives and contracts are the 14 condos on the Centreville Family Condos MSS page (December 9, 2026). That page labels year built as 'sq ft', so sizes are left blank. REPRICED by Casey, 21 Dec 2026: Coming Soon $275,000, Fall Back $250,000, and $250,000 is the floor (no 0 Showings price). Preview not restated, kept at the worksheet's $275,000.",
+  "price_floor": 250000
  },
  "comps": {
   "rows": [
@@ -479,7 +480,7 @@
   ],
   "url": "https://buyorchard.netlify.app",
   "deploy_to": "https://buyorchard.netlify.app",
-  "list_price": 250000,
+  "list_price": 275000,
   "status_line": "Coming Soon",
   "contacts": {
    "names": "Billy Samson",
