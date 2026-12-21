@@ -190,19 +190,19 @@ CSS = """
 .bs-dg li{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid #EEE8DA;padding:4px 0}.bs-dg li b{white-space:nowrap;color:#957A3E}
 @media (max-width:700px){.bs-t{min-width:560px}.bs-facts{grid-template-columns:repeat(4,1fr);row-gap:8px}.bs-fhs,.bs-vs,.bs-dgs{grid-template-columns:1fr!important}.bs-2col{columns:1}.bs-t{font-size:12px}}
 @media print{
- /* sized so each page fills about 8.5 in (Chrome) / 9 in (Safari) */
- #es-view .es-sec{margin-top:22px}
- .es-page:not(.es-p2) .es-head{min-height:170px}
- .es-sh{font-size:21px!important}
- .bs-facts b{font-size:19px}.bs-facts span{font-size:10px}.bs-facts{padding:9px 0}
- .bs-fh h4{font-size:17px}.bs-fh p{font-size:13.5px}.bs-fhs{gap:16px 22px}
- .bs-lede{font-size:14px;margin-bottom:8px}
- .bs-t{font-size:14px}.bs-t th{font-size:11px;padding:7px 5px}.bs-t td{padding:7px 5px}
- .bs-v{padding:16px}.bs-v small{font-size:12px}.bs-v b{font-size:32px}
- .bs-2col{font-size:13.5px}.bs-2col li{padding:4px 0}
- .bs-love li{margin:5px 0}
- .bs-dg ul{font-size:13px}.bs-dg li{padding:3px 0}
- .es-p2 .es-foot{margin-top:24px;padding:14px}.es-p2 .es-fh{font-size:12px}.es-p2 .es-fc{font-size:15px}.es-p2 .es-fco{font-size:11px}
+ /* sized so each page fits Safari's letter sheet (about 9.3 in) with every comp home in */
+ #es-view .es-sec{margin-top:20px}
+ .es-page:not(.es-p2) .es-head{min-height:150px}
+ .es-sh{font-size:19px!important;margin-bottom:6px!important}
+ .bs-facts b{font-size:17px}.bs-facts span{font-size:9.5px}.bs-facts{padding:8px 0}
+ .bs-fh h4{font-size:15.5px;margin-bottom:2px}.bs-fh p{font-size:13.5px;line-height:1.42}.bs-fhs{gap:14px 22px}.bs-fh{padding-top:6px}
+ .bs-lede{font-size:13px;margin-bottom:5px}
+ .bs-t{font-size:13.5px}.bs-t th{font-size:10.5px;padding:6px 5px}.bs-t td{padding:6px 5px}
+ .bs-v{padding:12px}.bs-v small{font-size:11px}.bs-v b{font-size:30px;margin-top:2px}.bs-vs{gap:14px}
+ .bs-2col{font-size:13.5px;line-height:1.4}.bs-2col li{padding:3px 0}.bs-2col li.bs-shd{padding-top:5px}
+ .bs-love li{margin:4px 0;padding:1px 0 1px 10px}
+ .bs-dg ul{font-size:13.5px;line-height:1.4}.bs-dg li{padding:4px 0}.bs-dgs{gap:10px 22px}
+ .es-p2 .es-foot{margin-top:22px;padding:12px}.es-p2 .es-fh{font-size:12px}.es-p2 .es-fc{font-size:14px}.es-p2 .es-fco{font-size:11px}
 }"""
 
 
@@ -258,7 +258,9 @@ def fit(p, h, at, out):
         r = tall(True, most)
         if r is None:
             return True, min(most, 3)
-        homes = r[0] <= PAGE_IN
+        homes = True   # Casey (21 Dec): leave the comp homes in; print CSS is sized for them
+        if r[0] > PAGE_IN:
+            print(f"  !! Buyer Summary page 1 is {r[0]:.2f} in; tighten the print CSS")
         dist = most
         while dist > 0 and (r := tall(homes, dist))[1] > PAGE_IN:
             dist -= 1
