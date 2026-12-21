@@ -260,11 +260,13 @@ def header_html(p):
     place = ", ".join(x for x in (p.get("city"), p.get("state")) if x)
     photo = p.get("hero_photo") or ((p.get("photos") or [None])[0])
     img = f'<img class="es-photo" src="{_e(photo)}" alt="{_e(addr)}">' if photo else ""
-    return f"""<header class="es-head"><div class="es-ht">
+    # Casey, 21 Dec 2026: "navy header with the home faded in the left
+    # corner" -- compact, so the summary holds to two printed pages.
+    return f"""<header class="es-head">{img}<div class="es-ht">
 <div class="es-eye">The Casey Samson Team &middot; Gold Standard</div>
 <h1>Roadmap Executive Summary</h1>
-<div class="es-addr">{_e(addr)}</div><div class="es-place">{_e(place)}</div>
-<div class="es-by">{by}</div></div>{img}</header>"""
+<div class="es-addr">{_e(addr)}<span class="es-place"> &middot; {_e(place)}</span></div>
+<div class="es-by">{by}</div></div></header>"""
 
 
 CSS = """
@@ -276,12 +278,14 @@ CSS = """
 body.es-on>*:not(.es-bar):not(#es-view):not(script):not(style):not(link){display:none!important}
 body.es-on #es-view{display:block}
 #es-view .es-in{max-width:960px;margin:0 auto;padding:28px 24px 40px}
-.es-head{display:flex;align-items:center;justify-content:space-between;gap:24px;border-bottom:2px solid #B59A50;padding-bottom:16px}
-.es-eye{font:700 11px Georgia,serif;letter-spacing:.24em;text-transform:uppercase;color:#8A6A2E}
-.es-head h1{font:700 32px/1.15 'Playfair Display',Georgia,serif;margin:6px 0 8px;color:#142736}
-.es-addr{font:700 22px/1.2 'Playfair Display',Georgia,serif}.es-place{font:italic 15px Georgia,serif;color:#5b5446}
-.es-by{font:italic 15px 'Playfair Display',Georgia,serif;margin-top:8px;color:#142736}
-.es-photo{width:250px;height:165px;object-fit:cover;border-radius:6px;border:3px solid #fff;box-shadow:0 2px 10px rgba(20,39,54,.25);flex:none}
+.es-head{position:relative;overflow:hidden;background:#142736;color:#fff;border-bottom:3px solid #B59A50;min-height:132px;display:flex;align-items:center;justify-content:flex-end;padding:18px 28px 18px 0}
+.es-photo{position:absolute;left:0;top:0;height:100%;width:46%;object-fit:cover;opacity:.9;
+ -webkit-mask-image:linear-gradient(90deg,#000 30%,rgba(0,0,0,.45) 62%,transparent 100%);mask-image:linear-gradient(90deg,#000 30%,rgba(0,0,0,.45) 62%,transparent 100%)}
+.es-ht{position:relative;width:60%;text-align:right}
+.es-eye{font:700 10.5px Georgia,serif;letter-spacing:.24em;text-transform:uppercase;color:#E9C77B}
+.es-head h1{font:700 28px/1.15 'Playfair Display',Georgia,serif;margin:4px 0 6px;color:#fff}
+.es-addr{font:700 19px/1.25 'Playfair Display',Georgia,serif;color:#E9C77B}.es-place{font:italic 400 15px Georgia,serif;color:#E6E0D2}
+.es-by{font:italic 14px 'Playfair Display',Georgia,serif;margin-top:5px;color:#F2EDE2}
 .es-sec{margin-top:24px}
 #es-view section.es-sec{padding:0!important;border:0!important;max-width:none;text-align:left;background:none}
 .es-sh{display:flex;align-items:center;gap:10px;font:700 21px 'Playfair Display',Georgia,serif;color:#142736;border-bottom:1px solid #E3DCCB;padding-bottom:6px;margin-bottom:12px}
@@ -312,7 +316,8 @@ body.es-on #es-view{display:block}
 .es-ndl .needle-frame{margin-top:26px}
 .es-ps .section-sub{margin-top:0}
 @media (max-width:700px){
- .es-head{flex-direction:column-reverse;align-items:stretch}.es-photo{width:100%;height:190px}
+ .es-head{padding:110px 18px 16px;min-height:0;justify-content:flex-start}.es-ht{width:auto;text-align:left}
+ .es-photo{width:100%;height:150px;-webkit-mask-image:linear-gradient(180deg,#000 45%,transparent);mask-image:linear-gradient(180deg,#000 45%,transparent)}
  .es-pair{grid-template-columns:1fr}.es-f strong{font-size:28px}
  .es-needle{flex-wrap:wrap}.es-ntrack{order:3;flex-basis:100%}.es-nend{width:auto}
 }
@@ -330,7 +335,7 @@ body.es-on #es-view{display:block}
  .es-ps{margin-top:12px!important}
  .es-ps .value-card{padding:10px 12px!important}
  .es-ps>div[style*="max-width:860px"]{margin:6px auto 14px!important;padding:16px 20px!important}
- .es-head h1{font-size:28px}.es-photo{width:220px;height:140px}
+ .es-head{min-height:110px;padding:12px 22px 12px 0}.es-head h1{font-size:25px}
  .es-sec{margin-top:16px}
  #es-view .value-card ul,#es-view .needle-col li,#es-view .needle-rail li{font-size:12.5px}
  #es-view .value-card{padding:14px 14px}
