@@ -291,7 +291,8 @@ def _shots(page_url, wanted, viewport=(1280, 900), before=None, max_h=1500, hide
     with sync_playwright() as p:
         b = p.chromium.launch()
         pg = b.new_page(viewport={"width": viewport[0], "height": viewport[1]}, device_scale_factor=1.25)
-        pg.goto(page_url)
+        # A buyer portal opens on its Buyer Summary; the sections are on the detail view.
+        pg.goto(page_url + ("#buyer-portal-detail" if "_Buyer/" in page_url else ""))
         pg.wait_for_timeout(1500)
         if before:
             pg.evaluate(before)
@@ -574,7 +575,7 @@ def _lot_png(page):
         with sync_playwright() as pw:
             b = pw.chromium.launch()
             pg = b.new_page(viewport={"width": 1280, "height": 900})
-            pg.goto(page.as_uri(), wait_until="load")
+            pg.goto(page.as_uri() + "#buyer-portal-detail", wait_until="load")
             el = pg.query_selector("section.lotsec")
             if not el:
                 b.close()
@@ -901,7 +902,7 @@ def _portal_top(page, out):
     with sync_playwright() as pw:
         b = pw.chromium.launch()
         pg = b.new_page(viewport={"width": 1280, "height": 900})
-        pg.goto(page.as_uri(), wait_until="load")
+        pg.goto(page.as_uri() + "#buyer-portal-detail", wait_until="load")
         pg.wait_for_timeout(900)
         bottom = pg.evaluate("""() => { const e = document.querySelector('section.pitch');
             return e ? e.getBoundingClientRect().bottom + scrollY + 20 : 1500; }""")

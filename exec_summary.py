@@ -33,9 +33,11 @@ Authenticated Values and the Pricing Strategy are lifted from the finished
 Detailed Roadmap, so the two views never disagree. The summary is built
 after slim_roadmap (last step of build_portal) and re-runs cleanly.
 
-On for the Sample, or a property with "exec_summary": true (or a dict:
-{"prepared_for": "John and Mary"}); "exec_summary": false turns it off.
-Casey: Sample first; other homes wait for Casey's go-ahead.
+On for every new listing (Casey, 21 Dec 2026: "all new roadmaps should have
+executive summary like sample and Buyer Summary"). Recoveries are off unless
+"exec_summary": true (or a dict: {"prepared_for": "John and Mary"});
+"exec_summary": false turns it off. A home with no MLS pull reads its micro
+market from the worksheet's own rows (_sheet_micro).
 """
 import csv
 import html as _html
@@ -52,7 +54,23 @@ ES_RE = re.compile(r"<!--ES-->.*?<!--/ES-->\s*", re.S)
 def wanted(p):
     if "exec_summary" in p:
         return bool(p["exec_summary"])
-    return p.get("prefix") == "Sample"
+    return new_listing(p)
+
+
+def new_listing(p):
+    return not (p.get("recovery") or p.get("listing_status") in ("recovery", "sold", "pending"))
+
+
+def pl_block(p, block):
+    """Private-label branding on a summary block: the summaries are added after
+    private_label has gone over the pages."""
+    if not p.get("private_label"):
+        return block
+    import private_label as pl
+    q = pl.resolve(dict(p))
+    # CST's own private-label line keeps CST's name.
+    block = block.replace("The Casey Samson Team creates Private Label", "The Casey&#32;Samson Team creates Private Label")
+    return pl.apply(block, q["private_label"])[0]
 
 
 def _e(s):
@@ -101,11 +119,49 @@ def _key(addr):
     return " ".join(w[:2])
 
 
+SHEET_ST = {"active": "ACT", "active under contract": "A/C", "contingent": "A/C", "pending": "PND",
+            "withdrawn": "WTH", "expired": "EXP", "cancelled": "CNL", "temp off": "T/O"}
+
+
+def _sheet_micro(p):
+    """Micro market from the pricing worksheet's rows, for a home with no MLS
+    pull: the closed comps and the worksheet's competition. The worksheet has
+    no listing dates, so the first figure is the share of its homes that went
+    under contract within 30 days. Competition marked "from": "mss" came from
+    the market page, not the worksheet, and is left out."""
+    c = p.get("comps") or {}
+    hs = []
+    for r in c.get("rows") or []:
+        dom = (c.get("dom") or {}).get(r[0])
+        if dom is not None:
+            hs.append(("CLS", dom, r[5] / r[4] if r[4] and r[5] else None))
+    for x in (p.get("competition") or []) + (p.get("model_unsold") or []):
+        st = SHEET_ST.get(str(x.get("status") or "").lower())
+        if st and x.get("from") != "mss" and x.get("dom") is not None:
+            a, lp = x.get("assessment"), x.get("list")
+            hs.append((st, x["dom"], lp / a if a and lp else None))
+    if len(hs) < 2:
+        return None
+    win = [h for h in hs if h[0] in CONTRACT and h[1] <= 30]
+    miss = [h for h in hs if h not in win]
+    won = [h for h in hs if h[0] in CONTRACT]
+    decided = won + [h for h in hs if h[0] in FAILED]
+    avg = lambda xs: round(sum(xs) / len(xs)) if xs else None
+    oas = lambda g: [100 * h[2] for h in g if h[2] and 0.5 <= h[2] <= 2]
+    out = {"sheet": True, "n": len(hs), "new_n": len(hs), "win_n": len(win), "win_pct": round(100 * len(win) / len(hs)),
+           "win_dom": avg([h[1] for h in win]), "win_oa": avg(oas(win)), "win_oa_n": len(oas(win)),
+           "sr": round(100 * len(won) / len(decided)) if decided else None, "sr_n": len(won), "sr_of": len(decided),
+           "miss_n": len(miss), "miss_dom": avg([h[1] for h in miss]), "miss_oa": avg(oas(miss)), "miss_oa_n": len(oas(miss))}
+    es = p.get("exec_summary") if isinstance(p.get("exec_summary"), dict) else {}
+    out.update(es.get("micro_override") or {})
+    return out
+
+
 def micro_figures(p):
-    """Micro market figures from the home's MLS pull, or None."""
+    """Micro market figures from the home's MLS pull (else its worksheet), or None."""
     rows = _pull_rows(p)
     if not rows:
-        return None
+        return _sheet_micro(p)
     subj = _key(p.get("hero_address") or p.get("address"))
     homes = {}
     for r in rows:
@@ -205,7 +261,7 @@ def missed_line(p, info, fig, micro):
     who = who[0].upper() + who[1:]
     # The fact first (Casey, 21 Dec): the micro market's Last 30 when the
     # line speaks for the micro market and it has 2+ new listings, else the market's.
-    if used and m.get("win_pct") is not None and (m.get("new_n") or 0) >= 2:
+    if used and not m.get("sheet") and m.get("win_pct") is not None and (m.get("new_n") or 0) >= 2:
         fact, who = rs.window_fact(m["win_pct"], who), "Those"
     else:
         seg = (info.get("seg") or "").lower()
@@ -244,7 +300,7 @@ def windows_html(p):
     mi1 = mi2 = ""
     mname2 = f"{addr} Micro Market"
     if micro:
-        mi1 = _box(mname2, [_fig(micro["win_pct"], "%", "Last 30", f"{micro['win_n']} out of {micro['new_n']}" if micro["new_n"] else None),
+        mi1 = _box(mname2, [_fig(micro["win_pct"], "%", "First 30" if micro.get("sheet") else "Last 30", f"{micro['win_n']} out of {micro['new_n']}" if micro["new_n"] else None),
                             _fig(micro["win_dom"], "", "Avg. DOM"), _fig(micro["win_oa"], "%", "% of Assess")], gold=True)
         mi2 = _box(mname2, [_fig(micro["sr"], "%", "Success Rate",
                                  f"{micro['sr_n']} out of {micro['sr_of']}" if micro["sr_of"] else None),
@@ -346,6 +402,9 @@ def pricing_html(p, h):
     if pv and cs:
         k = lambda x: (f"${x / 1e6:.3g}M" if x >= 1e6 else f"${round(x / 1000):,}K")
         a, b = int(pv.group(1).replace(",", "")), int(cs.group(1).replace(",", ""))
+        fb = re.search(r"Go live at \$([\d,]+)", s)
+        if a == b and fb:   # Preview = Coming Soon: the ask is the Fall Back
+            b = int(fb.group(1).replace(",", ""))
         # Casey, 21 Dec 2026: "finish the saying If you want $2.3, ask for
         # $2.15. If you want $2.15 ask $2.3."
         s = re.sub(r'(<div class="want-ask"[^>]*>).*?(</div>)',
@@ -421,7 +480,7 @@ def track_html(p):
     link = f'{p["prefix"]}_Track_Record.pdf'
     # Casey, 21 Dec 2026: "Add 'What Buyers see' link at bottom of roadmap
     # executive summary going to buy sample" -- the home's Buyer Portal.
-    buy = p.get("buyer_host_url")
+    buy = p.get("buyer_host_url") or (p.get("buyer_portal") or {}).get("url")
     buy = (f'\n<p class="es-more"><a href="{_e(buy)}" target="_blank" rel="noopener">What Buyers See &rarr;</a></p>'
            if buy else "")
     return f"""<section class="es-sec es-trk">
@@ -612,6 +671,7 @@ body.es-on #es-view{display:block}
  .es-f strong{font-size:26.8px}.es-f span{font-size:12.2px;margin-top:1px}.es-f em{font-size:11px;min-height:11px}
  .es-mw{font-size:14.6px;margin:8px auto 0}
  #es-view .values-grid{grid-template-columns:repeat(3,1fr)!important;gap:12px;max-width:none}
+ #es-view .values-grid.two{grid-template-columns:repeat(2,1fr)!important;max-width:560px!important;margin-left:auto!important;margin-right:auto!important}
  #es-view .value-card{padding:8px 10px!important}
  #es-view .value-card h3{font-size:12.2px!important;margin:0 0 2px}
  #es-view .value-stars{font-size:12.2px}
@@ -710,7 +770,7 @@ def apply(p, out):
             continue
         if 'class="rm-hero"' not in h:
             continue
-        block = summary_html(p, h)
+        block = pl_block(p, summary_html(p, h))
         m = re.search(r"<body[^>]*>", h)
         if not m:
             continue

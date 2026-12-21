@@ -17,8 +17,8 @@ The printed summary (<pricing_pdf>, the Buyer Report's file name) replaces
 the old Buyer Report PDF in the buyer folder, so the portal's report link
 opens it.
 
-On for a property with "buyer_summary": true (502 MacArthur, the Sample's
-buyer portal); other homes wait for Casey.
+On for every new listing (Casey, 21 Dec 2026), except a sponsored portal or a
+buyer analysis; "buyer_summary": true / false sets it by hand.
 """
 import html as _html
 import re
@@ -30,7 +30,10 @@ ES_RE = es.ES_RE
 
 
 def wanted(p):
-    return bool(p.get("buyer_summary"))
+    if "buyer_summary" in p:
+        return bool(p["buyer_summary"])
+    b = p.get("buyer_portal") or {}
+    return bool(b) and not (b.get("sponsor") or b.get("buyer_analysis")) and es.new_listing(p)
 
 
 def _e(s):
@@ -65,7 +68,7 @@ def facts_html(b):
     if not f:
         return ""
     cells = "".join(f'<div><b>{_raw(n)}</b><span>{_raw(l)}</span></div>' for n, l in f)
-    return f'<div class="bs-facts">{cells}</div>'
+    return f'<div class="bs-facts" style="--n:{len(f)}">{cells}</div>'
 
 
 def features_html(b):
@@ -114,6 +117,11 @@ def values_html(p):
 <span class="bs-vt">Authenticated Values&trade;</span><span class="bs-vm">{meta}</span></div><div class="bs-vs">{cards}</div></section>"""
 
 
+def _dist(v):
+    # A bare number on the property file is miles.
+    return f"{v:.1f} mi" if isinstance(v, (int, float)) else _raw(v)
+
+
 def distances_html(b, n):
     """Distances from the Buyer Portal's amenities, n places per group.
 
@@ -124,7 +132,7 @@ def distances_html(b, n):
         return ""
     cols = "".join(
         f'<div class="bs-dg"><h5>{_raw(g["title"])}</h5><ul>'
-        + "".join(f'<li><span>{_raw(it[0])}</span><b>{_raw(it[-1])}</b></li>' for it in g["items"][:n])
+        + "".join(f'<li><span>{_raw(it[0])}</span><b>{_dist(it[-1])}</b></li>' for it in g["items"][:n])
         + "</ul></div>" for g in groups)
     return f"""<section class="es-sec bs-dist"><div class="es-sh">Distances</div>
 <div class="bs-dgs" style="grid-template-columns:repeat({len(groups)},1fr)">{cols}</div></section>"""
@@ -133,12 +141,15 @@ def distances_html(b, n):
 def upgrades_html(b):
     f = b.get("features") or {}
     ups = next((v for k, v in f.items() if "update" in k.lower() or "improve" in k.lower()), [])
+    head = "Updates &amp; Improvements"
+    if not ups and f:   # no dated updates on file: the home's features instead
+        head, ups = "Features", [x for v in f.values() for x in v]
     sch = b.get("schools") or []
     if not (ups or sch):
         return ""
     li = "".join(f"<li>{_raw(x)}</li>" for x in ups)
     sc = ("<li class=\"bs-shd\">Schools</li>" + "".join(f"<li>{_raw(x)}</li>" for x in sch)) if sch else ""
-    return f"""<section class="es-sec bs-ups"><div class="es-sh">Updates &amp; Improvements</div>
+    return f"""<section class="es-sec bs-ups"><div class="es-sh">{head}</div>
 <ul class="bs-2col">{li}{sc}</ul></section>"""
 
 
@@ -156,7 +167,7 @@ def contact_html(p, b, h):
     copy = m.group(0).strip() if m else "&copy; 2026 The Casey Samson Team LLC. All Rights Reserved."
     lines = "".join(
         f'<div class="es-fc"><b>{_raw(n)}</b> <span>|</span> <a href="tel:{_e(re.sub(r"[^0-9+]", "", ph))}">{_e(ph)}</a>'
-        f' <span>|</span> <a href="mailto:{_e(em)}">{_e(em)}</a></div>' for n, ph, em in (c.get("lines") or []))
+        + (f' <span>|</span> <a href="mailto:{_e(em)}">{_e(em)}</a>' if em else "") + "</div>" for n, ph, em in (c.get("lines") or []))
     if not lines:
         a = p.get("agent") or {}
         lines = f'<div class="es-fc"><b>{_e(a.get("display", "Casey Samson"))}</b></div>'
@@ -168,7 +179,7 @@ def contact_html(p, b, h):
 
 
 CSS = """
-.bs-facts{display:grid;grid-template-columns:repeat(8,1fr);border:1px solid #E3DCCB;border-top:0;background:#fff;text-align:center;padding:8px 0}
+.bs-facts{display:grid;grid-template-columns:repeat(var(--n,8),1fr);border:1px solid #E3DCCB;border-top:0;background:#fff;text-align:center;padding:8px 0}
 .bs-facts b{display:block;font:700 18px 'Playfair Display',Georgia,serif;color:#142736}.bs-facts span{display:block;font:11px Georgia,serif;letter-spacing:.08em;text-transform:uppercase;color:#6b6252}
 .bs-fhs{display:grid;grid-template-columns:1fr 1fr;gap:14px 24px}
 .bs-fh{border-top:2px solid #B59A50;padding-top:8px}
@@ -244,7 +255,7 @@ def summary_html(p, h, homes=True, dist=0):
            '<button type="button" data-es="1" aria-pressed="true">Buyer Summary</button>'
            '<button type="button" data-es="0" aria-pressed="false">Buyer Portal Detail</button></div></div>')
     js = JS
-    return (f'<!--ES--><style>{es.CSS}{CSS}</style>{bar}\n<div id="es-view"><div class="es-in">'
+    return es.pl_block(p, f'<!--ES--><style>{es.CSS}{CSS}</style>{bar}\n<div id="es-view"><div class="es-in">'
             f'<div class="es-page">{pg1}</div><div class="es-page es-p2">{pg2}</div>{es.PRINT_BTN}'
             f"</div></div>{js}<!--/ES-->\n")
 
@@ -324,6 +335,11 @@ def apply(p, out):
     try:
         es._pdf(f, out / pdf, "#buyer-summary", "#es-view .es-page{min-height:10.15in!important}")
         done.append(pdf)
+        # The seller folder's copy of the Buyer Report is the same document.
+        sell = out.parent / p["prefix"] / pdf
+        if sell.exists():
+            import shutil
+            shutil.copyfile(out / pdf, sell)
     except Exception as e:
         print("  !! Buyer Summary PDF skipped --", e)
     return done

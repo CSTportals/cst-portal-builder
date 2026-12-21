@@ -446,6 +446,12 @@ def _plan_section(h, p):
                  + card("Less Than 5 Showings", ["Fewer than 5 showings during Coming Soon.", f"Go live at {m(fb)}."], fb, False)
                  + card("No Showings", ["No showings during Coming Soon.", f"Go live at {m(dp)}.",
                                         "This should bring in the maximum buyer pool and the highest price."], dp, False))
+        # Casey, 21 Dec 2026 (13639 Orchard): "250 is floor" -- the Fall Back is
+        # the floor, so the No Showings box goes and nothing sits below it.
+        if v.get("price_floor") and dp <= fb == int(v["price_floor"]):
+            cards = (card("Coming Soon", [f"Go Coming Soon at {m(cs)}.", "Build the buyer pool before the home goes Active."], cs, True)
+                     + card("Less Than 5 Showings", ["Fewer than 5 showings, or none, during Coming Soon.", f"Go live at {m(fb)}.",
+                                                     "This is the floor. There is no further reduction."], fb, False))
         # Casey, 11 Dec 2026: "the best way to get (Preview) is ask (Fall Back)".
         hi, lo = pv, fb
     s = _sec_start(h, s)
@@ -457,7 +463,9 @@ def _plan_section(h, p):
         + f'<h2 class="section-title" id="s-cst-pricing-strategy">{title}</h2>'
         f'<p class="section-sub" style="font-size:19px;">{intro}</p>'
         + step + '<p class="section-sub">Then the buyers decide the next step.</p>'
-        '<div class="values-grid three">' + cards + '</div>'
+        + ('<div class="values-grid three">' if cards.count('class="value-card') != 2 else
+           '<div class="values-grid three two" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr));max-width:680px;margin-left:auto;margin-right:auto;">')
+        + cards + '</div>'
         '<div class="want-ask" style="max-width:820px;margin:28px auto 6px;text-align:center;'
         'font:italic 700 24px/1.45 \'Playfair Display\',Georgia,serif;color:#1F2A44;">'
         # Casey, 8 Dec 2026: "The best way to get $950, or more, is ask $850.

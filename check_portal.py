@@ -574,6 +574,21 @@ def lock_new_listing(r, p, h, secs):
         for k, lab in (("dated", "Dated"), ("customary", "Customary"), ("premium", "Premium")):
             if v.get(k):
                 r.check(money(v[k]) in e, f"LOCK: Executive Summary does not show {lab} {money(v[k])}")
+    # The site opens on the Roadmap; a failed guides step leaves the old nav page there.
+    fd = HERE / "output" / p["prefix"] / "index.html"
+    r.check(fd.exists() and 'class="rm-hero"' in fd.read_text(encoding="utf-8"),
+            "LOCK: the site's front page (index.html) is not the Roadmap")
+    # Casey, 21 Dec 2026: "all new roadmaps should have executive summary like
+    # sample and Buyer Summary".
+    import buyer_summary as _bs
+    bf = HERE / "output" / f"{p['prefix']}_Buyer" / "index.html"
+    if _bs.wanted(p) and bf.exists():
+        bh = bf.read_text(encoding="utf-8")
+        be = bh[bh.find('id="es-view"'):bh.find("<!--/ES-->")] if 'id="es-view"' in bh else ""
+        r.check('class="es-tabs"' in bh and be, "LOCK: no Buyer Summary | Buyer Portal Detail switch")
+        for k, lab in (("customary", "Customary"), ("premium", "Premium")):
+            if v.get(k):
+                r.check(money(v[k]) in be, f"LOCK: Buyer Summary does not show {lab} {money(v[k])}")
 
 
 def main(argv):

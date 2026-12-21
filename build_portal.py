@@ -4013,7 +4013,12 @@ def build_strategy_summary(p, s, out):
     # no explanation." One sentence: the posture, the market it comes from,
     # and what the 30-day figure says about it. Nothing about thresholds --
     # the price rows below say that themselves.
-    if mk.get("posture") == "aggressive":
+    if mk.get("posture") == "aggressive" and "seller" not in _ctrl:
+        # Coming Soon set at or over Customary Value by hand while the market
+        # favors buyers or is neutral (13639 Orchard, 21 Dec 2026).
+        _read = ("<b>Pricing Strategy: Aggressive</b>, with Coming Soon set above Customary Value in a "
+                 + ("buyer&rsquo;s market" if "buyer" in _ctrl else "neutral market"))
+    elif mk.get("posture") == "aggressive":
         _read = ("<b>Pricing Strategy: Aggressive</b>, based on current "
                  "seller&rsquo;s market")
     elif "buyer" in _ctrl:
