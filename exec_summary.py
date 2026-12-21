@@ -1,0 +1,391 @@
+"""Roadmap Executive Summary: a second view of the Seller Roadmap.
+
+Casey, 21 Dec 2026: "We are going to add an executive Summary to Road map.
+On the roadmap it will have 2 selection at the top: Detailed Roadmap and
+Executive Summary. Start with Abbreviated Header Roadmap Executive Summary
+on address for Seller. [Picture] of the home upper right. 4 sections:
+The window with Market i.e. Vienna Family Market and Address Micro Market
+that comes from PM. Section 2 is Authenticated Values; under those Values
+it says Professional Realtor determines position based on Condition,
+Upgrades and Lot. Next Section is Moving the Needle between Dated Value and
+Premium Value. Next Section is Pricing Strategy right off the Detailed
+Road Map. This must be printable on two pages."
+
+The Two Windows section follows Casey's Vienna Family Market card (same
+day): "Contracts in First 30 Days" and "Consequences of Missing the
+Window", each with the home's MSS market (left, navy) beside the home's
+micro market (right, gold), and the missed-window line under them.
+
+The micro market is the MLS pull behind the home's pricing model (the
+property's "market_pull", the same file the Local Market Snapshot and the %
+of assessment fallback read), the subject itself left out:
+  In 30 Days     = homes that went under contract within 30 days on market,
+                   out of every listing in the pull; their average DOM and
+                   price (sale, else list) / assessment.
+  Success Rate   = homes that reached a contract, out of those that did or
+                   withdrew / expired / cancelled (actives still undecided);
+                   Avg. DOM and % of assessment of every home that missed
+                   the window (no contract within 30 days).
+
+Authenticated Values and the Pricing Strategy are lifted from the finished
+Detailed Roadmap, so the two views never disagree. The summary is built
+after slim_roadmap (last step of build_portal) and re-runs cleanly.
+
+On for the Sample, or a property with "exec_summary": true (or a dict:
+{"prepared_for": "John and Mary"}); "exec_summary": false turns it off.
+Casey: Sample first; other homes wait for Casey's go-ahead.
+"""
+import csv
+import html as _html
+import json
+import re
+from pathlib import Path
+
+import roadmap_story as rs
+
+HERE = Path(__file__).resolve().parent
+ES_RE = re.compile(r"<!--ES-->.*?<!--/ES-->\s*", re.S)
+
+
+def wanted(p):
+    if "exec_summary" in p:
+        return bool(p["exec_summary"])
+    return p.get("prefix") == "Sample"
+
+
+def _e(s):
+    return _html.escape(str(s))
+
+
+def _num(v):
+    return float(re.sub(r"[^0-9.]", "", str(v or "")) or 0)
+
+
+def _money(n):
+    return f"${round(n):,}"
+
+
+# ------------------------------------------------------------ micro market
+CONTRACT = {"CLS", "A/C", "PND"}
+FAILED = {"WTH", "EXP", "CNL"}
+
+
+def _pull_rows(p):
+    named = p.get("market_pull") or (p.get("local_snapshot") or {}).get("pull")
+    cands = [HERE / named] if named else [HERE / "market_pulls" / f"{p.get('prefix')}{x}" for x in (".txt", ".csv")]
+    pth = next((c for c in cands if c.exists()), None)
+    if not pth:
+        return []
+    with open(pth, encoding="utf-8", errors="ignore") as fh:
+        return list(csv.DictReader(fh, delimiter="\t" if pth.suffix == ".txt" else ","))
+
+
+def _key(addr):
+    w = re.sub(r"[^a-z0-9 ]", "", str(addr or "").lower()).split()
+    return " ".join(w[:2])
+
+
+def micro_figures(p):
+    """Micro market figures from the home's MLS pull, or None."""
+    rows = _pull_rows(p)
+    if not rows:
+        return None
+    subj = _key(p.get("hero_address") or p.get("address"))
+    homes = {}
+    for r in rows:
+        st = str(r.get("Status") or "").strip().upper()
+        k = _key(r.get("Address"))
+        if not k or k == subj:
+            continue
+        # A home listed twice (cancelled, then relisted and sold) counts
+        # once, by its contract when it reached one.
+        if k in homes and homes[k]["st"] in CONTRACT:
+            continue
+        dom = r.get("DOM")
+        try:
+            dom = int(float(dom))
+        except (TypeError, ValueError):
+            continue
+        a = _num(r.get("Tax Assessed Value"))
+        v = (_num(r.get("Close Price")) if st == "CLS" else 0) or _num(r.get("List Price"))
+        homes[k] = {"st": st, "dom": dom, "oa": (v / a if a and v and 0.5 <= v / a <= 2 else None)}
+    hs = list(homes.values())
+    if not hs:
+        return None
+    win = [h for h in hs if h["st"] in CONTRACT and h["dom"] <= 30]
+    miss = [h for h in hs if h not in win]
+    won = [h for h in hs if h["st"] in CONTRACT]
+    decided = won + [h for h in hs if h["st"] in FAILED]
+    avg = lambda xs: round(sum(xs) / len(xs)) if xs else None
+    oa = lambda g: avg([100 * h["oa"] for h in g if h["oa"]])
+    return {
+        "n": len(hs),
+        "win_pct": round(100 * len(win) / len(hs)), "win_n": len(win),
+        "win_dom": avg([h["dom"] for h in win]), "win_oa": oa(win),
+        "sr": round(100 * len(won) / len(decided)) if decided else None,
+        "sr_n": len(won), "sr_of": len(decided),
+        "miss_dom": avg([h["dom"] for h in miss]), "miss_oa": oa(miss),
+    }
+
+
+def _market_counts(p):
+    """("2 of 6", "28 out of 44") behind the market's Last 30 and Success Rate."""
+    last30 = sr = None
+    raw = rs.market_raw(p)
+    if raw:
+        d = (rs.mw._card(raw, "New Listings Under Contract")[1] or "")
+        m = re.match(r"\s*(\d+)\s+of\s+(\d+)", d)
+        if m:
+            last30 = f"{m.group(1)} out of {m.group(2)}"
+    try:
+        c = json.loads((HERE / "market_cache.json").read_text())
+        read = (((c.get(((p.get("market") or {}).get("slug") or "")) or {}).get("conditions") or {}).get("read") or "")
+        m = re.search(r"(\d+)\s+of the last\s+(\d+)", read)
+        if m:
+            sr = f"{int(m.group(2)) - int(m.group(1))} out of {m.group(2)}"
+    except Exception:
+        pass
+    return last30, sr
+
+
+# ------------------------------------------------------------ the sections
+def _fig(val, unit, label, count=None):
+    v = "&ndash;" if val is None else f"{_e(val)}{unit}"
+    c = f"<em>{_e(count)}</em>" if count else "<em>&nbsp;</em>"
+    return f'<div class="es-f"><strong>{v}</strong><span>{_e(label)}</span>{c}</div>'
+
+
+def _box(title, figs, gold=False):
+    return (f'<div class="es-box{" gold" if gold else ""}"><h4>{_e(title)}</h4>'
+            f'<div class="es-figs">{"".join(figs)}</div></div>')
+
+
+def windows_html(p):
+    fig, info = rs.market_figures(p)
+    if not info:
+        return ""
+    th = bool(info.get("th"))
+    seg = info.get("seg")
+    mname = f"{info['town']} {seg + ' ' if seg else ''}{'Town Home ' if th else ''}Market"
+    addr = p.get("hero_address") or p.get("address")
+    micro = micro_figures(p)
+    l30, src = _market_counts(p)
+    sr = rs._success_rate(p)
+    mk1 = _box(mname, [_fig(fig.get("contracts"), "%", "Last 30", l30), _fig(fig.get("dom_uc"), "", "Avg. DOM"),
+                       _fig(fig.get("oa_uc"), "%", "% of Assess")])
+    mk2 = _box(mname, [_fig(sr, "%", "Success Rate", src), _fig(fig.get("dom_rest"), "", "Avg. DOM"),
+                       _fig(fig.get("oa_rest"), "%", "% of Assess")])
+    mi1 = mi2 = ""
+    mname2 = f"{addr} Micro Market"
+    if micro:
+        mi1 = _box(mname2, [_fig(micro["win_pct"], "%", "In 30 Days", f"{micro['win_n']} out of {micro['n']}"),
+                            _fig(micro["win_dom"], "", "Avg. DOM"), _fig(micro["win_oa"], "%", "% of Assess")], gold=True)
+        mi2 = _box(mname2, [_fig(micro["sr"], "%", "Success Rate",
+                                 f"{micro['sr_n']} out of {micro['sr_of']}" if micro["sr_of"] else None),
+                            _fig(micro["miss_dom"], "", "Avg. DOM"), _fig(micro["miss_oa"], "%", "% of Assess")], gold=True)
+    line = rs.missed_line(p, info, fig).replace('class="rst-mw"', 'class="es-mw"')
+    date = f" &middot; week of {_e(info['date'])}" if info.get("date") else ""
+    mnote = (f" Micro market: the {micro['n']} homes in this home&rsquo;s pricing-model MLS pull, "
+             f"the home itself left out; In 30 Days counts the homes under contract within 30 days on market."
+             if micro else "")
+    one = "" if micro else " one"
+    return f"""<section class="es-sec es-win"><div class="es-sh"><span>1</span>Two Windows{date}</div>
+<h3 class="es-rt">Contracts in First 30 Days</h3>
+<div class="es-pair{one}">{mk1}{mi1}</div>
+<h3 class="es-rt">Consequences of Missing the Window</h3>
+<div class="es-pair{one}">{mk2}{mi2}</div>
+{line}
+<p class="es-src">Market: CST Market Snapshot (MLS Bright); 30 day DOM is from homes under contract in their first 30 days.{mnote}</p>
+</section>"""
+
+
+def _slice(h, start_pat, end_pat):
+    m = re.search(start_pat, h, re.S)
+    if not m:
+        return ""
+    e = re.compile(end_pat, re.S).search(h, m.end())
+    return h[m.start():e.start()] if e else ""
+
+
+def _unid(s):
+    # The lifted copies must not repeat the Detailed Roadmap's ids.
+    return re.sub(r'\sid="([^"]+)"', r' data-es-id="\1"', s)
+
+
+def values_html(h):
+    grid = _slice(h, r'<div class="values-grid" id="s-css-values-grid">', r'</div>\s*<div class="sold-under"|</div>\s*<details|</div>\s*<div style="height:44px">')
+    if not grid:
+        return ""
+    return f"""<section class="es-sec es-vals"><div class="es-sh"><span>2</span>Authenticated Values</div>
+{_unid(grid)}</div>
+<p class="es-pos">Professional Realtor determines position based on Condition, Upgrades and Lot.</p>
+</section>"""
+
+
+def needle_html(p, h):
+    v = p.get("values") or {}
+    lo, mid, hi = v.get("dated"), v.get("customary"), v.get("premium")
+    frame = _slice(h, r'<div class="needle-frame">', r'<p class="needle-note">')
+    if not (lo and hi and hi > lo):
+        return ""
+    pos = 50 if not mid else max(4, min(96, round(100 * (mid - lo) / (hi - lo))))
+    bar = f"""<div class="es-needle">
+<div class="es-nend l"><small>Dated Value</small><b>{_money(lo)}</b></div>
+<div class="es-ntrack"><div class="es-nbar"></div><div class="es-nmark" style="left:{pos}%"><i></i><small>Customary {_money(mid)}</small></div>
+<div class="es-ngap">{_money(hi - lo)} between Dated and Premium</div></div>
+<div class="es-nend r"><small>Premium Value</small><b>{_money(hi)}</b></div></div>"""
+    return f"""<section class="es-sec es-ndl"><div class="es-sh"><span>3</span>Moving the Needle</div>
+<p class="es-lede">Preparing the home can return 7 to 10 times the investment.</p>
+{bar}
+{_unid(frame)}
+</section>"""
+
+
+def pricing_html(h):
+    s = _slice(h, r'<h2 class="section-title" id="s-cst-pricing-strategy">', r"</div></section>")
+    if not s:
+        return ""
+    s = re.sub(r'<h2 class="section-title"[^>]*>.*?</h2>', "", s, count=1, flags=re.S)
+    return f"""<section class="es-sec es-ps"><div class="es-sh"><span>4</span>CST Pricing Strategy</div>
+{_unid(s)}
+</section>"""
+
+
+def header_html(p):
+    es = p.get("exec_summary") if isinstance(p.get("exec_summary"), dict) else {}
+    names = es.get("prepared_for") or p.get("seller_names")
+    agent = ((p.get("agent") or {}).get("display")) or "Casey Samson"
+    by = f"Prepared for {_e(names)} by {_e(agent)}, Samson Properties" if names else f"Prepared by {_e(agent)}, Samson Properties"
+    addr = p.get("hero_address") or p.get("address")
+    place = ", ".join(x for x in (p.get("city"), p.get("state")) if x)
+    photo = p.get("hero_photo") or ((p.get("photos") or [None])[0])
+    img = f'<img class="es-photo" src="{_e(photo)}" alt="{_e(addr)}">' if photo else ""
+    return f"""<header class="es-head"><div class="es-ht">
+<div class="es-eye">The Casey Samson Team &middot; Gold Standard</div>
+<h1>Roadmap Executive Summary</h1>
+<div class="es-addr">{_e(addr)}</div><div class="es-place">{_e(place)}</div>
+<div class="es-by">{by}</div></div>{img}</header>"""
+
+
+CSS = """
+.es-bar{background:#142736;padding:10px 12px;text-align:center;font-family:Georgia,serif}
+.es-tabs{display:inline-flex;border:1px solid #B59A50;border-radius:999px;overflow:hidden}
+.es-tabs button{all:unset;cursor:pointer;padding:9px 22px;font:600 15px Georgia,serif;letter-spacing:.03em;color:#E9DDBE}
+.es-tabs button[aria-pressed="true"]{background:#B59A50;color:#142736}
+#es-view{display:none;background:#fff;color:#142736;font-family:Georgia,'Times New Roman',serif}
+body.es-on>*:not(.es-bar):not(#es-view):not(script):not(style):not(link){display:none!important}
+body.es-on #es-view{display:block}
+#es-view .es-in{max-width:960px;margin:0 auto;padding:28px 24px 40px}
+.es-head{display:flex;align-items:center;justify-content:space-between;gap:24px;border-bottom:2px solid #B59A50;padding-bottom:16px}
+.es-eye{font:700 11px Georgia,serif;letter-spacing:.24em;text-transform:uppercase;color:#8A6A2E}
+.es-head h1{font:700 32px/1.15 'Playfair Display',Georgia,serif;margin:6px 0 8px;color:#142736}
+.es-addr{font:700 22px/1.2 'Playfair Display',Georgia,serif}.es-place{font:italic 15px Georgia,serif;color:#5b5446}
+.es-by{font:italic 15px 'Playfair Display',Georgia,serif;margin-top:8px;color:#142736}
+.es-photo{width:250px;height:165px;object-fit:cover;border-radius:6px;border:3px solid #fff;box-shadow:0 2px 10px rgba(20,39,54,.25);flex:none}
+.es-sec{margin-top:24px}
+#es-view section.es-sec{padding:0!important;border:0!important;max-width:none;text-align:left;background:none}
+.es-sh{display:flex;align-items:center;gap:10px;font:700 21px 'Playfair Display',Georgia,serif;color:#142736;border-bottom:1px solid #E3DCCB;padding-bottom:6px;margin-bottom:12px}
+.es-sh span{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:#142736;color:#E9C77B;font:700 14px Georgia,serif}
+.es-rt{text-align:center;font:700 20px 'Playfair Display',Georgia,serif;margin:14px 0 10px;color:#142736}
+.es-pair{display:grid;grid-template-columns:1fr 1fr;gap:18px}.es-pair.one{grid-template-columns:1fr;max-width:470px;margin:0 auto}
+.es-box{border:3px solid #142736;padding:14px 10px 10px;text-align:center}.es-box.gold{border-color:#957A3E}
+.es-box h4{font:700 18px 'Playfair Display',Georgia,serif;margin:0 0 8px;color:#142736}
+.es-figs{display:grid;grid-template-columns:repeat(3,1fr)}
+.es-f strong{display:block;font:700 34px/1.1 'Playfair Display',Georgia,serif;color:#957A3E}
+.es-f span{display:block;font:700 13.5px Georgia,serif;margin-top:3px;color:#142736}
+.es-f em{display:block;font:italic 12px Georgia,serif;color:#5b5446;margin-top:2px;min-height:15px}
+.es-mw{text-align:center;font:17px/1.45 Georgia,serif;margin:14px auto 4px;max-width:780px;color:#142736}
+.es-src{text-align:center;font:11.5px/1.45 Georgia,serif;color:#6b6252;margin:6px auto 0;max-width:820px}
+.es-vals .values-grid{margin-top:4px}
+.es-pos{text-align:center;font:italic 700 17px 'Playfair Display',Georgia,serif;color:#8A6A2E;margin:12px 0 0}
+.es-lede{text-align:center;font:600 16px Georgia,serif;margin:0 0 12px}
+.es-needle{display:flex;align-items:center;gap:14px;margin:4px 0 16px}
+.es-nend{flex:none;width:130px}.es-nend.r{text-align:right}
+.es-nend small{display:block;font:700 11px Georgia,serif;letter-spacing:.14em;text-transform:uppercase;color:#6b6252}
+.es-nend b{font:700 20px 'Playfair Display',Georgia,serif;color:#957A3E}
+.es-ntrack{position:relative;flex:1;height:58px}
+.es-nbar{position:absolute;left:0;right:0;top:14px;height:12px;border-radius:6px;background:linear-gradient(90deg,#B3261E,#E0B33B 50%,#2F6B3A)}
+.es-nmark{position:absolute;top:4px;transform:translateX(-50%);text-align:center;white-space:nowrap}
+.es-nmark i{display:block;margin:0 auto;width:4px;height:32px;background:#142736;border-radius:2px}
+.es-nmark small{font:italic 12px Georgia,serif;color:#142736}
+.es-ngap{position:absolute;left:0;right:0;bottom:-20px;text-align:center;font:italic 13px Georgia,serif;color:#5b5446}
+.es-ndl .needle-frame{margin-top:26px}
+.es-ps .section-sub{margin-top:0}
+@media (max-width:700px){
+ .es-head{flex-direction:column-reverse;align-items:stretch}.es-photo{width:100%;height:190px}
+ .es-pair{grid-template-columns:1fr}.es-f strong{font-size:28px}
+ .es-needle{flex-wrap:wrap}.es-ntrack{order:3;flex-basis:100%}.es-nend{width:auto}
+}
+@media print{
+ .es-bar{display:none!important}
+ body:not(.es-on) #es-view{display:none!important}
+ body.es-on{background:#fff!important}
+ @page{size:letter;margin:.4in}
+ #es-view .es-in{padding:0;max-width:none;zoom:.8}
+ .es-ndl{break-before:page;margin-top:0!important}
+ #es-view .needle-frame{display:grid!important;grid-template-columns:3fr 2fr!important;gap:14px;margin-top:22px}
+ #es-view .needle-cols{grid-template-columns:1fr 1fr!important}
+ #es-view .needle-col{padding:10px 12px}
+ #es-view .needle-rail li{margin:3px 0}
+ .es-ps{margin-top:12px!important}
+ .es-ps .value-card{padding:10px 12px!important}
+ .es-ps>div[style*="max-width:860px"]{margin:6px auto 14px!important;padding:16px 20px!important}
+ .es-head h1{font-size:28px}.es-photo{width:220px;height:140px}
+ .es-sec{margin-top:16px}
+ #es-view .value-card ul,#es-view .needle-col li,#es-view .needle-rail li{font-size:12.5px}
+ #es-view .value-card{padding:14px 14px}
+ #es-view *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+"""
+
+JS = """<script>(function(){
+var b=document.body,v=document.getElementById('es-view');if(!v)return;
+function set(on,scroll){b.classList.toggle('es-on',on);
+document.querySelectorAll('.es-tabs button').forEach(function(x){x.setAttribute('aria-pressed',String((x.dataset.es==='1')===on));});
+try{history.replaceState(null,'',on?'#executive-summary':location.pathname+location.search);}catch(e){}
+if(scroll)window.scrollTo(0,0);}
+document.querySelectorAll('.es-tabs button').forEach(function(x){x.addEventListener('click',function(){set(x.dataset.es==='1',true);});});
+// A link inside the summary that points into the Detailed Roadmap opens it first.
+v.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');if(a&&a.getAttribute('href').length>1)set(false,false);},true);
+if(/executive-summary/.test(location.hash))set(true,false);
+})();</script>"""
+
+
+def summary_html(p, h):
+    parts = [windows_html(p), values_html(h), needle_html(p, h), pricing_html(h)]
+    bar = ('<div class="es-bar"><div class="es-tabs" role="group" aria-label="Roadmap view">'
+           '<button type="button" data-es="0" aria-pressed="true">Detailed Roadmap</button>'
+           '<button type="button" data-es="1" aria-pressed="false">Executive Summary</button></div></div>')
+    return (f'<!--ES--><style>{CSS}</style>{bar}\n<div id="es-view"><div class="es-in">{header_html(p)}'
+            + "\n".join(x for x in parts if x) + f"</div></div>{JS}<!--/ES-->\n")
+
+
+def apply(p, out):
+    """Add the toggle and the Executive Summary to the Roadmap in `out`.
+    Returns the list of files changed."""
+    out = Path(out)
+    files = [out / f"{p['prefix']}_Roadmap.html", out / "index.html"]
+    done = []
+    for f in files:
+        if not f.exists():
+            continue
+        h = ES_RE.sub("", f.read_text(encoding="utf-8"))
+        if not wanted(p):
+            f.write_text(h, encoding="utf-8")
+            continue
+        if 'class="rm-hero"' not in h:
+            continue
+        block = summary_html(p, h)
+        m = re.search(r"<body[^>]*>", h)
+        if not m:
+            continue
+        h = h[:m.end()] + "\n" + block + h[m.end():]
+        f.write_text(h, encoding="utf-8")
+        done.append(f.name)
+    return done
+
+
+if __name__ == "__main__":
+    import sys
+    pp = json.loads(Path(sys.argv[1]).read_text())
+    print(apply(pp, HERE / "output" / pp["prefix"]))

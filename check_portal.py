@@ -557,6 +557,18 @@ def lock_new_listing(r, p, h, secs):
     # Casey, 12 Dec 2026: link from the best-way line to the highlighted range.
     r.check('href="#track-record-range"' in ps and 'id="track-record-range"' in t,
             "LOCK: no link from the best-way line to the track record's price range")
+    # Casey, 21 Dec 2026: Detailed Roadmap | Executive Summary toggle with
+    # four sections (exec_summary.py), on the Sample or "exec_summary": true.
+    import exec_summary as _es
+    if _es.wanted(p):
+        e = h[h.find('id="es-view"'):h.find("<!--/ES-->")] if 'id="es-view"' in h else ""
+        r.check('class="es-tabs"' in h and e, "LOCK: no Detailed Roadmap | Executive Summary toggle")
+        for cls, what in (("es-win", "Two Windows"), ("es-vals", "Authenticated Values"),
+                          ("es-ndl", "Moving the Needle"), ("es-ps", "Pricing Strategy")):
+            r.check(f'class="es-sec {cls}"' in e, f"LOCK: Executive Summary has no {what} section")
+        for k, lab in (("dated", "Dated"), ("customary", "Customary"), ("premium", "Premium")):
+            if v.get(k):
+                r.check(money(v[k]) in e, f"LOCK: Executive Summary does not show {lab} {money(v[k])}")
 
 
 def main(argv):

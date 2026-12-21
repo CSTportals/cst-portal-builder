@@ -10599,6 +10599,20 @@ if __name__ == "__main__":
     except Exception as _e:
         print("  !! Slim Roadmap skipped --", _e)
 
+    # Casey, 21 Dec 2026: a Detailed Roadmap | Executive Summary toggle at
+    # the top of the Roadmap (exec_summary.py). After the slim step, so the
+    # summary lifts its values and Pricing Strategy from the finished page.
+    try:
+        import json as _j, exec_summary as _es
+        _a = [x for x in sys.argv[1:] if x.endswith(".json")]
+        if _a:
+            _pp = _j.loads(Path(_a[0]).read_text())
+            _d = _es.apply(_pp, HERE / "output" / _pp["prefix"])
+            if _d:
+                print(f"  Executive Summary: {', '.join(_d)}")
+    except Exception as _e:
+        print("  !! Executive Summary skipped --", _e)
+
     # Casey, 26 Nov 2026: every home is saved to GitHub after each build.
     try:
         import save_to_github as _sg
