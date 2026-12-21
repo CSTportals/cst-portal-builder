@@ -447,7 +447,10 @@ def check_property(path):
                     f"resale record has {want} — rebuild this property")
 
     for doc, limit in ((f"{pre}_Buyer_Report.pdf", 2),
-                       (f"{pre}_Pricing_Strategy_Summary.pdf", 2)):
+                       # Casey, 21 Dec 2026: the Executive Summary (4 pages:
+                       # summary + track record under / over $1.5M) takes
+                       # the place of the Pricing Summary.
+                       (f"{pre}_Pricing_Strategy_Summary.pdf", 4 if _es_on(p) else 2)):
         f = sell / doc
         if f.exists():
             n = pages(f)
@@ -492,6 +495,11 @@ def check_property(path):
     elif b:
         r.soft("buyer portal has not been built yet")
     return r
+
+
+def _es_on(p):
+    import exec_summary
+    return exec_summary.wanted(p)
 
 
 def lock_new_listing(r, p, h, secs):

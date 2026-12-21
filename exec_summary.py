@@ -332,7 +332,67 @@ def pricing_html(h):
     s = re.sub(r'<p class="section-sub"[^>]*>\s*After a thoughtful review.*?</p>', "", s, count=1, flags=re.S)
     return f"""<section class="es-sec es-ps"><div class="es-sh"><span>4</span>CST Pricing Strategy</div>
 {_unid(s)}
+<p class="es-credit">CST Pricing Strategy by CST Pricing LLC</p>
 </section>"""
+
+
+# ------------------------------------------------------------ track record
+# Casey, 21 Dec 2026: "On the bottom have CST Roadmap Track record and create
+# page with summary that you show everywhere, the first page Homes under
+# $1.5, second page Homes over $1.5 ... this takes the place of document
+# Seller Pricing Summary". The band is the Roadmap's track record row; the
+# two pages are the team's sales records (templates/Portfolio_Under_1_5M.html
+# and Luxury_Experience.html), one printed page each.
+TR_PAGES = (("Portfolio_Under_1_5M.html", "Homes Sold Under $1.5M"),
+            ("Luxury_Experience.html", "Homes Sold Over $1.5M"))
+
+
+def _strip(x):
+    return re.sub(r"<[^>]+>", "", x).replace("&mdash;", "\u2014").replace("&amp;", "&").strip()
+
+
+def _tr_page(fn, title):
+    src = HERE / "templates" / fn
+    if not src.exists():
+        return ""
+    raw = src.read_text(encoding="utf-8")
+    sub = re.search(r'<p class="subtitle">(.*?)</p>', raw, re.S)
+    stats = re.findall(r'<span class="n">([^<]+)</span>\s*<span class="l">([^<]+)</span>', raw)
+    body = re.search(r"<tbody>(.*?)</tbody>", raw, re.S)
+    rows = ""
+    n = 0
+    for r in re.findall(r"<tr>(.*?)</tr>", body.group(1) if body else "", re.S):
+        c = [_strip(x) for x in re.findall(r"<td[^>]*>(.*?)</td>", r, re.S)]
+        if len(c) < 6:
+            continue
+        n += 1
+        up = c[5].startswith("+") and re.sub(r"[^\d]", "", c[5]) not in ("", "0")
+        rows += (f'<tr><td>{_e(c[0])}</td><td>{_e(c[1])}</td><td class="r">{_e(c[2])}</td>'
+                 f'<td class="r">{_e(c[3])}</td><td class="r">{_e(c[4])}</td>'
+                 f'<td class="r{" up" if up else ""}">{_e(c[5])}</td></tr>')
+    if not rows:
+        return ""
+    tiles = "".join(f'<div><b>{_e(_strip(a))}</b><span>{_e(_strip(b))}</span></div>'
+                    for a, b in stats[:6])
+    return f"""<section class="es-trp"><h3>CST Roadmap Track Record &middot; {_e(title)}</h3>
+<p class="es-trs">{_e(_strip(sub.group(1))) if sub else ""}</p>
+<div class="es-trt">{tiles}</div>
+<button type="button" class="es-trb" onclick="this.parentNode.classList.toggle('open');this.textContent=this.parentNode.classList.contains('open')?'Hide the {n} sales':'Show the {n} sales'">Show the {n} sales</button>
+<table><thead><tr><th>Address</th><th>City</th><th class="r">DOM</th><th class="r">Original List</th><th class="r">Sale Price</th><th class="r">Over Asking</th></tr></thead>
+<tbody>{rows}</tbody></table>
+<p class="es-credit">Source: MLS Bright</p></section>"""
+
+
+def track_html(p):
+    f30, hit, tot = rs.cst_first30()
+    figs = [(rs.CST_VOLUME, "", rs.CST_VOLUME_LABEL), (f30, "%", "First 30 Days"), (rs.CST_DOM, "", "Avg. DOM"),
+            (rs.CST_OA, "%", "% of Assess"), (rs.CST_CONTINGENT, "%", "Contingent"), (rs.CST_OVER_LIST, "%", "Sold Over List")]
+    label = p.get("cst_row_label") or "CST Roadmap Track Record"
+    band = "".join(_fig(v, u, l) for v, u, l in figs if v is not None)
+    pages = "".join(_tr_page(fn, t) for fn, t in TR_PAGES)
+    return f"""<section class="es-sec es-trk"><div class="es-box es-trband"><h4>{_e(label)}</h4>
+<div class="es-figs six">{band}</div></div></section>
+{pages}"""
 
 
 def header_html(p):
@@ -402,7 +462,21 @@ body.es-on #es-view{display:block}
 .es-ndl .needle-frame{margin-top:26px}
 .es-more{text-align:center;margin:16px 0 0}.es-more a{font:italic 16px Georgia,serif;color:#8A6A2E;text-decoration:underline;text-underline-offset:3px}
 .es-ps .section-sub{margin-top:0}
+.es-trk{margin-top:22px}.es-trband{border-color:#957A3E}.es-figs.six{grid-template-columns:repeat(6,1fr)}
+.es-trband .es-f strong{font-size:28px}
+.es-trp{margin-top:26px;text-align:center}
+#es-view section.es-trp{padding:0!important;border:0!important;max-width:none}
+.es-trp h3{font:700 19px 'Playfair Display',Georgia,serif;margin:0;color:#142736}
+.es-trs{font:italic 13.5px Georgia,serif;color:#5b5446;margin:3px 0 10px}
+.es-trt{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;border-top:1px solid #E3DCCB;border-bottom:1px solid #E3DCCB;padding:8px 0}
+.es-trt b{display:block;font:700 18px 'Playfair Display',Georgia,serif;color:#957A3E}.es-trt span{display:block;font:11.5px/1.3 Georgia,serif;color:#142736}
+.es-trb{all:unset;cursor:pointer;margin:10px auto 0;font:italic 15px Georgia,serif;color:#8A6A2E;text-decoration:underline;text-underline-offset:3px}
+.es-trp table{display:none;width:100%;border-collapse:collapse;margin-top:10px;font:13px Georgia,serif;text-align:left}
+.es-trp.open table{display:table}
+.es-trp th{font:700 11px Georgia,serif;letter-spacing:.08em;text-transform:uppercase;color:#8A6A2E;border-bottom:2px solid #B59A50;padding:5px 6px}
+.es-trp td{padding:3px 6px;border-bottom:1px solid #EEE8DA}.es-trp .r{text-align:right}.es-trp td.up{color:#2F6B3A;font-weight:700}
 @media (max-width:700px){
+ .es-figs.six,.es-trt{grid-template-columns:repeat(3,1fr);row-gap:10px}.es-trp table{font-size:11.5px}
  .es-head{padding:110px 18px 16px;min-height:0;justify-content:flex-start}.es-ht{width:auto;text-align:left}
  .es-photo{width:100%;height:150px;-webkit-mask-image:linear-gradient(180deg,#000 45%,transparent);mask-image:linear-gradient(180deg,#000 45%,transparent)}
  .es-pair{grid-template-columns:1fr}.es-f strong{font-size:28px}
@@ -427,6 +501,9 @@ body.es-on #es-view{display:block}
  #es-view .value-card ul,#es-view .needle-col li,#es-view .needle-rail li{font-size:12.5px}
  #es-view .value-card{padding:14px 14px}
  #es-view *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .es-trk{margin-top:14px!important;break-inside:avoid}
+ .es-trp{break-before:page;margin-top:0}.es-trp table{display:table!important;font-size:11.5px}
+ .es-trp td{padding:2px 6px}.es-trb{display:none!important}
 }
 """
 
@@ -444,7 +521,7 @@ if(/executive-summary/.test(location.hash))set(true,false);
 
 
 def summary_html(p, h):
-    parts = [windows_html(p), values_html(h), needle_html(p, h), pricing_html(h)]
+    parts = [windows_html(p), values_html(h), needle_html(p, h), pricing_html(h), track_html(p)]
     bar = ('<div class="es-bar"><div class="es-tabs" role="group" aria-label="Roadmap view">'
            '<button type="button" data-es="0" aria-pressed="true">Detailed Roadmap</button>'
            '<button type="button" data-es="1" aria-pressed="false">Executive Summary</button></div></div>')
@@ -474,7 +551,37 @@ def apply(p, out):
         h = h[:m.end()] + "\n" + block + h[m.end():]
         f.write_text(h, encoding="utf-8")
         done.append(f.name)
+    if done:
+        pdf = render_pdf(p, out)
+        if pdf:
+            done.append(pdf)
     return done
+
+
+def render_pdf(p, out):
+    """Print the Executive Summary (4 letter pages: summary, track record
+    under and over $1.5M) to <prefix>_Executive_Summary.pdf. Casey, 21 Dec
+    2026: "this takes the place of document Seller Pricing Summary", so the
+    same PDF is written over <prefix>_Pricing_Strategy_Summary.pdf and every
+    link and email that sends the Pricing Summary now sends this."""
+    import shutil
+    rm = Path(out) / f"{p['prefix']}_Roadmap.html"
+    dst = Path(out) / f"{p['prefix']}_Executive_Summary.pdf"
+    try:
+        from playwright.sync_api import sync_playwright
+        with sync_playwright() as pw:
+            b = pw.chromium.launch()
+            pg = b.new_page()
+            pg.goto(rm.resolve().as_uri() + "#executive-summary", wait_until="load")
+            pg.wait_for_timeout(1200)
+            pg.emulate_media(media="print")
+            pg.pdf(path=str(dst), format="Letter", print_background=True, prefer_css_page_size=True)
+            b.close()
+    except Exception as e:
+        print("  !! Executive Summary PDF skipped --", e)
+        return None
+    shutil.copyfile(dst, Path(out) / f"{p['prefix']}_Pricing_Strategy_Summary.pdf")
+    return dst.name
 
 
 if __name__ == "__main__":
