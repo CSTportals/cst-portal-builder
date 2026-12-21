@@ -470,7 +470,7 @@ def _plan_section(h, p):
             f'<a href="#track-record-range" onclick="var t=document.getElementById(\'track-record-range\');'
             f'if(t){{t.scrollIntoView({{behavior:\'smooth\'}});return false;}}" '
             f'style="font:italic 18px/1.4 Georgia,serif;color:#8A6A2E;text-decoration:underline;'
-            f'text-underline-offset:3px;">See how our homes listed near {k(cs)} actually sold &rarr;</a></p>')
+            f'text-underline-offset:3px;">{'See how our sales closest to ' + k(cs) + ' actually sold' if 'data-near="1"' in h else 'See how our homes listed near ' + k(cs) + ' actually sold'} &rarr;</a></p>')
            if kind == "Launch" and 'id="track-record-range"' in h else "")
         + '</div></section>\n')
     return h[:s] + plan + h[e:]

@@ -100,6 +100,12 @@ def market_figures(p):
     raw = f.read_text(encoding="utf-8", errors="ignore")
     info = mw.market_info(f.stem, raw)
     info["th"] = th
+    # Condo markets (CO_; first 13639 Orchard, 21 Dec 2026): the page names
+    # its market "Centreville Family Condos", so keep the town alone.
+    info["co"] = slug.upper().startswith("CO_")
+    if info["co"]:
+        info["town"] = re.sub(r"\s+(Family|Luxury)?\s*Condos?$", "", info["town"]).strip() or info["town"]
+    info["kind"] = "Condo" if info["co"] else "Town Home" if th else "Home"
     if th:
         # The town home page names its market "Alexandria Family Town Homes";
         # keep the town alone and say "Town Home" in the labels instead.
@@ -244,7 +250,7 @@ def missed_line(p, info, fig=None):
     if not m:
         return ""
     t, l, w = m
-    kind = "town homes" if info.get("th") else "homes"
+    kind = info.get("kind", "Home").lower() + "s"
     seg = (info.get("seg") or "").lower()
     fact = window_fact((fig or {}).get("contracts"), f"{info['town']} {seg + ' ' if seg else ''}{kind}")
     return (f'<p class="rst-mw">{fact}{_e(info["town"])} {kind} that miss the 30 day selling window take '
@@ -284,11 +290,11 @@ def _success_rate(p):
         return None
 
 
-def _story(fig, town, seg, f30, th=False):
+def _story(fig, town, seg, f30, kind="Home"):
     # Casey, 15 Dec 2026: "cut way back ... Half that" -- three short lines.
     lst = f"{town} {seg.lower()} listings" if seg else f"{town} listings"
-    if th:
-        lst = lst.replace(" listings", " town home listings")
+    if kind != "Home":
+        lst = lst.replace(" listings", f" {kind.lower()} listings")
     c, k, du, dr = fig["contracts"], fig["contingent"], fig["dom_uc"], fig["dom_rest"]
     s = []
     if c is not None:
@@ -368,9 +374,9 @@ def block_html(p):
     if not info:
         return ""
     town, seg = info["town"], info["seg"]
-    th = bool(info.get("th"))
-    mname = (f"{town} {seg} Market" if seg else f"{town} Market") if not th else \
-        (f"{town} {seg} Town Home Market" if seg else f"{town} Town Home Market")
+    kind = info.get("kind", "Home")
+    att = kind != "Home"   # town home or condo
+    mname = f"{town} {seg + ' ' if seg else ''}{kind + ' ' if att else ''}Market"
     f30, hit, tot = cst_first30()
     b = mw.band(fig["contracts"]) if fig["contracts"] is not None else None
     legend = " &nbsp;|&nbsp; ".join(f"<b>{t}</b>" if i == b else t for i, t in enumerate(LEGEND))
@@ -416,8 +422,7 @@ def block_html(p):
         win2 = nums((sr, "%", "Success Rate"), (fig["dom_rest"], "", "Avg. DOM"),
                     (fig.get("oa_rest"), "%", "% of Assess"))
         pleg = " &middot; ".join(f"<b>{t}</b>" if i == b else t for i, t in enumerate(LEGEND))
-        kind = "Town Homes" if th else "Homes"
-        ptitle = f"{town} {seg + ' ' if seg else ''}{kind} \u00b7 Resales"
+        ptitle = f"{town} {seg + ' ' if seg else ''}{kind}s \u00b7 Resales"
         psub = town + (f" \u00b7 week of {info['date']}" if info.get("date") else "")
         market_panel = (f'<div class="rst-pan"><h3 class="rst-pt">{_e(ptitle)}</h3>'
                         f'<p class="rst-ps">{_e(psub)}</p>'
@@ -436,12 +441,12 @@ def block_html(p):
     return f"""<!--RST--><style>{CSS}</style>
 <section class="rst" id="two-windows"><div class="rst-in{' wide' if white else ''}">
 <h2 class="rst-h">Two Windows for {_e(town)} Sellers</h2>
-<p class="rst-seg">{_e((seg + ' ' if seg else '') + ('Town Homes' if th else 'Homes') if (seg or th) else 'Resale Homes')} &middot; {'Town Home Resale' if th else 'Single-Family Resale'}</p>
+<p class="rst-seg">{_e((seg + ' ' if seg else '') + kind + 's' if (seg or att) else 'Resale Homes')} &middot; {kind + ' Resale' if att else 'Single-Family Resale'}</p>
 <div class="rst-cols"><div><div class="rst-eye">Before you list</div><h3>The Listing Window</h3><b>Are buyers out?</b>
 <p>Look at the percentage of homes listed in the last 30 days that are already under contract, and the percentage of those contracts that are contingent.</p></div>
 <div><div class="rst-eye">After you launch</div><h3>The Selling Window</h3><b>How much does the selling window matter?</b>
 <p>Compare the average days on market for homes capturing the selling window with those that do not.</p></div></div>
-<div class="rst-story"><h3>{_e(head)}</h3><p>{_e(_story(fig, town, seg, f30, th))}</p></div>
+<div class="rst-story"><h3>{_e(head)}</h3><p>{_e(_story(fig, town, seg, f30, kind))}</p></div>
 {market_panel or f'<div class="rst-row"><div class="rst-lab">{_e(mname)}</div><div class="rst-stats">{market}</div></div>' + chr(10) + f'<div class="rst-legend">Listing window: {legend}</div>'}
 {_miss}{cst_row}
 <p class="rst-src">Market: CST Market Snapshot (MLS Bright){_e(date)}. {_e(rec)}</p>

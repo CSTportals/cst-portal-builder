@@ -256,7 +256,8 @@ def check_property(path):
                 "Features & Updates should be two groups: Top Features | Updates & Improvements", hard=False)
         r.check(b.get("amenities") and b.get("locator_map"),
                 "buyer portal has no amenities list and neighborhood map")
-        r.check(len(((b.get("lot") or {}).get("polygon")) or []) >= 3,
+        r.check("condo" in str(p.get("property_type", "")).lower()
+                or len(((b.get("lot") or {}).get("polygon")) or []) >= 3,
                 "buyer portal has no lot (add buyer_portal.lot with the parcel polygon)")
         r.check(b.get("snapshot"), "no Market Snapshot block on the buyer "
                                    "portal", hard=False)

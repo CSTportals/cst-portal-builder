@@ -26,6 +26,10 @@ source of truth for the CST portal builder.
    `python3 refresh_cache_from_mss.py` (caches them as TH_<page>), commit.
    A town home property uses "market": {"slug": "TH_<page>"}; see townhome_mss.py.
 
+7. Condo pages (CO_<Town>_<Segment>_Market_Snapshot.html, in the weekly MSS package) go into
+   mss_pages/ with their CO_ name; only Centreville is saved so far (13639 Orchard Dr). A condo uses
+   "property_type": "condo" and "market": {"slug": "CO_<page>"}.
+
 ## Rules for working in this repo
 - This repo IS the builder. Never keep builder changes only in the workspace.
 - Commit and push after every change to code, templates, property files or photos:

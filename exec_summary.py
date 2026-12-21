@@ -199,7 +199,7 @@ def missed_line(p, info, fig, micro):
         w, used = 100 - m["sr"], True
     if t is None or l is None or w is None or t < 2 or l <= 0 or not 0 < w <= 100:
         return ""
-    kind = "town homes" if info.get("th") else "homes"
+    kind = info.get("kind", "Home").lower() + "s"
     who = (f"{p.get('hero_address') or p.get('address')} micro market {kind}" if used
            else f"{info['town']} {kind}")
     who = who[0].upper() + who[1:]
@@ -230,9 +230,9 @@ def windows_html(p):
     fig, info = rs.market_figures(p)
     if not info:
         return ""
-    th = bool(info.get("th"))
+    kind = info.get("kind", "Home")
     seg = info.get("seg")
-    mname = f"{info['town']} {seg + ' ' if seg else ''}{'Town Home ' if th else ''}Market"
+    mname = f"{info['town']} {seg + ' ' if seg else ''}{kind + ' ' if kind != 'Home' else ''}Market"
     addr = p.get("hero_address") or p.get("address")
     micro = micro_figures(p)
     l30, src = _market_counts(p)

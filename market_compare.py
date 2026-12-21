@@ -45,6 +45,8 @@ def build(p, note=print):
     import townhome_mss as _th
     if _th.is_th_slug(slug) and "town home" not in row["label"].lower():
         row["label"] = re.sub(r"\s*Market$", "", row["label"]) + " Town Home Market"
+    if slug.upper().startswith("CO_") and "condo" not in row["label"].lower():
+        row["label"] = re.sub(r"\s*Market$", "", row["label"]) + " Condo Market"
     row["_mss"] = True   # live_mss refreshes this row from the live MSS
     p["market_local"] = row
     note(f"Track record market row: {row['label']} -- "

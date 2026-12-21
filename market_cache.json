@@ -4932,5 +4932,83 @@
    "sub": "With Only 21% of Inventory Under Contract, Springfield Is in a Buyer\u2019s Market"
   },
   "refreshed_from": "mss_pages_townhome (December 9, 2026)"
+ },
+ "CO_Centreville_Family_Market_Snapshot": {
+  "stats": {
+   "under_contract": "14%",
+   "uc_30": "33%",
+   "avg_dom": "52",
+   "success_rate": "64%",
+   "control": "Buyer's"
+  },
+  "headline": "Centreville Family Condos: 33% of New Listings Went Under Contract \u2014 1 of 3, Too Small a Sample to Read the Selling Window",
+  "conditions": {
+   "headline": "Centreville Family Condos: 33% of New Listings Went Under Contract \u2014 1 of 3, Too Small a Sample to Read the Selling Window",
+   "capsule": "MOMENTUM \u2014 YELLOW FLAG, ON 3 LISTINGS",
+   "read": "Weaker than the momentum: 36% of listings withdrew unsold \u2014 9 of the last 25 \u2014 and 86% of the 14 condos standing today have no contract \u2014 a buyer\u2019s market.",
+   "meta": "AS OF December 9, 2026",
+   "stats": [
+    [
+     "64%",
+     "Success rate"
+    ],
+    [
+     "14%",
+     "Under contract"
+    ],
+    [
+     "52",
+     "Days on market, active and pending"
+    ],
+    [
+     "33%",
+     "Under contract on homes listed 30 days"
+    ]
+   ],
+   "flags": 1,
+   "flag_color": "yellow",
+   "flag_hex": "#F2C117",
+   "sub": "With Only 14% of Inventory Under Contract, Centreville Is in a Buyer\u2019s Market"
+  },
+  "refreshed_from": "mss_pages (December 9, 2026)"
+ },
+ "CO_Centreville_Luxury_Market_Snapshot": {
+  "stats": {
+   "under_contract": "17%",
+   "uc_30": "0%",
+   "avg_dom": "43",
+   "success_rate": "50%",
+   "control": "Buyer's"
+  },
+  "headline": "Centreville Luxury Condos: 0% of New Listings Went Under Contract \u2014 0 of 3, Too Small a Sample to Read the Selling Window",
+  "conditions": {
+   "headline": "Centreville Luxury Condos: 0% of New Listings Went Under Contract \u2014 0 of 3, Too Small a Sample to Read the Selling Window",
+   "capsule": "MOMENTUM \u2014 RED FLAG, ON 3 LISTINGS",
+   "read": "The current market confirms it: 50% of listings withdrew unsold \u2014 6 of the last 12 \u2014 and 83% of the 12 condos standing today have no contract \u2014 a buyer\u2019s market.",
+   "meta": "AS OF December 9, 2026",
+   "stats": [
+    [
+     "50%",
+     "Success rate"
+    ],
+    [
+     "17%",
+     "Under contract"
+    ],
+    [
+     "43",
+     "Days on market, active and pending"
+    ],
+    [
+     "0%",
+     "Under contract on homes listed 30 days"
+    ]
+   ],
+   "flags": 1,
+   "flag_color": "red",
+   "flag_hex": "#B3261E",
+   "sub": "With 50% of Listings Withdrawing Unsold, Testing the Market Is a High-Risk Strategy"
+  },
+  "refreshed_from": "mss_pages (December 9, 2026)"
  }
 }

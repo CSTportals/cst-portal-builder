@@ -1146,6 +1146,10 @@ def lot_map_pending(b, addr, p=None):
     note = ((f"Lot size {int(round(float(lot_sf))):,} square feet on file. " if lot_sf else "")
             + "Lot lines will be drawn in once the parcel outline is on file; "
               "the recorded plat is the official boundary.")
+    # A condo has no lot of its own, so no lot lines are promised (13639
+    # Orchard, 21 Dec 2026).
+    if "condo" in str((p or {}).get("property_type", "")).lower():
+        note = "A condominium: the building and its grounds are shared common property."
     D = _j.dumps({"c": [lat, lng], "label": addr})
     return (
         '<section class="lotsec"><div class="wrap"><h2 class="st">The Lot</h2>'

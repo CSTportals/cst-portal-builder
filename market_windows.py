@@ -33,7 +33,7 @@ import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-SKIP = ("New_Homes", "NH_vs")
+SKIP = ("New_Homes", "NH_vs", "CO_")   # CO_ = condo pages
 LINK_RE = re.compile(r'<!-- cst-windows -->.*?<!-- /cst-windows -->', re.S)
 EMAIL, PHONE = "casey@caseysamson.com", "703-508-2535"
 

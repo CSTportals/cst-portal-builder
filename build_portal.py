@@ -4900,6 +4900,14 @@ def sales_record_section(p, cs):
         r["lp"] = num(r["orig"])
     rows.sort(key=lambda r: -r["lp"])
     band = [r for r in rows if abs(r["lp"] - cs) <= 150_000]
+    # A price the record has no sale near (13639 Orchard, a $250K condo, 21 Dec
+    # 2026): highlight the closest list prices and say so, never "within $150K".
+    near = not band
+    if near:
+        gap = min(abs(r["lp"] - cs) for r in rows)
+        base = next(r["lp"] for r in rows if abs(r["lp"] - cs) == gap)
+        band = [r for r in rows if abs(r["lp"] - base) <= 150_000]
+    marked = {id(r) for r in band}
     over = [r for r in band if r["over"] > 0]
     avg = round(sum(r["over"] for r in over) / len(over)) if over else 0
     def m(v):
@@ -4907,7 +4915,7 @@ def sales_record_section(p, cs):
     td = "padding:7px 10px;border-bottom:1px solid #e6dfcf;"
     body, first = "", True
     for r in rows:
-        hi = abs(r["lp"] - cs) <= 150_000
+        hi = id(r) in marked
         bg = "background:#F6EBCB;font-weight:700;" if hi else ""
         # Casey, 12 Dec 2026: the CST Pricing Strategy's best-way line links
         # here -- the first highlighted row is the jump target.
@@ -4915,13 +4923,15 @@ def sales_record_section(p, cs):
         if hi and first:
             bg += "scroll-margin-top:120px;"
             first = False
-        body += (f'<tr{rid} style="{bg}"><td style="{td}text-align:left;">{r["addr"]}, {r["city"]}</td>'
+        body += (f'<tr{rid}{' data-near="1"' if hi and near else ''} style="{bg}"><td style="{td}text-align:left;">{r["addr"]}, {r["city"]}</td>'
                  f'<td style="{td}text-align:right;">{r["orig"]}</td><td style="{td}text-align:right;">{r["sale"]}</td>'
                  f'<td style="{td}text-align:right;color:{"#7a5c22" if r["over"] > 0 else "#888"};">{m(r["over"])}</td>'
                  f'<td style="{td}text-align:right;">{r["dom"]}</td></tr>')
     th = "padding:8px 10px;border-bottom:2px solid #A5813B;font:700 12px Georgia,serif;letter-spacing:.1em;text-transform:uppercase;color:#8A6A2E;"
     lead = (f'{len(band)} of our sales were listed within $150K of the {money(cs)} Coming Soon price. '
-            f'{len(over)} of them sold over list, by an average of +${avg:,}.') if band else ""
+            f'{len(over)} of them sold over list, by an average of +${avg:,}.') if not near else (
+            f'The highlighted sales are the closest on our record to the {money(cs)} Coming Soon price. '
+            f'{len(over)} of {len(band)} sold over list, by an average of +${avg:,}.' if over else "")
     return ('<section class="ol-sec" style="padding:56px 0 40px;"><div class="wrap" style="max-width:960px;">'
             '<h2 class="section-title" style="margin-bottom:6px;">List Price Rarely Means Sales Price</h2>'
             f'<p style="text-align:center;font:700 13px Georgia,serif;letter-spacing:.18em;text-transform:uppercase;color:#1F2A44;margin:0 0 8px;">{title}</p>'
@@ -4931,7 +4941,7 @@ def sales_record_section(p, cs):
             f'<tr><th style="{th}text-align:left;">Home</th><th style="{th}text-align:right;">List Price</th>'
             f'<th style="{th}text-align:right;">Sale Price</th><th style="{th}text-align:right;">Over List</th>'
             f'<th style="{th}text-align:right;">DOM</th></tr>{body}</table>'
-            f'<p style="font-size:13px;color:#666;margin-top:8px;">{period.rstrip(".")}. Sorted by list price. Highlighted: listed within $150K of {money(cs)}. Source: MLS Bright.</p>'
+            f'<p style="font-size:13px;color:#666;margin-top:8px;">{period.rstrip(".")}. Sorted by list price. Highlighted: {"the closest list prices to" if near else "listed within $150K of"} {money(cs)}. Source: MLS Bright.</p>'
             '</div></section>')
 
 
@@ -5931,7 +5941,8 @@ def build_roadmap(p, s, out):
         _steps = ("Sell in<br>First Week", "Sell Over<br>List", "No<br>Inspections")
         _where = _cst_std_where(p).replace(" homes currently listed in ", " home listings in ")
         # Town home markets read "Town Home home listings" otherwise (5990 Norham, 17 Dec 2026).
-        _where = _where.replace("Town Home home listings", "town home listings")
+        _where = (_where.replace("Town Home home listings", "town home listings")
+                  .replace("Condo home listings", "condo listings"))
         _pct = _cst_std_pct(p)
         # Casey, 5 Dec 2026: on a Recovery Roadmap the Standard band is the
         # "Recovery Strategy: Remove, Review, Relaunch".
