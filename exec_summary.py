@@ -656,6 +656,7 @@ if(!on)setTimeout(function(){window.dispatchEvent(new Event('resize'));},50);}
 document.querySelectorAll('.es-tabs button').forEach(function(x){x.addEventListener('click',function(){set(x.dataset.es==='1',true);});});
 // A link inside the summary that points into the Detailed Roadmap opens it first.
 v.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');if(a&&a.getAttribute('href').length>1)set(false,false);},true);
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[data-es-open]');if(a){e.preventDefault();set(true,true);}});
 if(/executive-summary/.test(location.hash))set(true,false);
 })();</script>"""
 

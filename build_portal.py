@@ -10139,10 +10139,18 @@ def _flier_link_html(p):
     pre = p.get("prefix")
     if not pre:
         return ""
+    # Casey, 21 Dec 2026: "See the Pricing Strategy Summary -> See Executive
+    # Summary with link" on homes with the Executive Summary. On the Roadmap
+    # it opens the summary view (exec_summary.py's script); elsewhere, its PDF.
+    import exec_summary as _es
+    if _es.wanted(p):
+        href, label, extra = f"{pre}_Executive_Summary.pdf", "See Executive Summary", " data-es-open"
+    else:
+        href, label, extra = f"{pre}_Pricing_Strategy_Summary.pdf", "See the Pricing Strategy Summary", ""
     return (f'<p class="rm-flier" style="text-align:center;margin:10px 0 2px;">'
-            f'<a href="{pre}_Pricing_Strategy_Summary.pdf" target="_blank" rel="noopener" style="font:italic 700 17px/1.4 Georgia,serif;'
+            f'<a href="{href}"{extra} target="_blank" rel="noopener" style="font:italic 700 17px/1.4 Georgia,serif;'
             f'color:#8A6A2E;text-decoration:underline;text-underline-offset:3px;">'
-            f'See the Pricing Strategy Summary &rarr;</a></p>')
+            f'{label} &rarr;</a></p>')
 
 
 def net_proceeds_html(p, tiers):
