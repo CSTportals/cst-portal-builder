@@ -2872,6 +2872,19 @@ if __name__ == "__main__":
     except Exception as _e:
         print("  Town home MSS: skipped --", _e)
 
+    # Casey, 21 Dec 2026: "Buyer Portal | Buyer Summary" switch, the summary
+    # printed over the Buyer Report PDF (buyer_summary.py).
+    try:
+        import json as _j, buyer_summary as _bs
+        _a = [x for x in sys.argv[1:] if x.endswith(".json")]
+        if _a:
+            _pp = _j.loads(Path(_a[0]).read_text())
+            _d = _bs.apply(_pp, HERE / "output" / f"{_pp['prefix']}_Buyer")
+            if _d:
+                print(f"  Buyer Summary: {', '.join(_d)}")
+    except Exception as _e:
+        print("  !! Buyer Summary skipped --", _e)
+
     # Casey, 26 Nov 2026: every home is saved to GitHub after each build.
     try:
         import save_to_github as _sg

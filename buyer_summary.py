@@ -1,0 +1,229 @@
+"""Buyer Summary: a second view of the Buyer Portal.
+
+Casey, 21 Dec 2026: "Do the same thing with Buyer portal as we did for
+roadmap. Let's call it a buyer Summary. We actually already have one so do
+the top and header of the page the same way."
+
+Same mechanics as the Roadmap's Executive Summary (exec_summary.py): a
+"Buyer Portal | Buyer Summary" switch pinned at the top, the summary in its
+own view, the portal parked off screen while the summary shows (so its maps
+still size), two printed letter pages. The content is the existing Buyer
+Report's (facts, feature headlines, comparable analysis, Authenticated
+Values, upgrades and schools, what the owners love, the agents), read from
+the property file's buyer_portal block; the top is the Executive Summary's
+navy header with the home photo faded into the left corner.
+
+The printed summary (<pricing_pdf>, the Buyer Report's file name) replaces
+the old Buyer Report PDF in the buyer folder, so the portal's report link
+opens it.
+
+On for a property with "buyer_summary": true (502 MacArthur, the Sample's
+buyer portal); other homes wait for Casey.
+"""
+import html as _html
+import re
+from pathlib import Path
+
+import exec_summary as es
+
+ES_RE = es.ES_RE
+
+
+def wanted(p):
+    return bool(p.get("buyer_summary"))
+
+
+def _e(s):
+    return _html.escape(str(s))
+
+
+def _raw(s):
+    # Property text already carries entities (&ndash;, &amp;): keep them.
+    return str(s)
+
+
+def _money(n):
+    return f"${round(n):,}"
+
+
+def header_html(p, b):
+    addr = b.get("display_address") or p.get("address")
+    place = ", ".join(x for x in (p.get("city"), p.get("state")) if x)
+    photo = b.get("hero_photo") or (p.get("photos") or [None])[0]
+    img = f'<img class="es-photo" src="{_e(photo)}" alt="{_e(addr)}">' if photo else ""
+    lp = b.get("list_price")
+    price = f'<div class="es-by">Offered at {_money(lp)}</div>' if lp else ""
+    return f"""<header class="es-head">{img}<div class="es-ht">
+<div class="es-eye">The Casey Samson Team &middot; Buyer Portal</div>
+<h1>Buyer Summary</h1>
+<div class="es-addr">{_e(addr)}<span class="es-place"> &middot; {_e(place)}</span></div>
+{price}</div></header>"""
+
+
+def facts_html(b):
+    f = b.get("facts") or []
+    if not f:
+        return ""
+    cells = "".join(f'<div><b>{_raw(n)}</b><span>{_raw(l)}</span></div>' for n, l in f)
+    return f'<div class="bs-facts">{cells}</div>'
+
+
+def features_html(b):
+    fh = b.get("feature_headlines") or []
+    if not fh:
+        return ""
+    boxes = "".join(f'<div class="bs-fh"><h4>{_raw(x.get("head", ""))}</h4><p>{" &middot; ".join(_raw(s) for s in x.get("sub") or [])}</p></div>'
+                    for x in fh[:4])
+    return f'<section class="es-sec bs-feat"><div class="bs-fhs">{boxes}</div></section>'
+
+
+def comps_html(p):
+    c = p.get("comps") or {}
+    rows = c.get("rows") or []
+    if not rows:
+        return ""
+    sj = p.get("subject") or {}
+    b = p.get("buyer_portal") or {}
+    lot = lambda v: f"{int(v):,} SF" if v else "&ndash;"
+    tr = lambda r, cls="": (f'<tr class="{cls}"><td>{_raw(r[0])}</td><td>{r[1]}</td><td>{int(r[2]):,}</td><td>{lot(r[3])}</td>'
+                            f'<td>{_money(r[4]) if r[4] else "&ndash;"}</td><td>{_money(r[5]) if r[5] else "&ndash;"}</td></tr>')
+    subj = [b.get("display_address") or p.get("address"), sj.get("built", ""), sj.get("sf") or 0, sj.get("lot"), sj.get("assessment"), None]
+    body = tr(subj, "subj") + "".join(tr(r) for r in rows) + "".join(tr(r, "avg") for r in c.get("summary") or [])
+    return f"""<section class="es-sec bs-comps"><div class="es-sh">Comparable Property Analysis</div>
+<p class="bs-lede">These qualified comparable properties authenticate the Casey Samson Team value range below.</p>
+<div class="bs-tw"><table class="bs-t"><thead><tr><th>Property</th><th>Built</th><th>Finished SF</th><th>Lot</th><th>Assessment</th><th>Sales Price</th></tr></thead>
+<tbody>{body}</tbody></table></div></section>"""
+
+
+def values_html(p):
+    v = p.get("values") or {}
+    sj = p.get("subject") or {}
+    cards = "".join(f'<div class="bs-v"><small>{lab}</small><b>{_money(v[k])}</b></div>'
+                    for k, lab in (("customary", "Customary Value"), ("premium", "Premium Value")) if v.get(k))
+    if not cards:
+        return ""
+    meta = " &middot; ".join(x for x in (f"Built {sj['built']}" if sj.get("built") else "",
+                                          f"{int(sj['sf']):,} SF" if sj.get("sf") else "",
+                                          f"Assessment {_money(sj['assessment'])}" if sj.get("assessment") else "") if x)
+    return f"""<section class="es-sec bs-vals"><div class="es-sh">Authenticated Values&trade;</div>
+<p class="bs-lede">{meta}</p><div class="bs-vs">{cards}</div></section>"""
+
+
+def upgrades_html(b):
+    f = b.get("features") or {}
+    ups = next((v for k, v in f.items() if "update" in k.lower() or "improve" in k.lower()), [])
+    sch = b.get("schools") or []
+    if not (ups or sch):
+        return ""
+    li = "".join(f"<li>{_raw(x)}</li>" for x in ups)
+    sc = ("<li class=\"bs-shd\">Schools</li>" + "".join(f"<li>{_raw(x)}</li>" for x in sch)) if sch else ""
+    return f"""<section class="es-sec bs-ups"><div class="es-sh">Updates &amp; Improvements</div>
+<ul class="bs-2col">{li}{sc}</ul></section>"""
+
+
+def loves_html(b):
+    lv = b.get("loves") or []
+    if not lv:
+        return ""
+    return f"""<section class="es-sec bs-loves"><div class="es-sh">What the Owners Love</div>
+<ul class="bs-2col bs-love">{"".join(f"<li>{_raw(x)}</li>" for x in lv)}</ul></section>"""
+
+
+def contact_html(p, b, h):
+    c = b.get("contacts") or {}
+    m = re.search(r"&copy;\s*\d{4}[^<]*", h)
+    copy = m.group(0).strip() if m else "&copy; 2026 The Casey Samson Team LLC. All Rights Reserved."
+    lines = "".join(
+        f'<div class="es-fc"><b>{_raw(n)}</b> <span>|</span> <a href="tel:{_e(re.sub(r"[^0-9+]", "", ph))}">{_e(ph)}</a>'
+        f' <span>|</span> <a href="mailto:{_e(em)}">{_e(em)}</a></div>' for n, ph, em in (c.get("lines") or []))
+    if not lines:
+        a = p.get("agent") or {}
+        lines = f'<div class="es-fc"><b>{_e(a.get("display", "Casey Samson"))}</b></div>'
+    who = c.get("names") or "The Casey Samson Team"
+    return f"""<footer class="es-foot"><div class="es-fh">Contact {_raw(who)}</div>
+{lines}
+<div class="es-fco">{_raw(c.get("team") or "The Casey Samson Team &middot; Samson Properties")}</div>
+<div class="es-fco">{copy}</div></footer>"""
+
+
+CSS = """
+.bs-facts{display:grid;grid-template-columns:repeat(8,1fr);border:1px solid #E3DCCB;border-top:0;background:#fff;text-align:center;padding:8px 0}
+.bs-facts b{display:block;font:700 18px 'Playfair Display',Georgia,serif;color:#142736}.bs-facts span{display:block;font:11px Georgia,serif;letter-spacing:.08em;text-transform:uppercase;color:#6b6252}
+.bs-fhs{display:grid;grid-template-columns:1fr 1fr;gap:14px 24px}
+.bs-fh{border-top:2px solid #B59A50;padding-top:8px}
+.bs-fh h4{font:700 17px 'Playfair Display',Georgia,serif;margin:0 0 4px;color:#142736}.bs-fh p{font:14px/1.45 Georgia,serif;margin:0;color:#3d3a33}
+.bs-lede{text-align:center;font:italic 15px Georgia,serif;color:#5b5446;margin:0 0 10px}
+.bs-t{width:100%;border-collapse:collapse;font:14px Georgia,serif;text-align:center}
+.bs-t th{font:700 11px Georgia,serif;letter-spacing:.08em;text-transform:uppercase;color:#8A6A2E;border-bottom:2px solid #B59A50;padding:6px}
+.bs-t td{padding:6px;border-bottom:1px solid #EEE8DA}.bs-t td:first-child{text-align:left}
+.bs-t tr.subj td{font-weight:700;background:#F6F0E2}.bs-t tr.avg td{font-weight:700;background:#FAF6EC}
+.bs-vs{display:grid;grid-template-columns:1fr 1fr;gap:18px;max-width:640px;margin:0 auto}
+.bs-v{border:1px solid #E3DCCB;border-radius:8px;padding:14px;text-align:center}.bs-v:last-child{border-color:#C9A24A}
+.bs-v small{display:block;font:700 12px Georgia,serif;letter-spacing:.12em;text-transform:uppercase;color:#6b6252}
+.bs-v b{display:block;font:700 32px 'Playfair Display',Georgia,serif;color:#957A3E;margin-top:4px}
+.bs-2col{columns:2;column-gap:28px;margin:0;padding:0;list-style:none;font:14px/1.45 Georgia,serif;color:#142736}
+.bs-2col li{break-inside:avoid;border-bottom:1px solid #EEE8DA;padding:4px 0}
+.bs-2col li.bs-shd{font:700 12px Georgia,serif;letter-spacing:.12em;text-transform:uppercase;color:#8A6A2E;border:0;padding-top:8px}
+.bs-love li{border-left:2px solid #E3DCCB;border-bottom:0;padding:3px 0 3px 10px;margin:3px 0}
+.bs-tw{overflow-x:auto}
+@media (max-width:700px){.bs-t{min-width:560px}.bs-facts{grid-template-columns:repeat(4,1fr);row-gap:8px}.bs-fhs,.bs-vs{grid-template-columns:1fr}.bs-2col{columns:1}.bs-t{font-size:12px}}
+@media print{
+ /* sized so each page fills about 8.5 in (Chrome) / 9 in (Safari) */
+ #es-view .es-sec{margin-top:22px}
+ .es-page:not(.es-p2) .es-head{min-height:170px}
+ .es-sh{font-size:21px!important}
+ .bs-facts b{font-size:19px}.bs-facts span{font-size:10px}.bs-facts{padding:9px 0}
+ .bs-fh h4{font-size:17px}.bs-fh p{font-size:13.5px}.bs-fhs{gap:16px 22px}
+ .bs-lede{font-size:14px;margin-bottom:8px}
+ .bs-t{font-size:14px}.bs-t th{font-size:11px;padding:7px 5px}.bs-t td{padding:7px 5px}
+ .bs-v{padding:16px}.bs-v small{font-size:12px}.bs-v b{font-size:32px}
+ .bs-2col{font-size:13.5px}.bs-2col li{padding:4px 0}
+ .bs-love li{margin:5px 0}
+ .es-page:not(.es-p2) .bs-t td{padding:9px 5px}.es-page:not(.es-p2) .bs-fh p{font-size:14.5px}
+ .es-p2 .es-foot{margin-top:24px;padding:14px}.es-p2 .es-fh{font-size:12px}.es-p2 .es-fc{font-size:15px}.es-p2 .es-fco{font-size:11px}
+}"""
+
+
+def summary_html(p, h):
+    b = p.get("buyer_portal") or {}
+    pg1 = "".join(x for x in (header_html(p, b), facts_html(b), features_html(b), comps_html(p)) if x)
+    pg2 = "".join(x for x in (values_html(p), upgrades_html(b), loves_html(b), contact_html(p, b, h)) if x)
+    bar = ('<div class="es-bar"><div class="es-tabs" role="group" aria-label="Portal view">'
+           '<button type="button" data-es="0" aria-pressed="true">Buyer Portal</button>'
+           '<button type="button" data-es="1" aria-pressed="false">Buyer Summary</button></div></div>')
+    js = es.JS.replace("executive-summary", "buyer-summary")
+    return (f'<!--ES--><style>{es.CSS}{CSS}</style>{bar}\n<div id="es-view"><div class="es-in">'
+            f'<div class="es-page">{pg1}</div><div class="es-page es-p2">{pg2}</div>'
+            f"</div></div>{js}<!--/ES-->\n")
+
+
+def apply(p, out):
+    """Add the switch and the Buyer Summary to the buyer portal in `out`."""
+    out = Path(out)
+    f = out / "index.html"
+    if not f.exists():
+        return []
+    h = ES_RE.sub("", f.read_text(encoding="utf-8"))
+    if not wanted(p):
+        f.write_text(h, encoding="utf-8")
+        return []
+    m = re.search(r"<body[^>]*>", h)
+    if not m:
+        return []
+    h = h[:m.end()] + "\n" + summary_html(p, h) + h[m.end():]
+    f.write_text(h, encoding="utf-8")
+    done = [f.name]
+    pdf = (p.get("buyer_portal") or {}).get("pricing_pdf") or f"{p['prefix']}_Buyer_Summary.pdf"
+    try:
+        es._pdf(f, out / pdf, "#buyer-summary")
+        done.append(pdf)
+    except Exception as e:
+        print("  !! Buyer Summary PDF skipped --", e)
+    return done
+
+
+if __name__ == "__main__":
+    import json
+    import sys
+    pp = json.loads(Path(sys.argv[1]).read_text())
+    print(apply(pp, Path(__file__).resolve().parent / "output" / f"{pp['prefix']}_Buyer"))
