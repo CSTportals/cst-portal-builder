@@ -489,7 +489,9 @@ def header_html(p):
 
 
 CSS = """
-.es-bar{background:#142736;padding:10px 12px;text-align:center;font-family:Georgia,serif}
+/* Casey, 21 Dec 2026: the view switch stays pinned at the top while the
+   Roadmap scrolls (above the Leaflet maps, which use z-index up to 1000). */
+.es-bar{position:sticky;top:0;z-index:5000;background:#142736;padding:8px 12px;text-align:center;font-family:Georgia,serif;box-shadow:0 2px 8px rgba(0,0,0,.25)}
 .es-tabs{display:inline-flex;border:1px solid #B59A50;border-radius:999px;overflow:hidden}
 .es-tabs button{all:unset;cursor:pointer;padding:9px 22px;font:600 15px Georgia,serif;letter-spacing:.03em;color:#E9DDBE}
 .es-tabs button[aria-pressed="true"]{background:#B59A50;color:#142736}
