@@ -489,7 +489,11 @@ CSS = """
 .es-tabs button{all:unset;cursor:pointer;padding:9px 22px;font:600 15px Georgia,serif;letter-spacing:.03em;color:#E9DDBE}
 .es-tabs button[aria-pressed="true"]{background:#B59A50;color:#142736}
 #es-view{display:none;background:#fff;color:#142736;font-family:Georgia,'Times New Roman',serif}
-body.es-on>*:not(.es-bar):not(#es-view):not(script):not(style):not(link){display:none!important}
+/* Casey, 21 Dec 2026: the Detailed Roadmap's maps were blank after
+   switching from the summary -- Leaflet sized them while they were
+   display:none. The detail is parked off screen instead (laid out, so the
+   maps size and fit correctly), and dropped only in print. */
+body.es-on>*:not(.es-bar):not(#es-view):not(script):not(style):not(link){position:absolute!important;left:-200vw!important;top:0!important;width:100vw!important;height:0!important;overflow:hidden!important;visibility:hidden!important;pointer-events:none!important}
 body.es-on #es-view{display:block}
 #es-view .es-in{max-width:960px;margin:0 auto;padding:28px 24px 40px}
 .es-head{position:relative;overflow:hidden;background:#142736;color:#fff;border-bottom:3px solid #B59A50;min-height:132px;display:flex;align-items:center;justify-content:flex-end;padding:18px 28px 18px 0}
@@ -570,6 +574,7 @@ body.es-on #es-view{display:block}
     explicitly instead. */
  .es-bar{display:none!important}
  body:not(.es-on) #es-view{display:none!important}
+ body.es-on>*:not(.es-bar):not(#es-view){display:none!important}
  body.es-on{background:#fff!important}
  @page{size:letter;margin:.4in}
  #es-view *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
@@ -618,7 +623,8 @@ var b=document.body,v=document.getElementById('es-view');if(!v)return;
 function set(on,scroll){b.classList.toggle('es-on',on);
 document.querySelectorAll('.es-tabs button').forEach(function(x){x.setAttribute('aria-pressed',String((x.dataset.es==='1')===on));});
 try{history.replaceState(null,'',on?'#executive-summary':location.pathname+location.search);}catch(e){}
-if(scroll)window.scrollTo(0,0);}
+if(scroll)window.scrollTo(0,0);
+if(!on)setTimeout(function(){window.dispatchEvent(new Event('resize'));},50);}
 document.querySelectorAll('.es-tabs button').forEach(function(x){x.addEventListener('click',function(){set(x.dataset.es==='1',true);});});
 // A link inside the summary that points into the Detailed Roadmap opens it first.
 v.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');if(a&&a.getAttribute('href').length>1)set(false,false);},true);
