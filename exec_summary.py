@@ -334,7 +334,7 @@ def pricing_html(h):
     # Casey, 21 Dec 2026: "Pull this too" -- the "After a thoughtful review
     # ..." intro stays on the Detailed Roadmap only.
     s = re.sub(r'<p class="section-sub"[^>]*>\s*After a thoughtful review.*?</p>', "", s, count=1, flags=re.S)
-    return f"""<section class="es-sec es-ps"><div class="es-sh"><span>4</span>CST Pricing Strategy</div>
+    return f"""<section class="es-sec es-ps"><div class="es-sh"><span>4</span>CST Roadmap Pricing Strategy</div>
 {_unid(s)}
 </section>"""
 
