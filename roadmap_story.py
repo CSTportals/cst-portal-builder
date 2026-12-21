@@ -228,13 +228,26 @@ def missed_window(p, info=None, fig=None):
     return t, l, w
 
 
+def window_fact(pct, who):
+    """Casey, 21 Dec 2026: "On all 2 window commentary, start with the % of
+    30 day contracts with fact then comment" -- the share of the last 30
+    days' listings under contract opens the line, then the comment."""
+    if pct is None:
+        return ""
+    return f"{_e(pct)}% of {_e(who)} listed in the last 30 days are under contract. "
+
+
 def missed_line(p, info, fig=None):
+    if fig is None:
+        fig, _ = market_figures(p)
     m = missed_window(p, info, fig)
     if not m:
         return ""
     t, l, w = m
     kind = "town homes" if info.get("th") else "homes"
-    return (f'<p class="rst-mw">{_e(info["town"])} {kind} that miss the 30 day selling window take '
+    seg = (info.get("seg") or "").lower()
+    fact = window_fact((fig or {}).get("contracts"), f"{info['town']} {seg + ' ' if seg else ''}{kind}")
+    return (f'<p class="rst-mw">{fact}{_e(info["town"])} {kind} that miss the 30 day selling window take '
             f'{_e(t)} times longer to sell for {_e(l)}% less and have a {_e(w)}% chance of withdrawing.</p>')
 
 

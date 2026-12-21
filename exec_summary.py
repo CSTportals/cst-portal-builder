@@ -203,7 +203,14 @@ def missed_line(p, info, fig, micro):
     who = (f"{p.get('hero_address') or p.get('address')} micro market {kind}" if used
            else f"{info['town']} {kind}")
     who = who[0].upper() + who[1:]
-    return (f'<p class="es-mw">{_e(who)} that miss the 30 day selling window take {_e(t)} times longer '
+    # The fact first (Casey, 21 Dec): the micro market's Last 30 when the
+    # line speaks for the micro market and it has 2+ new listings, else the market's.
+    if used and m.get("win_pct") is not None and (m.get("new_n") or 0) >= 2:
+        fact, who = rs.window_fact(m["win_pct"], who), "Those"
+    else:
+        seg = (info.get("seg") or "").lower()
+        fact = rs.window_fact((fig or {}).get("contracts"), f"{info['town']} {seg + ' ' if seg else ''}{kind}")
+    return (f'<p class="es-mw">{fact}{_e(who)} that miss the 30 day selling window take {_e(t)} times longer '
             f'to sell for {_e(l)}% less and have a {_e(w)}% chance of withdrawing.</p>')
 
 
