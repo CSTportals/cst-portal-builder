@@ -1,5 +1,4 @@
 {
- "_draft": "NOT READY TO BUILD (22 Dec 2026): waiting on Casey's pricing worksheet (values, comps, competition). Facts from the MLS sheet VAFX2210390. Front photo is the 720x480 MLS copy with the Bright mark; replace with the originals.",
  "address": "410 John Marshall Dr NE",
  "city": "Vienna",
  "state": "Virginia",
@@ -21,7 +20,7 @@
  ],
  "subject": {
   "built": 2024,
-  "sf": 4544,
+  "sf": 4526,
   "lot": 12948,
   "assessment": 2236080,
   "assessment_year": 2024
@@ -52,7 +51,66 @@
   "subject": [
    38.912661,
    -77.269495
-  ]
+  ],
+  "solds": [
+   {
+    "address": "408 Upham Pl NW",
+    "sale": 2469000,
+    "status": "Sold",
+    "lat": 38.903962,
+    "lng": -77.277014
+   },
+   {
+    "address": "424 Yeonas Dr SW",
+    "sale": 2349723,
+    "status": "Sold",
+    "lat": 38.884084,
+    "lng": -77.256938
+   },
+   {
+    "address": "10231 Leesburg Pike",
+    "sale": 2049900,
+    "status": "Sold",
+    "lat": 38.971187,
+    "lng": -77.299341
+   },
+   {
+    "address": "2326 Trott Ave",
+    "sale": 2399900,
+    "status": "Sold",
+    "lat": 38.905555,
+    "lng": -77.29478
+   },
+   {
+    "address": "132 Kingsley Rd SW",
+    "sale": 2250000,
+    "status": "Sold",
+    "lat": 38.889157,
+    "lng": -77.253764
+   },
+   {
+    "address": "903 Ware St SW",
+    "sale": 2149900,
+    "status": "Sold",
+    "lat": 38.888159,
+    "lng": -77.264843
+   },
+   {
+    "address": "2533 Flint Hill Rd",
+    "sale": 2229000,
+    "status": "Sold",
+    "lat": 38.893173,
+    "lng": -77.281073
+   },
+   {
+    "address": "1110 Drake St SW",
+    "sale": 2099000,
+    "status": "Sold",
+    "lat": 38.88314,
+    "lng": -77.256689
+   }
+  ],
+  "listings": []
  },
  "agent": {
   "lookup": "Casey Samson",
@@ -102,5 +160,129 @@
     "Wolftrap, Kilmer and Madison schools"
    ]
   }
+ },
+ "report_date": "Pricing as of December 1, 2024",
+ "values": {
+  "dated": 2065550,
+  "customary": 2295056,
+  "customary_list": null,
+  "premium": 2455710,
+  "upgrades": 0,
+  "preview_override": 2650000,
+  "coming_soon_override": 2500000,
+  "fallback_override": 2399000,
+  "deep_override": 2399000,
+  "worksheet_note": "Customary and Premium from Casey's New Home Market Snapshot, Vienna, 4,526 SF, December 1, 2024 (Value Based on Sales). Dated is not on it: standard 90% of Customary. Ladder from Casey, 22 Dec 2026: Preview $2.65M, Coming Soon $2.5M, Fall Back $2.399M; no 0 Showings price given, so Fall Back is the floor."
+ },
+ "comps": {
+  "rows": [
+   [
+    "408 Upham Pl NW",
+    "New",
+    4500,
+    15039,
+    null,
+    2469000
+   ],
+   [
+    "424 Yeonas Dr SW",
+    "New",
+    4646,
+    11744,
+    null,
+    2349723
+   ],
+   [
+    "10231 Leesburg Pike",
+    "New",
+    4823,
+    109680,
+    null,
+    2049900
+   ],
+   [
+    "2326 Trott Ave",
+    "New",
+    4565,
+    21780,
+    null,
+    2399900
+   ],
+   [
+    "132 Kingsley Rd SW",
+    "New",
+    4020,
+    10066,
+    null,
+    2250000
+   ],
+   [
+    "903 Ware St SW",
+    "New",
+    4005,
+    10330,
+    null,
+    2149900
+   ],
+   [
+    "2533 Flint Hill Rd",
+    "New",
+    4310,
+    22635,
+    null,
+    2229000
+   ],
+   [
+    "1110 Drake St SW",
+    "New",
+    4016,
+    11945,
+    null,
+    2099000
+   ]
+  ],
+  "summary": [
+   [
+    "New Homes Sold Average",
+    "New",
+    4361,
+    26652,
+    null,
+    2249553
+   ]
+  ],
+  "dom": {
+   "408 Upham Pl NW": 2,
+   "424 Yeonas Dr SW": 43,
+   "10231 Leesburg Pike": 3,
+   "2326 Trott Ave": 197,
+   "132 Kingsley Rd SW": 6,
+   "903 Ware St SW": 71,
+   "2533 Flint Hill Rd": 15,
+   "1110 Drake St SW": 62
+  },
+  "customary": {
+   "408 Upham Pl NW": 2289664,
+   "424 Yeonas Dr SW": 2319942,
+   "10231 Leesburg Pike": 2356648,
+   "2326 Trott Ave": 2303144,
+   "132 Kingsley Rd SW": 2190122,
+   "903 Ware St SW": 2187011,
+   "2533 Flint Hill Rd": 2250262,
+   "1110 Drake St SW": 2189293
+  },
+  "subject_value": 2295056
+ },
+ "competition": [],
+ "notes": [],
+ "market": {
+  "name": "Vienna New Homes Market",
+  "slug": "Vienna_New_Homes_Market_Snapshot",
+  "stats": null,
+  "absorption": null
+ },
+ "sold_under_values": {
+  "listed": 2499000,
+  "sold": 2450000
  }
 }
