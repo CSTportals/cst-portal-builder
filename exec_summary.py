@@ -281,7 +281,7 @@ def _fig(val, unit, label, count=None):
 
 
 def _box(title, figs, gold=False):
-    _two = ' style="grid-template-columns:repeat(2,1fr)"' if len(figs) == 2 else ""
+    _two = f' style="grid-template-columns:repeat({len(figs)},1fr)"' if len(figs) != 3 else ""
     return (f'<div class="es-box{" gold" if gold else ""}"><h4>{_e(title)}</h4>'
             f'<div class="es-figs"{_two}>{"".join(figs)}</div></div>')
 
@@ -290,6 +290,21 @@ def windows_html(p):
     fig, info = rs.market_figures(p)
     if not info:
         return ""
+    nh = rs.new_home_market(p)
+    if nh:
+        # Casey, 22 Dec 2026: new homes show % under contract (active and
+        # pending), DOM, Success Rate and PPSF, not the two windows.
+        cnt = lambda a, b: f"{a} out of {b}" if a is not None and b else None
+        figs = [_fig(nh["uc"], "%", "Under Contract", cnt(nh["uc_n"], nh["total"])),
+                _fig(nh["dom"], "", "Avg. DOM"),
+                _fig(nh["sr"], "%", "Success Rate", cnt(nh["sr_n"], nh["sr_of"]))]
+        if nh["ppsf"]:
+            figs.append(_fig(f"${nh['ppsf']:,}", "", "Avg. List PPSF", f"{nh['ppsf_n']} active and pending"))
+        date = f'<em class="es-wk">week of {_e(info["date"])}</em>' if info.get("date") else ""
+        return f"""<section class="es-sec es-win"><div class="es-sh"><span>1</span>Market Stats from CSTSnapshot.com{date}</div>
+<div class="es-pair one" style="grid-template-columns:1fr;max-width:none">{_box(f"{info['town']} New Home Market", figs)}</div>
+<p class="es-mw">{_e(rs.new_home_line(p, info, nh))}</p>
+</section>"""
     kind = info.get("kind", "Home")
     seg = info.get("seg")
     mname = f"{info['town']} {seg + ' ' if seg else ''}{kind + ' ' if kind != 'Home' else ''}Market"

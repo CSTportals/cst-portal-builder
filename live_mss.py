@@ -78,6 +78,7 @@ SCRIPT = r"""<script>/* live_mss: CST Market Snapshot figures, refreshed when th
     };
     // 9 Dec 2026 package: the market name sits in .mssed-mk and the line
     // under the headline is h3.mssed-sub (no .lms-news any more).
+    var NH = /_new_homes_market_snapshot$/.test(P);
     var head = d.querySelector('.lms-head'), news = d.querySelector('.lms-news') || d.querySelector('.mssed-sub');
     var mk = d.querySelector('.mssed-mk');
     var cap = d.querySelector('.lms-cap');
@@ -91,6 +92,9 @@ SCRIPT = r"""<script>/* live_mss: CST Market Snapshot figures, refreshed when th
         var txt = head.textContent.trim();
         if (mk && txt.toLowerCase().indexOf(mk.textContent.trim().toLowerCase()) !== 0) txt = mk.textContent.trim() + ': ' + txt;
         if (SRC && NAME) txt = txt.split(SRC).join(NAME);
+        // Casey, 22 Dec 2026: new homes read on the overall %% under contract,
+        // not the 30-day window the MSS headline is about.
+        if (NH) { if (!S.uc) return; txt = h.textContent.trim().replace(/\d+%%/, S.uc); }
         // Casey, 9 Dec 2026: a Double Red market reads "with only 17%% of all".
         txt = txt.replace(/Double Red Flag, with (?!only )/, 'Double Red Flag, with only ');
         var fl = h.querySelector('.mc-flags');

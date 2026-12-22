@@ -381,10 +381,104 @@ HEADS = ["Few New Listings Are Finding Buyers", "Buyers Are Out, but Highly Sele
          "Buyers Are Out, but Remain Selective", "The Listing Window Is Open"]
 
 
+def is_new_homes(p):
+    """A home whose market is a New Homes page (<Town>_New_Homes_Market_Snapshot)."""
+    slug = str((p.get("market") or {}).get("slug") or "")
+    return bool(re.search(r"_New_Homes(_Market_Snapshot)?$", slug))
+
+
+def new_home_market(p):
+    """The four figures of a New Homes market, or None.
+
+    Casey, 22 Dec 2026 (410 John Marshall): "This is new home and different
+    than normal markets. Market should be % UC (active/pending) DOM Success
+    rate PPSF if available". So every new-home Roadmap shows these in place
+    of the Two Windows boxes; resale Roadmaps keep the windows.
+      uc    = share of all new homes on the market now that are under contract
+      dom   = average days on market, every listing
+      sr    = Success Rate of the listings that ended
+      ppsf  = average list price / square foot of the active and pending homes
+              the MSS page lists one by one (price and size); left out under 5.
+    """
+    import json
+    raw = market_raw(p) if is_new_homes(p) else None
+    if not raw:
+        return None
+    slug = p["market"]["slug"]
+    c = json.loads((HERE / "market_cache.json").read_text()).get(slug) or {}
+    st, read = c.get("stats") or {}, (c.get("conditions") or {}).get("read") or ""
+    num = lambda v: int(float(re.sub(r"[^0-9.]", "", str(v)))) if re.search(r"\d", str(v or "")) else None
+    out = {"uc": num(st.get("under_contract")), "dom": num(st.get("avg_dom")), "sr": num(st.get("success_rate")),
+           "uc_n": None, "total": None, "sr_n": None, "sr_of": None, "ppsf": None, "ppsf_n": 0}
+    m = re.search(r"of the (\d+) (?:new )?homes standing today", read)
+    if m and out["uc"] is not None:
+        out["total"] = int(m.group(1))
+        # The page gives the share and the total; the count is printed only
+        # when a single whole number of homes rounds to that share.
+        ns = [n for n in range(out["total"] + 1) if round(100 * n / out["total"]) == out["uc"]]
+        out["uc_n"] = ns[0] if len(ns) == 1 else None
+    m = re.search(r"(\d+)\s+of the last\s+(\d+)", read)
+    if m:
+        out["sr_n"], out["sr_of"] = int(m.group(2)) - int(m.group(1)), int(m.group(2))
+    seen = {}
+    for addr, a, b in re.findall(r'hm-addr">(.*?)</div><div class="hm-a">(.*?)</div><div class="hm-b">(.*?)</div>', raw):
+        a, b = _html.unescape(a), _html.unescape(b)
+        price, size = re.match(r"\$([\d,]+)", a), re.search(r"([\d,]+) sq ft", b)
+        if price and size and re.search(r"Active|Pending|Contingent", a):
+            seen[addr] = int(price.group(1).replace(",", "")) / int(size.group(1).replace(",", ""))
+    if len(seen) >= 5:
+        out["ppsf"], out["ppsf_n"] = round(sum(seen.values()) / len(seen)), len(seen)
+    return out
+
+
+def new_home_line(p, info, n):
+    """The new-home commentary: the under-contract fact first, then the rest."""
+    s = []
+    if n["uc"] is not None:
+        cnt = f" ({n['uc_n']} out of {n['total']})" if n["uc_n"] is not None else ""
+        s.append(f"{n['uc']}% of {info['town']} new homes on the market are under contract{cnt}.")
+    if n["dom"] is not None and n["sr"] is not None:
+        s.append(f"They average {n['dom']} days on market, and {100 - n['sr']}% of new home listings withdraw unsold.")
+    return " ".join(s)
+
+
+def new_home_block(p, info, n):
+    town = info["town"]
+    of = lambda a, b, t: f"{a} out of {b} {t}" if a is not None and b else t
+    market = (_stat("Under Contract", n["uc"], "%", of(n["uc_n"], n["total"], "active and pending"))
+              + _stat("Days on Market", n["dom"], "", "average, all new homes")
+              + _stat("Success Rate", n["sr"], "%", of(n["sr_n"], n["sr_of"], "listings sold")))
+    if n["ppsf"]:
+        market += _stat("Price per Sq. Ft.", f"${n['ppsf']:,}", "",
+                        f"average list price, {n['ppsf_n']} active and pending homes")
+    f30, hit, tot = cst_first30()
+    cst = (_stat("First 30 Days", f30, "%", "under contract in 30 days")
+           + _stat("Contingent", CST_CONTINGENT, "%", "of our contracts")
+           + _stat("Days on Market", CST_DOM, "", "average (% of assessment)", CST_OA)
+           + _stat("Sold Over List", CST_OVER_LIST, "%", "of our sales"))
+    date = f", week of {info['date']}" if info.get("date") else ""
+    cols = "" if n["ppsf"] else ' style="grid-template-columns:repeat(3,minmax(0,1fr))"'
+    rec = f"CST: MLS Bright{f', {hit} of {tot} sales under contract within 30 days' if tot else ''}."
+    return f"""<!--RST--><style>{CSS}</style>
+<section class="rst" id="two-windows"><div class="rst-in">
+<h2 class="rst-h">The {_e(town)} New Home Market</h2>
+<p class="rst-seg">New Homes &middot; New Construction</p>
+<div class="rst-story"><p>{_e(new_home_line(p, info, n))}</p></div>
+<div class="rst-row"><div class="rst-lab">{_e(town)} New Home Market</div><div class="rst-stats"{cols}>{market}</div></div>
+<div class="rst-row cst"><div class="rst-lab">{_e(p.get("cst_row_label") or "CST Roadmap Track Record")}</div><div class="rst-stats">{cst}</div></div>
+<p class="rst-src">Market: CST Market Snapshot (MLS Bright){_e(date)}. {_e(rec)}</p>
+</div></section>
+<!--/RST-->
+"""
+
+
 def block_html(p):
     fig, info = market_figures(p)
     if not info:
         return ""
+    nh = new_home_market(p)
+    if nh:
+        return new_home_block(p, info, nh)
     town, seg = info["town"], info["seg"]
     kind = info.get("kind", "Home")
     att = kind != "Home"   # town home or condo

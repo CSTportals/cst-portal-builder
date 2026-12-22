@@ -1720,7 +1720,12 @@ CMI_SCALE = (
 ROADMAP_GAUGES = ("uc_total", "dom", "uc_30")
 
 
-def cmi_dashboard(stats, cond=None, wide=False, shared=True, three=False):
+# Casey, 22 Dec 2026: new homes are "different than normal markets" -- % under
+# contract, DOM and Success Rate, no 30-day read.
+NEW_HOME_GAUGES = ("uc_total", "dom", "success_rate")
+
+
+def cmi_dashboard(stats, cond=None, wide=False, shared=True, three=False, keys=ROADMAP_GAUGES):
     """The whole dashboard: the cards, under their two group headings.
 
     three=True (Roadmap Current Competition): Casey, 22 Nov 2026 -- "only
@@ -1733,8 +1738,8 @@ def cmi_dashboard(stats, cond=None, wide=False, shared=True, three=False):
     """
     seen = [(gauge_key(l), n, l) for n, l in stats]
     if three:
-        pick = {k: (k, n, l) for k, n, l in seen if k in ROADMAP_GAUGES}
-        mine = [pick[k] for k in ROADMAP_GAUGES if k in pick]
+        pick = {k: (k, n, l) for k, n, l in seen if k in keys}
+        mine = [pick[k] for k in keys if k in pick]
         if not mine:
             return ""
         cards = "".join(cmi_card(k, n, l, wide=wide, shared=shared) for k, n, l in mine)
@@ -2097,6 +2102,12 @@ def market_conditions(market, three=False):
     # without a headline, which is the wrong trade: one missing line of prose
     # should not take down a property's whole Roadmap.
     head = c.get("headline") or ""
+    import roadmap_story as _rst
+    _nh = _rst.new_home_market({"market": market})
+    if _nh and _nh["uc"] is not None:
+        # The MSS headline and flag read the 30-day window; new homes don't.
+        flags = ""
+        head = f"{_rst.market_figures({'market': market})[1]['town']} New Homes: {_nh['uc']}% of Homes on the Market Are Under Contract"
     # Casey, 3 Dec 2026: Kingstream reads as "Herndon Family Market" while its
     # figures come from the nearest weekly segment page ("segment_source").
     _src = market.get("segment_source")
@@ -2116,9 +2127,18 @@ def market_conditions(market, three=False):
                             f'<span class="mc-fig">{c["headline_figure"]}</span>', 1)
     # Casey, 15 Oct 2026: the four statistics are now the CST Market
     # Intelligence(TM) dashboard -- "not four ordinary statistic boxes".
-    stats = cmi_dashboard(canonical_stats(market, c), c, three=three)
+    stats = cmi_dashboard(canonical_stats(market, c), c, three=three,
+                          keys=NEW_HOME_GAUGES if _nh else ROADMAP_GAUGES)
     if three:
         stats = stats.replace(CMI_SCALE, "")
+    if _nh:
+        # One gauge per row on a phone: three across run into each other.
+        stats = ('<style>@media screen and (max-width:600px){.nh-gauges .cmi-row'
+                 '{grid-template-columns:1fr !important;}}</style>'
+                 f'<div class="nh-gauges">{stats}</div>')
+    if _nh and _nh["ppsf"]:
+        stats += (f'<p class="mc-ppsf" style="text-align:center;margin:14px 0 0;">Average list price per square foot: '
+                  f'<b>${_nh["ppsf"]:,}</b> ({_nh["ppsf_n"]} active and pending homes)</p>')
     sub = f'<p class="mc-sub">{c["sub"]}</p>' if c.get("sub") else ""
     upd = (f'<div class="mc-update"><b>Market Update:</b> {c["update"]}</div>'
            if c.get("update") else "")
@@ -3417,11 +3437,16 @@ def market_posture(p):
     return {"posture": posture, "control": control, "name": m.get("name"), "team_set": team_set,
             "gated": gated and not team_set,
             "under_contract": stats.get("under_contract"),
-            "uc_30": stats.get("uc_30"), "uc_14": stats.get("uc_14"),
+            "uc_30": None if _new_homes(m) else stats.get("uc_30"), "uc_14": stats.get("uc_14"),
             # Casey, 18 Oct 2026: Success Rate opens the Summary's four.
             "success_rate": stats.get("success_rate"),
             "avg_dom": f"{int(dom)}" if dom else None,
             "advice": stats.get("advice")}
+
+
+def _new_homes(market):
+    import roadmap_story as _rst
+    return _rst.is_new_homes({"market": market})
 
 
 def summary_market_tiles(mk):
