@@ -35,7 +35,9 @@ after slim_roadmap (last step of build_portal) and re-runs cleanly.
 
 On for every new listing (Casey, 21 Dec 2026: "all new roadmaps should have
 executive summary like sample and Buyer Summary"). Recoveries are off unless
-"exec_summary": true (or a dict: {"prepared_for": "John and Mary"});
+"exec_summary": true (or a dict: {"prepared_for": "John and Mary"}); there
+section 4 is the CST Recovery Plan (Step One and the three outcomes) in place
+of the Pricing Strategy (Casey, 22 Dec 2026, the sample Recovery Roadmap).
 "exec_summary": false turns it off. A home with no MLS pull reads its micro
 market from the worksheet's own rows (_sheet_micro).
 """
@@ -384,6 +386,18 @@ def needle_html(p, h):
 </section>"""
 
 
+def _recovery_line(p, s):
+    """The recovery's best-way pair (its own worksheet pair, already on the
+    plan), in the summary's wording (Casey, 21 Dec 2026)."""
+    m = re.search(r"The best way to get (\$[\d.,]+[MK]), or more, is to ask (\$[\d.,]+[MK])", s)
+    if not m:
+        return s
+    a, b = m.groups()
+    return re.sub(r'(<div class="want-ask"[^>]*>).*?(</div>)',
+                  lambda x: (f"{x.group(1)}If you want {a}, ask for {b}.<br>"
+                             f"If you want {b}, ask {a}.{x.group(2)}"), s, count=1, flags=re.S)
+
+
 def pricing_html(p, h):
     s = _slice(h, r'<h2 class="section-title" id="s-cst-pricing-strategy">', r"</div></section>")
     if not s:
@@ -396,7 +410,12 @@ def pricing_html(p, h):
     s = re.sub(r'<p class="tr-jump".*?</p>', "", s, count=1, flags=re.S)
     # Casey, 21 Dec 2026: "Pull out Step 1" -- the STEP ONE eyebrow over
     # the Preview box.
-    s = re.sub(r'<div style="[^"]*">Step One</div>', "", s, count=1)
+    # A recovery keeps it: Step One is the plan's first move (Drop the price).
+    rec = p.get("listing_status") == "recovery"
+    if rec:
+        s = _recovery_line(p, s)
+    else:
+        s = re.sub(r'<div style="[^"]*">Step One</div>', "", s, count=1)
     pv = re.search(r"Preview the home at \$([\d,]+)", s)
     cs = re.search(r"Go Coming Soon at \$([\d,]+)", s)
     if pv and cs:
@@ -421,7 +440,7 @@ def pricing_html(p, h):
     # Casey, 21 Dec 2026: "Pull this too" -- the "After a thoughtful review
     # ..." intro stays on the Detailed Roadmap only.
     s = re.sub(r'<p class="section-sub"[^>]*>\s*After a thoughtful review.*?</p>', "", s, count=1, flags=re.S)
-    return f"""<section class="es-sec es-ps"><div class="es-sh"><span>4</span>CST Roadmap Pricing Strategy</div>
+    return f"""<section class="es-sec es-ps"><div class="es-sh"><span>4</span>{"CST Recovery Plan" if rec else "CST Roadmap Pricing Strategy"}</div>
 {_unid(s)}
 </section>"""
 
@@ -554,7 +573,7 @@ def header_html(p):
     # corner" -- compact, so the summary holds to two printed pages.
     return f"""<header class="es-head">{img}<div class="es-ht">
 <div class="es-eye">The Casey Samson Team &middot; Gold Standard</div>
-<h1>Roadmap Executive Summary</h1>
+<h1>{"Recovery Roadmap" if p.get("listing_status") == "recovery" else "Roadmap"} Executive Summary</h1>
 <div class="es-addr">{_e(addr)}<span class="es-place"> &middot; {_e(place)}</span></div>
 <div class="es-by">{by}</div></div></header>"""
 

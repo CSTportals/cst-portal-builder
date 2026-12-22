@@ -1,0 +1,647 @@
+{
+  "address": "Sample",
+  "city": "Vienna",
+  "state": "Virginia",
+  "state_abbr": "VA",
+  "zip": "22182",
+  "county": "Fairfax County",
+  "congestion_fees": false,
+  "report_date": "Thursday, December 17, 2026",
+  "prefix": "Sample_Recovery",
+  "listing_url": "SampleListing.com",
+  "portal_url": "https://samplerecoveryroadmap.netlify.app",
+  "include_tracker": true,
+  "listing_status": "recovery",
+  "story_windows": true,
+  "property_type": "single family",
+  "private_label": {
+    "name": "Agent Name",
+    "title": "REALTOR&reg;",
+    "office": "Samson Properties",
+    "phone": "703-555-0100",
+    "email": "agent@example.com"
+  },
+  "asset_dir": "assets/Sample_Recovery",
+  "hero_photo": "Sample_Recovery_front.jpg",
+  "photos": [
+    "Sample_Recovery_front.jpg"
+  ],
+  "subject": {
+    "built": 1969,
+    "sf": 3000,
+    "lot": 12000,
+    "assessment": 1300000
+  },
+  "values": {
+    "dated": 1405180,
+    "customary": 1561311,
+    "customary_list": null,
+    "premium": 1686216,
+    "upgrades": 0,
+    "preview_override": 1590371,
+    "coming_soon_override": 1590371,
+    "fallback_override": 1431334,
+    "deep_override": 1381334,
+    "worksheet_note": "SAMPLE Recovery Roadmap (Casey, 22 Dec 2026): a shareable example, not a listing. Values, comps, market and recovery prices come from a real recovery worksheet; the address, agent, photo, map pin, lot size and home description are placeholders."
+  },
+  "comps": {
+    "rows": [
+      [
+        "1964 Horse Shoe Dr",
+        1994,
+        3234,
+        8991,
+        1358140,
+        1500000
+      ],
+      [
+        "103 Saratoga Way NE",
+        1974,
+        2604,
+        14375,
+        1131120,
+        1326250
+      ],
+      [
+        "8205 Westwood Mews Ct",
+        1996,
+        3482,
+        null,
+        1377000,
+        1307000
+      ],
+      [
+        "8518 Rehoboth Ct",
+        1985,
+        2145,
+        11425,
+        1058270,
+        1226000
+      ]
+    ],
+    "customary": {
+      "1964 Horse Shoe Dr": 1525693,
+      "103 Saratoga Way NE": 1207350,
+      "8205 Westwood Mews Ct": 1562728,
+      "8518 Rehoboth Ct": 1172548
+    },
+    "dom": {
+      "1964 Horse Shoe Dr": 5,
+      "103 Saratoga Way NE": 13,
+      "8205 Westwood Mews Ct": 0,
+      "8518 Rehoboth Ct": 10
+    },
+    "list": {
+      "1964 Horse Shoe Dr": 1500000,
+      "103 Saratoga Way NE": 1399000,
+      "8205 Westwood Mews Ct": 1300000,
+      "8518 Rehoboth Ct": 1260000
+    },
+    "summary": [
+      [
+        "Age &amp; Size &mdash; 3 sales",
+        1979,
+        2356,
+        12836,
+        1077750,
+        1255750
+      ],
+      [
+        "Price Range &mdash; 4 sales",
+        1987,
+        2866,
+        8698,
+        1231133,
+        1339813
+      ],
+      [
+        "Pending &mdash; 2 listings, avg list $1,344,444",
+        1976,
+        3218,
+        13152,
+        1231750,
+        null
+      ],
+      [
+        "Active &mdash; 2 listings, avg list $1,412,444",
+        1986,
+        3373,
+        10617,
+        1294975,
+        null
+      ],
+      [
+        "Withdrawn &mdash; 3 listings, avg list $1,366,629",
+        1987,
+        2456,
+        11209,
+        1091133,
+        null
+      ]
+    ],
+    "summary_ppsf": {
+      "Age &amp; Size &mdash; 3 sales": {
+        "ppsf": 533
+      },
+      "Price Range &mdash; 4 sales": {
+        "ppsf": 467
+      },
+      "Pending &mdash; 2 listings, avg list $1,344,444": {
+        "ppsf": 418
+      },
+      "Active &mdash; 2 listings, avg list $1,412,444": {
+        "ppsf": 419
+      },
+      "Withdrawn &mdash; 3 listings, avg list $1,366,629": {
+        "ppsf": 556
+      }
+    },
+    "subject_value": 1561311,
+    "summary_customary": {
+      "Age &amp; Size &mdash; 3 sales": 1489784,
+      "Price Range &mdash; 4 sales": 1632838,
+      "Pending &mdash; 2 listings, avg list $1,344,444": 1293505,
+      "Active &mdash; 2 listings, avg list $1,412,444": 1436996,
+      "Withdrawn &mdash; 3 listings, avg list $1,366,629": 1433884
+    }
+  },
+  "market": {
+    "name": "Vienna Family Market",
+    "slug": "Vienna_Family_Market_Snapshot",
+    "stats": null,
+    "absorption": null
+  },
+  "competition": [
+    {
+      "status": "Active",
+      "address": "105 Saratoga Way NE",
+      "dom": 15,
+      "built": 1974,
+      "sf": 2946,
+      "lot": 13050,
+      "assessment": 1160890,
+      "list": 1250000
+    },
+    {
+      "status": "Active",
+      "address": "8302 Wolftrap Rd",
+      "dom": 57,
+      "built": 1997,
+      "sf": 3800,
+      "lot": 8184,
+      "assessment": 1429060,
+      "list": 1574888
+    },
+    {
+      "status": "Active Under Contract",
+      "address": "244 Old Courthouse Rd NE",
+      "dom": 72,
+      "built": 1960,
+      "sf": 2535,
+      "lot": 18900,
+      "assessment": 1116470,
+      "list": 1250000
+    },
+    {
+      "status": "Pending",
+      "address": "2206 Central Ave",
+      "dom": 43,
+      "built": 1992,
+      "sf": 3900,
+      "lot": 7403,
+      "assessment": 1347030,
+      "list": 1438888
+    },
+    {
+      "status": "Expired",
+      "address": "7956 Parsons Grove Ct",
+      "dom": 0,
+      "built": 1982,
+      "sf": 2416,
+      "lot": 7874,
+      "assessment": 1044190,
+      "list": 1250000
+    },
+    {
+      "status": "Expired",
+      "address": "2003 Woodford Rd",
+      "dom": 67,
+      "built": 1982,
+      "sf": 1152,
+      "lot": 17570,
+      "assessment": 800150,
+      "list": 1250000
+    },
+    {
+      "status": "Cancelled",
+      "address": "8302 Wolftrap Rd",
+      "dom": 57,
+      "built": 1997,
+      "sf": 3800,
+      "lot": 8184,
+      "assessment": 1429060,
+      "list": 1599888
+    }
+  ],
+  "notes": [],
+  "zillow_compare": true,
+  "agent": {
+    "lookup": "Agent Name",
+    "display": "Agent Name",
+    "phone": "703-555-0100",
+    "email": "agent@example.com"
+  },
+  "market_map": {
+    "subject": [
+      38.9162,
+      -77.2422
+    ],
+    "subject_dir": "bottom",
+    "subject_dir_solds": "bottom",
+    "solds": [
+      {
+        "address": "1964 Horse Shoe Dr",
+        "sale": 1500000,
+        "list": 1500000,
+        "orig_list": 1500000,
+        "dom": 5,
+        "status": "Sold",
+        "lat": 38.911941,
+        "lng": -77.241186
+      },
+      {
+        "address": "103 Saratoga Way NE",
+        "sale": 1326250,
+        "list": 1399000,
+        "orig_list": 1399000,
+        "dom": 13,
+        "status": "Sold",
+        "lat": 38.914758,
+        "lng": -77.241968
+      },
+      {
+        "address": "8205 Westwood Mews Ct",
+        "sale": 1307000,
+        "list": 1300000,
+        "orig_list": 1300000,
+        "dom": 0,
+        "status": "Sold",
+        "lat": 38.905471,
+        "lng": -77.230712
+      },
+      {
+        "address": "8518 Rehoboth Ct",
+        "sale": 1226000,
+        "list": 1260000,
+        "orig_list": 1260000,
+        "dom": 10,
+        "status": "Sold",
+        "lat": 38.906919,
+        "lng": -77.239607
+      }
+    ],
+    "listings": [
+      {
+        "address": "105 Saratoga Way NE",
+        "status": "Active",
+        "list": 1250000,
+        "dom": 15,
+        "customary": 1254853,
+        "lat": 38.914778,
+        "lng": -77.241925
+      },
+      {
+        "address": "8302 Wolftrap Rd",
+        "status": "Active",
+        "list": 1574888,
+        "dom": 57,
+        "customary": 1605921,
+        "lat": 38.905309,
+        "lng": -77.232129
+      },
+      {
+        "address": "244 Old Courthouse Rd NE",
+        "status": "Active Under Contract",
+        "list": 1250000,
+        "dom": 72,
+        "customary": 1102892,
+        "lat": 38.916589,
+        "lng": -77.243441
+      },
+      {
+        "address": "2206 Central Ave",
+        "status": "Pending",
+        "list": 1438888,
+        "dom": 43,
+        "customary": 1522736,
+        "lat": 38.901421,
+        "lng": -77.230744
+      }
+    ]
+  },
+  "buyer_portal": {
+    "live": true,
+    "display_address": "Sample",
+    "asset_dir": "assets/Sample_Recovery/buyer",
+    "hero_photo": "Sample_Recovery_front.jpg",
+    "pricing_pdf": "Sample_Recovery_Buyer_Report.pdf",
+    "facts": [
+      [
+        "5",
+        "Bedrooms"
+      ],
+      [
+        "4 / 1",
+        "Full / half baths"
+      ],
+      [
+        "3,000",
+        "Square feet"
+      ],
+      [
+        "1969",
+        "Year built"
+      ],
+      [
+        "2",
+        "Car garage"
+      ],
+      [
+        "0.28",
+        "Acres"
+      ]
+    ],
+    "list_price": 1600000,
+    "status_line": "For Sale",
+    "contacts": {
+      "names": "Agent Name",
+      "lines": [
+        [
+          "Agent Name",
+          "703-555-0100",
+          "agent@example.com"
+        ]
+      ],
+      "office": "Samson Properties",
+      "team": "Samson Properties"
+    },
+    "headline": "An updated five-bedroom colonial in Vienna &mdash; an open main level, a finished lower level, and Tysons and the Silver Line close by.",
+    "description": "This is a sample home, shown so you can see how a Buyer Portal presents a listing. The updated colonial offers finished living space on three levels, close to Tysons&rsquo; offices, shopping and dining. The open main level has a family room, a dining room and a half bath. Upstairs are four bedrooms, including the primary suite, and a second-floor laundry. The finished lower level adds a bedroom, a full bath and a recreation room. A two-car garage and a level backyard complete the property.",
+    "feature_headlines": [
+      {
+        "head": "Renovated and Move-In Ready",
+        "sub": [
+          "Updated kitchen and baths",
+          "Refinished flooring",
+          "Current paint colors",
+          "Newer roof and HVAC"
+        ]
+      },
+      {
+        "head": "Open Main Level",
+        "sub": [
+          "Family room off the kitchen",
+          "Separate dining room",
+          "Walk-out to the patio"
+        ]
+      },
+      {
+        "head": "Finished Lower Level",
+        "sub": [
+          "Recreation room",
+          "Bedroom and full bath",
+          "Room for guests or an office"
+        ]
+      },
+      {
+        "head": "Vienna, Close to Tysons",
+        "sub": [
+          "Silver Line Metro nearby",
+          "Shopping and dining minutes away",
+          "Quick access to I-495, I-66 and Route 7"
+        ]
+      }
+    ],
+    "features": {
+      "Top Features": [
+        "5 bedrooms, 4 full and 1 half baths",
+        "Primary suite with private bath",
+        "Open main level with family room",
+        "Separate dining room",
+        "Finished lower level with full bath",
+        "Second-floor laundry",
+        "Two-car garage",
+        "Patio and level backyard"
+      ],
+      "Updates &amp; Improvements": [
+        "Kitchen renovation",
+        "Updated baths",
+        "New flooring on the main level",
+        "Architectural shingle roof",
+        "High-efficiency furnace and central AC",
+        "Double-pane windows",
+        "Fresh interior paint",
+        "Updated lighting"
+      ]
+    },
+    "schools": [
+      "Kilmer Middle School",
+      "Marshall High School"
+    ],
+    "url": "https://samplerecoverybuyer.netlify.app",
+    "deploy_to": "https://samplerecoverybuyer.netlify.app",
+    "locator_map": {
+      "title": "The Neighborhood",
+      "lede": "Vienna and Tysons, with the Silver Line and Tysons Corner a short drive. The map is centered on a public park for this sample. The arrows point to everything past the edge of the map.",
+      "center": {
+        "lat": 38.9162,
+        "lng": -77.2422,
+        "label": "Sample"
+      },
+      "pins": [
+        {
+          "name": "Greensboro Metro",
+          "sub": "Silver Line",
+          "lat": 38.9211119,
+          "lng": -77.2340047
+        },
+        {
+          "name": "Tysons Corner Center",
+          "sub": "Shopping and dining",
+          "lat": 38.919898,
+          "lng": -77.224453
+        },
+        {
+          "name": "Tysons Galleria",
+          "sub": "Shopping and dining",
+          "lat": 38.924494,
+          "lng": -77.227281
+        },
+        {
+          "name": "Vienna Town Green",
+          "sub": "Concerts and markets",
+          "lat": 38.9019,
+          "lng": -77.2655
+        },
+        {
+          "name": "Kilmer Middle School",
+          "sub": "Fairfax County Public Schools",
+          "lat": 38.902662,
+          "lng": -77.225017
+        },
+        {
+          "name": "Marshall High School",
+          "sub": "Fairfax County Public Schools",
+          "lat": 38.907765,
+          "lng": -77.212674
+        }
+      ],
+      "arrows": [
+        [
+          320.2,
+          [
+            "Wolf Trap",
+            "Filene Center &middot; 1.93 mi"
+          ]
+        ],
+        [
+          295.4,
+          [
+            "Reston Town Center",
+            "Shops, dining and events &middot; 6.83 mi"
+          ]
+        ],
+        [
+          282.5,
+          [
+            "Dulles International",
+            "IAD &middot; 11.8 mi"
+          ]
+        ],
+        [
+          112.4,
+          [
+            "Reagan National",
+            "DCA &middot; 11.76 mi"
+          ]
+        ],
+        [
+          96.5,
+          [
+            "Washington, DC",
+            "Downtown &middot; 11.13 mi"
+          ]
+        ]
+      ]
+    },
+    "amenities_lede": "Tysons and the Greensboro Silver Line station a short drive east, and the Town of Vienna just to the south.",
+    "amenities": [
+      {
+        "title": "Getting Around",
+        "items": [
+          [
+            "Greensboro Metro",
+            "Silver Line",
+            0.56
+          ],
+          [
+            "Dulles International",
+            "IAD",
+            11.8
+          ],
+          [
+            "Reagan National",
+            "DCA",
+            11.76
+          ],
+          [
+            "Washington, DC",
+            "Downtown",
+            11.13
+          ]
+        ]
+      },
+      {
+        "title": "Shopping and Dining",
+        "items": [
+          [
+            "Tysons Corner Center",
+            "Shopping and dining",
+            0.99
+          ],
+          [
+            "Tysons Galleria",
+            "Shopping and dining",
+            0.99
+          ],
+          [
+            "Vienna Town Green",
+            "Concerts, markets, Viva Vienna",
+            1.6
+          ],
+          [
+            "Mosaic District",
+            "Dining, cinema and shops",
+            3.13
+          ]
+        ]
+      },
+      {
+        "title": "Schools and Parks",
+        "items": [
+          [
+            "Kilmer Middle School",
+            "Fairfax County Public Schools",
+            1.31
+          ],
+          [
+            "Marshall High School",
+            "Fairfax County Public Schools",
+            1.69
+          ],
+          [
+            "Wolf Trap",
+            "Filene Center",
+            1.93
+          ]
+        ]
+      }
+    ],
+    "gallery": [
+      [
+        "Sample_Recovery_front.jpg",
+        "Front of the home at dusk"
+      ]
+    ],
+    "lot": {
+      "area_sf": 12000,
+      "source": "Sample home; lot size is illustrative."
+    }
+  },
+  "roadmap_title": "Gold Standard Seller Roadmap",
+  "current_list": 1600000,
+  "days_on_market": 35,
+  "recovery": {
+    "exact": true,
+    "soft_override": 1500000,
+    "hard_override": 1450000,
+    "temp_off_price": 1500000,
+    "best_way": {
+      "get": 1600000,
+      "ask": 1500000
+    }
+  },
+  "listing_agent_name": "Agent Name",
+  "story_figures": {
+    "contracts": 29,
+    "contingent": 50,
+    "dom_uc": 8,
+    "dom_rest": 53,
+    "oa_uc": 108,
+    "oa_rest": 104,
+    "miss_withdraw": 60
+  },
+  "hero_address": "Sample",
+  "exec_summary": true,
+  "buyer_summary": true
+}

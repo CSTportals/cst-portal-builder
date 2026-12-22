@@ -382,6 +382,9 @@ def check_property(path):
                 "order: " + " / ".join(x.replace("&trade;", "") for x in got))
         if not rec and p.get("listing_status") not in ("sold", "pending"):
             lock_new_listing(r, p, h, secs)
+        elif rec:
+            lock_exec_summary(r, p, h)
+            lock_buyer_summary(r, p)
         if rec:
             # Casey, 8 Dec 2026: a recovery with a "Lower price and go temp
             # off" price carries the CST Recovery Plan in place of the
@@ -562,6 +565,18 @@ def lock_new_listing(r, p, h, secs):
     # Casey, 12 Dec 2026: link from the best-way line to the highlighted range.
     r.check('href="#track-record-range"' in ps and 'id="track-record-range"' in t,
             "LOCK: no link from the best-way line to the track record's price range")
+    lock_exec_summary(r, p, h)
+    # The site opens on the Roadmap; a failed guides step leaves the old nav page there.
+    fd = HERE / "output" / p["prefix"] / "index.html"
+    r.check(fd.exists() and 'class="rm-hero"' in fd.read_text(encoding="utf-8"),
+            "LOCK: the site's front page (index.html) is not the Roadmap")
+    lock_buyer_summary(r, p)
+
+
+def lock_exec_summary(r, p, h):
+    """The Executive Summary lock: new listings, and a recovery that has one."""
+    money = lambda v: f"${int(v):,}"
+    v = p.get("values") or {}
     # Casey, 21 Dec 2026: Detailed Roadmap | Executive Summary toggle with
     # four sections (exec_summary.py), on the Sample or "exec_summary": true.
     import exec_summary as _es
@@ -574,10 +589,19 @@ def lock_new_listing(r, p, h, secs):
         for k, lab in (("dated", "Dated"), ("customary", "Customary"), ("premium", "Premium")):
             if v.get(k):
                 r.check(money(v[k]) in e, f"LOCK: Executive Summary does not show {lab} {money(v[k])}")
-    # The site opens on the Roadmap; a failed guides step leaves the old nav page there.
-    fd = HERE / "output" / p["prefix"] / "index.html"
-    r.check(fd.exists() and 'class="rm-hero"' in fd.read_text(encoding="utf-8"),
-            "LOCK: the site's front page (index.html) is not the Roadmap")
+        # A recovery's section 4 is its CST Recovery Plan, at the worksheet prices.
+        if p.get("listing_status") == "recovery":
+            rec = p.get("recovery") or {}
+            r.check("CST Recovery Plan" in e, "LOCK: Executive Summary has no CST Recovery Plan")
+            for k, lab in (("temp_off_price", "Step One"), ("soft_override", "A Few Interested Parties"),
+                           ("hard_override", "No One Calls")):
+                if rec.get(k):
+                    r.check(money(rec[k]) in e, f"LOCK: Executive Summary does not show {lab} {money(rec[k])}")
+
+
+def lock_buyer_summary(r, p):
+    money = lambda v: f"${int(v):,}"
+    v = p.get("values") or {}
     # Casey, 21 Dec 2026: "all new roadmaps should have executive summary like
     # sample and Buyer Summary".
     import buyer_summary as _bs
