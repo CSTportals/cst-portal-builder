@@ -257,6 +257,7 @@ def check_property(path):
         r.check(b.get("amenities") and b.get("locator_map"),
                 "buyer portal has no amenities list and neighborhood map")
         r.check("condo" in str(p.get("property_type", "")).lower()
+                or bool((b.get("lot") or {}).get("omit"))
                 or len(((b.get("lot") or {}).get("polygon")) or []) >= 3,
                 "buyer portal has no lot (add buyer_portal.lot with the parcel polygon)")
         r.check(b.get("snapshot"), "no Market Snapshot block on the buyer "

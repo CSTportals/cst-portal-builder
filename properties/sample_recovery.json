@@ -614,8 +614,7 @@
       ]
     ],
     "lot": {
-      "area_sf": 12000,
-      "source": "Sample home; lot size is illustrative."
+      "omit": "Sample home; no parcel to show."
     }
   },
   "roadmap_title": "Gold Standard Seller Roadmap",

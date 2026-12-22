@@ -2527,7 +2527,9 @@ def build(p, out):
     # "Maps under the comps".
     locmap_top, locmap_low = (locmap, "") if mktmap else ("", locmap)
     lotmap = lot_map(b, b.get("display_address") or p["address"])
-    if not lotmap:
+    # "lot": {"omit": "<why>"}: a sample home has no parcel, so no lot section
+    # (never a picture of a real lot under a made-up address).
+    if not lotmap and not (b.get("lot") or {}).get("omit"):
         lotmap = lot_map_pending(b, b.get("display_address") or p["address"], p)
         if lotmap:
             note("The Lot: no parcel outline on file -- showing the aerial and lot size; add buyer_portal.lot.polygon.")
