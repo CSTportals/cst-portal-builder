@@ -586,7 +586,7 @@ def lock_exec_summary(r, p, h):
         r.check('class="es-tabs"' in h and e, "LOCK: no Detailed Roadmap | Executive Summary toggle")
         for cls, what in (("es-win", "Two Windows"), ("es-vals", "Authenticated Values"),
                           ("es-ndl", "Moving the Needle"), ("es-ps", "Pricing Strategy")):
-            r.check(f'class="es-sec {cls}"' in e, f"LOCK: Executive Summary has no {what} section")
+            r.check(re.search(rf'class="es-sec {cls}[" ]', e), f"LOCK: Executive Summary has no {what} section")
         for k, lab in (("dated", "Dated"), ("customary", "Customary"), ("premium", "Premium")):
             if v.get(k):
                 r.check(money(v[k]) in e, f"LOCK: Executive Summary does not show {lab} {money(v[k])}")

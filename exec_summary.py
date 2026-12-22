@@ -414,6 +414,9 @@ def pricing_html(p, h):
     rec = p.get("listing_status") == "recovery"
     if rec:
         s = _recovery_line(p, s)
+        # The eyebrow rides inside the headline so the box's sizes still hold.
+        s = re.sub(r'<div style="[^"]*">Step One</div>\s*(<div style="[^"]*">)',
+                   r'\1<small class="es-one">Step One</small>', s, count=1)
     else:
         s = re.sub(r'<div style="[^"]*">Step One</div>', "", s, count=1)
     pv = re.search(r"Preview the home at \$([\d,]+)", s)
@@ -440,7 +443,7 @@ def pricing_html(p, h):
     # Casey, 21 Dec 2026: "Pull this too" -- the "After a thoughtful review
     # ..." intro stays on the Detailed Roadmap only.
     s = re.sub(r'<p class="section-sub"[^>]*>\s*After a thoughtful review.*?</p>', "", s, count=1, flags=re.S)
-    return f"""<section class="es-sec es-ps"><div class="es-sh"><span>4</span>{"CST Recovery Plan" if rec else "CST Roadmap Pricing Strategy"}</div>
+    return f"""<section class="es-sec es-ps{' es-rec' if rec else ''}"><div class="es-sh"><span>4</span>{"CST Recovery Plan" if rec else "CST Roadmap Pricing Strategy"}</div>
 {_unid(s)}
 </section>"""
 
@@ -573,7 +576,7 @@ def header_html(p):
     # corner" -- compact, so the summary holds to two printed pages.
     return f"""<header class="es-head">{img}<div class="es-ht">
 <div class="es-eye">The Casey Samson Team &middot; Gold Standard</div>
-<h1>{"Recovery Roadmap" if p.get("listing_status") == "recovery" else "Roadmap"} Executive Summary</h1>
+<h1>{"Recovery" if p.get("listing_status") == "recovery" else "Roadmap"} Executive Summary</h1>
 <div class="es-addr">{_e(addr)}<span class="es-place"> &middot; {_e(place)}</span></div>
 <div class="es-by">{by}</div></div></header>"""
 
@@ -670,6 +673,7 @@ body.es-on #es-view{display:block}
  .es-pair{grid-template-columns:1fr}.es-f strong{font-size:28px}
  .es-needle{flex-wrap:wrap}.es-ntrack{order:3;flex-basis:100%}.es-nend{width:auto}
 }
+.es-one{display:block;font:700 13px Georgia,serif;letter-spacing:.2em;text-transform:uppercase;color:#E9C77B;margin-bottom:4px}
 @media print{
  /* Casey, 21 Dec 2026: two printed pages in every browser. No CSS zoom
     (Safari and older Firefox print it at full size): print sizes are set
@@ -742,6 +746,14 @@ body.es-on #es-view{display:block}
  .es-ps .want-ask{font-size:19.5px!important;margin:12px auto 2px!important}
  .es-ex{font-size:14px;margin-top:4px}
  .es-trk{margin-top:6px!important}
+ /* A recovery's plan carries more words, so it prints tighter to stay on page 2. */
+ .es-one{font-size:10px;margin-bottom:1px}
+ #es-view .es-rec .value-card ul{font-size:11px!important;line-height:1.3!important;margin-top:2px!important;margin-bottom:2px!important}
+ #es-view .es-rec .value-card .value-num{padding-top:4px!important;margin-bottom:0!important}
+ .es-rec .want-ask{margin:6px auto 0!important;font-size:18px!important}
+ #es-view .es-rec~.es-trk{display:flex;justify-content:center;gap:32px}
+ #es-view .es-rec .section-sub{margin:2px auto!important}
+ .es-rec .es-one+br,.es-rec .es-one~br{display:none}
  .es-foot{margin-top:12px;padding:8px}.es-fh{font-size:11px;margin-bottom:2px}.es-fc{font-size:14.6px}.es-fco{font-size:11px;margin-top:2px}
 }
 """
