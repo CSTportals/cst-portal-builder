@@ -159,7 +159,60 @@
     "Two-car front-entry garage",
     "Wolftrap, Kilmer and Madison schools"
    ]
-  }
+  },
+  "site": "410JohnMarshall.com",
+  "live": true,
+  "status_line": "Sold",
+  "sold_for": 2450000,
+  "list_price": 2499000,
+  "contacts": {
+   "names": "Casey Samson",
+   "team": "The Casey Samson Team &middot; Samson Properties",
+   "lines": [
+    [
+     "Casey Samson",
+     "703-508-2535",
+     "Casey@caseysamson.com"
+    ]
+   ],
+   "office": "Samson Properties &middot; Northern Virginia"
+  },
+  "pricing_pdf": "410_John_Marshall_Buyer_Report.pdf",
+  "highlights": [
+   "Built 2024 by Monarch Homes",
+   "7 BR / 6 full, 2 half BA on 0.30 acre",
+   "6,634 finished sq ft"
+  ],
+  "feature_headlines": [
+   {
+    "head": "Custom Home by Monarch Homes",
+    "sub": [
+     "Built 2024, 6,634 finished square feet on three levels",
+     "Hardwood floors and 9-foot ceilings on the main level"
+    ]
+   },
+   {
+    "head": "The Kitchen",
+    "sub": [
+     "Large island with bar seating and quartz countertops",
+     "GE Monogram appliances, six-burner gas range with griddle"
+    ]
+   },
+   {
+    "head": "Seven Bedrooms, a Suite on Every Level",
+    "sub": [
+     "Owner&rsquo;s suite with freestanding tub and glass-enclosed shower",
+     "Main-level suite with a private deck"
+    ]
+   },
+   {
+    "head": "Walk-Out Lower Level and Deck",
+    "sub": [
+     "10-foot ceilings, linear gas fireplace, custom wet bar",
+     "Multi-level Trex Transcend deck and landscaped yard"
+    ]
+   }
+  ]
  },
  "report_date": "Pricing as of December 1, 2024",
  "values": {
@@ -284,5 +337,6 @@
  "sold_under_values": {
   "listed": 2499000,
   "sold": 2450000
- }
+ },
+ "buyer_host_url": "https://buy410johnmarshall.netlify.app"
 }
