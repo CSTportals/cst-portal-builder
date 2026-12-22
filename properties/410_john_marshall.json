@@ -16,7 +16,12 @@
  "asset_dir": "assets/410_John_Marshall",
  "hero_photo": "410_John_Marshall_front.jpg",
  "photos": [
-  "410_John_Marshall_front.jpg"
+  "410_John_Marshall_front.jpg",
+  "410_John_Marshall_kitchen.jpg",
+  "410_John_Marshall_family.jpg",
+  "410_John_Marshall_living.jpg",
+  "410_John_Marshall_dining.jpg",
+  "410_John_Marshall_recreation.jpg"
  ],
  "subject": {
   "built": 2024,
@@ -39,14 +44,16 @@
   "high": "Madison High School"
  },
  "schools_source": "MLS sheet VAFX2210390",
- "market_pull": "data/Vienna_2M_plus.tsv",
  "local_snapshot": {
   "skip": true
  },
  "story_windows": true,
  "roadmap_sales_record": true,
  "roadmap_title": "Gold Standard Seller Roadmap",
- "exec_summary": true,
+ "exec_summary": {
+  "micro": false,
+  "best_way_example": "Priced in December 2024. This home was listed at $2.499M and sold for $2.45M."
+ },
  "market_map": {
   "subject": [
    38.912661,
@@ -110,7 +117,104 @@
     "lng": -77.256689
    }
   ],
-  "listings": []
+  "listings": [
+   {
+    "address": "9928 Woodrow St",
+    "status": "Pending",
+    "list": 2799900,
+    "dom": 21,
+    "lat": 38.905967,
+    "lng": -77.28875
+   },
+   {
+    "address": "1908 Baton Dr",
+    "status": "Active",
+    "list": 2352350,
+    "dom": 13,
+    "lat": 38.918844,
+    "lng": -77.275958
+   },
+   {
+    "address": "604 Tazewell Rd NW",
+    "status": "Active",
+    "list": 1954500,
+    "dom": 35,
+    "lat": 38.904849,
+    "lng": -77.275509
+   },
+   {
+    "address": "604 Tapawingo Rd SW",
+    "status": "Active",
+    "list": 2250000,
+    "dom": 49,
+    "lat": 38.888338,
+    "lng": -77.265208
+   },
+   {
+    "address": "703 Cottage St SW",
+    "status": "Active",
+    "list": 2795000,
+    "dom": 65,
+    "lat": 38.89484,
+    "lng": -77.260191
+   },
+   {
+    "address": "8615 Acorn Cir",
+    "status": "Active",
+    "list": 2369000,
+    "dom": 74,
+    "lat": 38.884817,
+    "lng": -77.242843
+   },
+   {
+    "address": "2005 Cantata Ct",
+    "status": "Active",
+    "list": 2999888,
+    "dom": 86,
+    "lat": 38.916334,
+    "lng": -77.279021
+   },
+   {
+    "address": "318 Center St N",
+    "status": "Active",
+    "list": 2694900,
+    "dom": 91,
+    "lat": 38.904144,
+    "lng": -77.268652
+   },
+   {
+    "address": "9435 Old Courthouse Rd",
+    "status": "Active",
+    "list": 2449900,
+    "dom": 126,
+    "lat": 38.928468,
+    "lng": -77.270096
+   },
+   {
+    "address": "1022 Hillcrest Dr SW",
+    "status": "Active",
+    "list": 2199000,
+    "dom": 142,
+    "lat": 38.886842,
+    "lng": -77.256612
+   },
+   {
+    "address": "1002 Avery Ct SW",
+    "status": "Active",
+    "list": 2500000,
+    "dom": 195,
+    "lat": 38.885631,
+    "lng": -77.259119
+   },
+   {
+    "address": "1103 Desale St SW",
+    "status": "Active",
+    "list": 1910500,
+    "dom": 211,
+    "lat": 38.887925,
+    "lng": -77.251368
+   }
+  ]
  },
  "agent": {
   "lookup": "Casey Samson",
@@ -130,8 +234,8 @@
     "Finished square feet"
    ],
    [
-    "7 / 6.2",
-    "Bedrooms / baths"
+    "7 / 8",
+    "Bedrooms / baths (6 full, 2 half)"
    ],
    [
     "0.30",
@@ -212,6 +316,174 @@
      "Multi-level Trex Transcend deck and landscaped yard"
     ]
    }
+  ],
+  "deploy_to": "https://buy410johnmarshall.netlify.app",
+  "url": "https://buy410johnmarshall.netlify.app",
+  "amenities": [
+   {
+    "title": "Getting Around",
+    "items": [
+     [
+      "Vienna Metro",
+      "Orange Line terminus",
+      3.17
+     ]
+    ]
+   },
+   {
+    "title": "Every Day",
+    "items": [
+     [
+      "W&amp;OD Trail",
+      "Trail access at Mill St NE",
+      "10 min walk"
+     ],
+     [
+      "Vienna Town Green",
+      "Concerts, markets, Viva Vienna",
+      0.95
+     ],
+     [
+      "Giant Food",
+      "359 Maple Ave E",
+      1.02
+     ],
+     [
+      "Vienna Community Center",
+      "Courts, classes, town events",
+      1.24
+     ]
+    ]
+   },
+   {
+    "title": "Schools and Parks",
+    "items": [
+     [
+      "Wolftrap Elementary School",
+      "Fairfax County Public Schools",
+      "9 min walk"
+     ],
+     [
+      "Glyndon Park",
+      "Ballfields, tennis and playground",
+      "10 min walk"
+     ],
+     [
+      "James Madison High School",
+      "Fairfax County Public Schools",
+      1.65
+     ],
+     [
+      "Kilmer Middle School",
+      "Fairfax County Public Schools",
+      3.16
+     ]
+    ]
+   }
+  ],
+  "amenities_lede": "The schools are close, the trail is closer, and downtown Vienna is a walk rather than a drive.",
+  "locator_map": {
+   "title": "The Neighborhood",
+   "lede": "Wolftrap Elementary is a few streets away and the W&amp;OD Trail is a short walk south; downtown Vienna, the Town Green and Maple Avenue sit just beyond it. The arrows point to everything past the edge of the map.",
+   "center": {
+    "lat": 38.912661,
+    "lng": -77.269495,
+    "label": "410 John Marshall Dr NE"
+   },
+   "pins": [
+    {
+     "name": "Wolftrap Elementary School",
+     "sub": "Fairfax County Public Schools",
+     "lat": 38.9175151,
+     "lng": -77.2663853
+    },
+    {
+     "name": "Glyndon Park",
+     "sub": "Ballfields, tennis and playground",
+     "lat": 38.90885,
+     "lng": -77.2635884
+    },
+    {
+     "name": "Kilmer Middle School",
+     "sub": "Fairfax County Public Schools",
+     "lat": 38.9041263,
+     "lng": -77.225247
+    },
+    {
+     "name": "James Madison High School",
+     "sub": "Fairfax County Public Schools",
+     "lat": 38.8961219,
+     "lng": -77.2788162
+    },
+    {
+     "name": "W&amp;OD Trail",
+     "sub": "Trail access at Mill St NE",
+     "lat": 38.9076431,
+     "lng": -77.270593
+    },
+    {
+     "name": "Vienna Town Green",
+     "sub": "Concerts, markets, Viva Vienna",
+     "lat": 38.902941,
+     "lng": -77.2641239
+    },
+    {
+     "name": "Giant Food",
+     "sub": "359 Maple Ave E",
+     "lat": 38.9053633,
+     "lng": -77.2580414
+    },
+    {
+     "name": "Vienna Community Center",
+     "sub": "Courts, classes, town events",
+     "lat": 38.9008267,
+     "lng": -77.2603307
+    },
+    {
+     "name": "Vienna Metro",
+     "sub": "Orange Line terminus",
+     "lat": 38.877579,
+     "lng": -77.272461
+    }
+   ],
+   "arrows": [
+    [
+     132.6,
+     [
+      "Dunn Loring Metro",
+      "Orange Line &middot; 9 min"
+     ]
+    ],
+    [
+     191.3,
+     [
+      "Nottoway Park",
+      "Fairfax County park &middot; 6 min"
+     ]
+    ]
+   ]
+  },
+  "gallery": [
+   [
+    "410_John_Marshall_kitchen.jpg",
+    "The kitchen, with a large island and quartz countertops"
+   ],
+   [
+    "410_John_Marshall_family.jpg",
+    "The family room and its fireplace"
+   ],
+   [
+    "410_John_Marshall_living.jpg",
+    "The living room, off the front porch"
+   ],
+   [
+    "410_John_Marshall_dining.jpg",
+    "The dining room"
+   ],
+   [
+    "410_John_Marshall_recreation.jpg",
+    "The walk-out lower level, with fireplace and custom wet bar"
+   ]
   ]
  },
  "report_date": "Pricing as of December 1, 2024",
@@ -225,7 +497,8 @@
   "coming_soon_override": 2500000,
   "fallback_override": 2399000,
   "deep_override": 2399000,
-  "worksheet_note": "Customary and Premium from Casey's New Home Market Snapshot, Vienna, 4,526 SF, December 1, 2024 (Value Based on Sales). Dated is not on it: standard 90% of Customary. Ladder from Casey, 22 Dec 2026: Preview $2.65M, Coming Soon $2.5M, Fall Back $2.399M; no 0 Showings price given, so Fall Back is the floor."
+  "worksheet_note": "Customary and Premium from Casey's New Home Market Snapshot, Vienna, 4,526 SF, December 1, 2024 (Value Based on Sales). Dated is not on it: standard 90% of Customary. Ladder from Casey, 22 Dec 2026: Preview $2.65M, Coming Soon $2.5M, Fall Back $2.399M; no 0 Showings price given, so Fall Back is the floor.",
+  "price_floor": 2399000
  },
  "comps": {
   "rows": [
@@ -324,9 +597,143 @@
    "2533 Flint Hill Rd": 2250262,
    "1110 Drake St SW": 2189293
   },
-  "subject_value": 2295056
+  "subject_value": 2295056,
+  "list": {}
  },
- "competition": [],
+ "competition": [
+  {
+   "status": "Pending",
+   "address": "9928 Woodrow St",
+   "dom": 21,
+   "built": null,
+   "sf": 5324,
+   "lot": null,
+   "assessment": null,
+   "list": 2799900,
+   "from": "mss"
+  },
+  {
+   "status": "Active",
+   "address": "1908 Baton Dr",
+   "dom": 13,
+   "built": null,
+   "sf": 4937,
+   "lot": null,
+   "assessment": null,
+   "list": 2352350,
+   "from": "mss"
+  },
+  {
+   "status": "Active",
+   "address": "604 Tazewell Rd NW",
+   "dom": 35,
+   "built": null,
+   "sf": 3339,
+   "lot": null,
+   "assessment": null,
+   "list": 1954500,
+   "from": "mss"
+  },
+  {
+   "status": "Active",
+   "address": "604 Tapawingo Rd SW",
+   "dom": 49,
+   "built": null,
+   "sf": 3651,
+   "lot": null,
+   "assessment": null,
+   "list": 2250000,
+   "from": "mss"
+  },
+  {
+   "status": "Active",
+   "address": "703 Cottage St SW",
+   "dom": 65,
+   "built": null,
+   "sf": 6347,
+   "lot": null,
+   "assessment": null,
+   "list": 2795000,
+   "from": "mss"
+  },
+  {
+   "status": "Active",
+   "address": "8615 Acorn Cir",
+   "dom": 74,
+   "built": null,
+   "sf": 4942,
+   "lot": null,
+   "assessment": null,
+   "list": 2369000,
+   "from": "mss"
+  },
+  {
+   "status": "Active",
+   "address": "2005 Cantata Ct",
+   "dom": 86,
+   "built": null,
+   "sf": 5649,
+   "lot": null,
+   "assessment": null,
+   "list": 2999888,
+   "from": "mss"
+  },
+  {
+   "status": "Active",
+   "address": "318 Center St N",
+   "dom": 91,
+   "built": null,
+   "sf": 5222,
+   "lot": null,
+   "assessment": null,
+   "list": 2694900,
+   "from": "mss"
+  },
+  {
+   "status": "Active",
+   "address": "9435 Old Courthouse Rd",
+   "dom": 126,
+   "built": null,
+   "sf": 4248,
+   "lot": null,
+   "assessment": null,
+   "list": 2449900,
+   "from": "mss"
+  },
+  {
+   "status": "Active",
+   "address": "1022 Hillcrest Dr SW",
+   "dom": 142,
+   "built": null,
+   "sf": 4043,
+   "lot": null,
+   "assessment": null,
+   "list": 2199000,
+   "from": "mss"
+  },
+  {
+   "status": "Active",
+   "address": "1002 Avery Ct SW",
+   "dom": 195,
+   "built": null,
+   "sf": 4020,
+   "lot": null,
+   "assessment": null,
+   "list": 2500000,
+   "from": "mss"
+  },
+  {
+   "status": "Active",
+   "address": "1103 Desale St SW",
+   "dom": 211,
+   "built": null,
+   "sf": 3391,
+   "lot": null,
+   "assessment": null,
+   "list": 1910500,
+   "from": "mss"
+  }
+ ],
  "notes": [],
  "market": {
   "name": "Vienna New Homes Market",
@@ -336,7 +743,9 @@
  },
  "sold_under_values": {
   "listed": 2499000,
-  "sold": 2450000
+  "sold": 2450000,
+  "note": "Values from the December 1, 2024 pricing"
  },
- "buyer_host_url": "https://buy410johnmarshall.netlify.app"
+ "buyer_host_url": "https://buy410johnmarshall.netlify.app",
+ "competition_source": "Vienna New Homes Market Snapshot, week of December 16, 2026: the 12 active and pending homes priced closest to $2,500,000"
 }
