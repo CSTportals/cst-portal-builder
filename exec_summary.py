@@ -417,6 +417,7 @@ def pricing_html(p, h):
         # The eyebrow rides inside the headline so the box's sizes still hold.
         s = re.sub(r'<div style="[^"]*">Step One</div>\s*(<div style="[^"]*">)',
                    r'\1<small class="es-one">Step One</small>', s, count=1)
+        s = s.replace("<br>and go Temp Off", " <br>and go Temp Off", 1)
     else:
         s = re.sub(r'<div style="[^"]*">Step One</div>', "", s, count=1)
     pv = re.search(r"Preview the home at \$([\d,]+)", s)
