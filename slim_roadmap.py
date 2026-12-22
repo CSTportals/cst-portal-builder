@@ -331,7 +331,7 @@ def _comps_gauges(p, uc, dm, sr):
         avg = ((cache.get(mk.get("slug") or "") or {}).get("stats") or {}).get("avg_dom")
         avg = int(float(str(avg).strip())) if avg not in (None, "") else None
     except (ValueError, OSError):
-        avg = None
+        avg, cache = None, {}
     if avg is not None:
         import build_portal as _bp
         card = _bp.cmi_card("dom", avg, shared=True)
@@ -342,6 +342,13 @@ def _comps_gauges(p, uc, dm, sr):
             dm = card
     if dm:
         dm = head(dm)
+    if not sr:
+        # A market page with no 90-day block (New Homes; first 410 John
+        # Marshall, 22 Dec 2026): Success Rate from the MSS cache.
+        rate = str(((cache.get(mk.get("slug") or "") or {}).get("stats") or {}).get("success_rate") or "").strip()
+        if re.fullmatch(r"\d+%", rate):
+            import build_portal as _bp
+            sr = _bp.cmi_card("success_rate", rate, shared=True)
     if sr:
         sr = head(sr)
     return uc, dm, sr

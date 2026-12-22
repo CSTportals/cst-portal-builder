@@ -2302,27 +2302,27 @@
  },
  "Vienna_New_Homes_Market_Snapshot": {
   "stats": {
-   "under_contract": "69%",
-   "uc_30": "0%",
+   "under_contract": "65%",
+   "uc_30": "25%",
    "avg_dom": "44",
-   "success_rate": "40%",
+   "success_rate": "62%",
    "uc_14": "18%",
-   "control": "Buyer's"
+   "control": "Seller's"
   },
-  "refreshed_from": "mss_pages (December 9, 2026)",
-  "headline": "Vienna New Homes: None of the 5 New Listings Went Under Contract in Their First 30 Days as Buyers Remain Highly Selective",
+  "refreshed_from": "mss_pages (December 16, 2026)",
+  "headline": "Vienna New Homes: Homes That Miss the Selling Window Take More Than 20 Times as Long to Sell",
   "conditions": {
-   "headline": "Vienna New Homes: None of the 5 New Listings Went Under Contract in Their First 30 Days as Buyers Remain Highly Selective",
-   "capsule": "MOMENTUM \u2014 RED FLAG",
-   "read": "The current market confirms it: 60% of listings withdrew unsold \u2014 32 of the last 53 \u2014 and 31% of the 74 new homes standing today have no contract.",
-   "meta": "AS OF December 9, 2026",
+   "headline": "Vienna New Homes: Homes That Miss the Selling Window Take More Than 20 Times as Long to Sell",
+   "capsule": "MOMENTUM \u2014 RED FLAG, ON 4 LISTINGS",
+   "read": "The current market confirms it: 38% of listings withdrew unsold \u2014 19 of the last 50 \u2014 and 35% of the 63 new homes standing today have no contract.",
+   "meta": "AS OF December 16, 2026",
    "stats": [
     [
-     "40%",
+     "62%",
      "Success rate"
     ],
     [
-     "69%",
+     "65%",
      "Under contract"
     ],
     [
@@ -2330,14 +2330,15 @@
      "Days on market, active and pending"
     ],
     [
-     "0%",
+     "25%",
      "Under contract on homes listed 30 days"
     ]
    ],
    "flags": 1,
    "flag_color": "red",
    "flag_hex": "#B3261E",
-   "sub": "With 60% of Listings Withdrawing Unsold, Testing the Market Is a High-Risk Strategy"
+   "sub": "With 65% of Inventory Under Contract, Vienna Is in a Seller\u2019s Market",
+   "momentum": "Vienna Family year to date: sales up 21%, inventory up 46%, and 42% of this year\u2019s listings have sold"
   }
  },
  "Virginia_Run_Market_Snapshot": {

@@ -1248,6 +1248,8 @@ def lot_map(b, addr):
         '<section class="lotsec"><div class="wrap">'
         '<h2 class="st">The Lot</h2>'
         '<p class="ss">The property from above, with the lot lines drawn in gold.</p>'
+        # Casey, 22 Dec 2026 (410 John Marshall): the lot's own facts under it.
+        + (f'<p class="lot-set">{lot["setting"]}</p>' if lot.get("setting") else "") +
         '<div class="lot-tabs" role="tablist">'
         + "".join(f'<button type="button" role="tab" data-v="{k}"{" class=on" if i == 0 else ""}>{t}</button>'
                   for i, (k, t) in enumerate(tabs)) +
@@ -1263,6 +1265,7 @@ def lot_map(b, addr):
         'border:1px solid #D9CBA6;box-shadow:0 10px 28px rgba(31,42,68,.12)}'
         '.lotsec .lot-map{height:520px;display:none}.lotsec .lot-map.on{display:block}'
         '.lotsec .lot-note{text-align:center;font-size:13.5px;color:#71695A;font-style:italic;margin:12px auto 0;max-width:760px}'
+        '.lotsec .lot-set{text-align:center;font-size:16px;line-height:1.6;margin:0 auto 18px;max-width:760px}'
         '.lotsec .lot-lbl{background:#1F2A44;color:#E8C77A;border:0;font:700 13px Georgia,serif;padding:4px 9px;border-radius:4px;box-shadow:none}'
         '.lotsec .lot-dim{background:#fff;color:#1F2A44;border:1px solid #8A6A2E;font:700 13px Georgia,serif;padding:2px 7px;border-radius:4px;box-shadow:none}'
         '.lotsec .lot-lbl:before,.lotsec .lot-dim:before{display:none}'

@@ -56,6 +56,8 @@ def header_html(p, b):
     img = f'<img class="es-photo" src="{_e(photo)}" alt="{_e(addr)}">' if photo else ""
     lp = b.get("list_price")
     price = f'<div class="es-by">Offered at {_money(lp)}</div>' if lp else ""
+    if b.get("sold_for"):   # a sold home is not on offer
+        price = f'<div class="es-by">Sold for {_money(b["sold_for"])}</div>'
     return f"""<header class="es-head">{img}<div class="es-ht">
 <div class="es-eye">The Casey Samson Team &middot; Buyer Portal</div>
 <h1>Buyer Summary</h1>

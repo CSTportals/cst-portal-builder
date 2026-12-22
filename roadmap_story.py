@@ -106,6 +106,11 @@ def market_figures(p):
     if info["co"]:
         info["town"] = re.sub(r"\s+(Family|Luxury)?\s*Condos?$", "", info["town"]).strip() or info["town"]
     info["kind"] = "Condo" if info["co"] else "Town Home" if th else "Home"
+    if info.get("base", "").endswith("_New_Homes"):
+        # New construction (first 410 John Marshall, 22 Dec 2026): the page
+        # names its market "Vienna New Homes", so keep the town alone.
+        info["town"] = re.sub(r"\s+New(\s+Homes?)?$", "", info["town"]).strip() or info["town"]
+        info["kind"] = "New Home"
     if th:
         # The town home page names its market "Alexandria Family Town Homes";
         # keep the town alone and say "Town Home" in the labels instead.
@@ -188,7 +193,7 @@ def _pull_ratios(p):
     num = lambda v: float(re.sub(r"[^0-9.]", "", str(v or "")) or 0)
     uc, rest = [], []
     with open(pth, encoding="utf-8", errors="ignore") as fh:
-        rows = csv.DictReader(fh, delimiter="\t" if pth.suffix == ".txt" else ",")
+        rows = csv.DictReader(fh, delimiter="\t" if pth.suffix in (".txt", ".tsv") else ",")
         for r in rows:
             st = str(r.get("Status") or "").strip().upper()
             a = num(r.get("Tax Assessed Value"))
@@ -229,9 +234,16 @@ def missed_window(p, info=None, fig=None):
         if sf.get(key) is not None:
             d[k] = sf[key]
     t, l, w = d["times"], d["less"], d["withdraw"]
+    if l is None and info.get("kind") == "New Home" and t is not None and w is not None and t >= 2 and 0 < w <= 100:
+        return t, None, w   # New Homes pages carry no % of assessment
     if t is None or l is None or w is None or t < 2 or l <= 0 or not 0 < w <= 100:
         return None
     return t, l, w
+
+
+def less_text(l):
+    """" for N% less", or nothing when the market has no % of assessment."""
+    return "" if l is None else f" for {_e(l)}% less"
 
 
 def window_fact(pct, who):
@@ -254,7 +266,7 @@ def missed_line(p, info, fig=None):
     seg = (info.get("seg") or "").lower()
     fact = window_fact((fig or {}).get("contracts"), f"{info['town']} {seg + ' ' if seg else ''}{kind}")
     return (f'<p class="rst-mw">{fact}{_e(info["town"])} {kind} that miss the 30 day selling window take '
-            f'{_e(t)} times longer to sell for {_e(l)}% less and have a {_e(w)}% chance of withdrawing.</p>')
+            f'{_e(t)} times longer to sell{less_text(l)} and have a {_e(w)}% chance of withdrawing.</p>')
 
 
 def _e(s):
@@ -298,7 +310,7 @@ def _story(fig, town, seg, f30, kind="Home"):
     c, k, du, dr = fig["contracts"], fig["contingent"], fig["dom_uc"], fig["dom_rest"]
     s = []
     if c is not None:
-        s.append(f"{c}% of new {lst} are under contract"
+        s.append(f"{c}% of {'recent' if kind == 'New Home' else 'new'} {lst} are under contract"
                  + (f", {k}% of those contingent." if k is not None else "."))
     if du is not None and dr is not None:
         s.append(f"Homes that catch the window sell in {du} days; the rest sit {dr}.")
@@ -441,7 +453,7 @@ def block_html(p):
     return f"""<!--RST--><style>{CSS}</style>
 <section class="rst" id="two-windows"><div class="rst-in{' wide' if white else ''}">
 <h2 class="rst-h">Two Windows for {_e(town)} Sellers</h2>
-<p class="rst-seg">{_e((seg + ' ' if seg else '') + kind + 's' if (seg or att) else 'Resale Homes')} &middot; {kind + ' Resale' if att else 'Single-Family Resale'}</p>
+<p class="rst-seg">{_e((seg + ' ' if seg else '') + kind + 's' if (seg or att) else 'Resale Homes')} &middot; {'New Construction' if kind == 'New Home' else kind + ' Resale' if att else 'Single-Family Resale'}</p>
 <div class="rst-cols"><div><div class="rst-eye">Before you list</div><h3>The Listing Window</h3><b>Are buyers out?</b>
 <p>Look at the percentage of homes listed in the last 30 days that are already under contract, and the percentage of those contracts that are contingent.</p></div>
 <div><div class="rst-eye">After you launch</div><h3>The Selling Window</h3><b>How much does the selling window matter?</b>

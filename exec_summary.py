@@ -99,7 +99,7 @@ def _pull_rows(p):
     if not pth:
         return []
     with open(pth, encoding="utf-8", errors="ignore") as fh:
-        return list(csv.DictReader(fh, delimiter="\t" if pth.suffix == ".txt" else ","))
+        return list(csv.DictReader(fh, delimiter="\t" if pth.suffix in (".txt", ".tsv") else ","))
 
 
 # Close Date is left out: a pending home carries its scheduled (future) closing.
@@ -255,7 +255,8 @@ def missed_line(p, info, fig, micro):
         l, used = m["win_oa"] - m["miss_oa"], True
     if ok(m.get("sr_of")) and m.get("sr") is not None:
         w, used = 100 - m["sr"], True
-    if t is None or l is None or w is None or t < 2 or l <= 0 or not 0 < w <= 100:
+    if t is None or w is None or t < 2 or not 0 < w <= 100 or (
+            l <= 0 if l is not None else info.get("kind") != "New Home"):
         return ""
     kind = info.get("kind", "Home").lower() + "s"
     who = (f"{p.get('hero_address') or p.get('address')} micro market {kind}" if used
@@ -269,7 +270,7 @@ def missed_line(p, info, fig, micro):
         seg = (info.get("seg") or "").lower()
         fact = rs.window_fact((fig or {}).get("contracts"), f"{info['town']} {seg + ' ' if seg else ''}{kind}")
     return (f'<p class="es-mw">{fact}{_e(who)} that miss the 30 day selling window take {_e(t)} times longer '
-            f'to sell for {_e(l)}% less and have a {_e(w)}% chance of withdrawing.</p>')
+            f'to sell{rs.less_text(l)} and have a {_e(w)}% chance of withdrawing.</p>')
 
 
 # ------------------------------------------------------------ the sections
@@ -280,8 +281,9 @@ def _fig(val, unit, label, count=None):
 
 
 def _box(title, figs, gold=False):
+    _two = ' style="grid-template-columns:repeat(2,1fr)"' if len(figs) == 2 else ""
     return (f'<div class="es-box{" gold" if gold else ""}"><h4>{_e(title)}</h4>'
-            f'<div class="es-figs">{"".join(figs)}</div></div>')
+            f'<div class="es-figs"{_two}>{"".join(figs)}</div></div>')
 
 
 def windows_html(p):
@@ -292,13 +294,15 @@ def windows_html(p):
     seg = info.get("seg")
     mname = f"{info['town']} {seg + ' ' if seg else ''}{kind + ' ' if kind != 'Home' else ''}Market"
     addr = p.get("hero_address") or p.get("address")
-    micro = micro_figures(p)
+    # "exec_summary": {"micro": false}: no usable micro market pull on file.
+    es = p.get("exec_summary") if isinstance(p.get("exec_summary"), dict) else {}
+    micro = micro_figures(p) if es.get("micro", True) else None
     l30, src = _market_counts(p)
     sr = rs._success_rate(p)
     mk1 = _box(mname, [_fig(fig.get("contracts"), "%", "Last 30", l30), _fig(fig.get("dom_uc"), "", "Avg. DOM"),
-                       _fig(fig.get("oa_uc"), "%", "% of Assess")])
+                       *([_fig(fig.get("oa_uc"), "%", "% of Assess")] if fig.get("oa_uc") is not None or kind != "New Home" else [])])
     mk2 = _box(mname, [_fig(sr, "%", "Success Rate", src), _fig(fig.get("dom_rest"), "", "Avg. DOM"),
-                       _fig(fig.get("oa_rest"), "%", "% of Assess")])
+                       *([_fig(fig.get("oa_rest"), "%", "% of Assess")] if fig.get("oa_rest") is not None or kind != "New Home" else [])])
     mi1 = mi2 = ""
     mname2 = f"{addr} Micro Market"
     if micro:
