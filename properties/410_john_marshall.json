@@ -1,0 +1,106 @@
+{
+ "_draft": "NOT READY TO BUILD (22 Dec 2026): waiting on Casey's pricing worksheet (values, comps, competition). Facts from the MLS sheet VAFX2210390. Front photo is the 720x480 MLS copy with the Bright mark; replace with the originals.",
+ "address": "410 John Marshall Dr NE",
+ "city": "Vienna",
+ "state": "Virginia",
+ "state_abbr": "VA",
+ "zip": "22180",
+ "county": "Town of Vienna, Fairfax County",
+ "congestion_fees": true,
+ "prefix": "410_John_Marshall",
+ "listing_url": "410JohnMarshall.com",
+ "portal_url": "https://410johnmarshall.netlify.app",
+ "include_tracker": true,
+ "listing_status": "new",
+ "new_construction": true,
+ "property_type": "single family",
+ "asset_dir": "assets/410_John_Marshall",
+ "hero_photo": "410_John_Marshall_front.jpg",
+ "photos": [
+  "410_John_Marshall_front.jpg"
+ ],
+ "subject": {
+  "built": 2024,
+  "sf": 4544,
+  "lot": 12948,
+  "assessment": 2236080,
+  "assessment_year": 2024
+ },
+ "prior_sale": {
+  "list": 2499000,
+  "sold": 2450000,
+  "contract": "2025-01-18",
+  "closed": "2025-02-28",
+  "dom": 66,
+  "builder": "Monarch Homes"
+ },
+ "schools": {
+  "elementary": "Wolftrap Elementary School",
+  "middle": "Kilmer Middle School",
+  "high": "Madison High School"
+ },
+ "schools_source": "MLS sheet VAFX2210390",
+ "market_pull": "data/Vienna_2M_plus.tsv",
+ "local_snapshot": {
+  "skip": true
+ },
+ "story_windows": true,
+ "roadmap_sales_record": true,
+ "roadmap_title": "Gold Standard Seller Roadmap",
+ "exec_summary": true,
+ "market_map": {
+  "subject": [
+   38.912661,
+   -77.269495
+  ]
+ },
+ "agent": {
+  "lookup": "Casey Samson",
+  "display": "Casey Samson",
+  "phone": "703-508-2535",
+  "email": "casey@caseysamson.com"
+ },
+ "buyer_portal": {
+  "display_address": "410 John Marshall Dr NE",
+  "facts": [
+   [
+    "2024",
+    "Year built"
+   ],
+   [
+    "6,634",
+    "Finished square feet"
+   ],
+   [
+    "7 / 6.2",
+    "Bedrooms / baths"
+   ],
+   [
+    "0.30",
+    "Acres"
+   ]
+  ],
+  "headline": "A Monarch Homes custom home in Ayr Hill Heights, within walking distance of downtown Vienna.",
+  "schools": [
+   "Wolftrap Elementary School",
+   "Kilmer Middle School",
+   "Madison High School"
+  ],
+  "features": {
+   "The Home": [
+    "Custom home by Monarch Homes, built 2024, 6,634 finished square feet on three levels",
+    "7 bedrooms, 6 full and 2 half baths, including a main-level suite with a private deck",
+    "Kitchen with a large island, quartz countertops, GE Monogram appliances and a six-burner gas range with griddle",
+    "Owner&rsquo;s suite with walk-in closets, glass-enclosed shower, freestanding tub and dual vanities",
+    "Upper-level sitting area and laundry room",
+    "Walk-out lower level with 10-foot ceilings, linear gas fireplace and custom wet bar"
+   ],
+   "The Property and the Neighborhood": [
+    "0.30 acre lot in Ayr Hill Heights",
+    "Multi-level Trex Transcend deck and covered front porch",
+    "Two-car front-entry garage",
+    "Wolftrap, Kilmer and Madison schools"
+   ]
+  }
+ }
+}
