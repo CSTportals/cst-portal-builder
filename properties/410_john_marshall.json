@@ -56,8 +56,8 @@
  },
  "market_map": {
   "subject": [
-   38.912661,
-   -77.269495
+   38.913955,
+   -77.268888
   ],
   "solds": [
    {
@@ -326,7 +326,7 @@
      [
       "Vienna Metro",
       "Orange Line terminus",
-      3.17
+      3.27
      ]
     ]
    },
@@ -336,22 +336,22 @@
      [
       "W&amp;OD Trail",
       "Trail access at Mill St NE",
-      "10 min walk"
+      "12 min walk"
      ],
      [
       "Vienna Town Green",
       "Concerts, markets, Viva Vienna",
-      0.95
+      1.04
      ],
      [
       "Giant Food",
       "359 Maple Ave E",
-      1.02
+      1.08
      ],
      [
       "Vienna Community Center",
       "Courts, classes, town events",
-      1.24
+      1.33
      ]
     ]
    },
@@ -361,22 +361,22 @@
      [
       "Wolftrap Elementary School",
       "Fairfax County Public Schools",
-      "9 min walk"
+      "7 min walk"
      ],
      [
       "Glyndon Park",
       "Ballfields, tennis and playground",
-      "10 min walk"
+      "11 min walk"
      ],
      [
       "James Madison High School",
       "Fairfax County Public Schools",
-      1.65
+      1.75
      ],
      [
       "Kilmer Middle School",
       "Fairfax County Public Schools",
-      3.16
+      3.18
      ]
     ]
    }
@@ -386,8 +386,8 @@
    "title": "The Neighborhood",
    "lede": "Wolftrap Elementary is a few streets away and the W&amp;OD Trail is a short walk south; downtown Vienna, the Town Green and Maple Avenue sit just beyond it. The arrows point to everything past the edge of the map.",
    "center": {
-    "lat": 38.912661,
-    "lng": -77.269495,
+    "lat": 38.913955,
+    "lng": -77.268888,
     "label": "410 John Marshall Dr NE"
    },
    "pins": [
@@ -484,7 +484,76 @@
     "410_John_Marshall_recreation.jpg",
     "The walk-out lower level, with fireplace and custom wet bar"
    ]
-  ]
+  ],
+  "lot": {
+   "pin": "0382 03 0011A",
+   "area_sf": 12948,
+   "zoom": 18.75,
+   "source": "Fairfax County GIS parcels (22 Dec 2026); size per the assessor on MLS VAFX2210390",
+   "polygon": [
+    [
+     38.9138988,
+     -77.2686011
+    ],
+    [
+     38.9138817,
+     -77.2686264
+    ],
+    [
+     38.9138643,
+     -77.2686513
+    ],
+    [
+     38.9138467,
+     -77.268676
+    ],
+    [
+     38.9138288,
+     -77.2687003
+    ],
+    [
+     38.9138106,
+     -77.2687243
+    ],
+    [
+     38.9137922,
+     -77.268748
+    ],
+    [
+     38.9137735,
+     -77.2687713
+    ],
+    [
+     38.9137546,
+     -77.2687943
+    ],
+    [
+     38.9137354,
+     -77.2688169
+    ],
+    [
+     38.9137326,
+     -77.2688201
+    ],
+    [
+     38.913998,
+     -77.2691864
+    ],
+    [
+     38.9140026,
+     -77.2691807
+    ],
+    [
+     38.9141562,
+     -77.2689873
+    ],
+    [
+     38.9141914,
+     -77.2689429
+    ]
+   ],
+   "setting": "0.30 acre in Ayr Hill Heights, within walking distance of downtown Vienna. Mature evergreens frame the covered front porch for privacy, and the landscaped backyard has a multi-level Trex Transcend deck. The driveway holds four cars, with two more in the garage."
+  }
  },
  "report_date": "Pricing as of December 1, 2024",
  "values": {
@@ -747,5 +816,6 @@
   "note": "Values from the December 1, 2024 pricing"
  },
  "buyer_host_url": "https://buy410johnmarshall.netlify.app",
- "competition_source": "Vienna New Homes Market Snapshot, week of December 16, 2026: the 12 active and pending homes priced closest to $2,500,000"
+ "competition_source": "Vienna New Homes Market Snapshot, week of December 16, 2026: the 12 active and pending homes priced closest to $2,500,000",
+ "lot_open": true
 }
