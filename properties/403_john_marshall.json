@@ -539,10 +539,33 @@
   },
   "sold_for": 1383000
  },
+ "market_local": {
+  "label": "Vienna Family Market &mdash; 527 sales under 3,500 SF",
+  "cells": [
+   [
+    "9.5",
+    "Avg days on market (best 90%, 474 of 527)"
+   ],
+   [
+    "100.7%",
+    "Of original list price"
+   ],
+   [
+    "56%",
+    "Sold in the first week (297 of 527)"
+   ],
+   [
+    "50%",
+    "Sold above list price (261 of 527)"
+   ]
+  ],
+  "source": "MLS Bright, every closed Vienna sale in the size band, Jan 2025 to Oct 2026, Casey Samson listings excluded. Over-asking measured from the ORIGINAL list price; days on market averaged after dropping the slowest 10% of sales on both sides."
+ },
  "track_record": "Track_Record_Under_3500",
  "team_stats_title": "The Casey Samson Team &mdash; Homes Sold Under 3,500 SF",
  "local_snapshot": {
-  "skip": true
+  "ref": "2026-10-18",
+  "pull": "market_pulls/403_John_Marshall.txt"
  },
  "overrides": {
   "coming_soon": 1299999
@@ -643,17 +666,5 @@
     "lng": -77.2781859
    }
   ]
- },
- "market_pull": "market_pulls/403_John_Marshall.txt",
- "roadmap_title": "Gold Standard Seller Roadmap",
- "story_windows": true,
- "roadmap_sales_record": true,
- "buyer_host_url": "https://buyjohnmarshall.netlify.app",
- "sold_under_values": {
-  "listed": 1299999,
-  "sold": 1383000
- },
- "exec_summary": {
-  "best_way_example": "This home was listed at $1.3M and sold for $1.383M."
  }
 }
