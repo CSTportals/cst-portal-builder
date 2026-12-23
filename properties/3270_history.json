@@ -248,6 +248,9 @@
    "from": "mss"
   }
  ],
+ "local_snapshot": {
+  "skip": true
+ },
  "notes": [],
  "zillow_compare": true,
  "market_map": {
