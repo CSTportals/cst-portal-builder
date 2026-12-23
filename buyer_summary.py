@@ -140,6 +140,19 @@ def distances_html(b, n):
 <div class="bs-dgs" style="grid-template-columns:repeat({len(groups)},1fr)">{cols}</div></section>"""
 
 
+def two_lists(lis, cls=""):
+    """The items as two lists side by side. Casey, 23 Dec 2026: "print only
+    prints one side of features" -- Safari ignores CSS columns when it prints,
+    so the left and right halves are separate lists in a grid. A heading item
+    (bs-shd) never ends the left list."""
+    n = (len(lis) + 1) // 2
+    while n > 1 and "bs-shd" in lis[n - 1]:
+        n -= 1
+    c = f"bs-li {cls}".strip()
+    return (f'<div class="bs-2col"><ul class="{c}">{"".join(lis[:n])}</ul>'
+            f'<ul class="{c}">{"".join(lis[n:])}</ul></div>')
+
+
 def upgrades_html(b):
     f = b.get("features") or {}
     ups = next((v for k, v in f.items() if "update" in k.lower() or "improve" in k.lower()), [])
@@ -149,10 +162,11 @@ def upgrades_html(b):
     sch = b.get("schools") or []
     if not (ups or sch):
         return ""
-    li = "".join(f"<li>{_raw(x)}</li>" for x in ups)
-    sc = ("<li class=\"bs-shd\">Schools</li>" + "".join(f"<li>{_raw(x)}</li>" for x in sch)) if sch else ""
+    lis = [f"<li>{_raw(x)}</li>" for x in ups]
+    if sch:
+        lis += ['<li class="bs-shd">Schools</li>'] + [f"<li>{_raw(x)}</li>" for x in sch]
     return f"""<section class="es-sec bs-ups"><div class="es-sh">{head}</div>
-<ul class="bs-2col">{li}{sc}</ul></section>"""
+{two_lists(lis)}</section>"""
 
 
 def loves_html(b):
@@ -160,7 +174,7 @@ def loves_html(b):
     if not lv:
         return ""
     return f"""<section class="es-sec bs-loves"><div class="es-sh">What the Owners Love</div>
-<ul class="bs-2col bs-love">{"".join(f"<li>{_raw(x)}</li>" for x in lv)}</ul></section>"""
+{two_lists([f"<li>{_raw(x)}</li>" for x in lv], "bs-love")}</section>"""
 
 
 def contact_html(p, b, h):
@@ -201,7 +215,8 @@ CSS = """
 .bs-v small{display:block;font:700 12px Georgia,serif;letter-spacing:.14em;text-transform:uppercase;color:#6b6252}
 .bs-v b{display:block;font:700 36px 'Playfair Display',Georgia,serif;color:#957A3E;margin:8px 0 4px}
 .bs-v em{display:block;font:italic 13px Georgia,serif;color:#6b6252}
-.bs-2col{columns:2;column-gap:28px;margin:0;padding:0;list-style:none;font:14px/1.45 Georgia,serif;color:#142736}
+.bs-2col{display:grid;grid-template-columns:1fr 1fr;gap:0 28px;align-items:start;font:14px/1.45 Georgia,serif;color:#142736}
+.bs-li{list-style:none;margin:0;padding:0}
 .bs-2col li{break-inside:avoid;border-bottom:1px solid #EEE8DA;padding:4px 0}
 .bs-2col li.bs-shd{font:700 12px Georgia,serif;letter-spacing:.12em;text-transform:uppercase;color:#8A6A2E;border:0;padding-top:8px}
 .bs-love li{border-left:2px solid #E3DCCB;border-bottom:0;padding:3px 0 3px 10px;margin:3px 0}
@@ -210,7 +225,7 @@ CSS = """
 .bs-dg h5{font:700 12px Georgia,serif;letter-spacing:.12em;text-transform:uppercase;color:#8A6A2E;margin:0 0 4px;border-bottom:2px solid #B59A50;padding-bottom:4px}
 .bs-dg ul{list-style:none;margin:0;padding:0;font:14px/1.4 Georgia,serif;color:#142736}
 .bs-dg li{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid #EEE8DA;padding:4px 0}.bs-dg li b{white-space:nowrap;color:#957A3E}
-@media (max-width:700px){.bs-t{min-width:560px}.bs-facts{grid-template-columns:repeat(4,1fr);row-gap:8px}.bs-fhs,.bs-vs,.bs-dgs{grid-template-columns:1fr!important}.bs-2col{columns:1}.bs-t{font-size:12px}}
+@media (max-width:700px){.bs-t{min-width:560px}.bs-facts{grid-template-columns:repeat(4,1fr);row-gap:8px}.bs-fhs,.bs-vs,.bs-dgs{grid-template-columns:1fr!important}.bs-2col{grid-template-columns:1fr}.bs-t{font-size:12px}}
 @media print{
  /* each page centred top to bottom on the sheet (Casey, 21 Dec); 9.35 in is the tallest
     box Safari's sheet is known to hold, and the PDF re-centres on Chrome's full 10.2 in */
@@ -228,7 +243,7 @@ CSS = """
  .bs-v{padding:15px 12px}.bs-v small{font-size:11.5px}.bs-v b{font-size:34px}.bs-vs{gap:18px;padding:12px 36px}
  .bs-vband{padding:10px 16px 8px}.bs-vt{font-size:22px}.bs-vm{font-size:12.5px}
  .bs-vband,.bs-vs{-webkit-print-color-adjust:exact;print-color-adjust:exact}
- .bs-2col{font-size:13.5px;line-height:1.4}.bs-2col li{padding:3px 0}.bs-2col li.bs-shd{padding-top:5px}
+ .bs-2col{grid-template-columns:1fr 1fr;font-size:13.5px;line-height:1.4}.bs-2col li{padding:3px 0}.bs-2col li.bs-shd{padding-top:5px}
  .bs-love li{margin:4px 0;padding:1px 0 1px 10px}
  .bs-dg ul{font-size:13.5px;line-height:1.4}.bs-dg li{padding:4px 0}.bs-dgs{gap:10px 22px}
  .es-p2 .es-foot{margin-top:22px;padding:12px}.es-p2 .es-fh{font-size:12px}.es-p2 .es-fc{font-size:14px}.es-p2 .es-fco{font-size:11px}
