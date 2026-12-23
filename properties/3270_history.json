@@ -406,6 +406,9 @@
  "roadmap_title": "Gold Standard Seller Roadmap",
  "roadmap_sales_record": true,
  "story_windows": true,
+ "story_figures": {
+  "oa_rest": 104
+ },
  "agent": {
   "lookup": "Casey Samson",
   "display": "Casey Samson",
