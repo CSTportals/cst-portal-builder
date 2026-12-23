@@ -1,0 +1,715 @@
+{
+ "address": "3270 History Dr",
+ "city": "Oakton",
+ "state": "Virginia",
+ "state_abbr": "VA",
+ "zip": "22124",
+ "county": "Fairfax County",
+ "congestion_fees": false,
+ "report_date": "Wednesday, December 23, 2026",
+ "prefix": "3270_History",
+ "listing_url": "3270History.com",
+ "portal_url": "https://3270history.netlify.app",
+ "include_tracker": true,
+ "listing_status": "new",
+ "property_type": "single family",
+ "asset_dir": "assets/3270_History",
+ "hero_photo": "3270_History_front.jpg",
+ "photos": [
+  "3270_History_front.jpg"
+ ],
+ "seller_names": "Neal and Melissa",
+ "subject": {
+  "built": 1987,
+  "sf": 2900,
+  "lot": 27251,
+  "assessment": 1245000
+ },
+ "values": {
+  "dated": 1376919,
+  "customary": 1529910,
+  "customary_list": null,
+  "premium": 1652303,
+  "upgrades": 0,
+  "preview_override": 1600000,
+  "coming_soon_override": 1550000,
+  "fallback_override": 1500000,
+  "deep_override": 1450000,
+  "worksheet_note": "CST worksheet dated Wednesday, December 23, 2026 (3270 History Dr, Oakton, Waples Mill Estates). Values: Functional Issues $0, Dated $1,376,919, Customary $1,529,910, Premium $1,652,303, Extraordinary Upgrades $0. New listing line: Preview $1,600,000, Coming Soon $1,550,000, Fall Back $1,500,000, 0 Showings $1,450,000. Recovery line has labels only, and the Agent 360 shows no listing since the 2012 sale, so built as a new listing. Lot is the tax record's 27,251 sq ft (worksheet shows 27,521). COMPS: on the last four rows (11440 Norwegian Mill, 11737 English Mill, 11151 Conestoga, 2924 Oakbury) the worksheet's Sales Price and Customary columns hold other figures ($1,425,990 / $75,990; $1,317,196 / $18,196; $1,271,106 / $6,106; $1,265,884 / $884; the second is the first minus list). Their closed prices here are the MSS's: $1,360,000, $1,300,000, $1,235,000, $1,200,000; the worksheet's own Price Range average ($1,439,324, from Palmer, Weisiger, Pommel and Norwegian Mill) only works with $1,360,000. Customary is left blank on those four. The Waples Mill Estates row is empty (#DIV/0!) and left out; % under contract and success rate show #REF!, so the gauges read the MSS. COMPETITION: none on the worksheet; the actives and contracts are the six homes on the Oakton Family MSS page (December 16, 2026)."
+ },
+ "comps": {
+  "rows": [
+   [
+    "11404 Green Moor Ln",
+    1994,
+    3681,
+    20909,
+    1362510,
+    1560000
+   ],
+   [
+    "10160 Palmer Dr",
+    1996,
+    3415,
+    11212,
+    1437970,
+    1547296
+   ],
+   [
+    "10855 Weisiger Ln",
+    1979,
+    2768,
+    37604,
+    1202680,
+    1450000
+   ],
+   [
+    "2817 Berryland Dr",
+    1984,
+    2608,
+    87217,
+    1428040,
+    1440000
+   ],
+   [
+    "3202 Pommel Ct",
+    1979,
+    2890,
+    21775,
+    1039080,
+    1400000
+   ],
+   [
+    "11440 Norwegian Mill Ct",
+    1986,
+    2762,
+    36701,
+    1228240,
+    1360000
+   ],
+   [
+    "11737 English Mill Ct",
+    1985,
+    2928,
+    28582,
+    1023950,
+    1300000
+   ],
+   [
+    "11151 Conestoga Ct",
+    1976,
+    2800,
+    21057,
+    1076510,
+    1235000
+   ],
+   [
+    "2924 Oakbury Ct",
+    1987,
+    2236,
+    3300,
+    1073840,
+    1200000
+   ]
+  ],
+  "customary": {
+   "11404 Green Moor Ln": 1632126,
+   "10160 Palmer Dr": 1680106,
+   "10855 Weisiger Ln": 1362752,
+   "2817 Berryland Dr": 1510255,
+   "3202 Pommel Ct": 1279422
+  },
+  "dom": {
+   "11404 Green Moor Ln": 43,
+   "10160 Palmer Dr": 5,
+   "10855 Weisiger Ln": 7,
+   "2817 Berryland Dr": 23,
+   "3202 Pommel Ct": 2,
+   "11440 Norwegian Mill Ct": 3,
+   "11737 English Mill Ct": 5,
+   "11151 Conestoga Ct": 14,
+   "2924 Oakbury Ct": 21
+  },
+  "list": {
+   "11404 Green Moor Ln": 1625000,
+   "10160 Palmer Dr": 1491000,
+   "10855 Weisiger Ln": 1450000,
+   "2817 Berryland Dr": 1499999,
+   "3202 Pommel Ct": 1295000,
+   "11440 Norwegian Mill Ct": 1350000,
+   "11737 English Mill Ct": 1299000,
+   "11151 Conestoga Ct": 1265000,
+   "2924 Oakbury Ct": 1265000
+  },
+  "summary": [
+   [
+    "Age &amp; Size &mdash; 4 sales",
+    1982,
+    2774,
+    28083,
+    1047888,
+    1316188
+   ],
+   [
+    "Price Range &mdash; 4 sales",
+    1985,
+    2959,
+    26823,
+    1226993,
+    1439324
+   ]
+  ],
+  "summary_ppsf": {
+   "Age &amp; Size &mdash; 4 sales": {
+    "ppsf": 548
+   },
+   "Price Range &mdash; 4 sales": {
+    "ppsf": 507
+   }
+  },
+  "summary_customary": {
+   "Age &amp; Size &mdash; 4 sales": 1589848,
+   "Price Range &mdash; 4 sales": 1469972
+  },
+  "subject_value": 1529910
+ },
+ "market": {
+  "name": "Oakton Family Market",
+  "slug": "Oakton_Family_Market_Snapshot",
+  "stats": null,
+  "absorption": null
+ },
+ "competition_source": "Oakton Family Market Snapshot, week of December 16, 2026",
+ "competition": [
+  {
+   "status": "Active Under Contract",
+   "address": "2822 Bree Hill Rd",
+   "dom": 35,
+   "built": null,
+   "sf": 2080,
+   "lot": null,
+   "assessment": null,
+   "list": 850000,
+   "from": "mss"
+  },
+  {
+   "status": "Active Under Contract",
+   "address": "11328 Vale Rd",
+   "dom": 252,
+   "built": null,
+   "sf": 1512,
+   "lot": null,
+   "assessment": null,
+   "list": 1010000,
+   "from": "mss"
+  },
+  {
+   "status": "Active",
+   "address": "11709 Vale Rd",
+   "dom": 37,
+   "built": null,
+   "sf": 3088,
+   "lot": null,
+   "assessment": null,
+   "list": 1349000,
+   "from": "mss"
+  },
+  {
+   "status": "Active",
+   "address": "12001 Waples Mill Rd",
+   "dom": 55,
+   "built": null,
+   "sf": 1248,
+   "lot": null,
+   "assessment": null,
+   "list": 765000,
+   "from": "mss"
+  },
+  {
+   "status": "Active",
+   "address": "2530 Leeds Rd",
+   "dom": 78,
+   "built": null,
+   "sf": 2390,
+   "lot": null,
+   "assessment": null,
+   "list": 1425000,
+   "from": "mss"
+  },
+  {
+   "status": "Active",
+   "address": "11201 Stuart Mill Rd",
+   "dom": 140,
+   "built": null,
+   "sf": 1792,
+   "lot": null,
+   "assessment": null,
+   "list": 2900000,
+   "from": "mss"
+  }
+ ],
+ "notes": [],
+ "zillow_compare": true,
+ "market_map": {
+  "subject": [
+   38.879259,
+   -77.344919
+  ],
+  "subject_dir": "bottom",
+  "subject_dir_solds": "bottom",
+  "solds": [
+   {
+    "address": "11404 Green Moor Ln",
+    "sale": 1560000,
+    "list": 1625000,
+    "orig_list": 1625000,
+    "dom": 43,
+    "status": "Sold",
+    "lat": 38.900677,
+    "lng": -77.3423
+   },
+   {
+    "address": "10160 Palmer Dr",
+    "sale": 1547296,
+    "list": 1491000,
+    "orig_list": 1491000,
+    "dom": 5,
+    "status": "Sold",
+    "lat": 38.88062,
+    "lng": -77.298226
+   },
+   {
+    "address": "10855 Weisiger Ln",
+    "sale": 1450000,
+    "list": 1450000,
+    "orig_list": 1450000,
+    "dom": 7,
+    "status": "Sold",
+    "lat": 38.902956,
+    "lng": -77.322645
+   },
+   {
+    "address": "2817 Berryland Dr",
+    "sale": 1440000,
+    "list": 1499999,
+    "orig_list": 1499999,
+    "dom": 23,
+    "status": "Sold",
+    "lat": 38.89603,
+    "lng": -77.327541
+   },
+   {
+    "address": "3202 Pommel Ct",
+    "sale": 1400000,
+    "list": 1295000,
+    "orig_list": 1295000,
+    "dom": 2,
+    "status": "Sold",
+    "lat": 38.888968,
+    "lng": -77.358838
+   },
+   {
+    "address": "11440 Norwegian Mill Ct",
+    "sale": 1360000,
+    "list": 1350000,
+    "orig_list": 1350000,
+    "dom": 3,
+    "status": "Sold",
+    "lat": 38.882827,
+    "lng": -77.345369
+   },
+   {
+    "address": "11737 English Mill Ct",
+    "sale": 1300000,
+    "list": 1299000,
+    "orig_list": 1299000,
+    "dom": 5,
+    "status": "Sold",
+    "lat": 38.882232,
+    "lng": -77.349736
+   },
+   {
+    "address": "11151 Conestoga Ct",
+    "sale": 1235000,
+    "list": 1265000,
+    "orig_list": 1265000,
+    "dom": 14,
+    "status": "Sold",
+    "lat": 38.871938,
+    "lng": -77.332199
+   },
+   {
+    "address": "2924 Oakbury Ct",
+    "sale": 1200000,
+    "list": 1265000,
+    "orig_list": 1265000,
+    "dom": 21,
+    "status": "Sold",
+    "lat": 38.878745,
+    "lng": -77.309946
+   }
+  ],
+  "listings": [
+   {
+    "address": "2822 Bree Hill Rd",
+    "status": "Active Under Contract",
+    "list": 850000,
+    "dom": 35,
+    "lat": 38.90615,
+    "lng": -77.349564
+   },
+   {
+    "address": "11328 Vale Rd",
+    "status": "Active Under Contract",
+    "list": 1010000,
+    "dom": 252,
+    "lat": 38.897087,
+    "lng": -77.338803
+   },
+   {
+    "address": "11709 Vale Rd",
+    "status": "Active",
+    "list": 1349000,
+    "dom": 37,
+    "lat": 38.890444,
+    "lng": -77.349857
+   },
+   {
+    "address": "12001 Waples Mill Rd",
+    "status": "Active",
+    "list": 765000,
+    "dom": 55,
+    "lat": 38.877359,
+    "lng": -77.360811
+   },
+   {
+    "address": "2530 Leeds Rd",
+    "status": "Active",
+    "list": 1425000,
+    "dom": 78,
+    "lat": 38.908847,
+    "lng": -77.316454
+   },
+   {
+    "address": "11201 Stuart Mill Rd",
+    "status": "Active",
+    "list": 2900000,
+    "dom": 140,
+    "lat": 38.913872,
+    "lng": -77.335087
+   }
+  ]
+ },
+ "roadmap_title": "Gold Standard Seller Roadmap",
+ "roadmap_sales_record": true,
+ "story_windows": true,
+ "agent": {
+  "lookup": "Casey Samson",
+  "display": "Casey Samson",
+  "phone": "703-508-2535",
+  "email": "casey@caseysamson.com"
+ },
+ "buyer_portal": {
+  "live": true,
+  "display_address": "3270 History Drive",
+  "asset_dir": "assets/3270_History/buyer",
+  "hero_photo": "3270_History_front.jpg",
+  "pricing_pdf": "3270_History_Buyer_Report.pdf",
+  "facts": [
+   [
+    "4",
+    "Bedrooms"
+   ],
+   [
+    "3.5",
+    "Baths"
+   ],
+   [
+    "2,900",
+    "Above grade SF"
+   ],
+   [
+    "0.63",
+    "Acres"
+   ],
+   [
+    "1987",
+    "Year built"
+   ]
+  ],
+  "url": "https://buyhistory.netlify.app",
+  "deploy_to": "https://buyhistory.netlify.app",
+  "list_price": 1550000,
+  "status_line": "Coming Soon",
+  "contacts": {
+   "names": "Casey Samson",
+   "team": "The Casey Samson Team &middot; Samson Properties",
+   "lines": [
+    [
+     "Casey Samson",
+     "703-508-2535",
+     "Casey@caseysamson.com"
+    ]
+   ],
+   "office": "Samson Properties &middot; Northern Virginia"
+  },
+  "headline": "A 1987 brick colonial in Waples Mill Estates with 4 bedrooms, 3.5 baths and a walkout lower level on 0.63 acre, a quarter mile from Waples Mill Elementary.",
+  "highlights": [
+   "Built 1987",
+   "2,900 SF above grade",
+   "4 bedrooms, 3.5 baths",
+   "0.63 acre lot",
+   "Two-car attached garage"
+  ],
+  "feature_headlines": [
+   {
+    "head": "Brick Center-Hall Colonial",
+    "sub": [
+     "2,900 square feet above grade on two levels",
+     "Living room, dining room and library on the main level",
+     "Built in 1987"
+    ]
+   },
+   {
+    "head": "Four Bedrooms Upstairs",
+    "sub": [
+     "Primary bedroom with its own bath",
+     "Three more bedrooms and a second full bath",
+     "Half bath on the main level"
+    ]
+   },
+   {
+    "head": "Walkout Lower Level",
+    "sub": [
+     "815 square foot recreation room",
+     "Third full bath",
+     "Daylight windows and rear entrance"
+    ]
+   },
+   {
+    "head": "0.63 Acre in Waples Mill Estates",
+    "sub": [
+     "A quarter mile from Waples Mill Elementary",
+     "Mature trees and a deep front lawn",
+     "Fair Oaks shopping under two miles away"
+    ]
+   }
+  ],
+  "features": {
+   "Top Features": [
+    "4 bedrooms, 3 full baths and 1 half bath",
+    "2,900 square feet above grade",
+    "815 square foot lower-level recreation room",
+    "Walkout lower level with rear entrance",
+    "Family room with fireplace",
+    "Library on the main level",
+    "Eat-in kitchen with island"
+   ],
+   "The Property and the Neighborhood": [
+    "27,251 square foot lot (0.63 acre)",
+    "Brick exterior",
+    "Attached two-car side-entry garage",
+    "Deck and patio area",
+    "Waples Mill Estates",
+    "Public water, central air",
+    "Waples Mill, Franklin and Oakton schools"
+   ]
+  },
+  "schools": [
+   "Waples Mill Elementary School",
+   "Franklin Middle School",
+   "Oakton High School"
+  ],
+  "lot": {
+   "pin": "0462 13 0925",
+   "area_sf": 27251,
+   "source": "Fairfax County tax record (Tax ID 0462 13 0925, Waples Mill Estates Lot 925, Section 9; 0.6256 acres). Parcel outline not yet on file."
+  },
+  "amenities_lede": "Waples Mill Elementary and Waples Mill Meadow Park are around the corner, with Fair Oaks Mall, Fairfax Corner and I-66 just to the south.",
+  "amenities": [
+   {
+    "title": "Getting Around",
+    "items": [
+     [
+      "Vienna Metro",
+      "Orange Line",
+      3.91
+     ],
+     [
+      "Dulles International",
+      "IAD",
+      7.7
+     ],
+     [
+      "Reagan National",
+      "DCA",
+      16.3
+     ]
+    ]
+   },
+   {
+    "title": "Dining",
+    "items": [
+     [
+      "Coastal Flats",
+      "Fairfax Corner",
+      1.6
+     ],
+     [
+      "P.J. Skidoos",
+      "Fairfax Boulevard",
+      3.29
+     ]
+    ]
+   },
+   {
+    "title": "Shopping and Every Day",
+    "items": [
+     [
+      "Fair Oaks Mall",
+      "Regional mall",
+      1.28
+     ],
+     [
+      "Fairfax Towne Center",
+      "Shops and dining",
+      1.49
+     ],
+     [
+      "Fairfax Corner",
+      "Shops and dining",
+      1.61
+     ],
+     [
+      "Whole Foods Market",
+      "East Market at Fair Lakes",
+      2.3
+     ],
+     [
+      "Oakton Library",
+      "Lynnhaven Place",
+      2.3
+     ],
+     [
+      "Oakton Shopping Center",
+      "Hunter Mill Road",
+      2.43
+     ]
+    ]
+   },
+   {
+    "title": "Schools and Parks",
+    "items": [
+     [
+      "Waples Mill Elementary",
+      "Fairfax County Public Schools",
+      0.25
+     ],
+     [
+      "Waples Mill Meadow Park",
+      "Fairfax County park",
+      0.54
+     ],
+     [
+      "Ox Hill Battlefield Park",
+      "Civil War site and trail",
+      1.69
+     ],
+     [
+      "Oakton High School",
+      "Fairfax County Public Schools",
+      3.38
+     ],
+     [
+      "Franklin Middle School",
+      "Fairfax County Public Schools",
+      4.52
+     ]
+    ]
+   }
+  ],
+  "locator_map": {
+   "title": "The Neighborhood",
+   "lede": "Waples Mill Elementary is a quarter mile south, with Fair Oaks and Fairfax Corner just beyond. The arrows point to everything past the edge of the map.",
+   "center": {
+    "lat": 38.879259,
+    "lng": -77.344919,
+    "label": "3270 History Dr"
+   },
+   "pins": [
+    {
+     "name": "Waples Mill Elementary",
+     "sub": "Fairfax County Public Schools",
+     "lat": 38.8757,
+     "lng": -77.34472
+    },
+    {
+     "name": "Waples Mill Meadow Park",
+     "sub": "Fairfax County park",
+     "lat": 38.87285,
+     "lng": -77.33907
+    },
+    {
+     "name": "Fair Oaks Mall",
+     "sub": "Regional mall",
+     "lat": 38.86377,
+     "lng": -77.35789
+    },
+    {
+     "name": "Fairfax Towne Center",
+     "sub": "Shops and dining",
+     "lat": 38.86596,
+     "lng": -77.36683
+    },
+    {
+     "name": "Fairfax Corner",
+     "sub": "Shops and dining",
+     "lat": 38.85838,
+     "lng": -77.3581
+    },
+    {
+     "name": "Coastal Flats",
+     "sub": "Fairfax Corner",
+     "lat": 38.85786,
+     "lng": -77.35638
+    },
+    {
+     "name": "Ox Hill Battlefield Park",
+     "sub": "Civil War site and trail",
+     "lat": 38.8649,
+     "lng": -77.37028
+    }
+   ],
+   "arrows": [
+    [
+     91,
+     [
+      "Vienna Metro",
+      "Orange Line &middot; 3.9 mi"
+     ]
+    ],
+    [
+     82,
+     [
+      "Oakton Shopping Center",
+      "Hunter Mill Road &middot; 2.4 mi"
+     ]
+    ],
+    [
+     312,
+     [
+      "Dulles International",
+      "IAD &middot; 7.7 mi"
+     ]
+    ],
+    [
+     97,
+     [
+      "Reagan National",
+      "DCA &middot; 16.3 mi"
+     ]
+    ]
+   ]
+  }
+ }
+}
