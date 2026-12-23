@@ -88,7 +88,8 @@ def parse_mssed(raw):
     t = txt(raw)
     st = {
         "under_contract": uc_from_text(t),
-        "uc_30": grab(t, r'New Listings Under Contract (\d+%)') or grab(t, r'Under Contract \(Last 30 Days\) (\d+%)'),
+        # "0% no new listings in the last 30 days" is not a 0% result: there was nothing to sell.
+        "uc_30": None if re.search(r'New Listings Under Contract 0% no new listings', t) else grab(t, r'New Listings Under Contract (\d+%)') or grab(t, r'Under Contract \(Last 30 Days\) (\d+%)'),
         "avg_dom": grab(t, r'Avg\. Days on Market (\d+)'),
         "success_rate": grab(t, r'Success Rate (\d+%) (?:\d+ sales|\d+ of \d+ listings)') or grab(t, r'Success Rate (\d+%)'),
     }
@@ -166,6 +167,8 @@ def main():
             no_uc.append(slug)
         e = cache.setdefault(slug, {})
         old = e.get("stats") or {}
+        if mssed and not st.get("uc_30"):
+            old.pop("uc_30", None)   # never carry last week's share over a week with no new listings
         old.update(st)
         e["stats"] = old
         if head:

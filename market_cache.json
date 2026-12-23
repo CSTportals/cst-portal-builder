@@ -482,7 +482,6 @@
    "uc_14": "7%",
    "success_rate": "52%",
    "control": "Buyer's",
-   "uc_30": "0%",
    "avg_dom": "105"
   },
   "absorption": {
@@ -513,7 +512,7 @@
      "Days on market, active and pending"
     ],
     [
-     "0%",
+     "",
      "Under contract on homes listed 30 days"
     ]
    ],
@@ -528,7 +527,6 @@
  "Centreville_Luxury_Market_Snapshot": {
   "stats": {
    "market": "Centreville",
-   "uc_30": "0%",
    "under_contract": "40%",
    "avg_dom": "73",
    "uc_14": "0%",
@@ -555,7 +553,7 @@
      "Days on market, active and pending"
     ],
     [
-     "0%",
+     "",
      "Under contract on homes listed 30 days"
     ]
    ],
@@ -1818,43 +1816,42 @@
  },
  "Oakton_Family_Market_Snapshot": {
   "stats": {
-   "under_contract": "56%",
-   "uc_30": "75%",
-   "avg_dom": "36",
+   "under_contract": "33%",
+   "avg_dom": "38",
    "success_rate": "92%",
    "uc_14": "17%",
-   "control": "Neutral"
+   "control": "Buyer's"
   },
-  "refreshed_from": "mss_pages (December 9, 2026)",
-  "headline": "Oakton Family Homes: 75% of New Listings Went Under Contract \u2014 3 of 4, Too Small a Sample to Read the Selling Window",
+  "refreshed_from": "mss_pages (December 16, 2026)",
+  "headline": "Oakton Family Homes: Oakton Has 33% More Family Homes for Sale Than Last Year",
   "conditions": {
-   "headline": "Oakton Family Homes: 75% of New Listings Went Under Contract \u2014 3 of 4, Too Small a Sample to Read the Selling Window",
-   "capsule": "MOMENTUM \u2014 RED HOT, ON 4 LISTINGS",
-   "read": "Despite strong momentum, 8% of listings withdrew unsold \u2014 2 of the last 26 \u2014 and 44% of the 9 homes standing today have no contract \u2014 a neutral market.",
-   "meta": "AS OF December 9, 2026",
+   "headline": "Oakton Family Homes: Oakton Has 33% More Family Homes for Sale Than Last Year",
+   "capsule": "CURRENT MARKET \u2014 YELLOW FLAG",
+   "read": "8% of listings withdrew unsold \u2014 2 of the last 24 \u2014 and 67% of the 6 homes standing today have no contract \u2014 a buyer\u2019s market.",
+   "meta": "AS OF December 16, 2026",
    "stats": [
     [
      "92%",
      "Success rate"
     ],
     [
-     "56%",
+     "33%",
      "Under contract"
     ],
     [
-     "36",
+     "38",
      "Days on market, active and pending"
     ],
     [
-     "75%",
+     "",
      "Under contract on homes listed 30 days"
     ]
    ],
    "flags": 1,
-   "flag_color": "red",
-   "flag_hex": "#B3261E",
-   "sub": "With 56% of Inventory Under Contract, Oakton Is in a Neutral Market",
-   "momentum": "Oakton Family year to date: sales up 37%, inventory up 11%, and 95% of this year\u2019s listings have sold"
+   "flag_color": "yellow",
+   "flag_hex": "#F2C117",
+   "sub": "Sales Are Up 31% Over the Same Period",
+   "momentum": "Momentum: no new listings in the last 30 days."
   }
  },
  "Oakton_Market_Snapshot": {
@@ -1987,7 +1984,6 @@
  "Purcellville_Luxury_Market_Snapshot": {
   "stats": {
    "under_contract": "40%",
-   "uc_30": "0%",
    "avg_dom": "70",
    "success_rate": "67%",
    "uc_14": "8%",
@@ -2013,7 +2009,7 @@
      "Days on market, active and pending"
     ],
     [
-     "0%",
+     "",
      "Under contract on homes listed 30 days"
     ]
    ],
@@ -2344,7 +2340,6 @@
  "Virginia_Run_Market_Snapshot": {
   "stats": {
    "under_contract": "50%",
-   "uc_30": "0%",
    "avg_dom": "38",
    "success_rate": "64%",
    "control": "Buyer's"
@@ -2370,7 +2365,7 @@
      "Days on market, active and pending"
     ],
     [
-     "0%",
+     "",
      "Under contract on homes listed 30 days"
     ]
    ],
@@ -3184,7 +3179,6 @@
  "TH_Falls_Church_Luxury_Market_Snapshot": {
   "stats": {
    "under_contract": "0%",
-   "uc_30": "0%",
    "avg_dom": "126",
    "success_rate": "50%",
    "uc_14": "6%",
@@ -3210,7 +3204,7 @@
      "Days on market, active and pending"
     ],
     [
-     "0%",
+     "",
      "Under contract on homes listed 30 days"
     ]
    ],
@@ -3585,7 +3579,6 @@
  "TH_Oakton_Family_Market_Snapshot": {
   "stats": {
    "under_contract": "0%",
-   "uc_30": "0%",
    "avg_dom": "32",
    "success_rate": "82%",
    "uc_14": "17%",
@@ -3612,7 +3605,7 @@
      "Days on market, active and pending"
     ],
     [
-     "0%",
+     "",
      "Under contract on homes listed 30 days"
     ]
    ],
@@ -4327,7 +4320,6 @@
    "avg_dom": "65",
    "success_rate": "86%",
    "uc_14": "20%",
-   "uc_30": "0%",
    "control": "Neutral"
   },
   "refreshed_from": "mss_pages (December 9, 2026)",
@@ -4351,7 +4343,7 @@
      "Days on market, active and pending"
     ],
     [
-     "0%",
+     "",
      "Under contract on homes listed 30 days"
     ]
    ],

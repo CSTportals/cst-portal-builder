@@ -235,6 +235,14 @@ CSS = """
 }"""
 
 
+TIGHT = """
+@media print{
+ .bs-t{font-size:13px}.bs-t td{padding:2px 5px}.bs-t th{padding:4px 5px}
+ .bs-v{padding:9px 12px}.bs-v b{font-size:31px;margin:4px 0 2px}.bs-vs{padding:10px 36px}
+ .es-page:not(.es-p2) .es-sec{margin-top:11px!important}
+}"""
+
+
 # Same switch as the Roadmap's, but the summary is the default view: the
 # detail view has its own hash (#buyer-portal-detail) so links can open it.
 JS = (es.JS
@@ -257,7 +265,10 @@ def summary_html(p, h, homes=True, dist=0):
            '<button type="button" data-es="1" aria-pressed="true">Buyer Summary</button>'
            '<button type="button" data-es="0" aria-pressed="false">Buyer Portal Detail</button></div></div>')
     js = JS
-    return es.pl_block(p, f'<!--ES--><style>{es.CSS}{CSS}</style>{bar}\n<div id="es-view"><div class="es-in">'
+    # Nine comps (3270 History Dr, 23 Dec 2026) ran page 1 past Safari's sheet:
+    # keep every home and tighten the spacing (Casey, 21 Dec).
+    tight = TIGHT if len((p.get("comps") or {}).get("rows") or []) >= 8 else ""
+    return es.pl_block(p, f'<!--ES--><style>{es.CSS}{CSS}{tight}</style>{bar}\n<div id="es-view"><div class="es-in">'
             f'<div class="es-page">{pg1}</div><div class="es-page es-p2">{pg2}</div>{es.PRINT_BTN}'
             f"</div></div>{js}<!--/ES-->\n")
 
