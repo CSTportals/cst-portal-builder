@@ -6,7 +6,7 @@
  "zip": "20169",
  "county": "Prince William",
  "congestion_fees": false,
- "report_date": "Thursday, November 26, 2026",
+ "report_date": "Friday, December 25, 2026",
  "prefix": "15095_Valhalla",
  "listing_url": "15095Valhalla.com",
  "portal_url": "https://15095valhalla.netlify.app",
@@ -270,8 +270,12 @@
   "pricing_pdf": "15095_Valhalla_Buyer_Report.pdf",
   "facts": [
    [
-    "2014",
-    "Year Built"
+    "4",
+    "Bedrooms"
+   ],
+   [
+    "4.5",
+    "Baths"
    ],
    [
     "3,628",
@@ -282,8 +286,8 @@
     "SF lot"
    ],
    [
-    "Haymarket",
-    "Prince William"
+    "2014",
+    "Year built"
    ]
   ],
   "url": "https://buyvalhalla.netlify.app",
@@ -526,7 +530,84 @@
      -77.63985885
     ]
    ]
+  },
+  "headline": "A 2014 brick home in gated Dominion Valley Country Club with 4 bedrooms, 4.5 baths and a finished walk-up lower level, five minutes on foot from the club.",
+  "schools": [
+   "J.W. Alvey Elementary School",
+   "Ronald Wilson Reagan Middle School",
+   "Battlefield High School"
+  ],
+  "highlights": [
+   "Built 2014",
+   "3,628 SF above grade",
+   "4 bedrooms, 4.5 baths",
+   "Finished walk-up lower level",
+   "Two-car garage"
+  ],
+  "feature_headlines": [
+   {
+    "head": "3,628 Square Feet Above Grade",
+    "sub": [
+     "Open floor plan with a two-story foyer",
+     "Formal dining room and library",
+     "Built in 2014"
+    ]
+   },
+   {
+    "head": "Gourmet Kitchen",
+    "sub": [
+     "Island and pantry",
+     "Stainless appliances",
+     "Opens to the family room"
+    ]
+   },
+   {
+    "head": "Finished Lower Level",
+    "sub": [
+     "Full bath on the level",
+     "Walk-up stairs to the yard",
+     "Room for recreation or guests"
+    ]
+   },
+   {
+    "head": "Dominion Valley Country Club",
+    "sub": [
+     "Gated golf community",
+     "Pools, clubhouse and trails",
+     "J.W. Alvey, Reagan and Battlefield schools"
+    ]
+   }
+  ],
+  "features": {
+   "Top Features": [
+    "4 bedrooms, 4 full baths and 1 half bath",
+    "3,628 square feet above grade",
+    "Finished walk-up lower level with full bath",
+    "Gourmet kitchen with island and pantry",
+    "Open floor plan with formal dining room",
+    "Library or home office",
+    "Two gas fireplaces",
+    "Primary suite with tray ceiling and sitting area"
+   ],
+   "The Property and the Neighborhood": [
+    "10,000 square foot lot",
+    "Toll Brothers home, built 2014",
+    "Two-car garage",
+    "Trex deck",
+    "Zoned heating and central air",
+    "Gated golf community",
+    "Community pools, clubhouse and trails",
+    "Alvey, Reagan and Battlefield schools"
+   ]
   }
  },
- "roadmap_title": "Gold Standard Seller Roadmap"
+ "roadmap_title": "Gold Standard Seller Roadmap",
+ "summary_header": true,
+ "property_type": "single family",
+ "story_windows": true,
+ "roadmap_sales_record": true,
+ "market_snapshot": {
+  "label": "Haymarket Competition",
+  "source": "Bright MLS, Nov 2, 2026."
+ }
 }
