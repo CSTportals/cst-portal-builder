@@ -8,8 +8,10 @@
  "prefix": "1108_Themis",
  "report_date": "Friday, December 25, 2026",
  "asset_dir": "assets/1108_Themis",
- "hero_photo": null,
- "photos": [],
+ "hero_photo": "1108_Themis_front.jpg",
+ "photos": [
+  "1108_Themis_front.jpg"
+ ],
  "track_record": "Track_Record_Under_3500",
  "values": {
   "dated": 1132224,
@@ -267,7 +269,7 @@
  "buyer_portal": {
   "display_address": "1108 Themis St SE",
   "asset_dir": "assets/1108_Themis/buyer",
-  "hero_photo": null,
+  "hero_photo": "1108_Themis_front.jpg",
   "deploy_to": "https://buythemis.netlify.app",
   "url": "https://buythemis.netlify.app",
   "live": true,
