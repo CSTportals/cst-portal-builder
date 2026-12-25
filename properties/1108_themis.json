@@ -6,7 +6,7 @@
  "zip": "20175",
  "county": "Loudoun County",
  "prefix": "1108_Themis",
- "report_date": "Friday, November 20, 2026",
+ "report_date": "Friday, December 25, 2026",
  "asset_dir": "assets/1108_Themis",
  "hero_photo": null,
  "photos": [],
@@ -514,5 +514,12 @@
   }
  },
  "listing_agent_name": "Ferris",
- "listing_agent_email": "feways01@yahoo.com"
+ "listing_agent_email": "feways01@yahoo.com",
+ "listing_status": "new",
+ "property_type": "single family",
+ "include_tracker": true,
+ "zillow_compare": true,
+ "roadmap_title": "Gold Standard Seller Roadmap",
+ "roadmap_sales_record": true,
+ "story_windows": true
 }
