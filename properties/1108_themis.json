@@ -257,7 +257,7 @@
     "label": "Property Details",
     "items": [
      "Built 2018",
-     "3,343 finished square feet",
+     "3,343 square feet above grade",
      "8,276 SF lot",
      "Assessment $1,309,940"
     ]
@@ -272,23 +272,27 @@
   "url": "https://buythemis.netlify.app",
   "live": true,
   "status_line": "Coming Soon",
-  "headline": "Built 2018 &mdash; 3,343 finished square feet in southeast Leesburg.",
+  "headline": "A 2018 farmhouse-style home in Meadowbrook Farm with 4 bedrooms, 4.5 baths and a finished walkout lower level, under half a mile from Evergreen Mill Elementary.",
   "facts": [
    [
-    "2018",
-    "Year built"
+    "4",
+    "Bedrooms"
    ],
    [
-    "3,343",
-    "Finished SF"
+    "4.5",
+    "Baths"
+   ],
+   [
+    "5,193",
+    "Total finished SF"
    ],
    [
     "8,276",
     "SF lot"
    ],
    [
-    "Leesburg",
-    "Loudoun County"
+    "2018",
+    "Year built"
    ]
   ],
   "pricing_pdf": "1108_Themis_Buyer_Report.pdf",
@@ -372,6 +376,36 @@
      "sub": "General aviation",
      "lat": 39.0782543,
      "lng": -77.5543742
+    },
+    {
+     "name": "Evergreen Mill Elementary",
+     "sub": "Loudoun County Public Schools",
+     "lat": 39.091135,
+     "lng": -77.572844
+    },
+    {
+     "name": "J. Lupton Simpson Middle",
+     "sub": "Loudoun County Public Schools",
+     "lat": 39.090113,
+     "lng": -77.568552
+    },
+    {
+     "name": "Loudoun County High",
+     "sub": "Loudoun County Public Schools",
+     "lat": 39.110438,
+     "lng": -77.58067
+    },
+    {
+     "name": "Safeway",
+     "sub": "South King Street",
+     "lat": 39.108944,
+     "lng": -77.568761
+    },
+    {
+     "name": "Ida Lee Park",
+     "sub": "Recreation center and trails",
+     "lat": 39.125662,
+     "lng": -77.566468
     }
    ],
    "arrows": [
@@ -440,18 +474,23 @@
     ]
    },
    {
-    "title": "Fine Dining",
+    "title": "Dining",
     "items": [
+     [
+      "Tuscarora Mill",
+      "Historic Downtown",
+      2.17
+     ],
      [
       "Historic Downtown Leesburg",
       "Dining and shops on King St",
       2.35
-     ]
-    ]
-   },
-   {
-    "title": "Family Dining",
-    "items": [
+     ],
+     [
+      "Lightfoot Restaurant",
+      "North King Street",
+      2.37
+     ],
      [
       "Village at Leesburg",
       "Restaurants and shops",
@@ -460,12 +499,32 @@
     ]
    },
    {
-    "title": "Shopping",
+    "title": "Shopping and Every Day",
     "items": [
+     [
+      "Safeway",
+      "South King Street",
+      1.69
+     ],
+     [
+      "Giant",
+      "Leesburg Plaza",
+      2.55
+     ],
+     [
+      "Rust Library",
+      "Loudoun County Public Library",
+      2.93
+     ],
      [
       "Leesburg Premium Outlets",
       "Outlet shopping",
       3.09
+     ],
+     [
+      "Target",
+      "Edwards Ferry Road",
+      3.78
      ],
      [
       "Wegmans",
@@ -475,12 +534,37 @@
     ]
    },
    {
-    "title": "Parks and Recreation",
+    "title": "Schools and Parks",
     "items": [
+     [
+      "Evergreen Mill Elementary",
+      "Loudoun County Public Schools",
+      0.52
+     ],
+     [
+      "J. Lupton Simpson Middle",
+      "Loudoun County Public Schools",
+      0.83
+     ],
+     [
+      "Freedom Park",
+      "Leesburg town park",
+      0.84
+     ],
+     [
+      "Loudoun County High",
+      "Loudoun County Public Schools",
+      1.62
+     ],
      [
       "W&amp;OD Trail",
       "45-mile rail trail",
       2.2
+     ],
+     [
+      "Ida Lee Park",
+      "Recreation center and trails",
+      3.14
      ]
     ]
    }
@@ -510,6 +594,74 @@
      39.09234954,
      -77.57983598
     ]
+   ]
+  },
+  "schools": [
+   "Evergreen Mill Elementary School",
+   "J. Lupton Simpson Middle School",
+   "Loudoun County High School"
+  ],
+  "highlights": [
+   "Built 2018",
+   "3,343 SF above grade",
+   "4 bedrooms, 4.5 baths",
+   "Finished walkout lower level",
+   "Attached two-car garage"
+  ],
+  "feature_headlines": [
+   {
+    "head": "5,193 Finished Square Feet",
+    "sub": [
+     "3,343 square feet above grade",
+     "1,850 square feet finished on the lower level",
+     "Built in 2018"
+    ]
+   },
+   {
+    "head": "Gourmet Kitchen",
+    "sub": [
+     "Island, pantry and breakfast area",
+     "Cooktop and wall oven",
+     "Upgraded countertops"
+    ]
+   },
+   {
+    "head": "Finished Walkout Lower Level",
+    "sub": [
+     "Full bath on the level",
+     "Walkout stairs",
+     "Room for recreation or guests"
+    ]
+   },
+   {
+    "head": "Meadowbrook Farm",
+    "sub": [
+     "Community pool and clubhouse",
+     "Walking paths and playgrounds",
+     "Evergreen Mill Elementary in the neighborhood"
+    ]
+   }
+  ],
+  "features": {
+   "Top Features": [
+    "4 bedrooms, 4 full baths and 1 half bath",
+    "5,193 total finished square feet",
+    "Finished walkout lower level with full bath",
+    "Gourmet kitchen with island and pantry",
+    "Open floor plan with formal dining room",
+    "Two gas fireplaces",
+    "Built-ins, crown moldings and recessed lighting",
+    "Walk-in closets"
+   ],
+   "The Property and the Neighborhood": [
+    "8,276 square foot lot",
+    "Farmhouse style, built 2018",
+    "Attached two-car garage with opener",
+    "Natural gas heat, central air",
+    "Public water and sewer",
+    "Community pool, clubhouse and playgrounds",
+    "Walking and jogging paths",
+    "Evergreen Mill, Simpson and Loudoun County High"
    ]
   }
  },
