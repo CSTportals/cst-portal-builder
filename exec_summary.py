@@ -615,7 +615,7 @@ SH_CSS = """
 
 
 SMALL_PHOTO = 500    # px wide: too few pixels for the full-width header
-BLURRY = 1.5         # detail score; Themis 0.9, every other home on file 2.2 or more
+BLURRY = 1.5         # detail score under 1300 px wide; Themis 0.9, the other homes 2.2 or more
 
 
 def bad_photo(p):
@@ -635,6 +635,8 @@ def bad_photo(p):
             g = im.convert("L")
         if g.width < SMALL_PHOTO:
             return True
+        if g.width >= 1300:   # large files score low when sharp (21054 View Glass)
+            return False
         half = g.resize((g.width // 2, g.height // 2), Image.BICUBIC).resize(g.size, Image.BICUBIC)
         return ImageStat.Stat(ImageChops.difference(g, half)).mean[0] < BLURRY
     except Exception:
