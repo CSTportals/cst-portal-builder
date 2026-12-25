@@ -122,11 +122,24 @@
   "subject_value": 1220267,
   "dom": {
    "5356 Mortons Ford Way": 2,
-   "14562 Stoney Creek Ct": 133
+   "14562 Stoney Creek Ct": 133,
+   "15043 Gaines Mill Cir": 50,
+   "5252 Jacobs Creek Pl": 6,
+   "5809 Seven Pines Ct": 1
   },
   "list": {
    "5356 Mortons Ford Way": 1219900,
-   "14562 Stoney Creek Ct": 1175000
+   "14562 Stoney Creek Ct": 1175000,
+   "15043 Gaines Mill Cir": 1175000,
+   "5252 Jacobs Creek Pl": 1174900,
+   "5809 Seven Pines Ct": 1099000
+  },
+  "orig_list": {
+   "5356 Mortons Ford Way": 1219900,
+   "14562 Stoney Creek Ct": 1175000,
+   "15043 Gaines Mill Cir": 1219000,
+   "5252 Jacobs Creek Pl": 1174900,
+   "5809 Seven Pines Ct": 1099000
   }
  },
  "market": {
@@ -215,21 +228,30 @@
     "sale": 1155000,
     "status": "Sold",
     "lat": 38.8400138,
-    "lng": -77.6342087
+    "lng": -77.6342087,
+    "dom": 50,
+    "list": 1175000,
+    "orig_list": 1219000
    },
    {
     "address": "5252 Jacobs Creek Pl",
     "sale": 1150000,
     "status": "Sold",
     "lat": 38.8465196,
-    "lng": -77.6572814
+    "lng": -77.6572814,
+    "dom": 6,
+    "list": 1174900,
+    "orig_list": 1174900
    },
    {
     "address": "5809 Seven Pines Ct",
     "sale": 1125000,
     "status": "Sold",
     "lat": 38.8316133,
-    "lng": -77.6609612
+    "lng": -77.6609612,
+    "dom": 1,
+    "list": 1099000,
+    "orig_list": 1099000
    }
   ],
   "listings": [
@@ -609,5 +631,6 @@
  "market_snapshot": {
   "label": "Haymarket Competition",
   "source": "Bright MLS, Nov 2, 2026."
- }
+ },
+ "comps_source_note": "DOM and list prices for Gaines Mill, Jacobs Creek and Seven Pines from their public listing histories (Zillow, Redfin), 25 Dec 2026"
 }
