@@ -123,6 +123,8 @@ def _key(addr):
 
 SHEET_ST = {"active": "ACT", "active under contract": "A/C", "contingent": "A/C", "pending": "PND",
             "withdrawn": "WTH", "expired": "EXP", "cancelled": "CNL", "temp off": "T/O"}
+# MLS codes too: "model_unsold" rows carry EXP / CNL (1108 Themis, 25 Dec 2026).
+SHEET_ST.update({v.lower(): v for v in list(SHEET_ST.values()) + ["CLS"]})
 
 
 def _sheet_micro(p):

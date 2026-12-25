@@ -4967,7 +4967,10 @@ def sales_record_section(p, cs):
             f'<p style="text-align:center;font:700 13px Georgia,serif;letter-spacing:.18em;text-transform:uppercase;color:#1F2A44;margin:0 0 8px;">{title}</p>'
             + (f'<p style="text-align:center;font:italic 19px/1.45 Georgia,serif;color:#1F2A44;margin:0 auto 18px;max-width:760px;">{lead} '
                'The highlighted homes show what happens when a home is priced for the buyer pool.</p>' if lead else "")
-            + '<table style="border-collapse:collapse;width:100%;font-size:15px;">'
+            # Phones: the five columns ran off the screen (1108 Themis, 25 Dec 2026).
+            + '<style>@media screen and (max-width:600px){.ol-t{font-size:12px!important;min-width:0!important}'
+              '.ol-t td,.ol-t th{padding:7px 3px!important}.ol-t th{font-size:10px!important;letter-spacing:.02em!important}}</style>'
+              '<table class="ol-t" style="border-collapse:collapse;width:100%;font-size:15px;">'
             f'<tr><th style="{th}text-align:left;">Home</th><th style="{th}text-align:right;">List Price</th>'
             f'<th style="{th}text-align:right;">Sale Price</th><th style="{th}text-align:right;">Over List</th>'
             f'<th style="{th}text-align:right;">DOM</th></tr>{body}</table>'

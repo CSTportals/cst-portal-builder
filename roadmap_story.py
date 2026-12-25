@@ -121,6 +121,12 @@ def market_figures(p):
     # "N% of homes that miss the window withdraw unsold" closes the row.
     for k in ("oa_uc", "oa_rest", "miss_withdraw"):
         fig.setdefault(k, None)
+    # The Dec 2026 MSS pages print them: "DOM Contracts in Window 9 (108%)"
+    # and "DOM Missed Window 72 (101%)" (1108 Themis, 25 Dec 2026).
+    for k, lab in (("oa_uc", "DOM Contracts in Window"), ("oa_rest", "DOM Missed Window")):
+        m = re.search(re.escape(lab) + r'</small><strong>[^<]*<span class="asr">\((\d+)%\)', raw)
+        if m and fig[k] is None:
+            fig[k] = int(m.group(1))
     # Casey, 17 Dec 2026: figures Casey gives for a home (143 Ramoth Church:
     # Contracts 18%, Contingencies 85%) fill in or replace the page's own.
     for k, v in ((p.get("story_figures") or {}).items()):

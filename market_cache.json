@@ -766,50 +766,50 @@
  "Leesburg_Family_Market_Snapshot": {
   "stats": {
    "market": "Leesburg",
-   "uc_30": "38%",
-   "under_contract": "38%",
-   "avg_dom": "50",
+   "uc_30": "27%",
+   "under_contract": "32%",
+   "avg_dom": "53",
    "uc_14": "12%",
-   "success_rate": "57%",
+   "success_rate": "60%",
    "control": "Buyer's"
   },
   "conditions": {
    "flags": 1,
-   "flag_color": "yellow",
-   "flag_hex": "#F2C117",
-   "headline": "Leesburg Family Homes: 38% of New Listings Went Under Contract, Showing Buyers Are Active but Selective",
-   "sub": "With 43% of Listings Withdrawing Unsold, a Winning Pricing Strategy Is More Important Than Ever",
+   "flag_color": "red",
+   "flag_hex": "#B3261E",
+   "headline": "Leesburg Family Homes: 27% of New Listings Went Under Contract, Showing Buyers Are Active but Selective",
+   "sub": "With 32% of Inventory Under Contract, Leesburg Is in a Buyer\u2019s Market",
    "stats": [
     [
-     "57%",
+     "60%",
      "Success rate"
     ],
     [
-     "38%",
+     "32%",
      "Under contract"
     ],
     [
-     "50",
+     "53",
      "Days on market, active and pending"
     ],
     [
-     "38%",
+     "27%",
      "Under contract on homes listed 30 days"
     ]
    ],
-   "capsule": "MOMENTUM \u2014 YELLOW FLAG",
-   "read": "Weaker than the momentum: 43% of listings withdrew unsold \u2014 35 of the last 82 \u2014 and 62% of the 66 homes standing today have no contract \u2014 a buyer\u2019s market.",
-   "meta": "LEESBURG \u00b7 FAMILY HOMES \u00b7 AS OF December 9, 2026",
+   "capsule": "MOMENTUM \u2014 RED FLAG",
+   "read": "The current market confirms it: 40% of listings withdrew unsold \u2014 35 of the last 88 \u2014 and 68% of the 53 homes standing today have no contract \u2014 a buyer\u2019s market.",
+   "meta": "LEESBURG \u00b7 FAMILY HOMES \u00b7 AS OF December 23, 2026",
    "update": "20% of Leesburg* family listings are under contract and the homes on the market have been listed an average of 25 days. 28% of the homes listed over the last 30 days went under contract, and 12% went under contract in the last 14 days.",
    "strength": "3.8",
-   "momentum": "Leesburg Family year to date: sales down 9%, inventory up 1%, and 73% of this year\u2019s listings have sold"
+   "momentum": "Leesburg Family year to date: sales down 10%, inventory up 5%, and 70% of this year\u2019s listings have sold"
   },
   "absorption": null,
-  "headline": "Leesburg Family Homes: 38% of New Listings Went Under Contract, Showing Buyers Are Active but Selective",
+  "headline": "Leesburg Family Homes: 27% of New Listings Went Under Contract, Showing Buyers Are Active but Selective",
   "subheadline": "20% of Leesburg* family listings are under contract and the homes on the market have been listed an average of 25 days. 28% of the homes listed over the last 30 days went under contract, and 12% went under contract in the last 14 days.",
   "keystats": "Buyer's Market",
   "week_of": "As of October 12, 2026",
-  "refreshed_from": "mss_pages (December 9, 2026)"
+  "refreshed_from": "mss_pages (December 23, 2026)"
  },
  "Aldie_Market_Snapshot": {
   "stats": {
