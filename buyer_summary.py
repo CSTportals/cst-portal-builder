@@ -49,7 +49,7 @@ def _money(n):
     return f"${round(n):,}"
 
 
-def header_html(p, b):
+def header_html(p, b, title="Buyer Summary"):
     addr = b.get("display_address") or p.get("address")
     place = ", ".join(x for x in (p.get("city"), p.get("state")) if x)
     photo = b.get("hero_photo") or (p.get("photos") or [None])[0]
@@ -60,7 +60,7 @@ def header_html(p, b):
         price = f'<div class="es-by">Sold for {_money(b["sold_for"])}</div>'
     return f"""<header class="es-head">{img}<div class="es-ht">
 <div class="es-eye">The Casey Samson Team &middot; Buyer Portal</div>
-<h1>Buyer Summary</h1>
+<h1>{title}</h1>
 <div class="es-addr">{_e(addr)}<span class="es-place"> &middot; {_e(place)}</span></div>
 {price}</div></header>"""
 
@@ -355,6 +355,9 @@ def apply(p, out):
     m = re.search(r"<body[^>]*>", h)
     if not m:
         return []
+    b = p.get("buyer_portal") or {}
+    h = es.small_hero(p, h, "hero", header_html(p, b, "Buyer Portal"))
+    m = re.search(r"<body[^>]*>", h)
     homes, dist = fit(p, h, m.end(), out)
     h = h[:m.end()] + "\n" + summary_html(p, h, homes, dist) + h[m.end():]
     f.write_text(h, encoding="utf-8")

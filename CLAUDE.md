@@ -31,6 +31,9 @@ source of truth for the CST portal builder.
    "property_type": "condo" and "market": {"slug": "CO_<page>"}.
 
 ## Rules for working in this repo
+- Bad home photo (small or blurry): the pages use the Executive Summary's navy header instead of the
+  large photo header (Casey, 25 Dec 2026). Automatic under 1000 px wide; set "summary_header": true
+  on the property for a blurry larger one, false to keep the large header. See exec_summary.bad_photo.
 - This repo IS the builder. Never keep builder changes only in the workspace.
 - Commit and push after every change to code, templates, property files or photos:
   `git add -A && git commit -m "<what changed>" && git -c push.negotiate=true push`

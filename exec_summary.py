@@ -585,7 +585,7 @@ body{{margin:0;background:#fff;color:#142736;font-family:Georgia,'Times New Roma
     return html.name
 
 
-def header_html(p):
+def header_html(p, title=None):
     es = p.get("exec_summary") if isinstance(p.get("exec_summary"), dict) else {}
     names = es.get("prepared_for") or p.get("seller_names")
     agent = ((p.get("agent") or {}).get("display")) or "Casey Samson"
@@ -598,9 +598,62 @@ def header_html(p):
     # corner" -- compact, so the summary holds to two printed pages.
     return f"""<header class="es-head">{img}<div class="es-ht">
 <div class="es-eye">The Casey Samson Team &middot; Gold Standard</div>
-<h1>{"Recovery" if p.get("listing_status") == "recovery" else "Roadmap"} Executive Summary</h1>
+<h1>{title or ("Recovery" if p.get("listing_status") == "recovery" else "Roadmap") + " Executive Summary"}</h1>
 <div class="es-addr">{_e(addr)}<span class="es-place"> &middot; {_e(place)}</span></div>
 <div class="es-by">{by}</div></div></header>"""
+
+
+SH_CSS = """
+[data-sh]{all:unset;display:block;background:#142736;border-bottom:3px solid #B59A50}
+[data-sh] .es-head{max-width:960px;margin:0 auto;border-bottom:0;min-height:150px;padding:22px 24px 22px 0;box-sizing:border-box}
+[data-sh] .es-head *{text-shadow:none}
+[data-sh] img.es-photo{position:absolute;left:0;top:0;width:46%;height:100%;max-width:none;object-fit:cover;opacity:.9;filter:none}
+[data-sh] .es-eye,[data-sh] h1,[data-sh] .es-addr,[data-sh] .es-by{text-align:right;max-width:none;padding:0}
+[data-sh] h1{font-size:28px;letter-spacing:0;text-transform:none}
+@media (max-width:700px){[data-sh] .es-head{padding:128px 18px 18px;min-height:0}[data-sh] img.es-photo{width:100%;height:150px}
+ [data-sh] .es-eye,[data-sh] h1,[data-sh] .es-addr,[data-sh] .es-by{text-align:left}[data-sh] h1{font-size:25px}}"""
+
+
+SMALL_PHOTO = 1000   # px wide; the full-width header stretches anything less
+
+
+def bad_photo(p):
+    """Casey, 25 Dec 2026: "With bad pictures go with Exec summary header."
+    "summary_header": true / false on the property decides (set true for a
+    blurry photo of any size); otherwise a photo under SMALL_PHOTO px wide."""
+    if "summary_header" in p:
+        return bool(p["summary_header"])
+    name = p.get("hero_photo")
+    f = HERE / (p.get("asset_dir") or "") / name if name else None
+    if not f or not f.exists():
+        return False
+    try:
+        from PIL import Image
+        with Image.open(f) as im:
+            return im.width < SMALL_PHOTO
+    except Exception:
+        return False
+
+
+def small_hero(p, h, cls, head):
+    """A home with a bad photo (bad_photo): the page's large photo header becomes the
+    Executive Summary's navy header, photo small in the corner (Casey, 25 Dec
+    2026, 1108 Themis: the photo is "small and blurry so go with executive
+    summary header"). `cls` is the hero's class on that page. Re-runs cleanly."""
+    if "data-sh" in h or not bad_photo(p):
+        return h
+    a = h.find(f'<div class="{cls}">')
+    if a < 0:
+        return h
+    depth = 0
+    for m in re.finditer(r"<div\b|</div>", h[a:]):
+        depth += 1 if m.group(0) != "</div>" else -1
+        if depth == 0:
+            break
+    else:
+        return h
+    new = pl_block(p, f'<div class="{cls}" data-sh="1">{head}</div>')
+    return (h[:a] + f"<style>{CSS}{SH_CSS}</style>" + new + h[a + m.end():])
 
 
 CSS = """
@@ -828,8 +881,13 @@ def apply(p, out):
         if not m:
             continue
         h = h[:m.end()] + "\n" + block + h[m.end():]
+        h = small_hero(p, h, "rm-hero", header_html(p, "Seller Roadmap"))
         f.write_text(h, encoding="utf-8")
         done.append(f.name)
+    full = out / f"{p['prefix']}_Full_Roadmap.html"
+    if done and full.exists():
+        h = full.read_text(encoding="utf-8")
+        full.write_text(small_hero(p, h, "rm-hero", header_html(p, "Seller Roadmap")), encoding="utf-8")
     if done:
         tr = track_record_doc(p, out)
         if tr:
