@@ -675,5 +675,6 @@
  "zillow_compare": true,
  "roadmap_title": "Gold Standard Seller Roadmap",
  "roadmap_sales_record": true,
- "story_windows": true
+ "story_windows": true,
+ "summary_header": true
 }
