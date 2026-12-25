@@ -622,50 +622,50 @@
  "Haymarket_Luxury_Market_Snapshot": {
   "stats": {
    "market": "Haymarket",
-   "uc_30": "50%",
-   "under_contract": "29%",
-   "avg_dom": "54",
+   "uc_30": "0%",
+   "under_contract": "21%",
+   "avg_dom": "60",
    "uc_14": "5%",
-   "success_rate": "53%",
+   "success_rate": "55%",
    "control": "Buyer's"
   },
   "conditions": {
-   "flags": 1,
+   "flags": 2,
    "flag_color": "red",
    "flag_hex": "#B3261E",
-   "headline": "Haymarket Luxury Homes: 50% of New Listings Went Under Contract \u2014 2 of 4, Too Small a Sample to Read the Selling Window",
-   "sub": "With 47% of Listings Withdrawing Unsold, Testing the Market Is a High-Risk Strategy",
+   "headline": "Haymarket Luxury Homes: Haymarket Has 78% More Luxury Homes for Sale Than Last Year",
+   "sub": "Sales Are Up 30% Over the Same Period, Giving Buyers More to Choose From",
    "stats": [
     [
-     "53%",
+     "55%",
      "Success rate"
     ],
     [
-     "29%",
+     "21%",
      "Under contract"
     ],
     [
-     "54",
+     "60",
      "Days on market, active and pending"
     ],
     [
-     "50%",
+     "0%",
      "Under contract on homes listed 30 days"
     ]
    ],
-   "capsule": "MOMENTUM \u2014 RED HOT, ON 4 LISTINGS",
-   "read": "Despite strong momentum, 47% of listings withdrew unsold \u2014 14 of the last 30 \u2014 and 71% of the 21 homes standing today have no contract \u2014 a buyer\u2019s market.",
-   "meta": "HAYMARKET \u00b7 LUXURY HOMES \u00b7 AS OF December 9, 2026",
+   "capsule": "CURRENT MARKET \u2014 DOUBLE RED FLAG",
+   "read": "45% of listings withdrew unsold \u2014 14 of the last 31 \u2014 and 79% of the 14 homes standing today have no contract \u2014 a buyer\u2019s market.",
+   "meta": "HAYMARKET \u00b7 LUXURY HOMES \u00b7 AS OF December 23, 2026",
    "update": "24% of Haymarket luxury listings are under contract and the homes on the market have been listed an average of 33 days. 45% of the homes listed over the last 30 days went under contract, and 15% went under contract in the last 14 days.",
    "strength": "2.8",
-   "momentum": "Haymarket Luxury year to date: sales up 32%, inventory up 76%, and 64% of this year\u2019s listings have sold"
+   "momentum": "Momentum: 0% of the last 30 days\u2019 listings went under contract."
   },
   "absorption": null,
-  "headline": "Haymarket Luxury Homes: 50% of New Listings Went Under Contract \u2014 2 of 4, Too Small a Sample to Read the Selling Window",
+  "headline": "Haymarket Luxury Homes: Haymarket Has 78% More Luxury Homes for Sale Than Last Year",
   "subheadline": "24% of Haymarket luxury listings are under contract and the homes on the market have been listed an average of 33 days. 45% of the homes listed over the last 30 days went under contract, and 15% went under contract in the last 14 days.",
   "keystats": "Buyer's Market",
   "week_of": "As of October 12, 2026",
-  "refreshed_from": "mss_pages (December 9, 2026)"
+  "refreshed_from": "mss_pages (December 23, 2026)"
  },
  "Haymarket_Family_Market_Snapshot": {
   "stats": {
