@@ -169,10 +169,11 @@
   "absorption": null
  },
  "agent": {
-  "lookup": "Casey Samson",
-  "display": "Casey Samson",
-  "phone": "703-508-2535",
-  "email": "casey@caseysamson.com"
+  "lookup": "Ferris Eways",
+  "display": "Ferris Eways",
+  "title": "Real Estate Consultant",
+  "phone": "(410) 245-6167",
+  "email": "feways01@yahoo.com"
  },
  "buyer_portal": {
   "display_address": "24938 Dahlia Manor Pl",
@@ -374,16 +375,16 @@
    ]
   },
   "contacts": {
-   "names": "Casey Samson",
-   "team": "The Casey Samson Team &middot; Samson Properties",
+   "names": "Ferris Eways",
+   "team": "The Eways Team &middot; Samson Properties",
    "lines": [
     [
-     "Casey Samson",
-     "703-508-2535",
-     "Casey@caseysamson.com"
+     "Ferris Eways",
+     "(410) 245-6167",
+     "feways01@yahoo.com"
     ]
    ],
-   "office": "Samson Properties &middot; Northern Virginia"
+   "office": "Samson Properties"
   },
   "pricing_pdf": "24938_Dahlia_Manor_Buyer_Report.pdf",
   "highlights": [
@@ -647,5 +648,9 @@
  "hero_photo": "24938_Dahlia_Manor_front.jpg",
  "photos": [
   "24938_Dahlia_Manor_front.jpg"
- ]
+ ],
+ "private_label": "ferris_eways",
+ "listing_agent_name": "Ferris",
+ "listing_agent_email": "feways01@yahoo.com",
+ "buyer_host_url": "https://samplebuyerportal.netlify.app"
 }
