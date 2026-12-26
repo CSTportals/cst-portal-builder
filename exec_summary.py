@@ -619,13 +619,15 @@ SH_CSS = """
  [data-sh] .es-eye,[data-sh] h1,[data-sh] .es-addr,[data-sh] .es-by{text-align:left}[data-sh] h1{font-size:25px}}"""
 
 
-SMALL_PHOTO = 1000   # px wide; the full-width header stretches anything less
+SMALL_PHOTO = 500    # px wide: too few pixels for the full-width header
+BLURRY = 1.5         # detail score under 1300 px wide; Themis 0.9, the other homes 2.2 or more
 
 
 def bad_photo(p):
     """Casey, 25 Dec 2026: "With bad pictures go with Exec summary header."
-    "summary_header": true / false on the property decides (set true for a
-    blurry photo of any size); otherwise a photo under SMALL_PHOTO px wide."""
+    "summary_header": true / false on the property decides; otherwise a photo
+    under SMALL_PHOTO px wide, or a blurry one: halving and restoring it
+    changes almost nothing, so it holds no fine detail (an enlarged thumbnail)."""
     if "summary_header" in p:
         return bool(p["summary_header"])
     name = p.get("hero_photo")
@@ -633,9 +635,15 @@ def bad_photo(p):
     if not f or not f.exists():
         return False
     try:
-        from PIL import Image
+        from PIL import Image, ImageChops, ImageStat
         with Image.open(f) as im:
-            return im.width < SMALL_PHOTO
+            g = im.convert("L")
+        if g.width < SMALL_PHOTO:
+            return True
+        if g.width >= 1300:   # large files score low when sharp (21054 View Glass)
+            return False
+        half = g.resize((g.width // 2, g.height // 2), Image.BICUBIC).resize(g.size, Image.BICUBIC)
+        return ImageStat.Stat(ImageChops.difference(g, half)).mean[0] < BLURRY
     except Exception:
         return False
 
