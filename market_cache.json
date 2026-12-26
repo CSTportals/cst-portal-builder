@@ -670,50 +670,50 @@
  "Haymarket_Family_Market_Snapshot": {
   "stats": {
    "market": "Haymarket",
-   "uc_30": "38%",
-   "under_contract": "34%",
-   "avg_dom": "57",
+   "uc_30": "50%",
+   "under_contract": "39%",
+   "avg_dom": "61",
    "uc_14": "13%",
-   "success_rate": "56%",
+   "success_rate": "53%",
    "control": "Buyer's"
   },
   "conditions": {
    "flags": 1,
-   "flag_color": "yellow",
-   "flag_hex": "#F2C117",
-   "headline": "Haymarket Family Homes: 38% of New Listings Went Under Contract as Buyers Remain Active",
-   "sub": "With 44% of Listings Withdrawing Unsold, a Winning Pricing Strategy Is More Important Than Ever",
+   "flag_color": "red",
+   "flag_hex": "#B3261E",
+   "headline": "Haymarket Family Homes: The Selling Window Is Open as 50% of New Listings Go Under Contract",
+   "sub": "With 47% of Listings Withdrawing Unsold, Testing the Market Is a High-Risk Strategy",
    "stats": [
     [
-     "56%",
+     "53%",
      "Success rate"
     ],
     [
-     "34%",
+     "39%",
      "Under contract"
     ],
     [
-     "57",
+     "61",
      "Days on market, active and pending"
     ],
     [
-     "38%",
+     "50%",
      "Under contract on homes listed 30 days"
     ]
    ],
-   "capsule": "MOMENTUM \u2014 YELLOW FLAG",
-   "read": "Weaker than the momentum: 44% of listings withdrew unsold \u2014 23 of the last 52 \u2014 and 66% of the 32 homes standing today have no contract \u2014 a buyer\u2019s market.",
-   "meta": "HAYMARKET \u00b7 FAMILY HOMES \u00b7 AS OF December 9, 2026",
+   "capsule": "MOMENTUM \u2014 RED HOT",
+   "read": "Despite strong momentum, 47% of listings withdrew unsold \u2014 23 of the last 49 \u2014 and 61% of the 28 homes standing today have no contract \u2014 a buyer\u2019s market.",
+   "meta": "HAYMARKET \u00b7 FAMILY HOMES \u00b7 AS OF December 23, 2026",
    "update": "14% of Haymarket family listings are under contract and the homes on the market have been listed an average of 32 days. 39% of the homes listed over the last 30 days went under contract, and 3% went under contract in the last 14 days.",
    "strength": "3.2",
-   "momentum": "Haymarket Family year to date: sales down 11%, inventory down 8%, and 69% of this year\u2019s listings have sold"
+   "momentum": "Haymarket Family year to date: sales down 11%, inventory down 8%, and 73% of this year\u2019s listings have sold"
   },
   "absorption": null,
-  "headline": "Haymarket Family Homes: 38% of New Listings Went Under Contract as Buyers Remain Active",
+  "headline": "Haymarket Family Homes: The Selling Window Is Open as 50% of New Listings Go Under Contract",
   "subheadline": "14% of Haymarket family listings are under contract and the homes on the market have been listed an average of 32 days. 39% of the homes listed over the last 30 days went under contract, and 3% went under contract in the last 14 days.",
   "keystats": "Buyer's Market",
   "week_of": "As of October 12, 2026",
-  "refreshed_from": "mss_pages (December 9, 2026)"
+  "refreshed_from": "mss_pages (December 23, 2026)"
  },
  "Aldie_Luxury_Market_Snapshot": {
   "stats": {
