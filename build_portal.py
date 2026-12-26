@@ -10517,7 +10517,6 @@ def main():
         # cstmarketupdate? not hull st" -- the market snapshot is linked on the
         # MSS site, not copied into the seller site. "mss_local": true keeps
         # the old branded copy for a property that needs it.
-        _pl_photo = ((p.get("buyer_portal") or {}).get("contacts") or {}).get("photo")
         _mss_local = _pl.mss_copy(out, p) if p.get("mss_local") else None
         _flier = _pl.flier_copy(out, p)
         if _mss_local or _flier:
@@ -10526,7 +10525,7 @@ def main():
         # The logo goes in before the PDFs print, or the letterhead on the
         # Roadmap PDF shows a broken picture.
         _pl.copy_assets(out, p["private_label"])
-        _pl.add_letterhead(out, p["private_label"], _pl_photo)
+        _pl.add_letterhead(out, p["private_label"])
         if _flier and not args.no_pdf:
             try:
                 _pl.flier_pdf(out, _flier)
@@ -10594,7 +10593,7 @@ def main():
         import private_label as _pl
         _n, _left = _pl.apply_dir(out, p["private_label"])
         _pl.copy_assets(out, p["private_label"])
-        _lh = _pl.add_letterhead(out, p["private_label"], _pl_photo)
+        _lh = _pl.add_letterhead(out, p["private_label"])
         print(f"\n  private label    {_pl._brand(p['private_label'])}, {_pl.TAG} ({_n} pages, letterhead on {_lh})")
         for _f, _l in _left.items():
             print(f"    !! team name still on {_f}: {_l[:3]}")
