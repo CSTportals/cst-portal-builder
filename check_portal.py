@@ -500,7 +500,40 @@ def check_property(path):
                 "buyer portal header has no photo", hard=False)
     elif b:
         r.soft("buyer portal has not been built yet")
+    lock_agent_only(r, p)
     return r
+
+
+def lock_agent_only(r, p):
+    """Casey, 26 Dec 2026: a private-label home highlights its agent alone. The
+    Virginia's #1 team section, team photo and rankings stay off every page,
+    email and PDF, unless the agent is in the team picture ("in_team_photo" in
+    pl_agents.json: Ferris Eways, John Grzejka)."""
+    import email, email.policy, shutil, subprocess
+    import private_label as pl
+    if pl.keeps_team_section(p.get("private_label")):
+        return
+    for d in (HERE / "output" / p["prefix"], HERE / "output" / f'{p["prefix"]}_Buyer'):
+        if not d.exists():
+            continue
+        r.check(not (d / "CST_Team.jpg").exists(),
+                f"LOCK: {d.name} carries the CST team photo on a private-label home")
+        for f in sorted(d.iterdir()):
+            if f.suffix == ".html":
+                t = f.read_text(encoding="utf-8", errors="replace")
+            elif f.suffix == ".eml":
+                m = email.message_from_bytes(f.read_bytes(), policy=email.policy.default)
+                t = "\n".join(x.get_content() for x in m.walk() if x.get_content_maintype() == "text")
+            elif f.suffix == ".pdf" and shutil.which("pdftotext"):
+                t = subprocess.run(["pdftotext", str(f), "-"], capture_output=True).stdout.decode("utf-8", "replace")
+            else:
+                continue
+            for what in pl.team_claims(t):
+                r.check(False, f"LOCK: {f.name} shows {what} on a private-label home")
+    rm = HERE / "output" / p["prefix"] / f'{p["prefix"]}_Roadmap.html'
+    if rm.exists():
+        r.check('id="pl-letterhead"' in rm.read_text(encoding="utf-8"),
+                "LOCK: Roadmap does not highlight the private-label agent")
 
 
 def lock_new_listing(r, p, h, secs):

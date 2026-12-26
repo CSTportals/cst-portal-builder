@@ -202,13 +202,70 @@ def letterhead(pl):
             '</div>')
 
 
-def add_letterhead(folder, pl):
+# Casey, 26 Dec 2026: "for PL other than John and Ferris remove Virginia's #1
+# section. Just highlight PL agent. Ferris and [Johnny G] are in picture so its
+# ok for theirs." The team section (photo, Home To, 2025 numbers) comes off
+# every private-label Roadmap, and the agent's own letterhead takes its place.
+# Agents who are in the team picture carry "in_team_photo": true in
+# pl_agents.json and keep the section. check_portal LOCKs this.
+_TEAM_SECTION = re.compile(
+    r'<section[^>]*>\s*<div class="wrap team-section">(?:(?!</section>).)*</section>', re.S)
+# Ends at the tag line: an agent's accolades nest a </div></div> of their own,
+# which used to leave the second half of the letterhead behind on a rerun.
+_LETTERHEAD = re.compile(r'<div id="pl-letterhead".*?' + TAG + r'</div></div>', re.S)
+TEAM_CLAIMS = (
+    ("the Virginia's #1 team section", re.compile(r"Virginia(?:'|\u2019|&rsquo;|&#8217;|&#39;)s\s+#1")),
+    ("the CST team photo", re.compile(r"CST_Team\.jpg", re.I)),
+    ("the CST team rankings", re.compile(r"4 of the Top 7 Listing Agents")),
+)
+
+
+def keeps_team_section(pl):
+    """CST homes, and the agents who are in the team picture."""
+    return not pl or bool(isinstance(pl, dict) and pl.get("in_team_photo"))
+
+
+def agent_section(pl, photo=None):
+    """The agent alone, where the team section stood."""
+    img = (f'<img src="{photo}" alt="{pl["name"]}" style="display:block;width:170px;max-width:46%;'
+           'margin:0 auto 14px;border-radius:10px;border:1px solid #E4DCC8;">' if photo else "")
+    return ('<section id="pl-agent"><div class="wrap">' + img + letterhead(pl)
+            + "</div></section>")
+
+
+def highlight_agent(html, pl, photo=None):
+    """Swap the team section for the agent's; the letterhead moves up into it
+    rather than showing twice. Pages without the section are left alone."""
+    if keeps_team_section(pl) or not _TEAM_SECTION.search(html):
+        return html
+    html = _LETTERHEAD.sub("", html)
+    return _TEAM_SECTION.sub(lambda m: agent_section(pl, photo), html, count=1)
+
+
+def team_claims(text):
+    """What is left of the team section in a page, email or PDF's text."""
+    return [what for what, rx in TEAM_CLAIMS if rx.search(text)]
+
+
+def add_letterhead(folder, pl, photo=None):
     n = 0
+    if photo and not (Path(folder) / photo).exists():
+        photo = None
+    if not keeps_team_section(pl):
+        for f in Path(folder).glob("*.html"):
+            t = f.read_text(encoding="utf-8")
+            t2 = highlight_agent(t, pl, photo)
+            if t2 != t:
+                f.write_text(t2, encoding="utf-8")
+        (Path(folder) / "CST_Team.jpg").unlink(missing_ok=True)
     for f in Path(folder).glob("*.html"):
         if not (f.name == "index.html" or f.name.endswith("_Roadmap.html")):
             continue
         t = f.read_text(encoding="utf-8")
-        t = re.sub(r'<div id="pl-letterhead".*?</div></div>', "", t, flags=re.S)
+        if 'id="pl-agent"' in t:        # already in the agent's own section
+            n += 1
+            continue
+        t = _LETTERHEAD.sub("", t)
         i = t.rfind("</body>")
         if i > 0:
             f.write_text(t[:i] + letterhead(pl) + "\n" + t[i:], encoding="utf-8")
