@@ -2903,6 +2903,11 @@ if __name__ == "__main__":
             _pp = _j.loads(Path(_a[0]).read_text())
             _n = _re.apply_dir(HERE / "output" / f"{_pp['prefix']}_Buyer", undo=True)
             print(f"  Buyer Portal email links: {_n} link(s) set")
+            # The Buyer Summary step above reprints the Roadmap site's copy of
+            # the Buyer Report, so that folder is set again.
+            _sd = HERE / "output" / _pp["prefix"]
+            if _sd.exists():
+                _re.apply_dir(_sd)
     except Exception as _e:
         print("  !! Buyer Portal email links skipped --", _e)
 
