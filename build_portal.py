@@ -5150,8 +5150,9 @@ def build_roadmap(p, s, out):
         if _hi and _lo and _hi > _lo and not p.get("hide_if_you_want"):   # Casey, 26 Dec 2026, per home
             _want_ask = ('<div class="want-ask" style="max-width:820px;margin:26px auto 6px;text-align:center;'
                          'font:italic 700 24px/1.45 \'Playfair Display\',Georgia,serif;color:#1F2A44;">'
-                         f'If you want {abbrev(_lo)}, list at {abbrev(_hi)}.<br>'
-                         f'If you want to try for {abbrev(_hi)}, ask {abbrev(_lo)}.</div>\n')
+                         + ("<br>".join(p["best_way_lines"]) if p.get("best_way_lines") else
+                            f'If you want {abbrev(_lo)}, list at {abbrev(_hi)}.<br>'
+                            f'If you want to try for {abbrev(_hi)}, ask {abbrev(_lo)}.') + '</div>\n')
             if _tempoff:
                 _want_ask += ('<div class="temp-off-call" style="max-width:860px;margin:22px auto 8px;padding:24px 28px;'
                               'text-align:center;background:#1F2A44;border:2px solid #C9A24A;border-radius:10px;">'
@@ -5216,6 +5217,9 @@ def build_roadmap(p, s, out):
         # Casey, 16 Nov 2026 (4322 Thomas Brigade): a recovery is priced by
         # its relaunch plan; the Coming Soon threshold alert does not apply.
         note("Roadmap: Major Buyer Threshold alert dropped -- recovery listing.")
+        s.alert = None
+    if p.get("no_threshold_alert"):   # Casey set the price by hand (24938 Dahlia Manor)
+        note("Roadmap: Major Buyer Threshold alert left off for this home (no_threshold_alert).")
         s.alert = None
     if s.alert and _sf.get("safe_haven"):
         note("Roadmap: Major Buyer Threshold alert dropped \u2014 the price "
@@ -6182,7 +6186,7 @@ def build_roadmap(p, s, out):
                     f"An aggressive position needs both in the green (60% and 40%), so the strategy stays <b>conservative</b>.")
     elif _mk.get("team_set"):
         _ps_read = (f"{'Sellers hold the advantage in' if 'seller' in (_mk.get('control') or '').lower() else 'Buyers control'} the {_mname}, "
-                    f"and the CST Pricing Team has set a <b>{_post}</b> position for this home, "
+                    f"and the CST Pricing Team has set {'an' if _post[:1] in 'aeiou' else 'a'} <b>{_post}</b> position for this home, "
                     f"pricing at the first threshold <b>{'under' if _post == 'conservative' else 'above'}</b> the authenticated values.")
     elif _post == "aggressive":
         _ps_read = (f"Sellers hold the advantage in the {_mname}. Positive "

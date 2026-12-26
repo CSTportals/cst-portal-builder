@@ -458,8 +458,12 @@ def roadmap_guide(p, s_dir):
           "launch.</b>"] + ([notes["uc30"]] if notes.get("uc30") else [])),
         (sh.get(names[4]), "CST Pricing Strategy", "Where the price goes, and why",
          [f"The strategy places the home at the first buyer threshold under its Customary Value of "
-          f"{money(v['customary'])}, so it shows up for every buyer searching that range."]
-         + (_ask_paras(v)[1:] if p.get("hide_if_you_want") else _ask_paras(v))),
+          f"{money(v['customary'])}, so it shows up for every buyer searching that range."
+          if cs <= v["customary"] else
+          f"The strategy brings the home out Coming Soon at {money(cs)}, against a Customary Value of "
+          f"{money(v['customary'])}."]
+         + ([" ".join(p["best_way_lines"])] + _ask_paras(v)[1:] if p.get("best_way_lines") else
+            _ask_paras(v)[1:] if p.get("hide_if_you_want") else _ask_paras(v))),
         (sh.get(names[5]), "Preview", "The home goes public before it goes live",
          ["Within two days of a signed Listing Agreement the home is posted on Preview with photographs and "
           "property information on Zillow, Homes.com, Samson Properties and more."]),

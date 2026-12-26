@@ -477,7 +477,10 @@ def _plan_section(h, p):
         'font:italic 700 24px/1.45 \'Playfair Display\',Georgia,serif;color:#1F2A44;">'
         # Casey, 8 Dec 2026: "The best way to get $950, or more, is ask $850.
         # The best way to get 850 is ask 950."
-        + (f'The best way to get {k(hi)}, or more, is to ask {k(lo)}.<br>The best way to get {k(lo)} is to ask {k(hi)}.'
+        # "best_way_lines" on the property: Casey's own two lines (24938 Dahlia
+        # Manor, 26 Dec 2026), used wherever this or "If you want" appears.
+        + ("<br>".join(p["best_way_lines"]) if p.get("best_way_lines") else
+           f'The best way to get {k(hi)}, or more, is to ask {k(lo)}.<br>The best way to get {k(lo)} is to ask {k(hi)}.'
            if hi != lo else "") + '</div>'
         # Casey, 12 Dec 2026: "Add a link under [the best-way line] that takes
         # them to price range of our track record at bottom of the page."
