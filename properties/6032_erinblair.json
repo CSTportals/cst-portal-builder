@@ -777,5 +777,6 @@
  "exec_summary": {
   "micro": false
  },
- "hide_if_you_want": true
+ "hide_if_you_want": true,
+ "market_path_only": true
 }
