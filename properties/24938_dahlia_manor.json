@@ -6,10 +6,10 @@
  "zip": "20105",
  "county": "Loudoun",
  "congestion_fees": false,
- "report_date": "Thursday, October 8, 2026",
+ "report_date": "Saturday, December 26, 2026",
  "prefix": "24938_Dahlia_Manor",
  "listing_url": "24938DahliaManor.com",
- "portal_url": "https://24938dahliamanor.netlify.app",
+ "portal_url": "https://24938dahlia.netlify.app",
  "include_tracker": true,
  "listing_status": "new",
  "subject": {
@@ -23,7 +23,8 @@
   "customary": 1562181,
   "customary_list": 1544915,
   "premium": 1687156,
-  "upgrades": 0
+  "upgrades": 0,
+  "worksheet_note": "8 Oct 2026 figures, kept as they were before the sale (example of the newest format, 26 Dec 2026). The home listed 14 Oct 2026 at $1,649,980 (Ferris Eways, Casey Samson Team), went pending 15 Oct and closed 13 Nov 2026 at $1,700,000."
  },
  "comps": {
   "rows": [
@@ -52,7 +53,7 @@
     1575000
    ],
    [
-    "25970 Liquidambar",
+    "25970 Liquidambar Ln",
     2019,
     3624,
     16117,
@@ -77,7 +78,24 @@
     1460353,
     1583750
    ]
-  ]
+  ],
+  "dom": {
+   "24886 Dahlia Manor Pl": 0,
+   "24385 White Elm Pl": 47,
+   "41356 Lavender Breeze Cir": 17,
+   "25970 Liquidambar Ln": 22
+  },
+  "list": {
+   "24886 Dahlia Manor Pl": 1499980,
+   "24385 White Elm Pl": 1595000,
+   "25970 Liquidambar Ln": 1575000
+  },
+  "orig_list": {
+   "24886 Dahlia Manor Pl": 1499980,
+   "24385 White Elm Pl": 1595000,
+   "25970 Liquidambar Ln": 1600000
+  },
+  "subject_value": 1562181
  },
  "competition": [
   {
@@ -156,28 +174,36 @@
  "buyer_portal": {
   "display_address": "24938 Dahlia Manor Pl",
   "site": "24938DahliaManor.com",
-  "url": "https://caseysamson.com/market-snapshot/buydahlia",
+  "url": "https://buydahlia.netlify.app",
   "deploy_to": "https://buydahlia.netlify.app",
   "live": false,
   "list_price": 1499999,
   "status_line": "Coming Soon",
-  "headline": "A 2017 build on half an acre in Lenah Mill &mdash; Willard Middle two minutes out, Dulles under twenty.",
+  "headline": "A 2017 colonial on nearly half an acre in the Greens at Willowsford, with 6 bedrooms, 4.5 baths, a main-level bedroom and a finished lower level.",
   "facts": [
+   [
+    "6",
+    "Bedrooms"
+   ],
+   [
+    "4.5",
+    "Baths"
+   ],
+   [
+    "3,775",
+    "Above grade sq ft"
+   ],
+   [
+    "1,685",
+    "Finished lower level"
+   ],
    [
     "2017",
     "Year built"
    ],
    [
-    "3,775",
-    "Finished square feet"
-   ],
-   [
-    "21,344",
-    "Lot size (sq ft)"
-   ],
-   [
-    "Aldie",
-    "Loudoun County"
+    "0.49 acre",
+    "Lot"
    ]
   ],
   "amenities_lede": "Three Loudoun schools inside two miles, Willowsford&rsquo;s lake and trails about the same, and Dulles closer than the Beltway.",
@@ -246,7 +272,7 @@
     "title": "Schools and Parks",
     "items": [
      [
-      "Willard Middle School",
+      "Willard Intermediate School",
       "Loudoun County Public Schools",
       0.8
      ],
@@ -270,7 +296,7 @@
   ],
   "locator_map": {
    "title": "The Neighborhood",
-   "lede": "Lenah Mill sits off Braddock Road, with Willard Middle under a mile and Willowsford&rsquo;s lake and trails just beyond. The arrows point to everything past the edge of the map.",
+   "lede": "The Greens at Willowsford sits off Braddock Road, with Willard Intermediate under a mile and Willowsford&rsquo;s lake and trails just beyond. The arrows point to everything past the edge of the map.",
    "center": {
     "lat": 38.9293265,
     "lng": -77.600636,
@@ -278,7 +304,7 @@
    },
    "pins": [
     {
-     "name": "Willard Middle School",
+     "name": "Willard Intermediate School",
      "sub": "Loudoun County Public Schools",
      "lat": 38.927219,
      "lng": -77.58944
@@ -356,6 +382,246 @@
    ],
    "office": "Samson Properties &middot; Northern Virginia"
   },
-  "pricing_pdf": "24938_Dahlia_Manor_Buyer_Report.pdf"
+  "pricing_pdf": "24938_Dahlia_Manor_Buyer_Report.pdf",
+  "highlights": [
+   "6 BR &middot; 4.5 BA",
+   "5,461 total finished sq ft",
+   "Main-level bedroom and bath",
+   "Finished lower level",
+   "Three-car garage",
+   "0.49-acre lot"
+  ],
+  "feature_headlines": [
+   {
+    "head": "5,461 Finished Square Feet",
+    "sub": [
+     "3,775 square feet above grade",
+     "1,685 square feet finished on the lower level",
+     "Built in 2017"
+    ]
+   },
+   {
+    "head": "A Bedroom on the Main Level",
+    "sub": [
+     "Main-level bedroom and full bath",
+     "6 bedrooms in all",
+     "4 full baths and 1 half bath"
+    ]
+   },
+   {
+    "head": "Nearly Half an Acre",
+    "sub": [
+     "21,344 square foot lot",
+     "The Greens at Willowsford",
+     "Attached three-car garage"
+    ]
+   }
+  ],
+  "features": {
+   "Top Features": [
+    "6 bedrooms, 4 full baths and 1 half bath",
+    "Main-level bedroom and bath",
+    "5,461 total finished square feet",
+    "Finished lower level with its own entry",
+    "Double oven, cooktop and pantry",
+    "Breakfast area and separate dining area",
+    "Custom built-in cabinetry and crown molding",
+    "Hardwood and engineered wood floors"
+   ],
+   "The Property and the Neighborhood": [
+    "21,344 square foot (0.49 acre) lot",
+    "Colonial style, built 2017",
+    "Attached three-car garage",
+    "Central air conditioning",
+    "Washer and dryer included",
+    "Public water",
+    "Willowsford trails and amenities",
+    "Hovatter, Willard and Lightridge schools"
+   ]
+  },
+  "schools": [
+   "Hovatter Elementary School",
+   "Willard Intermediate School",
+   "Lightridge High School"
+  ],
+  "snapshot": {
+   "title": "Market Snapshot",
+   "lede": "Every home 24938 Dahlia Manor Pl is competing with, and what each one is asking.",
+   "rows": [
+    [
+     "ACT",
+     "24584 Buckwheat Ln",
+     25,
+     2017,
+     3100,
+     24829,
+     1340710,
+     1495000
+    ],
+    [
+     "ACT",
+     "24590 Lenah Crossing Dr",
+     43,
+     2019,
+     4115,
+     10454,
+     1420540,
+     1499999
+    ],
+    [
+     "ACT",
+     "41116 Hickory Hedge Pl",
+     64,
+     2018,
+     3367,
+     14375,
+     1328390,
+     1425000
+    ],
+    [
+     "AUC",
+     "24138 Bryce Ridge Ct",
+     8,
+     2018,
+     3972,
+     9148,
+     1285430,
+     1499980
+    ],
+    [
+     "PND",
+     "25707 House Martin Ln",
+     93,
+     2018,
+     3708,
+     9583,
+     1396330,
+     1449990
+    ],
+    [
+     "PND",
+     "40452 Windyhill Farms Dr",
+     160,
+     2024,
+     4332,
+     67954,
+     1550360,
+     1449900
+    ]
+   ]
+  }
+ },
+ "property_type": "single family",
+ "story_windows": true,
+ "roadmap_sales_record": true,
+ "zillow_compare": true,
+ "roadmap_title": "Gold Standard Seller Roadmap",
+ "notes": [],
+ "exec_summary": {
+  "micro": false
+ },
+ "comps_source_note": "DOM and list prices from MSS sold lists, CST sales records, RateMyAgent and Zillow, 26 Dec 2026",
+ "market_snapshot": {
+  "label": "Aldie Competition",
+  "source": "Bright MLS, Oct 8, 2026."
+ },
+ "schools": {
+  "elementary": "Hovatter Elementary School",
+  "middle": "Willard Intermediate School",
+  "high": "Lightridge High School"
+ },
+ "school_ratings": {
+  "Hovatter Elementary School": 9,
+  "Willard Intermediate School": 9,
+  "Lightridge High School": 9
+ },
+ "school_ratings_year": 2026,
+ "school_ratings_source": "greatschools.org ratings shown on Zillow and Redfin, checked 26 Dec 2026",
+ "market_map": {
+  "subject": [
+   38.928913,
+   -77.600753
+  ],
+  "subject_dir": "left",
+  "solds": [
+   {
+    "address": "24886 Dahlia Manor Pl",
+    "sale": 1600000,
+    "status": "Sold",
+    "lat": 38.929945,
+    "lng": -77.601458,
+    "dom": 0,
+    "list": 1499980,
+    "orig_list": 1499980
+   },
+   {
+    "address": "24385 White Elm Pl",
+    "sale": 1585000,
+    "status": "Sold",
+    "lat": 38.943706,
+    "lng": -77.590379,
+    "dom": 47,
+    "list": 1595000,
+    "orig_list": 1595000
+   },
+   {
+    "address": "41356 Lavender Breeze Cir",
+    "sale": 1575000,
+    "status": "Sold",
+    "lat": 38.943827,
+    "lng": -77.582277,
+    "dom": 17
+   }
+  ],
+  "listings": [
+   {
+    "address": "24584 Buckwheat Ln",
+    "status": "Active",
+    "list": 1495000,
+    "dom": 25,
+    "lat": 38.937145,
+    "lng": -77.581239
+   },
+   {
+    "address": "24590 Lenah Crossing Dr",
+    "status": "Active",
+    "list": 1499999,
+    "dom": 43,
+    "lat": 38.9355,
+    "lng": -77.572377
+   },
+   {
+    "address": "41116 Hickory Hedge Pl",
+    "status": "Active",
+    "list": 1425000,
+    "dom": 64,
+    "lat": 38.911127,
+    "lng": -77.581485
+   },
+   {
+    "address": "24138 Bryce Ridge Ct",
+    "status": "Active Under Contract",
+    "list": 1499980,
+    "dom": 8,
+    "lat": 38.950167,
+    "lng": -77.568522
+   },
+   {
+    "address": "25707 House Martin Ln",
+    "status": "Pending",
+    "list": 1449990,
+    "dom": 93,
+    "lat": 38.906923,
+    "lng": -77.581966
+   },
+   {
+    "address": "40452 Windyhill Farms Dr",
+    "status": "Pending",
+    "list": 1449900,
+    "dom": 160,
+    "lat": 38.959809,
+    "lng": -77.606677
+   }
+  ]
  }
 }
