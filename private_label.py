@@ -229,7 +229,10 @@ def agent_section(pl, photo=None):
     """The agent alone, where the team section stood."""
     img = (f'<img src="{photo}" alt="{pl["name"]}" style="display:block;width:170px;max-width:46%;'
            'margin:0 auto 14px;border-radius:10px;border:1px solid #E4DCC8;">' if photo else "")
-    return ('<section id="pl-agent"><div class="wrap">' + img + letterhead(pl)
+    css = ('<style>#pl-agent{padding:38px 0 32px;break-inside:avoid}'
+           '#pl-agent #pl-letterhead{border-top:0!important;margin:0 auto!important;padding:0 12px!important}'
+           '#pl-agent #pl-letterhead a{color:#7A5C22}</style>')
+    return ('<section id="pl-agent">' + css + '<div class="wrap">' + img + letterhead(pl)
             + "</div></section>")
 
 

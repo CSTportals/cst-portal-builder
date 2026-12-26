@@ -10523,6 +10523,9 @@ def main():
         if _mss_local or _flier:
             _pl.mss_relink(out, _mss_local, seller_host(p) or p.get("portal_url"), flier=_flier)
         _pl.apply_dir(out, p["private_label"])
+        # The logo goes in before the PDFs print, or the letterhead on the
+        # Roadmap PDF shows a broken picture.
+        _pl.copy_assets(out, p["private_label"])
         _pl.add_letterhead(out, p["private_label"], _pl_photo)
         if _flier and not args.no_pdf:
             try:
