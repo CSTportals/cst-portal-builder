@@ -1,0 +1,574 @@
+{
+ "address": "7300 Oriole Ave",
+ "city": "Springfield",
+ "state": "Virginia",
+ "state_abbr": "VA",
+ "zip": "22150",
+ "county": "Fairfax County",
+ "congestion_fees": false,
+ "report_date": "Saturday, December 26, 2026",
+ "prefix": "7300_Oriole",
+ "listing_url": "7300Oriole.com",
+ "portal_url": "https://7300oriole.netlify.app",
+ "include_tracker": true,
+ "listing_status": "new",
+ "property_type": "single family",
+ "asset_dir": "assets/7300_Oriole",
+ "subject": {
+  "built": 1963,
+  "sf": 3546,
+  "lot": 34417,
+  "assessment": 1018000
+ },
+ "values": {
+  "dated": 1001324,
+  "customary": 1112582,
+  "customary_list": null,
+  "premium": 1201588,
+  "upgrades": 0,
+  "preview_override": 1200000,
+  "coming_soon_override": 1100000,
+  "fallback_override": 1000000,
+  "deep_override": 950000,
+  "worksheet_note": "EXAMPLE, NOT A LIVE JOB: shows the home as it would have looked before its sale (Casey, 26 Dec 2026: 'this is an example', 'Forget sales price'). Do not publish. CST worksheet dated Saturday, December 26, 2026 (7300 Oriole Ave, Springfield). Values: Functional Issues $0, Dated $1,001,324, Customary $1,112,582, Premium $1,201,588, Extraordinary Upgrades $0. New listing line: Preview $1,200,000, Coming Soon $1,100,000, Fall Back $1,000,000, 0 Showings $950,000. Recovery line has labels only. Left off: the home's own closed row, and the 'Price Range, 2 sales' summary, which is the average of that row and 8929 Mountain Ash. 'Age and Size, 4 sales' is as on the worksheet; its homes are not listed there. Year built is the comp row's 1963, which matches the tax record (the summary line says 1969). Assessment is the summary line's $1,018,000 (comp row $1,018,520). From 7608 McWeadon down, the worksheet's Sales Price column holds the customary value and Customary the gap to list; none of those homes has sold, so neither is used as a sale. 7304 Dickenson's expired row ($1,090,000) is left out as the same home as its active row. % under contract and success rate show #REF!, so the gauges read the MSS (Springfield Family, week of December 23, 2026). The Springfield Luxury page is not used: it lists this home's sale."
+ },
+ "comps": {
+  "rows": [
+   [
+    "8929 Mountain Ash Dr",
+    1996,
+    2900,
+    10610,
+    942050,
+    1152000
+   ]
+  ],
+  "customary": {
+   "8929 Mountain Ash Dr": 1192594
+  },
+  "dom": {
+   "8929 Mountain Ash Dr": 2
+  },
+  "list": {
+   "8929 Mountain Ash Dr": 1150000
+  },
+  "summary": [
+   [
+    "Age &amp; Size &mdash; 4 sales",
+    1977,
+    3364,
+    17474,
+    970173,
+    1054000
+   ]
+  ],
+  "summary_ppsf": {
+   "Age &amp; Size &mdash; 4 sales": {
+    "ppsf": 303
+   }
+  },
+  "summary_customary": {
+   "Age &amp; Size &mdash; 4 sales": 1075883
+  },
+  "subject_value": 1112582
+ },
+ "market": {
+  "name": "Springfield Family Market",
+  "slug": "Springfield_Family_Market_Snapshot",
+  "stats": null,
+  "absorption": null
+ },
+ "competition_source": "CST pricing worksheet, December 26, 2026",
+ "competition": [
+  {
+   "status": "Active",
+   "address": "7212 Highland St",
+   "dom": 295,
+   "built": 2005,
+   "sf": 3840,
+   "lot": 10166,
+   "assessment": 925560,
+   "list": 1199000
+  },
+  {
+   "status": "Active",
+   "address": "7304 Dickenson St",
+   "dom": 165,
+   "built": 1954,
+   "sf": 3173,
+   "lot": 10570,
+   "assessment": 850000,
+   "list": 1035000
+  },
+  {
+   "status": "Active",
+   "address": "7174 Game Lord Dr",
+   "dom": 2,
+   "built": 1976,
+   "sf": 3419,
+   "lot": 10545,
+   "assessment": 772110,
+   "list": 1170000
+  },
+  {
+   "status": "Active",
+   "address": "7608 McWeadon Ln",
+   "dom": 151,
+   "built": 2001,
+   "sf": 3336,
+   "lot": 9206,
+   "assessment": 1119420,
+   "list": 1170000
+  },
+  {
+   "status": "Active",
+   "address": "6212 Dana Ave",
+   "dom": 11,
+   "built": 1959,
+   "sf": 3456,
+   "lot": 9711,
+   "assessment": 864070,
+   "list": 1100000
+  },
+  {
+   "status": "Active",
+   "address": "7708 Tanner Robert Ct",
+   "dom": 114,
+   "built": 2001,
+   "sf": 3644,
+   "lot": 11493,
+   "assessment": 1166630,
+   "list": 1250000
+  },
+  {
+   "status": "Active Under Contract",
+   "address": "8645 Hillside Manor Dr",
+   "dom": 7,
+   "built": 2002,
+   "sf": 3520,
+   "lot": 9611,
+   "assessment": 1173590,
+   "list": 1299000
+  },
+  {
+   "status": "Withdrawn",
+   "address": "5409 Easton Dr",
+   "dom": 87,
+   "built": 1956,
+   "sf": 3166,
+   "lot": 10560,
+   "assessment": 714340,
+   "list": 1280000
+  },
+  {
+   "status": "Expired",
+   "address": "5202 Garner St",
+   "dom": 6,
+   "built": 1955,
+   "sf": 3272,
+   "lot": 13856,
+   "assessment": 825140,
+   "list": 998000
+  }
+ ],
+ "local_snapshot": {
+  "skip": true
+ },
+ "notes": [],
+ "zillow_compare": true,
+ "market_map": {
+  "subject": [
+   38.771314,
+   -77.194453
+  ],
+  "subject_dir": "bottom",
+  "subject_dir_solds": "bottom",
+  "solds": [
+   {
+    "address": "8929 Mountain Ash Dr",
+    "sale": 1152000,
+    "list": 1150000,
+    "orig_list": 1150000,
+    "dom": 2,
+    "status": "Sold",
+    "lat": 38.74837,
+    "lng": -77.247661
+   }
+  ],
+  "listings": [
+   {
+    "address": "7212 Highland St",
+    "status": "Active",
+    "list": 1199000,
+    "dom": 295,
+    "lat": 38.79259,
+    "lng": -77.192977
+   },
+   {
+    "address": "7304 Dickenson St",
+    "status": "Active",
+    "list": 1035000,
+    "dom": 165,
+    "lat": 38.782563,
+    "lng": -77.194541
+   },
+   {
+    "address": "7174 Game Lord Dr",
+    "status": "Active",
+    "list": 1170000,
+    "dom": 2,
+    "lat": 38.758127,
+    "lng": -77.268269
+   },
+   {
+    "address": "7608 McWeadon Ln",
+    "status": "Active",
+    "list": 1170000,
+    "dom": 151,
+    "lat": 38.763557,
+    "lng": -77.201447
+   },
+   {
+    "address": "6212 Dana Ave",
+    "status": "Active",
+    "list": 1100000,
+    "dom": 11,
+    "lat": 38.782841,
+    "lng": -77.191442
+   },
+   {
+    "address": "7708 Tanner Robert Ct",
+    "status": "Active",
+    "list": 1250000,
+    "dom": 114,
+    "lat": 38.736686,
+    "lng": -77.210052
+   },
+   {
+    "address": "8645 Hillside Manor Dr",
+    "status": "Active Under Contract",
+    "list": 1299000,
+    "dom": 7,
+    "lat": 38.777824,
+    "lng": -77.244473
+   }
+  ]
+ },
+ "roadmap_title": "Gold Standard Seller Roadmap",
+ "roadmap_sales_record": true,
+ "story_windows": true,
+ "agent": {
+  "lookup": "Elizabeth Kline",
+  "display": "Elizabeth Kline",
+  "phone": "(202) 215-8325",
+  "email": "elizabeth@listwithelizabeth.com"
+ },
+ "buyer_portal": {
+  "live": true,
+  "display_address": "7300 Oriole Avenue",
+  "asset_dir": "assets/7300_Oriole/buyer",
+  "pricing_pdf": "7300_Oriole_Buyer_Report.pdf",
+  "facts": [
+   [
+    "5",
+    "Bedrooms"
+   ],
+   [
+    "5",
+    "Full baths"
+   ],
+   [
+    "3,546",
+    "Above grade SF"
+   ],
+   [
+    "4,820",
+    "Finished SF, three levels"
+   ],
+   [
+    "0.79",
+    "Acres"
+   ],
+   [
+    "1963",
+    "Year built"
+   ],
+   [
+    "3",
+    "Car garage"
+   ],
+   [
+    "None",
+    "HOA"
+   ]
+  ],
+  "url": "https://buyoriole.netlify.app",
+  "deploy_to": "https://buyoriole.netlify.app",
+  "list_price": 1100000,
+  "status_line": "Coming Soon",
+  "contacts": {
+   "names": "Elizabeth Kline",
+   "team": "Samson Properties",
+   "lines": [
+    [
+     "Elizabeth Kline",
+     "(202) 215-8325",
+     "elizabeth@listwithelizabeth.com"
+    ]
+   ],
+   "office": "Samson Properties, 6363 Walker Ln Ste 130, Alexandria, VA 22310"
+  },
+  "headline": "Nearly 0.8 acre of mature trees, with 5 bedrooms, 5 full baths, a vaulted sunroom and a three-car garage, minutes from the Metro.",
+  "highlights": [
+   "3,546 SF above grade",
+   "4,820 finished SF on three levels",
+   "5 bedrooms, 5 full baths",
+   "0.79 acre, fully fenced backyard",
+   "Three-car garage, two driveways",
+   "No HOA"
+  ],
+  "feature_headlines": [
+   {
+    "head": "Nearly 0.8 Acre, Private and Fenced",
+    "sub": [
+     "Large, flat backyard surrounded by mature trees",
+     "Low-maintenance Trex composite fence",
+     "Brick patio and a large storage shed"
+    ]
+   },
+   {
+    "head": "Vaulted Sunroom Overlooking the Trees",
+    "sub": [
+     "Large addition with walls of windows",
+     "Family room with a gas fireplace",
+     "Dining room with double doors to the backyard"
+    ]
+   },
+   {
+    "head": "Two Bedrooms on the Main Level",
+    "sub": [
+     "Two full baths on the level, one en suite",
+     "Ideal for guests or multigenerational living",
+     "Mudroom with built-in cabinetry and cubbies"
+    ]
+   },
+   {
+    "head": "Three-Car Garage, Two Driveways",
+    "sub": [
+     "One driveway from Oriole Avenue, one from Ridgeway Drive",
+     "No HOA",
+     "Minutes from I-495, I-395, I-95 and the Metro"
+    ]
+   }
+  ],
+  "features": {
+   "Top Features": [
+    "5 bedrooms and 5 full baths",
+    "4,820 finished square feet on three levels",
+    "Two-story foyer with open staircase and lighted built-in bookshelf",
+    "Large sunroom addition with vaulted ceiling",
+    "Family room with gas fireplace",
+    "Kitchen with granite countertops",
+    "Wood floors on the main and upper levels",
+    "Primary suite with walk-in closet and glass shower",
+    "Walk-up lower level: recreation room, two bonus rooms, full bath"
+   ],
+   "Updates and the Property": [
+    "Brand new water heater",
+    "Brand new refrigerator and dishwasher",
+    "Brand new cooktop",
+    "Upstairs laundry, with extra hookups in the basement",
+    "Trex composite fence around the backyard",
+    "Brick patio and large storage shed",
+    "Three-car garage and two separate driveways",
+    "Basement television and garage refrigerator convey",
+    "No HOA"
+   ]
+  },
+  "lot": {
+   "pin": "0901 02 0199",
+   "area_sf": 34417,
+   "source": "CST pricing worksheet (34,417 sq ft, 0.79 acre); Tax ID 0901 02 0199, Springvale. Parcel outline not yet on file."
+  },
+  "amenities_lede": "Whole Foods, Giant and the library are under a mile away, with Springfield Town Center, the Franconia-Springfield Metro and the Mixing Bowl just to the east.",
+  "amenities": [
+   {
+    "title": "Getting Around",
+    "items": [
+     [
+      "Franconia-Springfield Metro",
+      "Blue Line and VRE",
+      1.41
+     ],
+     [
+      "Reagan National",
+      "DCA",
+      9.97
+     ],
+     [
+      "Washington, DC",
+      "Union Station",
+      13.35
+     ],
+     [
+      "Dulles International",
+      "IAD",
+      18.88
+     ]
+    ]
+   },
+   {
+    "title": "Shopping",
+    "items": [
+     [
+      "Whole Foods Market",
+      "Springfield Plaza",
+      0.64
+     ],
+     [
+      "Trader Joe&rsquo;s",
+      "Springfield Plaza",
+      0.76
+     ],
+     [
+      "Giant",
+      "Springfield Plaza",
+      0.81
+     ],
+     [
+      "Springfield Town Center",
+      "Shops, dining and cinema",
+      1.1
+     ],
+     [
+      "Target",
+      "Frontier Drive",
+      1.16
+     ],
+     [
+      "The Home Depot",
+      "Frontier Drive",
+      1.31
+     ]
+    ]
+   },
+   {
+    "title": "Dining and Every Day",
+    "items": [
+     [
+      "Richard Byrd Library",
+      "Commerce Street",
+      0.58
+     ],
+     [
+      "Mike&rsquo;s American Grill",
+      "Backlick Road",
+      0.91
+     ],
+     [
+      "Inova HealthPlex",
+      "Franconia-Springfield",
+      2.03
+     ]
+    ]
+   },
+   {
+    "title": "Parks",
+    "items": [
+     [
+      "Lake Accotink Park",
+      "Lake and trails",
+      2.8
+     ]
+    ]
+   }
+  ],
+  "locator_map": {
+   "title": "The Neighborhood",
+   "lede": "Whole Foods, Trader Joe&rsquo;s and the library are just north, with Springfield Town Center and the Metro to the east. The arrows point to everything past the edge of the map.",
+   "center": {
+    "lat": 38.771314,
+    "lng": -77.194453,
+    "label": "7300 Oriole Ave"
+   },
+   "pins": [
+    {
+     "name": "Richard Byrd Library",
+     "sub": "Commerce Street",
+     "lat": 38.7795102,
+     "lng": -77.1921365
+    },
+    {
+     "name": "Whole Foods Market",
+     "sub": "Springfield Plaza",
+     "lat": 38.7799069,
+     "lng": -77.1898181
+    },
+    {
+     "name": "Mike&rsquo;s American Grill",
+     "sub": "Backlick Road",
+     "lat": 38.7828359,
+     "lng": -77.1861269
+    },
+    {
+     "name": "Springfield Town Center",
+     "sub": "Shops, dining and cinema",
+     "lat": 38.7745565,
+     "lng": -77.1744612
+    },
+    {
+     "name": "Franconia-Springfield Metro",
+     "sub": "Blue Line and VRE",
+     "lat": 38.7669366,
+     "lng": -77.1689
+    }
+   ],
+   "arrows": [
+    [
+     56.3,
+     [
+      "Reagan National",
+      "DCA &middot; 10.0 mi"
+     ]
+    ],
+    [
+     311.8,
+     [
+      "Dulles International",
+      "IAD &middot; 18.9 mi"
+     ]
+    ],
+    [
+     49.3,
+     [
+      "Washington, DC",
+      "Union Station &middot; 13.3 mi"
+     ]
+    ],
+    [
+     318.5,
+     [
+      "Lake Accotink Park",
+      "Lake and trails &middot; 2.8 mi"
+     ]
+    ]
+   ]
+  },
+  "description": "Tucked away among mature trees on nearly 0.8 acres, this home offers a rare sense of privacy and space, minutes from the Springfield Mixing Bowl, shopping, dining, Metro and major commuter routes. A two-story foyer with an open staircase leads to wood floors throughout the main and upper levels, a family room with a gas fireplace, a dining room with double doors to the backyard and a spacious kitchen with granite countertops. The large sunroom addition has a vaulted ceiling and walls of windows overlooking the trees. Two bedrooms and two full baths are on the main level, one of them en suite. Upstairs, the primary suite has a large walk-in closet and a bath with a walk-in glass shower, joined by two more bedrooms, a full bath and the laundry. The walk-up lower level adds a recreation room, two bonus rooms and a full bath. Outside, the large, flat backyard is enclosed with a Trex composite fence, with a brick patio and a storage shed.",
+  "hoa_includes": "No HOA &mdash; no dues."
+ },
+ "private_label": "elizabeth_kline",
+ "schools": {
+  "elementary": "Garfield Elementary School",
+  "middle": "Key Middle School",
+  "high": "John R. Lewis High School"
+ },
+ "schools_source": "Listing description (Casey, 26 Dec 2026)",
+ "school_ratings": {
+  "Garfield Elementary School": 5,
+  "Key Middle School": 2,
+  "John R. Lewis High School": 2
+ },
+ "school_ratings_year": 2026,
+ "school_ratings_source": "greatschools.org school pages (checked 26 Dec 2026)"
+}
