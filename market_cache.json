@@ -4453,42 +4453,42 @@
  },
  "Springfield_Family_Market_Snapshot": {
   "stats": {
-   "under_contract": "38%",
-   "avg_dom": "36",
+   "under_contract": "32%",
+   "avg_dom": "38",
    "success_rate": "66%",
    "uc_14": "18%",
-   "uc_30": "37%",
+   "uc_30": "26%",
    "control": "Buyer's"
   },
-  "refreshed_from": "mss_pages (December 9, 2026)",
-  "headline": "Springfield Family Homes: 37% of New Listings Went Under Contract, Showing Buyers Are Active but Selective",
+  "refreshed_from": "mss_pages (December 23, 2026)",
+  "headline": "Springfield Family Homes: 26% of New Listings Went Under Contract, Showing Buyers Are Active but Selective",
   "conditions": {
-   "headline": "Springfield Family Homes: 37% of New Listings Went Under Contract, Showing Buyers Are Active but Selective",
-   "capsule": "MOMENTUM \u2014 YELLOW FLAG",
-   "read": "Weaker than the momentum: 34% of listings withdrew unsold \u2014 55 of the last 164 \u2014 and 62% of the 69 homes standing today have no contract \u2014 a buyer\u2019s market.",
-   "meta": "AS OF December 9, 2026",
+   "headline": "Springfield Family Homes: 26% of New Listings Went Under Contract, Showing Buyers Are Active but Selective",
+   "capsule": "MOMENTUM \u2014 RED FLAG",
+   "read": "The current market confirms it: 34% of listings withdrew unsold \u2014 55 of the last 160 \u2014 and 68% of the 59 homes standing today have no contract \u2014 a buyer\u2019s market.",
+   "meta": "AS OF December 23, 2026",
    "stats": [
     [
      "66%",
      "Success rate"
     ],
     [
-     "38%",
+     "32%",
      "Under contract"
     ],
     [
-     "36",
+     "38",
      "Days on market, active and pending"
     ],
     [
-     "37%",
+     "26%",
      "Under contract on homes listed 30 days"
     ]
    ],
    "flags": 1,
-   "flag_color": "yellow",
-   "flag_hex": "#F2C117",
-   "sub": "With 38% of Inventory Under Contract, Springfield Is in a Buyer\u2019s Market",
+   "flag_color": "red",
+   "flag_hex": "#B3261E",
+   "sub": "With 32% of Inventory Under Contract, Springfield Is in a Buyer\u2019s Market",
    "momentum": "MOMENTUM \u2014 VERY ACTIVE"
   }
  },
