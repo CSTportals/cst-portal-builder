@@ -5413,6 +5413,11 @@ def build_roadmap(p, s, out):
     else:
         _paths = [("Conservative", _ladder(_glb2(_cv2, _inc2(_cv2)) - 1), False),
                   ("Aggressive", _mine, True)]
+    # 6032 Erinblair, 26 Dec 2026: Casey's hand-set steps are the only ones
+    # shown -- "market_path_only": true drops the other market's column here
+    # and on Coming Soon, which would carry prices nobody set.
+    if p.get("market_path_only"):
+        _paths = [x for x in _paths if x[2]]
     def _move_under(fb0, dp0):
         mj = dp0 + 1
         return (f"Go under {abbrev(mj)}" if mj in _MTH
@@ -6365,13 +6370,18 @@ def build_roadmap(p, s, out):
                     f'<div class="rec-price">{money(price)}</div>'
                     f'<div class="rec-expected">{rule}</div>'
                     + ('<div class="cs-pick">This market</div>' if on else "") + '</div>')
+        if p.get("market_path_only"):
+            _cs_tags = _tag("Conservative" if _cons else "Aggressive", _cs, _cs_basis, True)
+        else:
+            _cs_tags = (_tag("Conservative", _cons_p, f"First threshold under the Customary Value of {abbrev(_cv)}", _cons)
+                        + "\n      "
+                        + _tag("Aggressive", _agg_p, f"First threshold over the Customary Value of {abbrev(_cv)}", not _cons))
         coming_soon_section = f"""<section class="cs-sec">
   <div class="wrap">
     <h2 class="section-title">Coming Soon</h2>
     <p class="price-para"><b>Market dictates strategy.</b></p>
     <div class="cs-cards two">
-      {_tag("Conservative", _cons_p, f"First threshold under the Customary Value of {abbrev(_cv)}", _cons)}
-      {_tag("Aggressive", _agg_p, f"First threshold over the Customary Value of {abbrev(_cv)}", not _cons)}
+      {_cs_tags}
     </div>
   </div>
 </section>
