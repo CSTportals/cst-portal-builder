@@ -459,6 +459,11 @@ def pricing_html(p, h):
         # "exec_summary": {"best_way_example": "..."}; none when unset.
         es = p.get("exec_summary") if isinstance(p.get("exec_summary"), dict) else {}
         ex = es.get("best_way_example")
+        # Casey, 26 Dec 2026 (6032 Erinblair): "Remove saying if you want" --
+        # "hide_if_you_want": true on the property drops the lines here and in
+        # the Roadmap guide.
+        if p.get("hide_if_you_want"):
+            s = re.sub(r'<div class="want-ask"[^>]*>.*?</div>', "", s, count=1, flags=re.S)
         if ex:
             s = re.sub(r'(<div class="want-ask"[^>]*>.*?</div>)',
                        lambda m: m.group(1) + f'<p class="es-ex">{_e(ex)}</p>', s, count=1, flags=re.S)

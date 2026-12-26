@@ -5147,7 +5147,7 @@ def build_roadmap(p, s, out):
             _tempoff = int(_rc_["temp_off_price"])
             _hi = _tempoff
             _lo = int(_rc_.get("hard_override") or p["values"].get("deep_override") or _lo)
-        if _hi and _lo and _hi > _lo:
+        if _hi and _lo and _hi > _lo and not p.get("hide_if_you_want"):   # Casey, 26 Dec 2026, per home
             _want_ask = ('<div class="want-ask" style="max-width:820px;margin:26px auto 6px;text-align:center;'
                          'font:italic 700 24px/1.45 \'Playfair Display\',Georgia,serif;color:#1F2A44;">'
                          f'If you want {abbrev(_lo)}, list at {abbrev(_hi)}.<br>'
