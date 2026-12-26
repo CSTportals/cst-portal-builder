@@ -28,7 +28,7 @@
   "coming_soon_override": 1099999,
   "fallback_override": 1049999,
   "deep_override": 999999,
-  "worksheet_note": "Rebuilt 26 Dec 2026 from the live Roadmap (dated 31 Oct 2026) at 6032erinblair.netlify.app, which is newer than the 7 Oct figures formerly in this file. Example for John Grzejka of the newest format before the sale (Casey, 26 Dec 2026); the home closed 14 Dec 2026 at $950,000, list $999,900. Comp/competition Customary Values derived from the page's 'vs. Customary' figures (rounded to $1K)."
+  "worksheet_note": "Rebuilt 26 Dec 2026 from the live Roadmap (dated 31 Oct 2026) at 6032erinblair.netlify.app, which is newer than the 7 Oct figures formerly in this file. Example for John Grzejka of the newest format before the sale (Casey, 26 Dec 2026); the home closed 14 Dec 2026 at $950,000, list $999,900. Comp/competition Customary Values derived from the page's 'vs. Customary' figures (rounded to $1K). List price and buyer copy are from the pre-sale Buyer Portal."
  },
  "comps": {
   "rows": [
@@ -306,7 +306,17 @@
    }
   ],
   "features": {
-   "Recent Improvements": [
+   "Top Features": [
+    "Premium golf-course lot overlooking the 10th and 18th holes",
+    "Approximately 4,200 sq ft above grade",
+    "Additional 2,227 sq ft in the walk-out lower level",
+    "4 bedrooms, 3.5 baths",
+    "Coveted upper-level laundry",
+    "No-thru-traffic setting",
+    "24-hour gated Piedmont golf community",
+    "Clubhouse, fitness center, indoor and outdoor pools"
+   ],
+   "Updates & Improvements": [
     "Windows replaced (2025)",
     "Roof replacement (2018)",
     "Zoned heating and cooling (6 and 9 years old)",
@@ -314,25 +324,8 @@
     "Water heater (2024)",
     "Double oven (2025)",
     "Laundry machines (2024)",
-    "Irrigation system"
-   ],
-   "The Layout": [
-    "Approximately 4,200 sq ft above grade",
-    "Additional 2,227 sq ft in the walk-out lower level",
-    "4 bedrooms, 3.5 baths",
-    "Coveted upper-level laundry",
-    "Walk-out lower level",
-    "No-thru-traffic setting"
-   ],
-   "The Piedmont Community": [
-    "24-hour gated security",
-    "18-hole championship golf course (social and golf memberships available)",
-    "Clubhouse and fitness center",
-    "Indoor and outdoor pools",
-    "Tennis and pickleball courts",
-    "Basketball courts",
-    "Walking trails and playgrounds",
-    "Convenient access to major commuter routes, shopping and dining"
+    "Irrigation system",
+    "6-point pre-listing inspection completed"
    ]
   },
   "showing_note": "The seller completed a 6-point pre-listing inspection and has agreed to remedy the minor deficiencies noted.",
@@ -478,18 +471,23 @@
     ]
    },
    {
-    "title": "Every Day",
+    "title": "Family Dining",
     "items": [
      [
-      "Piedmont Golf Club",
-      "Clubhouse, fitness center, pools",
-      "6 min walk"
+      "Giuseppe&rsquo;s",
+      "Family &middot; Italian, Washington St",
+      1.6
      ],
      [
-      "Haymarket Medical Center",
-      "UVA Health, emergency care",
-      1.44
-     ],
+      "Hidden Julles",
+      "Family &middot; brunch and caf&eacute;",
+      1.59
+     ]
+    ]
+   },
+   {
+    "title": "Shopping",
+    "items": [
      [
       "Town of Haymarket",
       "Washington Street shops and dining",
@@ -499,6 +497,11 @@
       "Virginia Gateway",
       "Shopping, dining and cinema",
       3.06
+     ],
+     [
+      "Wegmans",
+      "Stonewall Shops, Gainesville",
+      4.36
      ]
     ]
    },
@@ -524,6 +527,16 @@
       "Silver Lake Regional Park",
       "Trails, fishing and lake",
       3.6
+     ],
+     [
+      "Piedmont Golf Club",
+      "Clubhouse, fitness center, pools",
+      "6 min walk"
+     ],
+     [
+      "Haymarket Medical Center",
+      "UVA Health, emergency care",
+      1.44
      ]
     ]
    }
@@ -598,7 +611,6 @@
  "private_label": "john_grzejka_gteam",
  "agent_page": "john-e-grzejka.html",
  "roadmap_title": "Gold Standard Seller Roadmap",
- "summary_header": true,
  "property_type": "single family",
  "story_windows": true,
  "roadmap_sales_record": true,
