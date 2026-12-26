@@ -561,8 +561,20 @@
    ]
   },
   "description": "Tucked away among mature trees on nearly 0.8 acres, this home offers a rare sense of privacy and space, minutes from the Springfield Mixing Bowl, shopping, dining, Metro and major commuter routes. A two-story foyer with an open staircase leads to wood floors throughout the main and upper levels, a family room with a gas fireplace, a dining room with double doors to the backyard and a spacious kitchen with granite countertops. The large sunroom addition has a vaulted ceiling and walls of windows overlooking the trees. Two bedrooms and two full baths are on the main level, one of them en suite. Upstairs, the primary suite has a large walk-in closet and a bath with a walk-in glass shower, joined by two more bedrooms, a full bath and the laundry. The walk-up lower level adds a recreation room, two bonus rooms and a full bath. Outside, the large, flat backyard is enclosed with a Trex composite fence, with a brick patio and a storage shed.",
-  "hoa_includes": "No HOA &mdash; no dues."
+  "hoa_includes": "No HOA &mdash; no dues.",
+  "hero_photo": "7300_Oriole_front.jpg",
+  "gallery": [
+   [
+    "7300_Oriole_rear.jpg",
+    "The fenced backyard, brick patio and sunroom"
+   ]
+  ]
  },
+ "hero_photo": "7300_Oriole_front.jpg",
+ "photos": [
+  "7300_Oriole_front.jpg",
+  "7300_Oriole_rear.jpg"
+ ],
  "private_label": "elizabeth_kline",
  "schools": {
   "elementary": "Garfield Elementary School",
