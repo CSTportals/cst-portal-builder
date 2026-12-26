@@ -307,6 +307,7 @@
   "list_price": 1100000,
   "status_line": "Coming Soon",
   "contacts": {
+   "photo": "Elizabeth_Kline.jpg",
    "names": "Elizabeth Kline",
    "team": "Samson Properties",
    "lines": [
@@ -475,6 +476,11 @@
    {
     "title": "Parks",
     "items": [
+     [
+      "Brookfield Park",
+      "Neighborhood park",
+      1.2
+     ],
      [
       "Lake Accotink Park",
       "Lake and trails",

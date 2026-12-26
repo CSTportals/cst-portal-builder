@@ -158,6 +158,10 @@
     "title": "REALTOR&reg;",
     "office": "Samson Properties",
     "phone": "(202) 215-8325",
-    "email": "elizabeth@listwithelizabeth.com"
+    "email": "elizabeth@listwithelizabeth.com",
+    "office_phone": "(703) 378-8810",
+    "address": "6363 Walker Ln Ste 130, Alexandria, VA 22310",
+    "website": "listwithelizabeth.com",
+    "logo": "assets/brands/elizabeth_kline/Elizabeth_logo.png"
   }
 }
