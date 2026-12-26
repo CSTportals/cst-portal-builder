@@ -24,7 +24,10 @@
   "customary_list": 1544915,
   "premium": 1687156,
   "upgrades": 0,
-  "worksheet_note": "8 Oct 2026 figures, kept as they were before the sale (example of the newest format, 26 Dec 2026). The home listed 14 Oct 2026 at $1,649,980 (Ferris Eways, Casey Samson Team), went pending 15 Oct and closed 13 Nov 2026 at $1,700,000."
+  "worksheet_note": "8 Oct 2026 figures, kept as they were before the sale (example of the newest format, 26 Dec 2026). The home listed 14 Oct 2026 at $1,649,980 (Ferris Eways, Casey Samson Team), went pending 15 Oct and closed 13 Nov 2026 at $1,700,000. Steps use the figures on the 8 Oct live Roadmap: Preview $1,549,999, Coming Soon $1,499,999, Fall Back $1,449,999; No Showings is the builder's standard $50K drop.",
+  "preview_override": 1549999,
+  "coming_soon_override": 1499999,
+  "fallback_override": 1449999
  },
  "comps": {
   "rows": [
@@ -571,6 +574,16 @@
     "lat": 38.943827,
     "lng": -77.582277,
     "dom": 17
+   },
+   {
+    "address": "25970 Liquidambar Ln",
+    "sale": 1575000,
+    "status": "Sold",
+    "lat": 38.89971,
+    "lng": -77.587296,
+    "dom": 22,
+    "list": 1575000,
+    "orig_list": 1600000
    }
   ],
   "listings": [
