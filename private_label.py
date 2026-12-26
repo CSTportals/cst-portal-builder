@@ -129,11 +129,13 @@ def apply(html, pl, fname=""):
         html = html.replace("Contact Casey ", f'Contact {pl["name"].split()[0]} ')
         html = re.sub(r"Casey Samson(?! Team)", pl["name"], html)
     for old, key in (("703-508-2535", "phone"), ("703.508.2535", "phone"),
-                     ("Casey@caseysamson.com", "email"), ("casey@caseysamson.com", "email")):
+                     ("Casey@caseysamson.com", "email"), ("casey@caseysamson.com", "email"),
+                     ("referrals@caseysamson.com", "email")):
         if pl.get(key):
             html = html.replace(old, pl[key])
+    # Never inside an email address: that made up referrals@<agent's website>.
     if pl.get("website") and pl["website"] != "caseysamson.com":
-        html = re.sub(r"(?<![/\w.])caseysamson\.com(?![/\w])", pl["website"], html)
+        html = re.sub(r"(?<![/\w.@])caseysamson\.com(?![/\w])", pl["website"], html)
 
     for k, v in kept.items():
         html = html.replace(k, v)
