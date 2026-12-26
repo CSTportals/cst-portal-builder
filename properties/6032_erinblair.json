@@ -6,7 +6,7 @@
  "zip": "20169",
  "county": "Prince William",
  "congestion_fees": false,
- "report_date": "Wednesday, October 7, 2026",
+ "report_date": "Saturday, December 26, 2026",
  "prefix": "6032_Erinblair",
  "listing_url": "6032Erinblair.com",
  "portal_url": "https://6032erinblair.netlify.app",
@@ -19,128 +19,204 @@
   "assessment": 1049000
  },
  "values": {
-  "dated": 1015691,
-  "customary": 1128546,
-  "customary_list": 1128521,
-  "premium": 1218830,
-  "upgrades": 0
+  "dated": 1007252,
+  "customary": 1119169,
+  "customary_list": null,
+  "premium": 1208703,
+  "upgrades": 0,
+  "preview_override": 1099999,
+  "coming_soon_override": 1099999,
+  "fallback_override": 1049999,
+  "deep_override": 999999,
+  "worksheet_note": "Rebuilt 26 Dec 2026 from the live Roadmap (dated 31 Oct 2026) at 6032erinblair.netlify.app, which is newer than the 7 Oct figures formerly in this file. Example for John Grzejka of the newest format before the sale (Casey, 26 Dec 2026); the home closed 14 Dec 2026 at $950,000, list $999,900. Comp/competition Customary Values derived from the page's 'vs. Customary' figures (rounded to $1K)."
  },
  "comps": {
   "rows": [
    [
-    "5586 Tucson Creek",
-    2003,
-    3888,
-    10798,
-    1107900,
-    1180000
-   ],
-   [
-    "15227 Golf View",
-    2003,
-    3924,
-    11913,
-    1058500,
+    "14562 Stoney Creek Ct",
+    2008,
+    3736,
+    20542,
+    1092500,
     1150000
    ],
    [
-    "5468 Heredity",
-    2002,
-    4088,
-    20473,
-    1091400,
-    1149900
-   ],
-   [
-    "5779 Coachview",
+    "5779 Coachview Ct",
     2001,
     3788,
     9840,
     990900,
     1100000
+   ],
+   [
+    "6518 Debhill Ln",
+    2006,
+    4010,
+    17153,
+    1005000,
+    1073500
+   ],
+   [
+    "15107 Jupiter Hills Ln",
+    2002,
+    3540,
+    13207,
+    998200,
+    1046000
    ]
   ],
+  "customary": {
+   "14562 Stoney Creek Ct": 1149000,
+   "5779 Coachview Ct": 1059000,
+   "6518 Debhill Ln": 1105500,
+   "15107 Jupiter Hills Ln": 1053000
+  },
   "summary": [
    [
-    "Price Range Average",
-    2002,
-    3922,
-    13256,
-    1062175,
-    1144975
+    "Age &amp; Size &mdash; 5 sales",
+    2003,
+    4133,
+    26258,
+    1175220,
+    1286000
+   ],
+   [
+    "Price Range &mdash; 4 sales",
+    2004,
+    3769,
+    15186,
+    1021650,
+    1092375
    ]
-  ]
+  ],
+  "summary_ppsf": {
+   "Age &amp; Size &mdash; 5 sales": {
+    "ppsf": 311
+   },
+   "Price Range &mdash; 4 sales": {
+    "ppsf": 290
+   }
+  },
+  "subject_value": 1119169,
+  "dom": {
+   "14562 Stoney Creek Ct": 133,
+   "5779 Coachview Ct": 19,
+   "6518 Debhill Ln": 6,
+   "15107 Jupiter Hills Ln": 19
+  },
+  "list": {
+   "14562 Stoney Creek Ct": 1175000,
+   "5779 Coachview Ct": 1079900,
+   "6518 Debhill Ln": 1098500,
+   "15107 Jupiter Hills Ln": 1050000
+  },
+  "orig_list": {
+   "14562 Stoney Creek Ct": 1175000,
+   "5779 Coachview Ct": 1199000,
+   "6518 Debhill Ln": 1098500,
+   "15107 Jupiter Hills Ln": 1050000
+  }
  },
  "competition": [
   {
-   "status": "Active Under Contract",
-   "address": "5404 Emmys Mill",
-   "dom": 0,
-   "built": 2006,
-   "sf": 3915,
+   "status": "Active",
+   "address": "13188 Piedmont Vista Dr",
+   "dom": 52,
+   "built": 2001,
+   "sf": 3744,
    "lot": 0,
-   "list": 1300000,
-   "assessment": 1120600
-  },
-  {
-   "status": "Active Under Contract",
-   "address": "6518 Debhill Ln",
-   "dom": 6,
-   "built": 2006,
-   "sf": 4010,
-   "lot": 17153,
-   "list": 1098500,
-   "assessment": 1005000
+   "assessment": 1190800,
+   "list": 1200000
   },
   {
    "status": "Active",
-   "address": "5397 Cedarville",
-   "dom": 51,
-   "built": 2006,
-   "sf": 0,
-   "lot": 0,
-   "list": 1300000,
-   "assessment": 1133300
-  },
-  {
-   "status": "Active",
-   "address": "5905 Flynnsbrooke",
-   "dom": 6,
-   "built": 2002,
-   "sf": 3792,
-   "lot": 50094,
-   "list": 1275000,
-   "assessment": 1146900
-  },
-  {
-   "status": "Active",
-   "address": "13621 Piedmont",
-   "dom": 33,
+   "address": "13621 Piedmont Vista Dr",
+   "dom": 87,
    "built": 2002,
    "sf": 4142,
-   "lot": 12092,
-   "list": 1224900,
-   "assessment": 1066900
+   "lot": 0,
+   "assessment": 1066900,
+   "list": 1194900
   },
   {
    "status": "Active",
-   "address": "14562 Stoney Creek",
-   "dom": 125,
-   "built": 2008,
-   "sf": 3736,
-   "lot": 20542,
-   "list": 1175000,
-   "assessment": 1092500
+   "address": "6758 Edgartown Way",
+   "dom": 9,
+   "built": 2005,
+   "sf": 3642,
+   "lot": 0,
+   "assessment": 943800,
+   "list": 1120000
   },
   {
    "status": "Active",
-   "address": "14093 Burnley",
-   "dom": 75,
+   "address": "5749 Yewing Way",
+   "dom": 51,
+   "built": 2002,
+   "sf": 4192,
+   "lot": 0,
+   "assessment": 1052100,
+   "list": 1100000
+  },
+  {
+   "status": "Active",
+   "address": "5950 Tumble Creek Ct",
+   "dom": 36,
+   "built": 2002,
+   "sf": 3723,
+   "lot": 0,
+   "assessment": 911100,
+   "list": 1099000
+  },
+  {
+   "status": "Active",
+   "address": "5022 Burnside Farm Pl",
+   "dom": 207,
+   "built": 2006,
+   "sf": 3990,
+   "lot": 0,
+   "assessment": 1010700,
+   "list": 1075000
+  },
+  {
+   "status": "Active",
+   "address": "14831 Ashby Oak Ct",
+   "dom": 10,
+   "built": 2001,
+   "sf": 4368,
+   "lot": 0,
+   "assessment": 1080100,
+   "list": 1050000
+  },
+  {
+   "status": "Active",
+   "address": "15080 Almansor Pl",
+   "dom": 18,
+   "built": 2003,
+   "sf": 3850,
+   "lot": 0,
+   "assessment": 933900,
+   "list": 969000
+  },
+  {
+   "status": "Active Under Contract",
+   "address": "14093 Burnley Glen Ct",
+   "dom": 107,
    "built": 2003,
    "sf": 4234,
-   "lot": 35536,
-   "list": 1148800,
-   "assessment": 1225900
+   "lot": 0,
+   "assessment": 1225900,
+   "list": 1099900
+  },
+  {
+   "status": "Active Under Contract",
+   "address": "5484 Heredity Ln",
+   "dom": 134,
+   "built": 2002,
+   "sf": 3564,
+   "lot": 0,
+   "assessment": 968700,
+   "list": 924900
   }
  ],
  "market": {
@@ -150,10 +226,10 @@
   "absorption": null
  },
  "agent": {
-  "lookup": "Casey Samson",
-  "display": "Casey Samson",
-  "phone": "703-508-2535",
-  "email": "casey@caseysamson.com"
+  "lookup": "John E Grzejka",
+  "display": "John Grzejka",
+  "phone": "703-926-8412",
+  "email": "john@novahomesales.net"
  },
  "asset_dir": "assets/6032_Erinblair",
  "hero_photo": "6032_Erinblair_front.jpg",
@@ -275,13 +351,13 @@
    ]
   ],
   "contacts": {
-   "names": "Casey Samson",
-   "team": "The Casey Samson Team &middot; Samson Properties",
+   "names": "John Grzejka",
+   "team": "G-TEAM Realty Group &middot; Samson Properties",
    "lines": [
     [
-     "Casey Samson",
-     "703-508-2535",
-     "Casey@caseysamson.com"
+     "John Grzejka",
+     "703-926-8412",
+     "john@novahomesales.net"
     ]
    ],
    "office": "Samson Properties &middot; Northern Virginia"
@@ -452,7 +528,15 @@
     ]
    }
   ],
-  "live": true
+  "live": true,
+  "asset_dir": "assets/6032_Erinblair/buyer",
+  "hero_photo": "6032_Erinblair_front.jpg",
+  "featured_brand": true,
+  "schools": [
+   "Mountain View Elementary School",
+   "Bull Run Middle School",
+   "Battlefield High School"
+  ]
  },
  "premium_rating_headline": "Exceptional Value &amp; Opportunity",
  "premium_rating": [
@@ -510,5 +594,172 @@
     ]
    }
   ]
- ]
+ ],
+ "private_label": "john_grzejka_gteam",
+ "agent_page": "john-e-grzejka.html",
+ "roadmap_title": "Gold Standard Seller Roadmap",
+ "summary_header": true,
+ "property_type": "single family",
+ "story_windows": true,
+ "roadmap_sales_record": true,
+ "zillow_compare": true,
+ "notes": [],
+ "market_map": {
+  "subject": [
+   38.8266225,
+   -77.6229115
+  ],
+  "subject_dir": "left",
+  "solds": [
+   {
+    "address": "14562 Stoney Creek Ct",
+    "sale": 1150000,
+    "status": "Sold",
+    "lat": 38.8381618,
+    "lng": -77.6236843,
+    "dom": 133,
+    "list": 1175000,
+    "orig_list": 1175000
+   },
+   {
+    "address": "5779 Coachview Ct",
+    "sale": 1100000,
+    "status": "Sold",
+    "lat": 38.8238608,
+    "lng": -77.6127823,
+    "dom": 19,
+    "list": 1079900,
+    "orig_list": 1199000
+   },
+   {
+    "address": "6518 Debhill Ln",
+    "sale": 1073500,
+    "status": "Sold",
+    "lat": 38.8169332,
+    "lng": -77.612241,
+    "dom": 6,
+    "list": 1098500,
+    "orig_list": 1098500
+   },
+   {
+    "address": "15107 Jupiter Hills Ln",
+    "sale": 1046000,
+    "status": "Sold",
+    "lat": 38.8321141,
+    "lng": -77.6384299,
+    "dom": 19,
+    "list": 1050000,
+    "orig_list": 1050000
+   }
+  ],
+  "listings": [
+   {
+    "address": "13188 Piedmont Vista Dr",
+    "status": "Active",
+    "list": 1200000,
+    "dom": 52,
+    "customary": 1164000,
+    "lat": 38.8294295,
+    "lng": -77.6158303
+   },
+   {
+    "address": "13621 Piedmont Vista Dr",
+    "status": "Active",
+    "list": 1194900,
+    "dom": 87,
+    "customary": 1122000,
+    "lat": 38.8222876,
+    "lng": -77.6118136
+   },
+   {
+    "address": "6758 Edgartown Way",
+    "status": "Active",
+    "list": 1120000,
+    "dom": 9,
+    "customary": 1047000,
+    "lat": 38.8191467,
+    "lng": -77.6054077
+   },
+   {
+    "address": "5749 Yewing Way",
+    "status": "Active",
+    "list": 1100000,
+    "dom": 51,
+    "customary": 1116000,
+    "lat": 38.8487403,
+    "lng": -77.6026652
+   },
+   {
+    "address": "5950 Tumble Creek Ct",
+    "status": "Active",
+    "list": 1099000,
+    "dom": 36,
+    "customary": 1018000,
+    "lat": 38.8275311,
+    "lng": -77.6380533
+   },
+   {
+    "address": "5022 Burnside Farm Pl",
+    "status": "Active",
+    "list": 1075000,
+    "dom": 207,
+    "customary": 1108000,
+    "lat": 38.8487366,
+    "lng": -77.6356823
+   },
+   {
+    "address": "14831 Ashby Oak Ct",
+    "status": "Active",
+    "list": 1050000,
+    "dom": 10,
+    "customary": 1131000,
+    "lat": 38.8279891,
+    "lng": -77.6273438
+   },
+   {
+    "address": "15080 Almansor Pl",
+    "status": "Active",
+    "list": 969000,
+    "dom": 18,
+    "customary": 1043000,
+    "lat": 38.8351027,
+    "lng": -77.6381799
+   },
+   {
+    "address": "14093 Burnley Glen Ct",
+    "status": "Active Under Contract",
+    "list": 1099900,
+    "dom": 107,
+    "customary": 1217000,
+    "lat": 38.8283265,
+    "lng": -77.6095583
+   },
+   {
+    "address": "5484 Heredity Ln",
+    "status": "Active Under Contract",
+    "list": 924900,
+    "dom": 134,
+    "customary": 1039000,
+    "lat": 38.835028,
+    "lng": -77.5994595
+   }
+  ]
+ },
+ "market_snapshot": {
+  "label": "Haymarket Competition",
+  "source": "Bright MLS, Oct 31, 2026."
+ },
+ "comps_source_note": "DOM and list prices from MSS sold lists, Redfin and Zillow listing histories, 26 Dec 2026",
+ "schools": {
+  "elementary": "Mountain View Elementary School",
+  "middle": "Bull Run Middle School",
+  "high": "Battlefield High School"
+ },
+ "school_ratings": {
+  "Mountain View Elementary School": 9,
+  "Bull Run Middle School": 7,
+  "Battlefield High School": 9
+ },
+ "school_ratings_year": 2026,
+ "school_ratings_source": "greatschools.org (Mountain View 9, Battlefield 9, checked 28 Nov 2026); Bull Run 7 per GreatSchools rating shown on homes.com/trulia"
 }
