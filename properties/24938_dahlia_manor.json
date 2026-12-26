@@ -24,10 +24,10 @@
   "customary_list": 1544915,
   "premium": 1687156,
   "upgrades": 0,
-  "worksheet_note": "8 Oct 2026 figures, kept as they were before the sale (example of the newest format, 26 Dec 2026). The home listed 14 Oct 2026 at $1,649,980 (Ferris Eways, Casey Samson Team), went pending 15 Oct and closed 13 Nov 2026 at $1,700,000. Steps use the figures on the 8 Oct live Roadmap: Preview $1,549,999, Coming Soon $1,499,999, Fall Back $1,449,999; No Showings is the builder's standard $50K drop.",
-  "preview_override": 1549999,
-  "coming_soon_override": 1499999,
-  "fallback_override": 1449999
+  "worksheet_note": "8 Oct 2026 figures, kept as they were before the sale (example of the newest format, 26 Dec 2026). The home listed 14 Oct 2026 at $1,649,980 (Ferris Eways, Casey Samson Team), went pending 15 Oct and closed 13 Nov 2026 at $1,700,000. 26 Dec 2026 (Casey): Preview $1.7M, Coming Soon $1.6M, Fall Back $1.55M; No Showings $1.5M is the builder's standard $50K drop.",
+  "preview_override": 1700000,
+  "coming_soon_override": 1600000,
+  "fallback_override": 1550000
  },
  "comps": {
   "rows": [
@@ -181,7 +181,7 @@
   "url": "https://buydahlia.netlify.app",
   "deploy_to": "https://buydahlia.netlify.app",
   "live": false,
-  "list_price": 1499999,
+  "list_price": 1600000,
   "status_line": "Coming Soon",
   "headline": "A 2017 colonial on nearly half an acre in the Greens at Willowsford, with 6 bedrooms, 4.5 baths, a main-level bedroom and a finished lower level.",
   "facts": [
@@ -651,5 +651,10 @@
  ],
  "private_label": "ferris_eways",
  "listing_agent_name": "Ferris",
- "listing_agent_email": "feways01@yahoo.com"
+ "listing_agent_email": "feways01@yahoo.com",
+ "best_way_lines": [
+  "The best way to get $1.6M is to list for $1.7M.",
+  "The best way to get $1.7M is to list at $1.6M."
+ ],
+ "buyer_host_url": "https://samplebuyerportal.netlify.app"
 }
