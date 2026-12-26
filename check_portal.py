@@ -475,7 +475,10 @@ def check_property(path):
             r.check(pages(c) is None or pages(c) <= 2,
                     f"sponsored Buyer Report is {pages(c)} pages -- the limit is 2")
         elif a.exists() and c.exists():
-            r.check(a.read_bytes() == c.read_bytes(),
+            # roadmap_email.py appends its link change to the PDF, so the two
+            # copies share every byte up to the end of the shorter one.
+            _x, _y = a.read_bytes(), c.read_bytes()
+            r.check(_x.startswith(_y) or _y.startswith(_x),
                     "the Buyer Report inside the buyer portal is NOT the one "
                     "in the seller folder — rebuild the seller portal first, "
                     "then the buyer portal")
