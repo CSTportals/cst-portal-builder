@@ -640,6 +640,5 @@
  "local_snapshot": {
   "skip": true
  },
- "market_path_only": true,
- "buyer_host_url": "https://samplebuyerportal.netlify.app"
+ "market_path_only": true
 }
