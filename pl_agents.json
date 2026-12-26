@@ -1,5 +1,5 @@
 {
-  "_about": "Private-label agent tags (Casey, 20 Nov 2026: save tags for PLs, anticipating multiple agents). A property file uses \"private_label\": \"<tag>\", or {\"tag\": \"<tag>\", ...fields to override for that property}. in_team_photo: true = the agent is in the CST team picture, so their Roadmaps keep the Virginia's #1 team section; everyone else's highlight the agent alone (Casey, 26 Dec 2026).",
+  "_about": "Private-label agent tags (Casey, 20 Nov 2026: save tags for PLs, anticipating multiple agents). A property file uses \"private_label\": \"<tag>\", or {\"tag\": \"<tag>\", ...fields to override for that property}. in_team_photo: true = the agent is in the CST team picture, so their Roadmaps keep the Virginia's #1 team section; it is left out for everyone else (Casey, 26 Dec 2026).",
   "vivian_li_verdino": {
     "name": "Vivian Li-Verdino",
     "title": "REALTOR&reg; &middot; Licensed in VA",
