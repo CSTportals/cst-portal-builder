@@ -773,5 +773,8 @@
   "Battlefield High School": 9
  },
  "school_ratings_year": 2026,
- "school_ratings_source": "greatschools.org (Mountain View 9, Battlefield 9, checked 28 Nov 2026); Bull Run 7 per GreatSchools rating shown on homes.com/trulia"
+ "school_ratings_source": "greatschools.org (Mountain View 9, Battlefield 9, checked 28 Nov 2026); Bull Run 7 per GreatSchools rating shown on homes.com/trulia",
+ "exec_summary": {
+  "micro": false
+ }
 }
