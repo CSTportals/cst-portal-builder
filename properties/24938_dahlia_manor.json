@@ -656,6 +656,5 @@
   "The best way to get $1.6M is to list for $1.7M.",
   "The best way to get $1.7M is to list at $1.6M."
  ],
- "no_threshold_alert": true,
- "buyer_host_url": "https://samplebuyerportal.netlify.app"
+ "no_threshold_alert": true
 }
