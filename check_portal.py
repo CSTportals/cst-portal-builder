@@ -501,7 +501,18 @@ def check_property(path):
     elif b:
         r.soft("buyer portal has not been built yet")
     lock_agent_only(r, p)
+    lock_roadmap_email(r, p)
     return r
+
+
+def lock_roadmap_email(r, p):
+    """Casey, 26 Dec 2026: email links on the Roadmap site CC
+    casey@caseysamson.com with the subject "Email from Roadmap"."""
+    import roadmap_email
+    d = HERE / "output" / p["prefix"]
+    if d.exists():
+        for name, uri in roadmap_email.wrong_links(d):
+            r.check(False, f"LOCK: {name} email link is not CC Casey / 'Email from Roadmap': {uri}")
 
 
 def lock_agent_only(r, p):

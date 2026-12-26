@@ -10687,6 +10687,18 @@ if __name__ == "__main__":
     except Exception as _e:
         print("  !! Executive Summary skipped --", _e)
 
+    # Casey, 26 Dec 2026: email links CC Casey, subject "Email from Roadmap".
+    # After every page and PDF is written.
+    try:
+        import json as _j, roadmap_email as _re
+        _a = [x for x in sys.argv[1:] if x.endswith(".json")]
+        if _a:
+            _pp = _j.loads(Path(_a[0]).read_text())
+            _n = _re.apply_dir(HERE / "output" / _pp["prefix"])
+            print(f"  Roadmap email links: {_n} link(s) set")
+    except Exception as _e:
+        print("  !! Roadmap email links skipped --", _e)
+
     # Casey, 26 Nov 2026: every home is saved to GitHub after each build.
     try:
         import save_to_github as _sg

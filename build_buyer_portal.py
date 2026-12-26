@@ -2894,6 +2894,18 @@ if __name__ == "__main__":
     except Exception as _e:
         print("  !! Buyer Summary skipped --", _e)
 
+    # Pages and the report copied from the Roadmap site carry its CC and
+    # "Email from Roadmap" subject; the Buyer Portal keeps plain links.
+    try:
+        import json as _j, roadmap_email as _re
+        _a = [x for x in sys.argv[1:] if x.endswith(".json")]
+        if _a:
+            _pp = _j.loads(Path(_a[0]).read_text())
+            _n = _re.apply_dir(HERE / "output" / f"{_pp['prefix']}_Buyer", undo=True)
+            print(f"  Buyer Portal email links: {_n} link(s) set")
+    except Exception as _e:
+        print("  !! Buyer Portal email links skipped --", _e)
+
     # Casey, 26 Nov 2026: every home is saved to GitHub after each build.
     try:
         import save_to_github as _sg
