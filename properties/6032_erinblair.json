@@ -28,7 +28,7 @@
   "coming_soon_override": 1000000,
   "fallback_override": 950000,
   "deep_override": null,
-  "worksheet_note": "Rebuilt 26 Dec 2026 from the live Roadmap (dated 31 Oct 2026) at 6032erinblair.netlify.app, which is newer than the 7 Oct figures formerly in this file. Example for John Grzejka of the newest format before the sale (Casey, 26 Dec 2026); the home closed 14 Dec 2026 at $950,000, list $999,900. Comp/competition Customary Values derived from the page's 'vs. Customary' figures (rounded to $1K). List price and buyer copy are from the pre-sale Buyer Portal. 26 Dec 2026 (Casey): Preview $1.1M, Coming Soon $1M, Fall Back $950K; no lower step."
+  "worksheet_note": "Rebuilt 26 Dec 2026 from the live Roadmap (dated 31 Oct 2026) at 6032erinblair.netlify.app, which is newer than the 7 Oct figures formerly in this file. Example for John Grzejka of the newest format before the sale (Casey, 26 Dec 2026); the home closed 14 Dec 2026 at $950,000, list $999,900. Comp/competition Customary Values derived from the page's 'vs. Customary' figures (rounded to $1K). List price and buyer copy are from the pre-sale Buyer Portal. 26 Dec 2026 (Casey): Preview $1.1M, Coming Soon $1M, Fall Back $950K; the No Showings step ($900K) is the builder's standard $50K drop."
  },
  "comps": {
   "rows": [
@@ -776,5 +776,6 @@
  "school_ratings_source": "greatschools.org (Mountain View 9, Battlefield 9, checked 28 Nov 2026); Bull Run 7 per GreatSchools rating shown on homes.com/trulia",
  "exec_summary": {
   "micro": false
- }
+ },
+ "hide_if_you_want": true
 }
