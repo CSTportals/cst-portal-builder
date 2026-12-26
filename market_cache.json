@@ -718,50 +718,50 @@
  "Aldie_Luxury_Market_Snapshot": {
   "stats": {
    "market": "Aldie",
-   "uc_30": "0%",
-   "under_contract": "50%",
-   "avg_dom": "41",
+   "uc_30": "33%",
+   "under_contract": "33%",
+   "avg_dom": "42",
    "uc_14": "11%",
    "success_rate": "77%",
-   "control": "Neutral"
+   "control": "Buyer's"
   },
   "conditions": {
    "flags": 1,
    "flag_color": "yellow",
    "flag_hex": "#F2C117",
-   "headline": "Aldie Luxury Homes: 0% of New Listings Went Under Contract \u2014 0 of 2, Too Small a Sample to Read the Selling Window",
-   "sub": "With 50% of Inventory Under Contract, Aldie Is in a Neutral Market",
+   "headline": "Aldie Luxury Homes: Homes That Miss the Selling Window Take Five Times as Long to Sell",
+   "sub": "With 33% of Inventory Under Contract, Aldie Is in a Buyer\u2019s Market",
    "stats": [
     [
      "77%",
      "Success rate"
     ],
     [
-     "50%",
+     "33%",
      "Under contract"
     ],
     [
-     "41",
+     "42",
      "Days on market, active and pending"
     ],
     [
-     "0%",
+     "33%",
      "Under contract on homes listed 30 days"
     ]
    ],
-   "capsule": "CURRENT MARKET \u2014 YELLOW FLAG",
-   "read": "23% of listings withdrew unsold \u2014 6 of the last 26 \u2014 and 50% of the 8 homes standing today have no contract \u2014 a neutral market.",
-   "meta": "ALDIE \u00b7 LUXURY HOMES \u00b7 AS OF December 9, 2026",
+   "capsule": "MOMENTUM \u2014 YELLOW FLAG, ON 3 LISTINGS",
+   "read": "Weaker than the momentum: 23% of listings withdrew unsold \u2014 7 of the last 30 \u2014 and 67% of the 6 homes standing today have no contract \u2014 a buyer\u2019s market.",
+   "meta": "ALDIE \u00b7 LUXURY HOMES \u00b7 AS OF December 23, 2026",
    "update": "42% of Aldie luxury listings are under contract and the homes on the market have been listed an average of 25 days. 75% of the homes listed over the last 30 days went under contract, and 33% went under contract in the last 14 days.",
    "strength": "5.1",
-   "momentum": "Momentum: 0% of the last 30 days\u2019 listings went under contract."
+   "momentum": "Aldie Luxury year to date: sales up 14%, inventory up 4%, and 79% of this year\u2019s listings have sold"
   },
   "absorption": null,
-  "headline": "Aldie Luxury Homes: 0% of New Listings Went Under Contract \u2014 0 of 2, Too Small a Sample to Read the Selling Window",
+  "headline": "Aldie Luxury Homes: Homes That Miss the Selling Window Take Five Times as Long to Sell",
   "subheadline": "42% of Aldie luxury listings are under contract and the homes on the market have been listed an average of 25 days. 75% of the homes listed over the last 30 days went under contract, and 33% went under contract in the last 14 days.",
   "keystats": "Neutral Market",
   "week_of": "As of October 12, 2026",
-  "refreshed_from": "mss_pages (December 9, 2026)"
+  "refreshed_from": "mss_pages (December 23, 2026)"
  },
  "Leesburg_Family_Market_Snapshot": {
   "stats": {
