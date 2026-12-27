@@ -866,19 +866,21 @@ if(/executive-summary/.test(location.hash))set(true,false);
 
 # Casey, 27 Dec 2026: the view switch flush left as folder tabs, Contact <agent>
 # flush right, opening an email. The Buyer Portal's switch keeps its own look.
+# .es-bar.es-rmbar: pages with the navy header repeat CSS after this, and its
+# .es-bar padding would lift the tabs off the gold line.
 BAR_CSS = """<style>
-.es-rmbar{display:flex;justify-content:space-between;align-items:flex-end;gap:8px;padding:8px 14px 0;border-bottom:4px solid #B59A50}
+.es-bar.es-rmbar{display:flex;justify-content:space-between;align-items:flex-end;gap:8px;padding:8px 14px 0;border-bottom:4px solid #B59A50}
 .es-rmbar .es-tabs{border:0;border-radius:0;overflow:visible;gap:4px;align-items:flex-end}
 .es-rmbar .es-tabs button{white-space:nowrap;padding:8px 20px 7px;border:1px solid #B59A50;border-bottom:0;border-radius:10px 10px 0 0;background:#22384A}
 .es-rmbar .es-tabs button[aria-pressed="true"]{padding:11px 20px 9px;background:#B59A50}
 .es-rmbar .es-tabs button:focus-visible{outline:2px solid #fff;outline-offset:-4px}
 .es-rmbar .es-contact{align-self:center;margin-bottom:7px;white-space:nowrap;padding:8px 18px;border:1px solid #B59A50;border-radius:999px;color:#E9DDBE;font:600 15px Georgia,serif;text-decoration:none}
 @media (max-width:600px){
- .es-rmbar{padding:8px 6px 0;gap:4px}.es-rmbar .es-tabs{gap:2px}
+ .es-bar.es-rmbar{padding:8px 6px 0;gap:4px}.es-rmbar .es-tabs{gap:2px}
  .es-rmbar .es-tabs button,.es-rmbar .es-tabs button[aria-pressed="true"]{font-size:12px;letter-spacing:0;padding-left:7px;padding-right:7px}
  .es-rmbar .es-contact{font-size:12px;padding:7px 8px}
 }
-@media (max-width:360px){.es-rmbar .es-tabs button,.es-rmbar .es-tabs button[aria-pressed="true"],.es-rmbar .es-contact{font-size:11px;padding-left:5px;padding-right:5px}}
+@media (max-width:400px){.es-rmbar .es-tabs button,.es-rmbar .es-tabs button[aria-pressed="true"],.es-rmbar .es-contact{font-size:11px;padding-left:5px;padding-right:5px}}
 </style>"""
 
 
