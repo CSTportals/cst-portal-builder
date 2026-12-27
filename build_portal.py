@@ -9565,6 +9565,10 @@ def _cst_std_pct(p):
     Standard -- under contract (Pending or Active Contingent) in the first
     week -- out of every home in the Current Market list."""
     import market_map as _mm
+    # "standard_pct": the market page's own count, for a home whose list is only
+    # a few worksheet rows (200 Tapawingo: MSS says 3 of 34, the rows said 0%).
+    if p.get("standard_pct") is not None:
+        return int(p["standard_pct"])
     rows = p.get("competition") or []
     if not rows:
         return "&mdash;"

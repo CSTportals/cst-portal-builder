@@ -282,7 +282,8 @@ def summary_html(p, h, homes=True, dist=0):
     js = JS
     # Nine comps (3270 History Dr, 23 Dec 2026) ran page 1 past Safari's sheet:
     # keep every home and tighten the spacing (Casey, 21 Dec).
-    tight = TIGHT if len((p.get("comps") or {}).get("rows") or []) >= 8 else ""
+    # fit() asks for the same when a shorter list still runs over (200 Tapawingo).
+    tight = TIGHT if p.get("_bs_tight") or len((p.get("comps") or {}).get("rows") or []) >= 8 else ""
     return es.pl_block(p, f'<!--ES--><style>{es.CSS}{CSS}{tight}</style>{bar}\n<div id="es-view"><div class="es-in">'
             f'<div class="es-page">{pg1}</div><div class="es-page es-p2">{pg2}</div>{es.PRINT_BTN}'
             f"</div></div>{js}<!--/ES-->\n")
@@ -326,6 +327,9 @@ def fit(p, h, at, out):
         r = tall(True, most)
         if r is None:
             return True, min(most, 3)
+        if r[0] > PAGE_IN and not p.get("_bs_tight"):
+            p["_bs_tight"] = True
+            r = tall(True, most)
         homes = True   # Casey (21 Dec): leave the comp homes in; print CSS is sized for them
         if r[0] > PAGE_IN:
             print(f"  !! Buyer Summary page 1 is {r[0]:.2f} in; tighten the print CSS")

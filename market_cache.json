@@ -146,22 +146,22 @@
  "Vienna_Family_Market_Snapshot": {
   "stats": {
    "market": "Vienna",
-   "uc_30": "57%",
+   "uc_30": "31%",
    "under_contract": "35%",
-   "avg_dom": "28",
+   "avg_dom": "31",
    "uc_14": "9%",
-   "success_rate": "68%",
+   "success_rate": "67%",
    "control": "Buyer's"
   },
   "conditions": {
    "flags": 1,
-   "flag_color": "red",
-   "flag_hex": "#B3261E",
-   "headline": "Vienna Family Homes: The Selling Window Is Open as 57% of New Listings Go Under Contract",
+   "flag_color": "yellow",
+   "flag_hex": "#F2C117",
+   "headline": "Vienna Family Homes: 31% of New Listings Went Under Contract as Buyers Continue to Pursue the Right Homes",
    "sub": "With 35% of Inventory Under Contract, Vienna Is in a Buyer\u2019s Market",
    "stats": [
     [
-     "68%",
+     "67%",
      "Success rate"
     ],
     [
@@ -169,27 +169,27 @@
      "Under contract"
     ],
     [
-     "28",
+     "31",
      "Days on market, active and pending"
     ],
     [
-     "57%",
+     "31%",
      "Under contract on homes listed 30 days"
     ]
    ],
-   "capsule": "MOMENTUM \u2014 RED HOT",
-   "read": "Despite strong momentum, 32% of listings withdrew unsold \u2014 33 of the last 102 \u2014 and 65% of the 40 homes standing today have no contract \u2014 a buyer\u2019s market.",
-   "meta": "VIENNA \u00b7 FAMILY HOMES \u00b7 AS OF December 9, 2026",
+   "capsule": "MOMENTUM \u2014 YELLOW FLAG",
+   "read": "Weaker than the momentum: 33% of listings withdrew unsold \u2014 33 of the last 101 \u2014 and 65% of the 34 homes standing today have no contract \u2014 a buyer\u2019s market.",
+   "meta": "VIENNA \u00b7 FAMILY HOMES \u00b7 AS OF December 23, 2026",
    "update": "29% of Vienna family listings are under contract and the homes on the market have been listed an average of 15 days. 36% of the homes listed over the last 30 days went under contract, and 11% went under contract in the last 14 days.",
    "strength": "5.3",
-   "momentum": "Vienna Family year to date: sales down 4%, inventory up 2%, and 80% of this year\u2019s listings have sold"
+   "momentum": "Vienna Family year to date: sales down 4%, inventory up 4%, and 76% of this year\u2019s listings have sold"
   },
   "absorption": null,
-  "headline": "Vienna Family Homes: The Selling Window Is Open as 57% of New Listings Go Under Contract",
+  "headline": "Vienna Family Homes: 31% of New Listings Went Under Contract as Buyers Continue to Pursue the Right Homes",
   "subheadline": "29% of Vienna family listings are under contract and the homes on the market have been listed an average of 15 days. 36% of the homes listed over the last 30 days went under contract, and 11% went under contract in the last 14 days.",
   "keystats": "Neutral Market",
   "week_of": "As of October 12, 2026",
-  "refreshed_from": "mss_pages (December 9, 2026)"
+  "refreshed_from": "mss_pages (December 23, 2026)"
  },
  "Vienna_Luxury_Market_Snapshot": {
   "stats": {
