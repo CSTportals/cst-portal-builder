@@ -862,16 +862,44 @@ if(/executive-summary/.test(location.hash))set(true,false);
 })();</script>"""
 
 
+# Casey, 27 Dec 2026: the view switch flush left as folder tabs, Contact <agent>
+# flush right, opening an email. The Buyer Portal's switch keeps its own look.
+BAR_CSS = """<style>
+.es-rmbar{display:flex;justify-content:space-between;align-items:flex-end;gap:8px;padding:8px 14px 0;border-bottom:4px solid #B59A50}
+.es-rmbar .es-tabs{border:0;border-radius:0;overflow:visible;gap:4px;align-items:flex-end}
+.es-rmbar .es-tabs button{white-space:nowrap;padding:8px 20px 7px;border:1px solid #B59A50;border-bottom:0;border-radius:10px 10px 0 0;background:#22384A}
+.es-rmbar .es-tabs button[aria-pressed="true"]{padding:11px 20px 9px;background:#B59A50}
+.es-rmbar .es-tabs button:focus-visible{outline:2px solid #fff;outline-offset:-4px}
+.es-rmbar .es-contact{align-self:center;margin-bottom:7px;white-space:nowrap;padding:8px 18px;border:1px solid #B59A50;border-radius:999px;color:#E9DDBE;font:600 15px Georgia,serif;text-decoration:none}
+@media (max-width:600px){
+ .es-rmbar{padding:8px 6px 0;gap:4px}.es-rmbar .es-tabs{gap:2px}
+ .es-rmbar .es-tabs button,.es-rmbar .es-tabs button[aria-pressed="true"]{font-size:12px;letter-spacing:0;padding-left:7px;padding-right:7px}
+ .es-rmbar .es-contact{font-size:12px;padding:7px 8px}
+}
+@media (max-width:360px){.es-rmbar .es-tabs button,.es-rmbar .es-tabs button[aria-pressed="true"],.es-rmbar .es-contact{font-size:11px;padding-left:5px;padding-right:5px}}
+</style>"""
+
+
+def bar_html(p):
+    a = p.get("agent") or {}
+    first = (a.get("display") or "Casey Samson").split()[0]
+    # The plain link; roadmap_email sets the CC and subject at the end of the
+    # build. An agent with no email on file gets a call link instead.
+    href = (f"mailto:{a['email']}" if a.get("email")
+            else "tel:" + re.sub(r"[^0-9+]", "", a.get("phone") or "703-508-2535"))
+    return (BAR_CSS + '<div class="es-bar es-rmbar"><div class="es-tabs" role="group" aria-label="Roadmap view">'
+            '<button type="button" data-es="0" aria-pressed="true">Detailed Roadmap</button>'
+            '<button type="button" data-es="1" aria-pressed="false">Executive Summary</button></div>'
+            f'<a class="es-contact" href="{_e(href)}">Contact {_e(first)}</a></div>')
+
+
 def summary_html(p, h):
     # Casey, 21 Dec 2026: "balance the two pages that print so they are
     # symmetrical" -- each printed page is a column that fills the sheet.
     pg1 = "".join(x for x in (header_html(p), windows_html(p), values_html(h)) if x)
     pg2 = "".join(x for x in (needle_html(p, h), pricing_html(p, h), track_html(p), contact_html(p, h)) if x)
     parts = [f'<div class="es-page">{pg1}</div>', f'<div class="es-page es-p2">{pg2}</div>', PRINT_BTN]
-    bar = ('<div class="es-bar"><div class="es-tabs" role="group" aria-label="Roadmap view">'
-           '<button type="button" data-es="0" aria-pressed="true">Detailed Roadmap</button>'
-           '<button type="button" data-es="1" aria-pressed="false">Executive Summary</button></div></div>')
-    return (f'<!--ES--><style>{CSS}</style>{bar}\n<div id="es-view"><div class="es-in">'
+    return (f'<!--ES--><style>{CSS}</style>{bar_html(p)}\n<div id="es-view"><div class="es-in">'
             + "\n".join(x for x in parts if x) + f"</div></div>{JS}<!--/ES-->\n")
 
 
