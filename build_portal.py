@@ -5150,7 +5150,8 @@ def build_roadmap(p, s, out):
         if _hi and _lo and _hi > _lo and not p.get("hide_if_you_want"):   # Casey, 26 Dec 2026, per home
             _want_ask = ('<div class="want-ask" style="max-width:820px;margin:26px auto 6px;text-align:center;'
                          'font:italic 700 24px/1.45 \'Playfair Display\',Georgia,serif;color:#1F2A44;">'
-                         + ("<br>".join(p["best_way_lines"]) if p.get("best_way_lines") else
+                         + ("<br>".join(p.get("if_you_want_lines") or p["best_way_lines"])
+                            if p.get("if_you_want_lines") or p.get("best_way_lines") else
                             f'If you want {abbrev(_lo)}, list at {abbrev(_hi)}.<br>'
                             f'If you want to try for {abbrev(_hi)}, ask {abbrev(_lo)}.') + '</div>\n')
             if _tempoff:
