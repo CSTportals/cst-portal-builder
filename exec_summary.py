@@ -451,8 +451,10 @@ def pricing_html(p, h):
             b = int(fb.group(1).replace(",", ""))
         # Casey, 21 Dec 2026: "finish the saying If you want $2.3, ask for
         # $2.15. If you want $2.15 ask $2.3."
-        lines = p.get("best_way_lines") or [f"If you want {k(a)}, ask for {k(b)}.",
-                                            f"If you want {k(b)}, ask {k(a)}."]
+        # "if_you_want_lines": Casey's own pair for this saying only (200
+        # Tapawingo, 27 Dec 2026: "if you want $1.3, ask 1.25").
+        lines = (p.get("if_you_want_lines") or p.get("best_way_lines")
+                 or [f"If you want {k(a)}, ask for {k(b)}.", f"If you want {k(b)}, ask {k(a)}."])
         s = re.sub(r'(<div class="want-ask"[^>]*>).*?(</div>)',
                    lambda m: m.group(1) + "<br>".join(lines) + m.group(2), s, count=1, flags=re.S)
         # The proof under it is the property's own words (Sample: "This home
