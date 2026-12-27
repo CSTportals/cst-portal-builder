@@ -275,6 +275,44 @@ def missed_line(p, info, fig=None):
             f'{_e(t)} times longer to sell{less_text(l)} and have a {_e(w)}% chance of withdrawing.</p>')
 
 
+ON_MARKET = {"active": "active", "act": "active", "active under contract": "uc", "a/c": "uc", "pending": "uc",
+             "pnd": "uc", "contract/show": "uc", "c/s": "soon", "coming soon": "soon"}
+OFF_MARKET = {"withdrawn", "wth", "expired", "exp", "cancelled", "canceled", "cnl", "temp off", "t/o"}
+
+
+def competition_summary(p, cls="rst-mw"):
+    """Casey, 27 Dec 2026 (200 Tapawingo): "We need a competition summary
+    under [the missed-window line]: 4 homes on the market, 3 active Avg DOM
+    87 days, 8 homes withdrawn." Counted from the worksheet's competition
+    rows: on the market = active + under contract, Avg DOM over those homes,
+    withdrawn = Withdrawn / Expired / Cancelled / Temp Off rows. Off when the
+    rows are the MSS page's own listings, not the worksheet's.
+    "competition_summary" on the property: false, or figures that win
+    ({"on_market", "active", "dom", "withdrawn"})."""
+    given = p.get("competition_summary")
+    if given is False:
+        return ""
+    subj = str(p.get("address") or "").strip().lower()
+    rows = [c for c in p.get("competition") or [] if c.get("from") != "mss"
+            and str(c.get("address") or "").strip().lower() != subj]
+    st = lambda c: str(c.get("status") or "").strip().lower()
+    on = [c for c in rows if ON_MARKET.get(st(c)) in ("active", "uc")]
+    doms = [c["dom"] for c in on if isinstance(c.get("dom"), (int, float))]
+    d = {"on_market": len(on), "active": sum(1 for c in on if ON_MARKET[st(c)] == "active"),
+         "dom": round(sum(doms) / len(doms)) if doms else None,
+         "withdrawn": sum(1 for c in rows if st(c) in OFF_MARKET)}
+    d.update(given if isinstance(given, dict) else {})
+    if not d["on_market"] and not d["withdrawn"]:
+        return ""
+    homes = lambda n: f"{n} home" + ("" if n == 1 else "s")
+    bits = [f"{homes(d['on_market'])} on the market", f"{d['active']} active"] if d["on_market"] else []
+    if d["on_market"] and d["dom"] is not None:
+        bits.append(f"Avg DOM {d['dom']} days")
+    if d["withdrawn"]:
+        bits.append(f"{homes(d['withdrawn'])} withdrawn")
+    return f'<p class="{cls}" data-comp-sum="1">Competition Summary: {_e(", ".join(bits))}.</p>'
+
+
 def _e(s):
     return _html.escape(str(s))
 
@@ -503,6 +541,8 @@ def block_html(p):
     _mw = missed_line(p, info, fig)
     _miss = _mw or (f'<p class="rst-miss">{_e(fig["miss_withdraw"])}% of homes that miss the window withdraw unsold.</p>'
                     if fig.get("miss_withdraw") is not None else "")
+    _cs = competition_summary(p)
+    _mw, _miss = _mw + _cs, _miss + _cs
     cst = (_stat("First 30 Days", f30, "%", "under contract in 30 days")
            + _stat("Contingent", CST_CONTINGENT, "%", "of our contracts")
            + _stat("Days on Market", CST_DOM, "", "average (% of assessment)", CST_OA)

@@ -329,6 +329,8 @@ def windows_html(p):
                                  f"{micro['sr_n']} out of {micro['sr_of']}" if micro["sr_of"] else None),
                             _fig(micro["miss_dom"], "", "Avg. DOM"), _fig(micro["miss_oa"], "%", "% of Assess")], gold=True)
     line = missed_line(p, info, fig, micro)
+    if line:   # Casey, 27 Dec 2026: the Competition Summary sits under this line
+        line += rs.competition_summary(p, "es-mw")
     date = f'<em class="es-wk">week of {_e(info["date"])}</em>' if info.get("date") else ""
     # Casey, 21 Dec 2026: the source note "can be pulled" (it is on the Detailed Roadmap).
     one = "" if micro else " one"
