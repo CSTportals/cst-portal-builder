@@ -745,5 +745,9 @@
  },
  "competition_source": "CST worksheet, December 27, 2026",
  "summary_header": true,
- "standard_pct": 9
+ "standard_pct": 9,
+ "if_you_want_lines": [
+  "If you want $1.35M, ask for $1.3M.",
+  "If you want $1.3M, ask $1.25M."
+ ]
 }
