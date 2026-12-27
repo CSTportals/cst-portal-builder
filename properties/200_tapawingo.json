@@ -372,38 +372,6 @@
     "dom": 130,
     "lat": 38.877427,
     "lng": -77.226954
-   },
-   {
-    "address": "8201 Bell Ln",
-    "status": "Withdrawn",
-    "list": 1190000,
-    "dom": 0,
-    "lat": 38.901227,
-    "lng": -77.227207
-   },
-   {
-    "address": "9546 Lagersfield Cir",
-    "status": "Expired",
-    "list": 1050000,
-    "dom": 41,
-    "lat": 38.880237,
-    "lng": -77.272835
-   },
-   {
-    "address": "10223 Cedar Pond Dr",
-    "status": "Expired",
-    "list": 1449900,
-    "dom": 60,
-    "lat": 38.927316,
-    "lng": -77.303209
-   },
-   {
-    "address": "8026 Kidwell Town Ct",
-    "status": "Expired",
-    "list": 1099995,
-    "dom": 90,
-    "lat": 38.9096,
-    "lng": -77.221771
    }
   ]
  },
@@ -771,5 +739,10 @@
     ]
    ]
   }
- }
+ },
+ "local_snapshot": {
+  "skip": true
+ },
+ "competition_source": "CST worksheet, December 27, 2026",
+ "summary_header": true
 }
