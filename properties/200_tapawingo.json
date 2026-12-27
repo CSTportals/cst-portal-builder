@@ -749,5 +749,11 @@
  "if_you_want_lines": [
   "If you want $1.35M, ask for $1.3M.",
   "If you want $1.3M, ask $1.25M."
- ]
+ ],
+ "competition_summary": {
+  "on_market": 4,
+  "active": 3,
+  "dom": 87,
+  "withdrawn": 8
+ }
 }
