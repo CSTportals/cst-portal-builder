@@ -279,6 +279,14 @@ ON_MARKET = {"active": "active", "act": "active", "active under contract": "uc",
              "pnd": "uc", "contract/show": "uc", "c/s": "soon", "coming soon": "soon"}
 OFF_MARKET = {"withdrawn", "wth", "expired", "exp", "cancelled", "canceled", "cnl", "temp off", "t/o"}
 
+# Casey, 27 Dec 2026: "One problem 1 red flag, 2, 2 flags, all three, 3 red
+# flags". Drawn, not emoji, so it is red on every device.
+RED_FLAG = ('<svg data-red-flag="1" viewBox="0 0 20 22" width="19" height="21" aria-hidden="true" '
+            'style="display:inline-block;vertical-align:-3px;margin-right:7px">'
+            '<rect x="2" y="1" width="2.4" height="20" rx="1" fill="#5A1010"/>'
+            '<path d="M4.4 2h14l-4 5 4 5h-14z" fill="#C00000"/></svg>')
+LONG_DOM = 30   # days: past the 30 day selling window
+
 
 def competition_summary(p, cls="rst-mw"):
     """Casey, 27 Dec 2026 (200 Tapawingo): "We need a competition summary
@@ -288,7 +296,11 @@ def competition_summary(p, cls="rst-mw"):
     withdrawn = Withdrawn / Expired / Cancelled / Temp Off rows. Off when the
     rows are the MSS page's own listings, not the worksheet's.
     "competition_summary" on the property: false, or figures that win
-    ({"on_market", "active", "dom", "withdrawn"})."""
+    ({"on_market", "active", "dom", "withdrawn"}).
+    Later the same day: "Lets call it a Competition Alert! in Red notifying
+    the agent we have a problem with long DOM, over 3 to 1 active vs Pending,
+    or multiple homes withdrawn ... alert in red but the text in black". Only
+    the problems the home has are named; with none it stays the plain summary."""
     given = p.get("competition_summary")
     if given is False:
         return ""
@@ -305,6 +317,19 @@ def competition_summary(p, cls="rst-mw"):
     if not d["on_market"] and not d["withdrawn"]:
         return ""
     homes = lambda n: f"{n} home" + ("" if n == 1 else "s")
+    uc = d["on_market"] - d["active"]
+    alert = []
+    if d["on_market"] and d["dom"] is not None and d["dom"] > LONG_DOM:
+        alert.append(f"Long DOM, averaging {d['dom']} days")
+    if d["active"] >= 3 and d["active"] >= 3 * uc:   # 3 to 1 counts (200 Tapawingo)
+        alert.append(f"{d['active']} active vs. {uc or 'none'} pending")
+    if d["withdrawn"] >= 2:
+        alert.append(f"{homes(d['withdrawn'])} withdrawn")
+    if alert:
+        return (f'<p class="{cls}" data-comp-sum="1" style="color:#000"><strong style="display:block;color:#C00000;'
+                f'font-size:1.25em">{RED_FLAG * len(alert)}Competition Alert!</strong>'
+                + " | ".join(f'<span style="white-space:nowrap">{_e(x)}</span>' for x in alert).replace("</span> | ", " |</span> ")
+                + "</p>")
     bits = [f"{homes(d['on_market'])} on the market", f"{d['active']} active"] if d["on_market"] else []
     if d["on_market"] and d["dom"] is not None:
         bits.append(f"Avg DOM {d['dom']} days")
