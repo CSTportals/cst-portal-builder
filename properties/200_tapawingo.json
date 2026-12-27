@@ -744,5 +744,6 @@
   "skip": true
  },
  "competition_source": "CST worksheet, December 27, 2026",
- "summary_header": true
+ "summary_header": true,
+ "standard_pct": 9
 }
