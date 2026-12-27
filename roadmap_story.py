@@ -322,7 +322,12 @@ def competition_summary(p, cls="rst-mw"):
     if d["on_market"] and d["dom"] is not None and d["dom"] > LONG_DOM:
         alert.append(f"Long DOM, averaging {d['dom']} days")
     if d["active"] >= 3 and d["active"] >= 3 * uc:   # 3 to 1 counts (200 Tapawingo)
-        alert.append(f"{d['active']} active vs. {uc or 'none'} pending")
+        # Casey, same day: "1 is contingent not pending" -- each home by its own status.
+        pend = sum(1 for c in on if st(c) in ("pending", "pnd"))
+        cont = sum(1 for c in on if ON_MARKET[st(c)] == "uc") - pend
+        vs = (" and ".join(f"{n} {w}" for n, w in ((cont, "contingent"), (pend, "pending")) if n)
+              if uc and cont + pend == uc else f"{uc or 'none'} under contract")
+        alert.append(f"{d['active']} active vs. {vs}")
     if d["withdrawn"] >= 2:
         alert.append(f"{homes(d['withdrawn'])} withdrawn")
     if alert:
