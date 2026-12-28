@@ -261,6 +261,17 @@ def window_fact(pct, who):
     return f"{_e(pct)}% of {_e(who)} listed in the last 30 days are under contract. "
 
 
+def ninety_fact(p, who="homes"):
+    """Casey, 28 Dec 2026 (26110 Jawaher): "New rule after % UC in last 30
+    days, add % of listings going UC in less than 30 over last 90 days."
+    The figure is the property's story_figures "uc30_90" (Casey gave 35 for
+    Aldie). No MSS figure matches that 35 (the Aldie Family page counts 6
+    homes inside 30 days and 20 that missed, 23%), so a home without its own
+    figure gets no sentence until Casey names the source."""
+    v = (p.get("story_figures") or {}).get("uc30_90")
+    return "" if v is None else f"Over the last 90 days, {_e(v)}% of the {_e(who)} went under contract in less than 30 days. "
+
+
 def missed_line(p, info, fig=None):
     if fig is None:
         fig, _ = market_figures(p)
@@ -271,6 +282,7 @@ def missed_line(p, info, fig=None):
     kind = info.get("kind", "Home").lower() + "s"
     seg = (info.get("seg") or "").lower()
     fact = window_fact((fig or {}).get("contracts"), f"{info['town']} {seg + ' ' if seg else ''}{kind}")
+    fact = fact and fact + ninety_fact(p, kind)
     return (f'<p class="rst-mw">{fact}{_e(info["town"])} {kind} that miss the 30 day selling window take '
             f'{_e(t)} times longer to sell{less_text(l)} and have a {_e(w)}% chance of withdrawing.</p>')
 
@@ -302,7 +314,9 @@ def competition_summary(p, cls="rst-mw"):
     or multiple homes withdrawn ... alert in red but the text in black". Only
     the problems the home has are named; with none it stays the plain summary."""
     given = p.get("competition_summary")
-    if given is False:
+    # Casey, 28 Dec 2026: "hold on competition alerts until I come up with
+    # rules" -- off unless the property carries its own figures (200 Tapawingo).
+    if not given:
         return ""
     subj = str(p.get("address") or "").strip().lower()
     rows = [c for c in p.get("competition") or [] if c.get("from") != "mss"

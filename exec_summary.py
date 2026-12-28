@@ -271,6 +271,7 @@ def missed_line(p, info, fig, micro):
     else:
         seg = (info.get("seg") or "").lower()
         fact = rs.window_fact((fig or {}).get("contracts"), f"{info['town']} {seg + ' ' if seg else ''}{kind}")
+        fact = fact and fact + rs.ninety_fact(p, kind)
     return (f'<p class="es-mw">{fact}{_e(who)} that miss the 30 day selling window take {_e(t)} times longer '
             f'to sell{rs.less_text(l)} and have a {_e(w)}% chance of withdrawing.</p>')
 
