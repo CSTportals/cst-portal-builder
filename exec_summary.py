@@ -910,8 +910,13 @@ BAR_CSS = """<style>
 # frame's name is new each time, or Safari restores its last page on Back. On phones the tab labels take
 # two lines, so three tabs and the Contact button fit.
 # Casey, 28 Dec 2026: the bar fits the page under it. Detailed Roadmap: full
-# width. Executive Summary: its navy header (912 px). Press Release: the
-# release's navy box (1100 px), centred clear of the release's scroll bar (--sb).
+# width. Executive Summary: its navy header (912 px). Press Release and
+# CSTSnapshot: that page's navy box, clear of its scroll bar (--sb). Those pages
+# are Casey's other site and change width (the release went 1100 to 780 px the
+# same morning), so the box is measured: a hidden copy of the page, fetched
+# through the site's own /mss/ rule (live_mss.py), laid out at the same size and
+# read each time a tab opens or the window changes. data-box is the box's class;
+# data-w is the width used until then, and if the copy or the class is missing.
 PRESS_URL = "https://cstmarketupdate.netlify.app/northern-virginia-spring-market"
 # Casey, 28 Dec 2026: "a forth tab should open CSTSnapshot" -- the live Snapshot's
 # front page (the site CSTSnapshot.com heads), in the same frame; its box is
@@ -939,29 +944,41 @@ body.es-pr>#pr-view{display:block;height:calc(100vh - var(--prb,56px));height:ca
 #pr-view iframe{display:block;width:100%;height:100%;border:0}
 body.es-on{background:#fff}
 body.es-pr{background:#f5f3ee}
-body.es-pr .es-bar.es-rmbar{box-sizing:border-box;--w:min(1100px,calc(100% - var(--sb,0px)));width:var(--w);margin-left:calc((100% - var(--sb,0px) - var(--w))/2)}
+#pr-view .pr-m{position:absolute;left:0;top:0;visibility:hidden;pointer-events:none}
+body.es-pr>#pr-view{position:relative}
+.es-rmbar.slim .es-tabs a.es-press,.es-rmbar.slim .es-tabs button{font-size:13px!important;letter-spacing:0!important;padding:6px 9px 5px!important}
+.es-rmbar.slim .es-tabs a.es-press.on{padding:9px 9px 7px!important}
+.es-rmbar.slim .es-contact{font-size:13px;padding:6px 11px;margin-bottom:6px}
+body.es-pr .es-bar.es-rmbar{box-sizing:border-box;--w:min(var(--bw,1100px),calc(100% - var(--sb,0px)));width:var(--w);margin-left:calc((100% - var(--sb,0px) - var(--w))/2)}
 }
 @media screen and (min-width:701px){body.es-on .es-bar.es-rmbar{box-sizing:border-box;width:min(912px,calc(100% - 48px));margin-left:auto;margin-right:auto}}
 </style>"""
-PRESS_TAB = (f'<a class="es-press" href="{PRESS_URL}" data-hash="#press-release">Press Release</a>'
-             f'<a class="es-press es-snap" href="{SNAP_URL}" data-hash="#cstsnapshot">CST<wbr>Snapshot</a>')
-PRESS_VIEW = """<div id="pr-view"></div><script data-press>(function(){
+PRESS_TAB = (f'<a class="es-press" href="{PRESS_URL}" data-hash="#press-release" data-box=".top" data-w="780">Press Release</a>'
+             f'<a class="es-press es-snap" href="{SNAP_URL}" data-hash="#cstsnapshot" data-box=".cst-ban" data-w="1100">CST<wbr>Snapshot</a>')
+PRESS_VIEW = r"""<div id="pr-view"></div><script data-press>(function(){
 var b=document.body,v=document.getElementById('pr-view'),bar=document.querySelector('.es-rmbar');if(!v||!bar)return;
 var ts=bar.querySelectorAll('.es-press'),bs=bar.querySelectorAll('.es-tabs button'),cur=null;
-var m=document.createElement('div');m.style.cssText='position:absolute;left:-200vw;top:0;width:99px;height:99px;overflow-y:scroll';b.appendChild(m);bar.style.setProperty('--sb',(m.offsetWidth-m.clientWidth)+'px');m.remove();
-function size(){v.style.setProperty('--prb',bar.offsetHeight+'px');}
+var m=document.createElement('div');m.style.cssText='position:absolute;left:-200vw;top:0;width:99px;height:99px;overflow-y:scroll';b.appendChild(m);var sb=m.offsetWidth-m.clientWidth;bar.style.setProperty('--sb',sb+'px');m.remove();
+function fit(){var w=+cur.dataset.w,q=v.querySelector('.pr-m'),e=null;
+try{e=q&&q.contentDocument.querySelector(cur.dataset.box);}catch(x){}
+if(e&&e.offsetWidth>300){w=e.getBoundingClientRect().width;if(w<innerWidth-sb-1)cur.dataset.w=w;}
+bar.style.setProperty('--bw',w+'px');bar.classList.toggle('slim',innerWidth>700&&Math.min(w,innerWidth-sb)<900);}
+function measure(t){fetch('/mss'+new URL(t.href).pathname).then(function(r){return r.ok?r.text():'';}).then(function(h){
+if(!h||t!==cur)return;h=h.replace(/<script[\s\S]*?<\/script>/gi,'').replace(/<(img|iframe|source|video)\b[^>]*>/gi,'').replace(/<head[^>]*>/i,'$&<base href="'+t.href+'">');
+var q=document.createElement('iframe');q.className='pr-m';q.tabIndex=-1;q.setAttribute('aria-hidden','true');q.setAttribute('sandbox','allow-same-origin');q.onload=size;q.srcdoc=h;v.appendChild(q);}).catch(function(){});}
+function size(){if(!cur)return;fit();v.style.setProperty('--prb',bar.offsetHeight+'px');}
 function load(){v.textContent='';var f=document.createElement('iframe');f.title=cur.textContent;f.name='pr'+Date.now();f.allow='clipboard-write';f.src=cur.href;v.appendChild(f);}
 function mark(){ts.forEach(function(x){x.classList.toggle('on',x===cur);if(x===cur)x.setAttribute('aria-current','page');else x.removeAttribute('aria-current');});}
-function open(t){cur=t;load();
+function open(t){cur=t;load();measure(t);
 b.classList.remove('es-on');b.classList.add('es-pr');mark();
 bs.forEach(function(x){x.setAttribute('aria-pressed','false');});window.scrollTo(0,0);size();
 try{history.replaceState(null,'',t.dataset.hash);}catch(e){}}
-function close(){v.textContent='';b.classList.remove('es-pr');cur=null;mark();}
+function close(){v.textContent='';b.classList.remove('es-pr');bar.classList.remove('slim');cur=null;mark();}
 function hash(){ts.forEach(function(t){if(location.hash===t.dataset.hash)open(t);});}
 ts.forEach(function(t){t.addEventListener('click',function(e){if(e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();open(t);});});
 bs.forEach(function(x){x.addEventListener('click',close);});
 window.addEventListener('resize',function(){if(cur)size();});
-window.addEventListener('pageshow',function(e){if(e.persisted&&cur)load();});
+window.addEventListener('pageshow',function(e){if(e.persisted&&cur){load();measure(cur);}});
 window.addEventListener('hashchange',hash);hash();
 })();</script>"""
 
