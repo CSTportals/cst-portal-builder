@@ -369,13 +369,34 @@ def _unid(s):
     return re.sub(r'\sid="([^"]+)"', r' data-es-id="\1"', s)
 
 
-def values_html(h):
-    grid = _slice(h, r'<div class="values-grid" id="s-css-values-grid">', r'</div>\s*<div class="sold-under"|</div>\s*<details|</div>\s*<div style="height:44px">')
+VALS_END = r'</div>\s*<div class="sold-under"|</div>\s*<details|</div>\s*<div style="height:44px">'
+
+
+def evaluator_note(p):
+    """Casey, 28 Dec 2026 (26110 Jawaher): under Authenticated Values, "in bold
+    intalics "Evaluator Notes"" and the home's own text. Only on a property
+    with "evaluator_notes"; for the seller, so never on the Buyer Portal."""
+    t = p.get("evaluator_notes")
+    return (f'<p class="ev-note" style="margin:18px auto 0;text-align:center;font-size:16px;line-height:1.5">'
+            f'<b><i>Evaluator Notes:</i></b> {_e(t)}</p>') if t else ""
+
+
+def add_evaluator_note(p, h):
+    """The note under the value cards on the Detailed Roadmap."""
+    h = re.sub(r'<p class="ev-note".*?</p>', "", h, flags=re.S)
+    m = re.search(r'<div class="values-grid" id="s-css-values-grid">', h)
+    e = m and evaluator_note(p) and re.compile(VALS_END, re.S).search(h, m.end())
+    k = e and e.start() + len("</div>")
+    return h[:k] + evaluator_note(p) + h[k:] if e else h
+
+
+def values_html(p, h):
+    grid = _slice(h, r'<div class="values-grid" id="s-css-values-grid">', VALS_END)
     if not grid:
         return ""
     return f"""<section class="es-sec es-vals"><div class="es-sh"><span>2</span>Pricing Authentication by CST Pricing LLC</div>
 {_unid(grid)}</div>
-<p class="es-pos">Professional Realtor determines position based on Condition, Upgrades and Lot.</p>
+{evaluator_note(p)}<p class="es-pos">Professional Realtor determines position based on Condition, Upgrades and Lot.</p>
 </section>"""
 
 
@@ -1004,7 +1025,7 @@ def bar_html(p):
 def summary_html(p, h):
     # Casey, 21 Dec 2026: "balance the two pages that print so they are
     # symmetrical" -- each printed page is a column that fills the sheet.
-    pg1 = "".join(x for x in (header_html(p), windows_html(p), values_html(h)) if x)
+    pg1 = "".join(x for x in (header_html(p), windows_html(p), values_html(p, h)) if x)
     pg2 = "".join(x for x in (needle_html(p, h), pricing_html(p, h), track_html(p), contact_html(p, h)) if x)
     parts = [f'<div class="es-page">{pg1}</div>', f'<div class="es-page es-p2">{pg2}</div>', PRINT_BTN]
     return (f'<!--ES--><style>{CSS}</style>{bar_html(p)}\n<div id="es-view"><div class="es-in">'
@@ -1027,6 +1048,7 @@ def apply(p, out):
         if 'class="rm-hero"' not in h:
             continue
         block = pl_block(p, summary_html(p, h))
+        h = add_evaluator_note(p, h)
         m = re.search(r"<body[^>]*>", h)
         if not m:
             continue
