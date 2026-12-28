@@ -26,7 +26,8 @@
     "dated": 2251990,
     "customary": 2502212,
     "customary_list": null,
-    "premium": 2702388
+    "premium": 2702388,
+    "preview_override": 2550000
   },
   "comps": {
     "rows": [
@@ -424,5 +425,7 @@
       }
     ],
     "note": "24 Nov 2026: geocoded; comp DOM/list not on file (plain Sold pins)."
-  }
+  },
+  "exec_summary": true,
+  "story_windows": true
 }

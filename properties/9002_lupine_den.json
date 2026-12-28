@@ -790,5 +790,7 @@
     }
   },
   "seller_names": "Leigh",
-  "meeting": "tomorrow at 9"
+  "meeting": "tomorrow at 9",
+  "exec_summary": true,
+  "story_windows": true
 }

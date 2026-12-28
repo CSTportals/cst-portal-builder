@@ -33,6 +33,8 @@ source of truth for the CST portal builder.
    "property_type": "condo" and "market": {"slug": "CO_<page>"}.
 
 ## Rules for working in this repo
+- The Sample's market figures never change (Casey, 28 Dec 2026: "don't change original stats from Sample"):
+  `"market_frozen": "frozen_market/sample"` keeps its December 9 figures; see market_freeze.py. Weekly loads leave it alone.
 - Bad home photo (small or blurry): the pages use the Executive Summary's navy header instead of the
   large photo header (Casey, 25 Dec 2026). Automatic for a blurry photo or one under 500 px wide;
   "summary_header": true / false on the property overrides it. See exec_summary.bad_photo.

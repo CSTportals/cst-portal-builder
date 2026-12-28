@@ -826,5 +826,7 @@
         "customary": 1267496
       }
     ]
-  }
+  },
+  "exec_summary": true,
+  "story_windows": true
 }

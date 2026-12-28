@@ -26,6 +26,7 @@ Design notes:
 """
 
 import argparse
+import market_freeze
 import os
 import json
 import re
@@ -2203,7 +2204,7 @@ def market_block(market, compact=False):
         return ""
     # Fall back to the cached MSS figures for the Roadmap's market table,
     # conditions block and absorption strip, same source the emails use.
-    cache_file = HERE / "market_cache.json"
+    cache_file = market_freeze.src("market_cache.json")
     cached = {}
     if cache_file.exists() and market.get("slug"):
         cached = json.loads(cache_file.read_text()).get(market["slug"], {}) or {}
@@ -2851,7 +2852,7 @@ def market_is_unfavorable(p):
     """Is the market currently working against this home? Same test the Red
     Flag box uses, so the two can never say different things. Returns
     (True/False/None, sentence) -- None when no figures are cached."""
-    cache = HERE / "market_cache.json"
+    cache = market_freeze.src("market_cache.json")
     slug = (p.get("market") or {}).get("slug")
     if not (cache.exists() and slug):
         return None, ""
@@ -3385,7 +3386,7 @@ def market_posture(p):
     # for Current Market Conditions to come from the local snapshot.
     stats = m.get("stats") or {}
     if not stats and m.get("slug"):
-        cf = HERE / "market_cache.json"
+        cf = market_freeze.src("market_cache.json")
         if cf.exists():
             stats = (json.loads(cf.read_text()).get(m["slug"]) or {}).get("stats") or {}
     control = (stats.get("control") or "").strip()
@@ -3508,7 +3509,7 @@ def live_slug(p):
     import townhome_mss as _th
     if _th.is_th_slug(slug):
         return None
-    cf = HERE / "market_cache.json"
+    cf = market_freeze.src("market_cache.json")
     if not cf.exists():
         return None
     cached = (json.loads(cf.read_text()).get(slug) or {}).get("stats") or {}
@@ -5850,7 +5851,7 @@ def build_roadmap(p, s, out):
     # The navy band and the facts card that used to sit on the Seller Portal
     # nav page. Same figures, same labels — the whole header moved here.
     _st, _ab = {}, {}
-    _cache = HERE / "market_cache.json"
+    _cache = market_freeze.src("market_cache.json")
     if _cache.exists() and p["market"].get("slug"):
         _c = json.loads(_cache.read_text()).get(p["market"]["slug"], {}) or {}
         _st, _ab = _c.get("stats") or {}, _c.get("absorption") or {}
@@ -6424,7 +6425,7 @@ def build_roadmap(p, s, out):
     # filter never quotes a different figure than the top of the page.
     _mp = {}
     try:
-        _mp = (json.loads((HERE / "market_cache.json").read_text())
+        _mp = (json.loads((market_freeze.src("market_cache.json")).read_text())
                .get((p.get("market") or {}).get("slug") or "", {}) or {}).get("stats") or {}
     except Exception:
         pass
@@ -7805,7 +7806,7 @@ def build_index_dynamic(p, s, out):
     a = p["agent"]; name = a.get("display") or a["lookup"]
     listing = listing_page_url(p)
     m = dict(p["market"])
-    cache_file = HERE / "market_cache.json"
+    cache_file = market_freeze.src("market_cache.json")
     if cache_file.exists() and m.get("slug"):
         cached = json.loads(cache_file.read_text()).get(m["slug"], {})
         m.setdefault("keystats", cached.get("keystats"))
@@ -8112,7 +8113,7 @@ def market_summary(p, market_url):
 
     # Fall back to the cache written by fetch_market.py, so the emails carry
     # whatever the live report said at the last MSS pull.
-    cache_file = HERE / "market_cache.json"
+    cache_file = market_freeze.src("market_cache.json")
     if cache_file.exists() and not any(
             m.get(k) for k in ("headline", "subheadline", "keystats")):
         cached = json.loads(cache_file.read_text()).get(m.get("slug"))
@@ -8143,7 +8144,7 @@ def market_control_paragraph(p):
     m = p.get("market") or {}
     if not m.get("slug"):
         return ""
-    cache_file = HERE / "market_cache.json"
+    cache_file = market_freeze.src("market_cache.json")
     stats = {}
     if cache_file.exists():
         stats = (json.loads(cache_file.read_text()).get(m["slug"], {}) or {}).get("stats") or {}
@@ -8261,7 +8262,7 @@ def build_email(p, s, out):
     control_para = market_control_paragraph(p)
 
     st = {}
-    _cache = HERE / "market_cache.json"
+    _cache = market_freeze.src("market_cache.json")
     if _cache.exists() and p["market"].get("slug"):
         st = (json.loads(_cache.read_text()).get(p["market"]["slug"], {}) or {}).get("stats") or {}
     _bits = []
@@ -9943,7 +9944,7 @@ def build_withdrawn_email(p, s, out):
     pre = p["prefix"]
     link = lambda f: f"{base}/{f}" if base else f
     m = dict(p["market"])
-    cache_file = HERE / "market_cache.json"
+    cache_file = market_freeze.src("market_cache.json")
     if cache_file.exists() and m.get("slug"):
         m.setdefault("keystats", json.loads(cache_file.read_text()).get(m["slug"], {}).get("keystats"))
     market_url = (f'https://cstmarketupdate.netlify.app/{m["slug"]}.html' if m.get("slug") else None)
@@ -10317,6 +10318,7 @@ def main():
     _cm = p.get("comps") or {}
     _cm["summary"] = [r for r in (_cm.get("summary") or [])
                       if not re.match(r"(Pending|Active|Withdrawn|Expired|Coming Soon)\b", str(r[0]))]
+    market_freeze.activate(p)
     import private_label as _plr; _plr.resolve(p)
     import newhome as _nh0
     _nh0.ON = bool(p.get("new_construction"))

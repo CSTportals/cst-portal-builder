@@ -537,5 +537,7 @@
    }
   ]
  },
- "meeting": "Saturday at 11"
+ "meeting": "Saturday at 11",
+ "exec_summary": true,
+ "story_windows": true
 }

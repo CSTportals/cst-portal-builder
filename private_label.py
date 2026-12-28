@@ -21,6 +21,7 @@ apply_dir(folder, pl) rewrites every page in an output folder; the builders
 call it before the PDFs are printed and again at the end.
 """
 import re
+import market_freeze
 from pathlib import Path
 
 TAG = "Powered by CST Pricing"
@@ -276,7 +277,7 @@ def mss_copy(folder, p):
         return None
     here = Path(__file__).resolve().parent
     name = slug[3:] if slug.startswith("TH_") else slug
-    for src in (here / "mss_pages" / f"{slug}.html", here / "mss_pages_townhome" / f"{name}.html",
+    for src in (market_freeze.src(f"mss_pages/{slug}.html"), here / "mss_pages_townhome" / f"{name}.html",
                 here / "mss_pages" / f"{name}.html"):
         if src.exists():
             dst = Path(folder) / f"{slug}.html"

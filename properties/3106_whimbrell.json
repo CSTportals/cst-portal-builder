@@ -814,5 +814,7 @@
   ],
   "over_list_note": "Selling $200K over list is not unusual (see below)."
  },
- "roadmap_title": "Gold Standard Seller Roadmap"
+ "roadmap_title": "Gold Standard Seller Roadmap",
+ "exec_summary": true,
+ "story_windows": true
 }

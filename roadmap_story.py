@@ -28,6 +28,7 @@ Preview on the Sample only until Casey approves: on for prefix "Sample" or
 a property with "story_windows": true; "story_windows": false turns it off.
 """
 import html as _html
+import market_freeze
 import re
 from pathlib import Path
 
@@ -84,7 +85,7 @@ def market_raw(p):
     if not slug:
         return None
     th = slug.upper().startswith("TH_")
-    f = (HERE / "mss_pages_townhome" / f"{slug[3:]}.html") if th else (HERE / "mss_pages" / f"{slug}.html")
+    f = (HERE / "mss_pages_townhome" / f"{slug[3:]}.html") if th else market_freeze.src(f"mss_pages/{slug}.html")
     return f.read_text(encoding="utf-8", errors="ignore") if f.exists() else None
 
 
@@ -94,7 +95,7 @@ def market_figures(p):
     if not slug:
         return None, None
     th = slug.upper().startswith("TH_")
-    f = (HERE / "mss_pages_townhome" / f"{slug[3:]}.html") if th else (HERE / "mss_pages" / f"{slug}.html")
+    f = (HERE / "mss_pages_townhome" / f"{slug[3:]}.html") if th else market_freeze.src(f"mss_pages/{slug}.html")
     if not f.exists():
         return None, None
     raw = f.read_text(encoding="utf-8", errors="ignore")
@@ -116,6 +117,10 @@ def market_figures(p):
         # keep the town alone and say "Town Home" in the labels instead.
         info["town"] = re.sub(r"\s+(Family|Luxury)?\s*Town(\s+Homes?)?$", "", info["town"]).strip() or info["town"]
     fig = mw.figures(raw)
+    if fig["contracts"] is None:
+        # The county pages (Prince William) title this card differently.
+        m = re.match(r"(\d+)%$", mw._card(raw, "Under Contract (Last 30 Days)")[0] or "")
+        fig["contracts"] = int(m.group(1)) if m else None
     # Casey, 17 Dec 2026 (1926 Hull, from the newer MSS tiles): DOM Contracts
     # and DOM Rest carry the group's % of assessment in parentheses, and
     # "N% of homes that miss the window withdraw unsold" closes the row.
@@ -288,6 +293,14 @@ def facts_only(p, info, fig, cls):
     return f'<p class="{cls}">{(fact + more).strip()}</p>' if fact and more else ""
 
 
+def short_money(x):
+    """$1,599,999 as $1.6M, $1,775,000 as $1.775M, $999,999 as $1M, $899,000 as $899K."""
+    x = int(x)
+    if x < 999500:
+        return f"${round(x / 1000):,}K"
+    return f"${x / 1e6:.4g}M" if x % 5000 == 0 else f"${x / 1e6:.3g}M"
+
+
 def an(n):
     """"an 8%", "an 11%", "a 36%"."""
     return "an" if str(n).startswith("8") or str(n) in ("11", "18") else "a"
@@ -429,7 +442,7 @@ def _success_rate(p):
     """The market's Success Rate from the MSS cache (e.g. "64%"), or None."""
     try:
         import json
-        c = json.loads((HERE / "market_cache.json").read_text())
+        c = json.loads((market_freeze.src("market_cache.json")).read_text())
         v = ((c.get(((p.get("market") or {}).get("slug") or "")) or {}).get("stats") or {}).get("success_rate")
         m = re.match(r"\s*(\d+)", str(v or ""))
         return int(m.group(1)) if m else None
@@ -540,7 +553,7 @@ def new_home_market(p):
     if not raw:
         return None
     slug = p["market"]["slug"]
-    c = json.loads((HERE / "market_cache.json").read_text()).get(slug) or {}
+    c = json.loads((market_freeze.src("market_cache.json")).read_text()).get(slug) or {}
     st, read = c.get("stats") or {}, (c.get("conditions") or {}).get("read") or ""
     num = lambda v: int(float(re.sub(r"[^0-9.]", "", str(v)))) if re.search(r"\d", str(v or "")) else None
     out = {"uc": num(st.get("under_contract")), "dom": num(st.get("avg_dom")), "sr": num(st.get("success_rate")),

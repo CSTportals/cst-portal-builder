@@ -568,5 +568,7 @@
       ]
     }
   },
-  "roadmap_sales_record": true
+  "roadmap_sales_record": true,
+  "exec_summary": true,
+  "story_windows": true
 }

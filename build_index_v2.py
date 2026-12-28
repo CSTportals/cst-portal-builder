@@ -17,6 +17,7 @@ two can be compared before either is adopted.
 """
 
 import json
+import market_freeze
 import re
 import sys
 from pathlib import Path
@@ -404,7 +405,7 @@ def build_index_v2(p, s, out, filename="index.html"):
                   "</div></div>")
 
     # ---- navy band: strategy in three numbers --------------------------
-    cache = HERE / "market_cache.json"
+    cache = market_freeze.src("market_cache.json")
     st, absorb = {}, {}
     if cache.exists() and p["market"].get("slug"):
         c = json.loads(cache.read_text()).get(p["market"]["slug"], {}) or {}

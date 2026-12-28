@@ -144,7 +144,7 @@ def script(p):
     import json
     mk = p.get("market") or {}
     path = page_path(mk.get("slug"))
-    if not path:
+    if not path or p.get("market_frozen"):   # the Sample keeps its week
         return ""
     name = re.sub(r"\s+Market$", "", mk.get("name") or "") if mk.get("segment_source") else ""
     return SCRIPT % {"path": json.dumps(path), "name": json.dumps(name),

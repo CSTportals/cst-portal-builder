@@ -16,6 +16,7 @@ Unsold". A figure the page does not carry stays None.
 """
 import html
 import json
+import market_freeze
 import re
 import sys
 from pathlib import Path
@@ -49,7 +50,7 @@ def figures(info):
     ty = {"Home": "R", "Town Home": "TH", "Condo": "CO"}.get(info.get("kind", "Home"))
     if not ty or not info.get("seg") or not STORE.exists():
         return None
-    return json.loads(STORE.read_text()).get(f"{ty}|{info['seg']}")
+    return json.loads(market_freeze.src("mss_state.json").read_text()).get(f"{ty}|{info['seg']}")
 
 
 if __name__ == "__main__":

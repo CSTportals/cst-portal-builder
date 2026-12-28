@@ -17,6 +17,7 @@ reported at the end, the same discipline the seller pipeline uses.
 """
 
 import json
+import market_freeze
 import re
 import shutil
 import sys
@@ -1674,7 +1675,7 @@ def market_update_section(p, b, out):
         # built but hands nothing back, because the city report is the better
         # read. The dashboard then comes from that report's cached figures.
         slug = (p.get("market") or {}).get("slug")
-        cf = HERE / "market_cache.json"
+        cf = market_freeze.src("market_cache.json")
         if slug and cf.exists():
             c = (json.loads(cf.read_text()).get(slug, {}) or {}).get(
                 "conditions") or {}
@@ -2718,6 +2719,7 @@ def main():
     _cm = p.get("comps") or {}
     _cm["summary"] = [r for r in (_cm.get("summary") or [])
                       if not re.match(r"(Pending|Active|Withdrawn|Expired|Coming Soon)\b", str(r[0]))]
+    market_freeze.activate(p)
     import private_label as _plr; _plr.resolve(p)
     # The same hand-set values the seller portal reads, so the two portals
     # can never disagree about a price or a link.

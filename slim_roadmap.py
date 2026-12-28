@@ -8,6 +8,7 @@ keep the guide, but [take] this out of the Roadmap display":
 The whole page is kept as <prefix>_Full_Roadmap.html, linked from the slim one.
 Runs last, after the guides are built from the full page."""
 import re
+import market_freeze
 from pathlib import Path
 
 
@@ -327,7 +328,7 @@ def _comps_gauges(p, uc, dm, sr):
     mk = p.get("market") or {}
     try:
         import json
-        cache = json.loads((Path(__file__).resolve().parent / "market_cache.json").read_text())
+        cache = json.loads((market_freeze.src("market_cache.json")).read_text())
         avg = ((cache.get(mk.get("slug") or "") or {}).get("stats") or {}).get("avg_dom")
         avg = int(float(str(avg).strip())) if avg not in (None, "") else None
     except (ValueError, OSError):
@@ -375,7 +376,7 @@ def _plan_section(h, p):
     rec = p.get("recovery") or {}
     v = p.get("values") or {}
     m = lambda x: f"${int(x):,}"
-    k = lambda x: (f"${int(x) / 1e6:.3g}M" if x >= 1e6 else f"${round(int(x) / 1000):,}K")
+    from roadmap_story import short_money as k
     def card(label, lines, x, star):
         # Same border width on every box so the prices line up (Casey, 10 Dec 2026).
         return ('<div class="value-card" style="border:2px solid ' + ("#C9A24A" if star else "#E3DCCB") + ';">'

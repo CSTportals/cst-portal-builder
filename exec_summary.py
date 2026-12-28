@@ -42,6 +42,7 @@ of the Pricing Strategy (Casey, 22 Dec 2026, the sample Recovery Roadmap).
 market from the worksheet's own rows (_sheet_micro).
 """
 import csv
+import market_freeze
 import html as _html
 import json
 import re
@@ -232,7 +233,7 @@ def _market_counts(p):
         elif rs.none_listed(p):
             last30 = "none listed"
     try:
-        c = json.loads((HERE / "market_cache.json").read_text())
+        c = json.loads((market_freeze.src("market_cache.json")).read_text())
         read = (((c.get(((p.get("market") or {}).get("slug") or "")) or {}).get("conditions") or {}).get("read") or "")
         m = re.search(r"(\d+)\s+of the last\s+(\d+)", read)
         if m:
@@ -482,7 +483,7 @@ def pricing_html(p, h):
     pv = re.search(r"Preview the home at \$([\d,]+)", s)
     cs = re.search(r"Go Coming Soon at \$([\d,]+)", s)
     if pv and cs:
-        k = lambda x: (f"${x / 1e6:.3g}M" if x >= 1e6 else f"${round(x / 1000):,}K")
+        k = rs.short_money
         a, b = int(pv.group(1).replace(",", "")), int(cs.group(1).replace(",", ""))
         fb = re.search(r"Go live at \$([\d,]+)", s)
         if a == b and fb:   # Preview = Coming Soon: the ask is the Fall Back
@@ -577,10 +578,26 @@ def track_html(p):
 <p class="es-more"><a href="{_e(link)}" target="_blank" rel="noopener">{_e(label)} &rarr;</a></p>{buy}</section>"""
 
 
+def contact_agent(p):
+    """The home's own agent: the property's "agent" block, with anything it
+    leaves out taken from the private-label agent, or from Casey on a CST home
+    (28 Dec 2026: older property files have no "agent" block at all)."""
+    a = {k: v for k, v in (p.get("agent") or {}).items() if v}
+    import private_label
+    pl = private_label.resolve(dict(p)).get("private_label")
+    base = ({"display": pl.get("name"), "phone": pl.get("phone"), "email": pl.get("email")} if pl else
+            {"display": "Casey Samson", "phone": "703-508-2535", "email": "Casey@caseysamson.com"})
+    if pl and a.get("display") == "Casey Samson":   # the builder's stand-in agent
+        a = {}
+    if a.get("display") and a["display"] != base["display"]:
+        return a
+    return {**{k: v for k, v in base.items() if v}, **a}
+
+
 def contact_html(p, h):
     """Casey, 21 Dec 2026: "close with Contact Casey and copyright info" --
     the agent's contact line and the Roadmap footer's copyright."""
-    a = p.get("agent") or {}
+    a = contact_agent(p)
     name, phone, email = a.get("display") or "Casey Samson", a.get("phone"), a.get("email")
     m = re.search(r'<div class="copy">(.*?)</div>', h, re.S)
     copy = m.group(1).strip() if m else "&copy; The Casey Samson Team LLC. All Rights Reserved."
@@ -634,7 +651,7 @@ body{{margin:0;background:#fff;color:#142736;font-family:Georgia,'Times New Roma
 def header_html(p, title=None):
     es = p.get("exec_summary") if isinstance(p.get("exec_summary"), dict) else {}
     names = es.get("prepared_for") or p.get("seller_names")
-    agent = ((p.get("agent") or {}).get("display")) or "Casey Samson"
+    agent = contact_agent(p).get("display") or "Casey Samson"
     by = f"Prepared for {_e(names)} by {_e(agent)}, Samson Properties" if names else f"Prepared by {_e(agent)}, Samson Properties"
     addr = p.get("hero_address") or p.get("address")
     place = ", ".join(x for x in (p.get("city"), p.get("state")) if x)
@@ -1011,7 +1028,7 @@ def add_press_tab(h):
 
 
 def bar_html(p):
-    a = p.get("agent") or {}
+    a = contact_agent(p)
     first = (a.get("display") or "Casey Samson").split()[0]
     # Casey, 28 Dec 2026: "Make Contact ferris a tab too. anchored on the bottom
     # of the page with his contact info": a folder tab, flush right, that goes to
