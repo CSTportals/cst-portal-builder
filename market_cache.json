@@ -3,8 +3,8 @@
   "stats": {
    "market": "Aldie",
    "uc_30": "100%",
-   "under_contract": "57%",
-   "avg_dom": "63",
+   "under_contract": "45%",
+   "avg_dom": "69",
    "uc_14": "27%",
    "success_rate": "72%",
    "control": "Neutral"
@@ -13,19 +13,19 @@
    "flags": 1,
    "flag_color": "yellow",
    "flag_hex": "#F2C117",
-   "headline": "Aldie Family Homes: 100% of New Listings Went Under Contract \u2014 1 of 1, Too Small a Sample to Read the Selling Window",
-   "sub": "With 57% of Inventory Under Contract, Aldie Is in a Neutral Market",
+   "headline": "Aldie Family Homes: Homes That Miss the Selling Window Take More Than 10 Times as Long to Sell",
+   "sub": "With 45% of Inventory Under Contract, Aldie Is in a Neutral Market",
    "stats": [
     [
      "72%",
      "Success rate"
     ],
     [
-     "57%",
+     "45%",
      "Under contract"
     ],
     [
-     "63",
+     "69",
      "Days on market, active and pending"
     ],
     [
@@ -34,18 +34,18 @@
     ]
    ],
    "capsule": "CURRENT MARKET \u2014 YELLOW FLAG",
-   "read": "28% of listings withdrew unsold \u2014 5 of the last 18 \u2014 and 43% of the 14 homes standing today have no contract \u2014 a neutral market.",
-   "meta": "ALDIE \u00b7 FAMILY HOMES \u00b7 AS OF December 9, 2026",
+   "read": "28% of listings withdrew unsold \u2014 5 of the last 18 \u2014 and 55% of the 11 homes standing today have no contract \u2014 a neutral market.",
+   "meta": "ALDIE \u00b7 FAMILY HOMES \u00b7 AS OF December 23, 2026",
    "update": "34% of Aldie family listings are under contract and the homes on the market have been listed an average of 46 days. 40% of the homes listed over the last 30 days went under contract, and 30% went under contract in the last 14 days.",
    "strength": "3.4",
    "momentum": "Momentum is Seller controlled, with 100% of the last 30 days\u2019 listings went under contract and none of those contracts are contingent."
   },
   "absorption": null,
-  "headline": "Aldie Family Homes: 100% of New Listings Went Under Contract \u2014 1 of 1, Too Small a Sample to Read the Selling Window",
+  "headline": "Aldie Family Homes: Homes That Miss the Selling Window Take More Than 10 Times as Long to Sell",
   "subheadline": "34% of Aldie family listings are under contract and the homes on the market have been listed an average of 46 days. 40% of the homes listed over the last 30 days went under contract, and 30% went under contract in the last 14 days.",
   "keystats": "Buyer's Market",
   "week_of": "As of October 12, 2026",
-  "refreshed_from": "mss_pages (December 9, 2026)"
+  "refreshed_from": "mss_pages (December 23, 2026)"
  },
  "Centreville_Family_Market_Snapshot": {
   "stats": {

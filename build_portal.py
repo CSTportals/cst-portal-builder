@@ -5953,6 +5953,10 @@ def build_roadmap(p, s, out):
     if (_bpl.get("lot") or {}).get("polygon"):
         try:
             import build_buyer_portal as _bbp
+            # "roadmap_lot_setting": a line for the seller only; the Buyer
+            # Portal keeps the lot's own "setting" (26110 Jawaher, 28 Dec 2026).
+            if p.get("roadmap_lot_setting"):
+                _bpl = {**_bpl, "lot": {**_bpl["lot"], "setting": p["roadmap_lot_setting"]}}
             rm_lot = _bbp.lot_map(_bpl, _bpl.get("display_address") or p["address"])
             # Roadmap headings: same title style as Moving the Needle.
             # Casey, 27 Nov 2026: "The Lot Filter".
