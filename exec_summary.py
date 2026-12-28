@@ -903,7 +903,11 @@ BAR_CSS = """<style>
 # you open press release so tabs for roadmap remain": the live release shows in
 # a frame under the bar, its tab gold like the other two. The tab stays a real
 # link (no JavaScript, or a ctrl-click, opens the page itself). Self-contained,
-# so it can be added to a live Roadmap in place. On phones the tab labels take
+# so it can be added to a live Roadmap in place. Every selection of the tab,
+# and a return with the browser's Back button, loads the release afresh: a link
+# clicked inside it had left the frame on another page. es-on comes off first:
+# its rules park everything but the summary, the release too, off screen. The
+# frame's name is new each time, or Safari restores its last page on Back. On phones the tab labels take
 # two lines, so three tabs and the Contact button fit.
 PRESS_URL = "https://cstmarketupdate.netlify.app/northern-virginia-spring-market"
 PRESS_CSS = """<style data-press>
@@ -927,14 +931,17 @@ PRESS_VIEW = """<div id="pr-view"></div><script data-press>(function(){
 var b=document.body,t=document.querySelector('.es-press'),v=document.getElementById('pr-view'),bar=document.querySelector('.es-rmbar');if(!t||!v||!bar)return;
 var bs=document.querySelectorAll('.es-rmbar .es-tabs button');
 function size(){v.style.setProperty('--prb',bar.offsetHeight+'px');}
-function open(){if(!v.firstChild){var f=document.createElement('iframe');f.title='Press Release';f.allow='clipboard-write';f.src=t.href;v.appendChild(f);}
-b.classList.add('es-pr');t.classList.add('on');t.setAttribute('aria-current','page');
+function load(){v.textContent='';var f=document.createElement('iframe');f.title='Press Release';f.name='pr'+Date.now();f.allow='clipboard-write';f.src=t.href;v.appendChild(f);}
+function open(){load();
+b.classList.remove('es-on');b.classList.add('es-pr');t.classList.add('on');t.setAttribute('aria-current','page');
 bs.forEach(function(x){x.setAttribute('aria-pressed','false');});window.scrollTo(0,0);size();
 try{history.replaceState(null,'','#press-release');}catch(e){}}
-function close(){b.classList.remove('es-pr');t.classList.remove('on');t.removeAttribute('aria-current');}
+function close(){v.textContent='';b.classList.remove('es-pr');t.classList.remove('on');t.removeAttribute('aria-current');}
 t.addEventListener('click',function(e){if(e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();open();});
 bs.forEach(function(x){x.addEventListener('click',close);});
 window.addEventListener('resize',function(){if(b.classList.contains('es-pr'))size();});
+window.addEventListener('pageshow',function(e){if(e.persisted&&b.classList.contains('es-pr'))load();});
+window.addEventListener('hashchange',function(){if(location.hash==='#press-release')open();});
 if(location.hash==='#press-release')open();
 })();</script>"""
 
