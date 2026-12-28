@@ -909,6 +909,9 @@ BAR_CSS = """<style>
 # its rules park everything but the summary, the release too, off screen. The
 # frame's name is new each time, or Safari restores its last page on Back. On phones the tab labels take
 # two lines, so three tabs and the Contact button fit.
+# Casey, 28 Dec 2026: the bar fits the page under it. Detailed Roadmap: full
+# width. Executive Summary: its navy header (912 px). Press Release: the
+# release's navy box (1100 px), centred clear of the release's scroll bar (--sb).
 PRESS_URL = "https://cstmarketupdate.netlify.app/northern-virginia-spring-market"
 PRESS_CSS = """<style data-press>
 .es-rmbar .es-tabs a.es-press{box-sizing:border-box;display:block;white-space:nowrap;padding:8px 20px 7px;border:1px solid #B59A50;border-bottom:0;border-radius:10px 10px 0 0;background:#22384A;color:#E9DDBE;font:600 15px/1.2 Georgia,serif;letter-spacing:.03em;text-align:center;text-decoration:none}
@@ -924,12 +927,17 @@ body.es-pr{margin:0!important;padding:0!important;overflow:hidden!important}
 body.es-pr>*:not(.es-bar):not(#pr-view):not(script):not(style):not(link){position:absolute!important;left:-200vw!important;top:0!important;width:100vw!important;height:0!important;overflow:hidden!important;visibility:hidden!important;pointer-events:none!important}
 body.es-pr>#pr-view{display:block;height:calc(100vh - var(--prb,56px));height:calc(100dvh - var(--prb,56px));background:#fff}
 #pr-view iframe{display:block;width:100%;height:100%;border:0}
+body.es-on{background:#fff}
+body.es-pr{background:#f5f3ee}
+body.es-pr .es-bar.es-rmbar{box-sizing:border-box;--w:min(1100px,calc(100% - var(--sb,0px)));width:var(--w);margin-left:calc((100% - var(--sb,0px) - var(--w))/2)}
 }
+@media screen and (min-width:701px){body.es-on .es-bar.es-rmbar{box-sizing:border-box;width:min(912px,calc(100% - 48px));margin-left:auto;margin-right:auto}}
 </style>"""
 PRESS_TAB = f'<a class="es-press" href="{PRESS_URL}">Press Release</a>'
 PRESS_VIEW = """<div id="pr-view"></div><script data-press>(function(){
 var b=document.body,t=document.querySelector('.es-press'),v=document.getElementById('pr-view'),bar=document.querySelector('.es-rmbar');if(!t||!v||!bar)return;
 var bs=document.querySelectorAll('.es-rmbar .es-tabs button');
+var m=document.createElement('div');m.style.cssText='position:absolute;left:-200vw;top:0;width:99px;height:99px;overflow-y:scroll';b.appendChild(m);bar.style.setProperty('--sb',(m.offsetWidth-m.clientWidth)+'px');m.remove();
 function size(){v.style.setProperty('--prb',bar.offsetHeight+'px');}
 function load(){v.textContent='';var f=document.createElement('iframe');f.title='Press Release';f.name='pr'+Date.now();f.allow='clipboard-write';f.src=t.href;v.appendChild(f);}
 function open(){load();
