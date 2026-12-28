@@ -899,29 +899,56 @@ BAR_CSS = """<style>
 </style>"""
 
 
-# Casey, 28 Dec 2026: "Add a tab to the top for the Press Release." A link, in
-# its own browser tab so the Roadmap stays open. On phones the tab labels take
+# Casey, 28 Dec 2026: "Add a tab to the top for the Press Release", then "can
+# you open press release so tabs for roadmap remain": the live release shows in
+# a frame under the bar, its tab gold like the other two. The tab stays a real
+# link (no JavaScript, or a ctrl-click, opens the page itself). Self-contained,
+# so it can be added to a live Roadmap in place. On phones the tab labels take
 # two lines, so three tabs and the Contact button fit.
 PRESS_URL = "https://cstmarketupdate.netlify.app/northern-virginia-spring-market"
 PRESS_CSS = """<style data-press>
 .es-rmbar .es-tabs a.es-press{box-sizing:border-box;display:block;white-space:nowrap;padding:8px 20px 7px;border:1px solid #B59A50;border-bottom:0;border-radius:10px 10px 0 0;background:#22384A;color:#E9DDBE;font:600 15px/1.2 Georgia,serif;letter-spacing:.03em;text-align:center;text-decoration:none}
+.es-rmbar .es-tabs a.es-press.on{padding:11px 20px 9px;background:#B59A50;color:#142736}
 .es-rmbar .es-tabs a.es-press:focus-visible{outline:2px solid #fff;outline-offset:-4px}
-@media (max-width:760px){.es-rmbar .es-tabs a.es-press{font-size:12px;letter-spacing:0;padding-left:7px;padding-right:7px}
+@media (max-width:760px){.es-rmbar .es-tabs a.es-press,.es-rmbar .es-tabs a.es-press.on{font-size:12px;letter-spacing:0;padding-left:7px;padding-right:7px}
  .es-rmbar .es-tabs button,.es-rmbar .es-tabs button[aria-pressed="true"]{font-size:12px;letter-spacing:0;padding-left:7px;padding-right:7px}}
 @media (max-width:480px){.es-rmbar .es-tabs a.es-press,.es-rmbar .es-tabs button,.es-rmbar .es-tabs button[aria-pressed="true"]{white-space:normal;width:min-content;line-height:1.2;text-align:center}}
-@media (max-width:400px){.es-rmbar .es-tabs a.es-press,.es-rmbar .es-tabs button,.es-rmbar .es-tabs button[aria-pressed="true"]{font-size:11px;padding-left:5px;padding-right:5px}}
+@media (max-width:400px){.es-rmbar .es-tabs a.es-press,.es-rmbar .es-tabs a.es-press.on,.es-rmbar .es-tabs button,.es-rmbar .es-tabs button[aria-pressed="true"]{font-size:11px;padding-left:5px;padding-right:5px}}
+#pr-view{display:none}
+@media screen{
+body.es-pr{margin:0!important;padding:0!important;overflow:hidden!important}
+body.es-pr>*:not(.es-bar):not(#pr-view):not(script):not(style):not(link){position:absolute!important;left:-200vw!important;top:0!important;width:100vw!important;height:0!important;overflow:hidden!important;visibility:hidden!important;pointer-events:none!important}
+body.es-pr>#pr-view{display:block;height:calc(100vh - var(--prb,56px));height:calc(100dvh - var(--prb,56px));background:#fff}
+#pr-view iframe{display:block;width:100%;height:100%;border:0}
+}
 </style>"""
-PRESS_TAB = f'<a class="es-press" href="{PRESS_URL}" target="_blank" rel="noopener">Press Release</a>'
+PRESS_TAB = f'<a class="es-press" href="{PRESS_URL}">Press Release</a>'
+PRESS_VIEW = """<div id="pr-view"></div><script data-press>(function(){
+var b=document.body,t=document.querySelector('.es-press'),v=document.getElementById('pr-view'),bar=document.querySelector('.es-rmbar');if(!t||!v||!bar)return;
+var bs=document.querySelectorAll('.es-rmbar .es-tabs button');
+function size(){v.style.setProperty('--prb',bar.offsetHeight+'px');}
+function open(){if(!v.firstChild){var f=document.createElement('iframe');f.title='Press Release';f.allow='clipboard-write';f.src=t.href;v.appendChild(f);}
+b.classList.add('es-pr');t.classList.add('on');t.setAttribute('aria-current','page');
+bs.forEach(function(x){x.setAttribute('aria-pressed','false');});window.scrollTo(0,0);size();
+try{history.replaceState(null,'','#press-release');}catch(e){}}
+function close(){b.classList.remove('es-pr');t.classList.remove('on');t.removeAttribute('aria-current');}
+t.addEventListener('click',function(e){if(e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();open();});
+bs.forEach(function(x){x.addEventListener('click',close);});
+window.addEventListener('resize',function(){if(b.classList.contains('es-pr'))size();});
+if(location.hash==='#press-release')open();
+})();</script>"""
 
 
 def add_press_tab(h):
-    """The Press Release tab after Executive Summary in a Roadmap's top bar;
-    a page without the folder tabs, or that has the tab, comes back unchanged."""
-    bar = '<div class="es-bar es-rmbar">'
-    m = re.search(re.escape(bar) + r'.*?>Executive Summary</button>', h, re.S)
-    if not m or 'class="es-press"' in h:
+    """The Press Release tab after Executive Summary in a Roadmap's top bar,
+    and the frame it opens; a page without the folder tabs, or that has the
+    tab, comes back unchanged."""
+    m = re.search(r'<div class="es-bar es-rmbar">.*?>Executive Summary</button>', h, re.S)
+    e = m and re.compile(r'<a class="es-contact".*?</a></div>', re.S).search(h, m.end())
+    if not e or 'class="es-press"' in h:
         return h
-    return h[:m.start()] + PRESS_CSS + h[m.start():m.end()] + PRESS_TAB + h[m.end():]
+    return (h[:m.start()] + PRESS_CSS + h[m.start():m.end()] + PRESS_TAB + h[m.end():e.end()]
+            + PRESS_VIEW + h[e.end():])
 
 
 def bar_html(p):
