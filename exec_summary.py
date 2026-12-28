@@ -904,12 +904,16 @@ body.es-on #es-view{display:block}
 }
 """
 
+# To the top by scrollBy, never scrollTo(0,0): in Safari, on a page zoomed in
+# with the trackpad, scrollTo also pans to the left edge, so the content jumped
+# right (Casey, 28 Dec 2026: "when I select exec summary it shifts the content
+# to the right"). The first figure keeps Safari from rounding the pan down.
 JS = """<script>(function(){
 var b=document.body,v=document.getElementById('es-view');if(!v)return;
 function set(on,scroll){b.classList.toggle('es-on',on);
 document.querySelectorAll('.es-tabs button').forEach(function(x){x.setAttribute('aria-pressed',String((x.dataset.es==='1')===on));});
 try{history.replaceState(null,'',on?'#executive-summary':location.pathname+location.search);}catch(e){}
-if(scroll)window.scrollTo(0,0);
+if(scroll){var z=window.visualViewport;window.scrollBy(z&&z.scale>1?Math.ceil(z.pageLeft)-z.pageLeft:0,-1e7);}
 if(!on)setTimeout(function(){window.dispatchEvent(new Event('resize'));},50);}
 document.querySelectorAll('.es-tabs button').forEach(function(x){x.addEventListener('click',function(){set(x.dataset.es==='1',true);});});
 // A link inside the summary that points into the Detailed Roadmap opens it first.
@@ -956,6 +960,8 @@ BAR_CSS = """<style>
 # is on Casey's other site and is set to 912 there. The window's
 # scroll bar always has its place and the bar on that tab is centred clear
 # of the framed page's scroll bar (--sb), so the bar never moves between tabs.
+# A page zoomed in with the trackpad keeps the window's scroll bar on that tab
+# too, so size() measures what really went away.
 # On another agent's Roadmap the tab opens the home's own copy instead, with no
 # website in it (Casey, 28 Dec 2026; agent_links.py and press_release.py).
 PRESS_URL = "https://cstmarketupdate.netlify.app/northern-virginia-spring-market"
@@ -988,6 +994,9 @@ body.es-pr>*:not(.es-bar):not(#pr-view):not(script):not(style):not(link){positio
 body.es-pr>#pr-view{display:block;height:calc(100vh - var(--prb,56px));height:calc(100dvh - var(--prb,56px))}
 #pr-view iframe{display:block;width:100%;height:100%;border:0}
 .es-bar.es-rmbar{box-sizing:border-box}
+@media (max-width:480px){.cmi-row.n3{grid-template-columns:minmax(0,1fr);max-width:320px}#pl-letterhead img{max-width:100%}
+h3[style="display:none"]+table{min-width:0;font-size:11px!important}h3[style="display:none"]+table :is(td,th){padding:5px 2px!important;letter-spacing:0!important}}
+@media (max-width:374px){.ol-t.ol-t{font-size:10.5px!important}.ol-t.ol-t td,.ol-t.ol-t th{padding:7px 1px!important;letter-spacing:0!important}.ol-t.ol-t th{font-size:8.5px!important}h3[style="display:none"]+table{font-size:9.5px!important}h3[style="display:none"]+table :is(td,th){padding:5px 1px!important}}
 body.es-pr .es-bar.es-rmbar{--w:min(912px,calc(100% - var(--sb,0px)));width:var(--w);margin-left:calc((100% - var(--sb,0px) - var(--w))/2)}
 }
 </style>"""
@@ -995,13 +1004,13 @@ PRESS_TAB = (f'<a class="es-press" href="{PRESS_URL}" data-hash="#press-release"
 PRESS_VIEW = r"""<div id="pr-view"></div><script data-press>(function(){
 var b=document.body,v=document.getElementById('pr-view'),bar=document.querySelector('.es-rmbar');if(!v||!bar)return;
 var H=document.documentElement,ts=bar.querySelectorAll('.es-press'),bs=bar.querySelectorAll('.es-tabs button'),cur=null;
-var m=document.createElement('div');m.style.cssText='position:absolute;left:-200vw;top:0;width:99px;height:99px;overflow-y:scroll';b.appendChild(m);bar.style.setProperty('--sb',(m.offsetWidth-m.clientWidth)+'px');m.remove();
-function size(){v.style.setProperty('--prb',bar.offsetHeight+'px');}
+var m=document.createElement('div');m.style.cssText='position:absolute;left:-200vw;top:0;width:99px;height:99px;overflow-y:scroll';b.appendChild(m);var sb=m.offsetWidth-m.clientWidth;m.remove();
+function size(){v.style.setProperty('--prb',bar.offsetHeight+'px');H.classList.remove('pr-h');var w=H.clientWidth;H.classList.add('pr-h');w=Math.max(0,H.clientWidth-w);bar.style.setProperty('--sb',w+'px');v.style.paddingLeft=(sb-w)+'px';}
 function load(){v.textContent='';var f=document.createElement('iframe');f.title=cur.textContent;f.name='pr'+Date.now();f.allow='clipboard-write';f.src=cur.href;v.appendChild(f);}
 function mark(){ts.forEach(function(x){x.classList.toggle('on',x===cur);if(x===cur)x.setAttribute('aria-current','page');else x.removeAttribute('aria-current');});}
-function open(t){cur=t;load();
+function open(t){var z=window.visualViewport;cur=t;load();
 b.classList.remove('es-on');b.classList.add('es-pr');H.classList.add('pr-h');mark();
-bs.forEach(function(x){x.setAttribute('aria-pressed','false');});window.scrollTo(0,0);size();
+bs.forEach(function(x){x.setAttribute('aria-pressed','false');});window.scrollBy(z&&z.scale>1?Math.ceil(z.pageLeft)-z.pageLeft:0,-1e7);size();
 try{history.replaceState(null,'',t.dataset.hash);}catch(e){}}
 function close(){v.textContent='';b.classList.remove('es-pr');H.classList.remove('pr-h');cur=null;mark();}
 function hash(){ts.forEach(function(t){if(location.hash===t.dataset.hash)open(t);});}
@@ -1012,7 +1021,7 @@ window.addEventListener('pageshow',function(e){if(e.persisted&&cur)load();});
 window.addEventListener('hashchange',hash);hash();
 var c=bar.querySelector('.es-contact');
 function foot(){var t=b.classList.contains('es-on')?document.querySelector('#es-view .es-foot'):document.getElementById('pl-letterhead')||document.querySelector('body>footer:last-of-type');
-if(t)window.scrollTo(0,t.getBoundingClientRect().top+window.pageYOffset-bar.offsetHeight-8);return window.pageYOffset;}
+if(t)window.scrollBy(0,t.getBoundingClientRect().top-bar.offsetHeight-8);return window.pageYOffset;}
 if(c)c.addEventListener('click',function(e){e.preventDefault();if(cur)bs[0].click();var y=foot();setTimeout(function(){if(Math.abs(window.pageYOffset-y)<3)foot();},350);});
 })();</script>"""
 
