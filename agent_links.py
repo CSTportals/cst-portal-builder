@@ -58,7 +58,8 @@ def blocked(url, own):
 def _text(h):
     h = re.sub(r"<(script|style)\b.*?</\1>|<!--.*?-->", " ", h, flags=re.S | re.I)
     attrs = re.findall(r'\b(?:alt|title|aria-label|content|placeholder)="([^"]*)"', h)
-    return html.unescape(re.sub(r"<[^>]+>", "", h) + " ".join([""] + attrs))
+    # with and without a space at each tag: neither joined words nor a split one may hide an address
+    return html.unescape(" ".join([re.sub(r"<[^>]+>", "", h), re.sub(r"<[^>]+>", " ", h)] + attrs))
 
 
 def refs(h, own):
@@ -80,6 +81,7 @@ def clean(h, own):
         h = re.sub(pat, lambda m: m.expand(repl) if blocked(m["u"], own) else m.group(0), h, flags=re.S)
     link = r'<a\b[^>]*href="(?P<u>[^"]*)"[^>]*>'
     drop(rf'<p class="(?:rmm-mss|rest-of-market|es-more|center sst-rmlink)">\s*{link}[^<]*</a>\s*</p>\s*')
+    drop(rf'<div><div class="n">Online</div><div class="t">{link}caseysamson\.com</a></div></div>\s*')
     drop(rf', or {link}see a completed Buyer Portal</a>')
     drop(rf' Tap to {link}see a completed Buyer Portal</a>\.')
     drop(rf' &middot; {link}workwithCST\.com</a>')
@@ -94,7 +96,8 @@ def clean(h, own):
             return m.group(0)
         keep = "".join(re.findall(r'\s(?:class|style)="[^"]*"', m[1] + " " + m[3]))
         tag = "div" if re.search(r"<(?:div|p|h\d|ul)\b", m[4]) else "span"
-        return f"<{tag}{keep}>{m[4]}</{tag}>"
+        words = m[4].replace('<span class="arrow">&rarr;</span>', "")
+        return f"<{tag}{keep}>{words}</{tag}>"
     return A.sub(unlink, h)
 
 
@@ -140,7 +143,8 @@ def apply(p, out):
                 import private_label
                 private_label.flier_pdf(out, f.name)         # its QR code is drawn, not a link
     done += [f.name for f in sorted(out.glob("*.pdf")) if clean_pdf(f, own)]
-    press_release.write(p, out)
+    if (out / "index.html").exists() and 'class="es-press"' in (out / "index.html").read_text(encoding="utf-8"):
+        press_release.write(p, out)
     return done
 
 
