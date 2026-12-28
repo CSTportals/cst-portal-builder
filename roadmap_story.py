@@ -620,7 +620,7 @@ def new_home_block(p, info, n):
 """
 
 
-def window_sections(p, info, fig, white=False):
+def window_sections(p, info, fig):
     """The listing window in two sections. Casey, 28 Dec 2026: "Just Change in
     Listing window now 2 sections": the last 30 days (headline, subheadline,
     % under contract, % contingent, scale) and the last 90 days (headline,
@@ -638,7 +638,7 @@ def window_sections(p, info, fig, white=False):
     who = f"{town} {seg + ' ' if seg else ''}{kind}"
     count = lambda title: (mw._card(raw, title)[1] or "").split(",")[0].strip()
     b = mw.band(fig["contracts"]) if fig["contracts"] is not None else None
-    legend = (" &middot; " if white else " &nbsp;|&nbsp; ").join(f"<b>{t}</b>" if i == b else t for i, t in enumerate(LEGEND))
+    legend = " &nbsp;|&nbsp; ".join(f"<b>{t}</b>" if i == b else t for i, t in enumerate(LEGEND))
     import json
     share = ninety_pct(p)
     miss = missed_window(p, info, fig)
@@ -667,31 +667,41 @@ def window_sections(p, info, fig, white=False):
     heads = (HEADS[b] if b is not None else "The Listing Window",
              "Missing the Window Costs Time and Money" if miss else "The Selling Window")
     subs = (last30_fact(p, fig, who).strip(), (ninety_fact(p, kind) + line).strip())
+    # Casey, same day: "I like Last 30 days, last 90 days CST Track record in
+    # 2026 same color box. Make mini headers flush left like you did for CST".
     labels = ("Last 30 Days", "Last 90 Days" if share is not None else "On the Market")
     out = []
     for i, stats in enumerate((one, two)):
-        tiles = "".join(_stat(n, v, u, d, a) for n, v, u, d, a in stats)
-        cls = "rst-sec rst-wb" if white else "rst-sec"
-        out.append(f'<div class="{cls}"><div class="rst-eye">{_e(who)} &middot; {labels[i]}</div>'
-                   f'<h3>{_e(heads[i])}</h3><p class="rst-sub">{subs[i]}</p>'
-                   f'<div class="rst-stats" style="grid-template-columns:repeat({len(stats)},minmax(0,1fr))">{tiles}</div>'
+        out.append(f'<div class="rst-sec"><h3>{_e(heads[i])}</h3><p class="rst-sub">{subs[i]}</p>'
+                   + _box_row(labels[i], stats)
                    + (f'<div class="rst-legend">Listing window: {legend}</div>' if i == 0 else competition_summary(p)) + "</div>")
-    body = "".join(out)
-    return f'<div class="rst-pan rst-two">{body}</div>' if white else f'<div class="rst-two">{body}</div>'
+    f30 = cst_first30()[0]
+    rec = [("First 30 Days", f30, "%", "under contract in 30 days", None),
+           ("Contingent", CST_CONTINGENT, "%", "of our contracts", None),
+           ("Days on Market", CST_DOM, "", "average (% of assessment)", CST_OA),
+           ("Sold Over List", CST_OVER_LIST, "%", "of our sales", None)]
+    if p.get("story_white_windows"):   # the Sample leads with its volume
+        rec.insert(0, (CST_VOLUME_LABEL, CST_VOLUME, "", "sold", None))
+    out.append(f'<div class="rst-sec">{_box_row("CST Track Record in 2026", rec)}</div>')
+    return f'<div class="rst-two">{"".join(out)}</div>'
+
+
+def _box_row(label, stats):
+    """A flush-left mini header over one beige box of figures."""
+    return (f'<div class="rst-lab">{_e(label)}</div><div class="rst-stats n{len(stats)}">'
+            + "".join(_stat(n, v, u, d, a) for n, v, u, d, a in stats) + "</div>")
 
 
 SECTIONS_CSS = """
 .rst .rst-two .rst-sec{margin:30px 0 0;text-align:center}
-.rst .rst-two .rst-sec h3{font:700 24px/1.2 Georgia,serif;margin:6px 0 8px;color:var(--navy)}
+.rst .rst-two .rst-sec h3{font:700 24px/1.2 Georgia,serif;margin:0 0 8px;color:var(--navy)}
 .rst .rst-two .rst-sub{margin:0 auto 14px;max-width:760px;font-size:16.5px}
-.rst .rst-pan.rst-two{padding-top:30px}
-.rst .rst-pan.rst-two .rst-sec{margin:0;padding:26px 24px}.rst .rst-pan.rst-two .rst-sec+.rst-sec{margin-top:22px}
-.rst .rst-pan.rst-two .rst-stats{background:none;padding:6px 0 0}
-.rst .rst-pan.rst-two .rst-sec h3{font:600 24px/1.25 'Playfair Display',Georgia,serif}
-.rst .rst-pan.rst-two .rst-stat strong{font:500 38px/1.1 'Playfair Display',Georgia,serif;color:#a48a57}
-@media(max-width:600px){.rst .rst-two .rst-sec h3,.rst .rst-pan.rst-two .rst-sec h3{font-size:20px}.rst .rst-two .rst-sub{font-size:15px}
-  .rst .rst-two .rst-stats{gap:4px;padding:10px 4px}.rst .rst-two .rst-stat small{font-size:10.5px;letter-spacing:0}
-  .rst .rst-pan.rst-two .rst-sec{padding:20px 8px}.rst .rst-pan.rst-two .rst-stat strong{font-size:27px}}
+.rst .rst-two .rst-lab{text-align:left}
+.rst .rst-two .rst-stats{grid-template-columns:repeat(4,minmax(0,1fr))}.rst .rst-two .rst-stats.n2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.rst .rst-two .rst-stats.n3{grid-template-columns:repeat(3,minmax(0,1fr))}.rst .rst-two .rst-stats.n5{grid-template-columns:repeat(5,minmax(0,1fr))}
+@media(max-width:600px){.rst .rst-two .rst-sec h3{font-size:20px}.rst .rst-two .rst-sub{font-size:15px}
+  .rst .rst-two .rst-stats{gap:8px 4px;padding:10px 4px}.rst .rst-two .rst-stat small{font-size:10.5px;letter-spacing:0}
+  .rst .rst-two .rst-stats.n4,.rst .rst-two .rst-stats.n5{grid-template-columns:repeat(2,minmax(0,1fr))}.rst .rst-two .rst-stats.n5>:first-child{grid-column:1/-1}}
 """
 
 
@@ -771,7 +781,9 @@ def block_html(p):
     story = f'<div class="rst-story"><h3>{_e(head)}</h3><p>{_e(_story(fig, town, seg, f30, kind))}</p></div>'
     css = CSS
     if p.get("window_sections"):
-        market_panel, _miss, story, css = window_sections(p, info, fig, white), "", "", CSS + SECTIONS_CSS
+        market_panel, css = window_sections(p, info, fig), CSS + SECTIONS_CSS
+        _miss = story = cst_row = ""
+        white = False
     date = f", week of {info['date']}" if info.get("date") else ""
     rec = f"CST: MLS Bright{f', {hit} of {tot} sales under contract within 30 days' if tot else ''}."
     return f"""<!--RST--><style>{css}</style>
