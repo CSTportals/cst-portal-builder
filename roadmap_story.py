@@ -623,7 +623,7 @@ def new_home_block(p, info, n):
 def window_sections(p, info, fig):
     """The listing window in two sections. Casey, 28 Dec 2026: "Just Change in
     Listing window now 2 sections": the last 30 days (headline, subheadline,
-    % under contract, % contingent, scale) and the last 90 days (headline,
+    % under contract, DOM of contracts, scale) and the last 90 days (headline,
     subheadline, % sold in 30 days, DOM and % of assessment of those homes and
     of the rest). On trial with "window_sections": true on the property.
 
@@ -655,18 +655,25 @@ def window_sections(p, info, fig):
     # last 30 days": the whole market first, as on the % Under Contract gauge.
     cache = json.loads(market_freeze.src("market_cache.json").read_text()).get(p["market"]["slug"]) or {}
     alluc = re.match(r"(\d+)%", str((cache.get("stats") or {}).get("under_contract") or ""))
+    # Casey, 28 Dec 2026: "Average DOM instead of contingent", then "use DOM of
+    # contracts": the page's Days to Contract, counted over the last 90 days.
     one = [("All Homes Under Contract", int(alluc.group(1)) if alluc else None, "%", "of every home on the market now", None),
            ("Listed in Last 30 Days", fig["contracts"], "%",
             f"under contract ({count('New Listings Under Contract')})" if count("New Listings Under Contract") else "under contract", None),
-           ("Contingent", fig["contingent"], "%", count("Of Those, Contingent") or "of those contracts", None)]
+           ("DOM of Contracts", fig["dom_uc"], "", "days to contract" + (", last 90 days" if share is not None else ""), None)]
     two = [("Sold in 30 Days", share, "%", n90, None),
            ("DOM, Sold in 30 Days" if share is not None else "DOM, Contracts in 30 Days", fig["dom_uc"], "", oa("oa_uc"), fig.get("oa_uc")),
            ("DOM, The Rest", fig["dom_rest"], "", oa("oa_rest"), fig.get("oa_rest"))]
-    one = [x for x in one if x[1] is not None or x[0] != "All Homes Under Contract"]
+    one = [x for x in one if x[1] is not None or x[0] == "Listed in Last 30 Days"]
     two = [x for x in two if x[1] is not None]
     heads = (HEADS[b] if b is not None else "The Listing Window",
              "Missing the Window Costs Time and Money" if miss else "The Selling Window")
-    subs = (last30_fact(p, fig, who).strip(), (ninety_fact(p, kind) + line).strip())
+    # Casey, same day: "(1 of 1) to put perspective", beside the percentage.
+    n30 = re.match(r"\d+ of \d+", count("New Listings Under Contract"))
+    fact30 = last30_fact(p, fig, who).strip()
+    if n30:
+        fact30 = fact30.replace("% of ", f"% ({n30.group()}) of ", 1)
+    subs = (fact30, (ninety_fact(p, kind) + line).strip())
     # Casey, same day: "I like Last 30 days, last 90 days CST Track record in
     # 2026 same color box. Make mini headers flush left like you did for CST".
     labels = ("Last 30 Days", "Last 90 Days" if share is not None else "On the Market")
@@ -780,10 +787,14 @@ def block_html(p):
     # Each section carries its own headline, so the one above the market row goes.
     story = f'<div class="rst-story"><h3>{_e(head)}</h3><p>{_e(_story(fig, town, seg, f30, kind))}</p></div>'
     css = CSS
+    listing_ask = ("Look at the percentage of homes listed in the last 30 days that are already under contract, "
+                   "and the percentage of those contracts that are contingent.")
     if p.get("window_sections"):
         market_panel, css = window_sections(p, info, fig), CSS + SECTIONS_CSS
         _miss = story = cst_row = ""
         white = False
+        listing_ask = ("Look at the percentage of homes listed in the last 30 days that are already under contract, "
+                       "and how fast they sell.")
     date = f", week of {info['date']}" if info.get("date") else ""
     rec = f"CST: MLS Bright{f', {hit} of {tot} sales under contract within 30 days' if tot else ''}."
     return f"""<!--RST--><style>{css}</style>
@@ -791,7 +802,7 @@ def block_html(p):
 <h2 class="rst-h">Two Windows for {_e(town)} Sellers</h2>
 <p class="rst-seg">{_e((seg + ' ' if seg else '') + kind + 's' if (seg or att) else 'Resale Homes')} &middot; {'New Construction' if kind == 'New Home' else kind + ' Resale' if att else 'Single-Family Resale'}</p>
 <div class="rst-cols"><div><div class="rst-eye">Before you list</div><h3>The Listing Window</h3><b>Are buyers out?</b>
-<p>Look at the percentage of homes listed in the last 30 days that are already under contract, and the percentage of those contracts that are contingent.</p></div>
+<p>{listing_ask}</p></div>
 <div><div class="rst-eye">After you launch</div><h3>The Selling Window</h3><b>How much does the selling window matter?</b>
 <p>Compare the average days on market for homes capturing the selling window with those that do not.</p></div></div>
 {story}
