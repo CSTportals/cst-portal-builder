@@ -620,6 +620,73 @@ def new_home_block(p, info, n):
 """
 
 
+def window_sections(p, info, fig, white=False):
+    """The listing window in two sections. Casey, 28 Dec 2026: "Just Change in
+    Listing window now 2 sections": the last 30 days (headline, subheadline,
+    % under contract, % contingent, scale) and the last 90 days (headline,
+    subheadline, % sold in 30 days, DOM and % of assessment of those homes and
+    of the rest). On trial with "window_sections": true on the property.
+
+    The MSS page has no separate last-30-days DOM: its Days to Contract is
+    counted over the last 90 days, so it sits in the second section. Pages
+    from before that change (the Sample's December 9 page) count the homes on
+    the market that day instead; they carry no 90 day share, and the second
+    section says On the Market."""
+    raw = market_raw(p) or ""
+    town, kind = info["town"], info.get("kind", "Home").lower() + "s"
+    seg = (info.get("seg") or "").lower()
+    who = f"{town} {seg + ' ' if seg else ''}{kind}"
+    count = lambda title: (mw._card(raw, title)[1] or "").split(",")[0].strip()
+    b = mw.band(fig["contracts"]) if fig["contracts"] is not None else None
+    legend = (" &middot; " if white else " &nbsp;|&nbsp; ").join(f"<b>{t}</b>" if i == b else t for i, t in enumerate(LEGEND))
+    share = ninety_pct(p)
+    miss = missed_window(p, info, fig)
+    line = ""
+    if miss:
+        t, l, w = miss
+        line = (f"{_e(town)} {kind} that miss the 30 day selling window take {_e(t)} times longer to sell"
+                f"{less_text(l)} and have {an(w)} {_e(w)}% chance of withdrawing.")
+    oa = lambda k: "days (% of assessment)" if fig.get(k) is not None else "days"
+    of90 = re.search(r"(\d+) [a-z ]+, inside 30 days", mw._card(raw, "Days to Contract")[1] or "")
+    rest90 = re.match(r"(\d+) ", mw._card(raw, "Days on Market, The Rest")[1] or "")
+    n90 = f"{of90.group(1)} of {int(of90.group(1)) + int(rest90.group(1))} {kind}" if of90 and rest90 else f"of {kind}"
+    one = [("Under Contract", fig["contracts"], "%", count("New Listings Under Contract") or "of new listings", None),
+           ("Contingent", fig["contingent"], "%", count("Of Those, Contingent") or "of those contracts", None)]
+    two = [("Sold in 30 Days", share, "%", n90, None),
+           ("DOM, Sold in 30 Days" if share is not None else "DOM, Contracts in 30 Days", fig["dom_uc"], "", oa("oa_uc"), fig.get("oa_uc")),
+           ("DOM, The Rest", fig["dom_rest"], "", oa("oa_rest"), fig.get("oa_rest"))]
+    two = [x for x in two if x[1] is not None]
+    heads = (HEADS[b] if b is not None else "The Listing Window",
+             "Missing the Window Costs Time and Money" if miss else "The Selling Window")
+    subs = (last30_fact(p, fig, who).strip(), (ninety_fact(p, kind) + line).strip())
+    labels = ("Last 30 Days", "Last 90 Days" if share is not None else "On the Market")
+    out = []
+    for i, stats in enumerate((one, two)):
+        tiles = "".join(_stat(n, v, u, d, a) for n, v, u, d, a in stats)
+        cls = "rst-sec rst-wb" if white else "rst-sec"
+        out.append(f'<div class="{cls}"><div class="rst-eye">{_e(who)} &middot; {labels[i]}</div>'
+                   f'<h3>{_e(heads[i])}</h3><p class="rst-sub">{subs[i]}</p>'
+                   f'<div class="rst-stats" style="grid-template-columns:repeat({len(stats)},minmax(0,1fr))">{tiles}</div>'
+                   + (f'<div class="rst-legend">Listing window: {legend}</div>' if i == 0 else competition_summary(p)) + "</div>")
+    body = "".join(out)
+    return f'<div class="rst-pan rst-two">{body}</div>' if white else f'<div class="rst-two">{body}</div>'
+
+
+SECTIONS_CSS = """
+.rst .rst-two .rst-sec{margin:30px 0 0;text-align:center}
+.rst .rst-two .rst-sec h3{font:700 24px/1.2 Georgia,serif;margin:6px 0 8px;color:var(--navy)}
+.rst .rst-two .rst-sub{margin:0 auto 14px;max-width:760px;font-size:16.5px}
+.rst .rst-pan.rst-two{padding-top:30px}
+.rst .rst-pan.rst-two .rst-sec{margin:0;padding:26px 24px}.rst .rst-pan.rst-two .rst-sec+.rst-sec{margin-top:22px}
+.rst .rst-pan.rst-two .rst-stats{background:none;padding:6px 0 0}
+.rst .rst-pan.rst-two .rst-sec h3{font:600 24px/1.25 'Playfair Display',Georgia,serif}
+.rst .rst-pan.rst-two .rst-stat strong{font:500 38px/1.1 'Playfair Display',Georgia,serif;color:#a48a57}
+@media(max-width:600px){.rst .rst-two .rst-sec h3,.rst .rst-pan.rst-two .rst-sec h3{font-size:20px}.rst .rst-two .rst-sub{font-size:15px}
+  .rst .rst-two .rst-stats{gap:4px;padding:10px 4px}.rst .rst-two .rst-stat small{font-size:10.5px;letter-spacing:0}
+  .rst .rst-pan.rst-two .rst-sec{padding:20px 8px}.rst .rst-pan.rst-two .rst-stat strong{font-size:27px}}
+"""
+
+
 def block_html(p):
     fig, info = market_figures(p)
     if not info:
@@ -692,9 +759,14 @@ def block_html(p):
                    f'<div class="rst-wn five">{cnums}</div></div></div>')
         _miss = ""
     head = HEADS[b] if b is not None else "The Listing Window"
+    # Each section carries its own headline, so the one above the market row goes.
+    story = f'<div class="rst-story"><h3>{_e(head)}</h3><p>{_e(_story(fig, town, seg, f30, kind))}</p></div>'
+    css = CSS
+    if p.get("window_sections"):
+        market_panel, _miss, story, css = window_sections(p, info, fig, white), "", "", CSS + SECTIONS_CSS
     date = f", week of {info['date']}" if info.get("date") else ""
     rec = f"CST: MLS Bright{f', {hit} of {tot} sales under contract within 30 days' if tot else ''}."
-    return f"""<!--RST--><style>{CSS}</style>
+    return f"""<!--RST--><style>{css}</style>
 <section class="rst" id="two-windows"><div class="rst-in{' wide' if white else ''}">
 <h2 class="rst-h">Two Windows for {_e(town)} Sellers</h2>
 <p class="rst-seg">{_e((seg + ' ' if seg else '') + kind + 's' if (seg or att) else 'Resale Homes')} &middot; {'New Construction' if kind == 'New Home' else kind + ' Resale' if att else 'Single-Family Resale'}</p>
@@ -702,7 +774,7 @@ def block_html(p):
 <p>Look at the percentage of homes listed in the last 30 days that are already under contract, and the percentage of those contracts that are contingent.</p></div>
 <div><div class="rst-eye">After you launch</div><h3>The Selling Window</h3><b>How much does the selling window matter?</b>
 <p>Compare the average days on market for homes capturing the selling window with those that do not.</p></div></div>
-<div class="rst-story"><h3>{_e(head)}</h3><p>{_e(_story(fig, town, seg, f30, kind))}</p></div>
+{story}
 {market_panel or f'<div class="rst-row"><div class="rst-lab">{_e(mname)}</div><div class="rst-stats">{market}</div></div>' + chr(10) + f'<div class="rst-legend">Listing window: {legend}</div>'}
 {_miss}{cst_row}
 <p class="rst-src">Market: CST Market Snapshot (MLS Bright){_e(date)}. {_e(rec)}</p>

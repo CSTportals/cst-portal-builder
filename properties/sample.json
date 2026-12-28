@@ -12,6 +12,7 @@
   "prefix": "Sample",
   "cst_row_label": "Track record of CST Roadmaps",
   "story_white_windows": true,
+  "window_sections": true,
   "market_frozen": "frozen_market/sample",
   "subject_title_address": true,
   "sold_under_values": {
