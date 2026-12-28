@@ -261,6 +261,38 @@ def window_fact(pct, who):
     return f"{_e(pct)}% of {_e(who)} listed in the last 30 days are under contract. "
 
 
+def none_listed(p):
+    """The market's page says nothing was listed in the last 30 days."""
+    raw = market_raw(p)
+    return bool(raw) and "no new listings" in (mw._card(raw, "New Listings Under Contract")[1] or "").lower()
+
+
+def last30_fact(p, fig, who):
+    """window_fact for the home's market; a market with no new listings says
+    so, so the 90 day share still has its lead-in (Vienna Luxury, 23 Dec 2026)."""
+    pct = (fig or {}).get("contracts")
+    if pct is None and none_listed(p):
+        return f"No {_e(who)} were listed in the last 30 days. "
+    return window_fact(pct, who)
+
+
+def facts_only(p, info, fig, cls):
+    """The 30 and 90 day facts on their own, for a market whose figures don't
+    support the missed-window comment (its % of assessment gap runs the other
+    way, or a figure is missing)."""
+    kind = info.get("kind", "Home").lower() + "s"
+    seg = (info.get("seg") or "").lower()
+    if info.get("kind") == "New Home":
+        return ""
+    fact, more = last30_fact(p, fig, f"{info['town']} {seg + ' ' if seg else ''}{kind}"), ninety_fact(p, kind)
+    return f'<p class="{cls}">{(fact + more).strip()}</p>' if fact and more else ""
+
+
+def an(n):
+    """"an 8%", "an 11%", "a 36%"."""
+    return "an" if str(n).startswith("8") or str(n) in ("11", "18") else "a"
+
+
 def ninety_pct(p):
     """Share of the last 90 days' listings that went under contract inside 30
     days, from the market's own MSS cards: "6 homes, inside 30 days" out of
@@ -271,8 +303,9 @@ def ninety_pct(p):
     if v is not None:
         return v
     t = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", market_raw(p) or ""))
-    hit = re.findall(r"(\d+) homes?, inside 30 days", t)
-    miss = re.findall(r"(\d+) homes? that missed the window", t)
+    kind = r"(?:new homes?|town ?homes?|homes?|condos?)"
+    hit = re.findall(rf"(\d+) {kind}, inside 30 days", t)
+    miss = re.findall(rf"(\d+) {kind} that missed the window", t)
     if len(hit) != 1 or len(miss) != 1 or not int(hit[0]) + int(miss[0]):
         return None
     return round(100 * int(hit[0]) / (int(hit[0]) + int(miss[0])))
@@ -291,14 +324,14 @@ def missed_line(p, info, fig=None):
         fig, _ = market_figures(p)
     m = missed_window(p, info, fig)
     if not m:
-        return ""
+        return facts_only(p, info, fig, "rst-mw")
     t, l, w = m
     kind = info.get("kind", "Home").lower() + "s"
     seg = (info.get("seg") or "").lower()
-    fact = window_fact((fig or {}).get("contracts"), f"{info['town']} {seg + ' ' if seg else ''}{kind}")
+    fact = last30_fact(p, fig, f"{info['town']} {seg + ' ' if seg else ''}{kind}")
     fact = fact and fact + ninety_fact(p, kind)
     return (f'<p class="rst-mw">{fact}{_e(info["town"])} {kind} that miss the 30 day selling window take '
-            f'{_e(t)} times longer to sell{less_text(l)} and have a {_e(w)}% chance of withdrawing.</p>')
+            f'{_e(t)} times longer to sell{less_text(l)} and have {an(w)} {_e(w)}% chance of withdrawing.</p>')
 
 
 ON_MARKET = {"active": "active", "act": "active", "active under contract": "uc", "a/c": "uc", "pending": "uc",

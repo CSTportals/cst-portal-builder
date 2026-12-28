@@ -229,6 +229,8 @@ def _market_counts(p):
         m = re.match(r"\s*(\d+)\s+of\s+(\d+)", d)
         if m:
             last30 = f"{m.group(1)} out of {m.group(2)}"
+        elif rs.none_listed(p):
+            last30 = "none listed"
     try:
         c = json.loads((HERE / "market_cache.json").read_text())
         read = (((c.get(((p.get("market") or {}).get("slug") or "")) or {}).get("conditions") or {}).get("read") or "")
@@ -260,7 +262,7 @@ def missed_line(p, info, fig, micro):
         w, used = 100 - m["sr"], True
     if t is None or w is None or t < 2 or not 0 < w <= 100 or (
             l <= 0 if l is not None else info.get("kind") != "New Home"):
-        return ""
+        return rs.facts_only(p, info, fig, "es-mw")
     kind = info.get("kind", "Home").lower() + "s"
     who = (f"{p.get('hero_address') or p.get('address')} micro market {kind}" if used
            else f"{info['town']} {kind}")
@@ -271,10 +273,10 @@ def missed_line(p, info, fig, micro):
         fact, who = rs.window_fact(m["win_pct"], who), "Those"
     else:
         seg = (info.get("seg") or "").lower()
-        fact = rs.window_fact((fig or {}).get("contracts"), f"{info['town']} {seg + ' ' if seg else ''}{kind}")
+        fact = rs.last30_fact(p, fig, f"{info['town']} {seg + ' ' if seg else ''}{kind}")
         fact = fact and fact + rs.ninety_fact(p, kind)
     return (f'<p class="es-mw">{fact}{_e(who)} that miss the 30 day selling window take {_e(t)} times longer '
-            f'to sell{rs.less_text(l)} and have a {_e(w)}% chance of withdrawing.</p>')
+            f'to sell{rs.less_text(l)} and have {rs.an(w)} {_e(w)}% chance of withdrawing.</p>')
 
 
 # ------------------------------------------------------------ the sections

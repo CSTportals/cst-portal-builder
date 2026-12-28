@@ -6766,7 +6766,7 @@ def footer(p, produced="Produced by The Casey Samson Team", buyer_facing=False):
         a = p["agent"]
         bits = [a.get("display") or a["lookup"]]
         if a.get("phone"):
-            bits.append(f'<span class="sep">|</span>{a["phone"]}')
+            bits.append(f'<span class="sep">|</span><a href="tel:{re.sub(r"[^0-9+]", "", a["phone"])}">{a["phone"]}</a>')
         if a.get("email"):
             bits.append(f'<span class="sep">|</span><a href="mailto:{a["email"]}">{a["email"]}</a>')
         lines.append(f'<div class="contact-line">{"".join(bits)}</div>')

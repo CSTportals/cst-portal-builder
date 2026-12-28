@@ -628,15 +628,6 @@
     }
   },
   "listing_agent_name": "Agent Name",
-  "story_figures": {
-    "contracts": 29,
-    "contingent": 50,
-    "dom_uc": 8,
-    "dom_rest": 53,
-    "oa_uc": 108,
-    "oa_rest": 104,
-    "miss_withdraw": 60
-  },
   "hero_address": "Sample",
   "exec_summary": true,
   "buyer_summary": true
