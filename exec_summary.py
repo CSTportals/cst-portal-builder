@@ -889,11 +889,12 @@ BAR_CSS = """<style>
 .es-rmbar .es-tabs button{white-space:nowrap;padding:8px 20px 7px;border:1px solid #B59A50;border-bottom:0;border-radius:10px 10px 0 0;background:#22384A}
 .es-rmbar .es-tabs button[aria-pressed="true"]{padding:11px 20px 9px;background:#B59A50}
 .es-rmbar .es-tabs button:focus-visible{outline:2px solid #fff;outline-offset:-4px}
-.es-rmbar .es-contact{align-self:center;margin-bottom:7px;white-space:nowrap;padding:8px 18px;border:1px solid #B59A50;border-radius:999px;color:#E9DDBE;font:600 15px Georgia,serif;text-decoration:none}
+.es-rmbar .es-contact{box-sizing:border-box;white-space:nowrap;padding:8px 20px 7px;border:1px solid #B59A50;border-bottom:0;border-radius:10px 10px 0 0;background:#22384A;color:#E9DDBE;font:600 15px/1.2 Georgia,serif;letter-spacing:.03em;text-align:center;text-decoration:none}
+.es-rmbar .es-contact:focus-visible{outline:2px solid #fff;outline-offset:-4px}
 @media (max-width:600px){
  .es-bar.es-rmbar{padding:8px 6px 0;gap:4px}.es-rmbar .es-tabs{gap:2px}
  .es-rmbar .es-tabs button,.es-rmbar .es-tabs button[aria-pressed="true"]{font-size:12px;letter-spacing:0;padding-left:7px;padding-right:7px}
- .es-rmbar .es-contact{font-size:12px;padding:7px 8px}
+ .es-rmbar .es-contact{font-size:12px;letter-spacing:0;padding-left:7px;padding-right:7px}
 }
 @media (max-width:400px){.es-rmbar .es-tabs button,.es-rmbar .es-tabs button[aria-pressed="true"],.es-rmbar .es-contact{font-size:11px;padding-left:5px;padding-right:5px}}
 </style>"""
@@ -924,13 +925,13 @@ PRESS_CSS = """<style data-press>
 .es-rmbar .es-tabs a.es-press:focus-visible{outline:2px solid #fff;outline-offset:-4px}
 @media (max-width:760px){.es-rmbar .es-tabs a.es-press,.es-rmbar .es-tabs a.es-press.on{font-size:12px;letter-spacing:0;padding-left:7px;padding-right:7px}
  .es-rmbar .es-tabs button,.es-rmbar .es-tabs button[aria-pressed="true"]{font-size:12px;letter-spacing:0;padding-left:7px;padding-right:7px}}
-@media (max-width:480px){.es-rmbar .es-tabs a.es-press,.es-rmbar .es-tabs button,.es-rmbar .es-tabs button[aria-pressed="true"]{white-space:normal;width:min-content;line-height:1.2;text-align:center}}
+@media (max-width:480px){.es-rmbar .es-contact,.es-rmbar .es-tabs a.es-press,.es-rmbar .es-tabs button,.es-rmbar .es-tabs button[aria-pressed="true"]{white-space:normal;width:min-content;line-height:1.2;text-align:center}}
 @media (max-width:400px){.es-rmbar .es-tabs a.es-press,.es-rmbar .es-tabs a.es-press.on,.es-rmbar .es-tabs button,.es-rmbar .es-tabs button[aria-pressed="true"]{font-size:11px;padding-left:5px;padding-right:5px}}
 @media (min-width:761px){.es-rmbar .es-tabs a.es-press,.es-rmbar .es-tabs a.es-press.on,.es-rmbar .es-tabs button,.es-rmbar .es-tabs button[aria-pressed="true"]{font-size:14px;letter-spacing:0;padding-left:13px;padding-right:13px}
- .es-rmbar .es-contact{font-size:14px;padding:8px 13px}}
+ .es-rmbar .es-contact{font-size:14px;letter-spacing:0;padding-left:13px;padding-right:13px}}
 @media (min-width:601px) and (max-width:860px){.es-rmbar .es-tabs a.es-press,.es-rmbar .es-tabs a.es-press.on,.es-rmbar .es-tabs button,.es-rmbar .es-tabs button[aria-pressed="true"]{font-size:13px;letter-spacing:0;padding-left:8px;padding-right:8px}
- .es-rmbar .es-contact{font-size:13px;padding:8px 9px}}
-@media (min-width:601px) and (max-width:700px){.es-rmbar .es-tabs a.es-press,.es-rmbar .es-tabs a.es-press.on,.es-rmbar .es-tabs button,.es-rmbar .es-tabs button[aria-pressed="true"]{font-size:12px;padding-left:7px;padding-right:7px}}
+ .es-rmbar .es-contact{font-size:13px;letter-spacing:0;padding-left:8px;padding-right:8px}}
+@media (min-width:601px) and (max-width:700px){.es-rmbar .es-tabs a.es-press,.es-rmbar .es-tabs a.es-press.on,.es-rmbar .es-tabs button,.es-rmbar .es-tabs button[aria-pressed="true"],.es-rmbar .es-contact{font-size:12px;padding-left:7px;padding-right:7px}}
 #pr-view{display:none}
 @media screen{
 html{overflow-y:scroll;background:#f5f3ee}
@@ -967,6 +968,10 @@ bs.forEach(function(x){x.addEventListener('click',close);});
 window.addEventListener('resize',function(){if(cur)size();});
 window.addEventListener('pageshow',function(e){if(e.persisted&&cur)load();});
 window.addEventListener('hashchange',hash);hash();
+var c=bar.querySelector('.es-contact');
+function foot(){var t=b.classList.contains('es-on')?document.querySelector('#es-view .es-foot'):document.getElementById('pl-letterhead')||document.querySelector('body>footer:last-of-type');
+if(t)window.scrollTo(0,t.getBoundingClientRect().top+window.pageYOffset-bar.offsetHeight-8);return window.pageYOffset;}
+if(c)c.addEventListener('click',function(e){e.preventDefault();if(cur)bs[0].click();var y=foot();setTimeout(function(){if(Math.abs(window.pageYOffset-y)<3)foot();},350);});
 })();</script>"""
 
 
@@ -985,14 +990,15 @@ def add_press_tab(h):
 def bar_html(p):
     a = p.get("agent") or {}
     first = (a.get("display") or "Casey Samson").split()[0]
-    # The plain link; roadmap_email sets the CC and subject at the end of the
-    # build. An agent with no email on file gets a call link instead.
-    href = (f"mailto:{a['email']}" if a.get("email")
-            else "tel:" + re.sub(r"[^0-9+]", "", a.get("phone") or "703-508-2535"))
+    # Casey, 28 Dec 2026: "Make Contact ferris a tab too. anchored on the bottom
+    # of the page with his contact info": a folder tab, flush right, that goes to
+    # the agent's contact info at the foot of the view on screen; from the Press
+    # Release, whose foot is Casey's, it opens the Detailed Roadmap's
+    # (PRESS_VIEW has the click).
     return add_press_tab(BAR_CSS + '<div class="es-bar es-rmbar"><div class="es-tabs" role="group" aria-label="Roadmap view">'
             '<button type="button" data-es="0" aria-pressed="true">Detailed Roadmap</button>'
             '<button type="button" data-es="1" aria-pressed="false">Executive Summary</button></div>'
-            f'<a class="es-contact" href="{_e(href)}">Contact {_e(first)}</a></div>')
+            f'<a class="es-contact" href="#pl-letterhead">Contact {_e(first)}</a></div>')
 
 
 def summary_html(p, h):

@@ -179,7 +179,8 @@ def letterhead(pl):
     lines = [pl.get("team_name") or "", pl.get("title") or "REALTOR&reg;",
              pl.get("office") or "Samson Properties", pl.get("address") or ""]
     contact = " &middot; ".join(x for x in (
-        f'Cell: {pl["phone"]}' if pl.get("phone") else "",
+        (f'Cell: <a href="tel:{re.sub(r"[^0-9+]", "", pl["phone"])}" style="color:inherit;text-decoration:none;">'
+         f'{pl["phone"]}</a>') if pl.get("phone") else "",
         f'Office: {pl["office_phone"]}' if pl.get("office_phone") else "") if x)
     web = " &middot; ".join(x for x in (
         f'<a href="mailto:{pl["email"]}">{pl["email"]}</a>' if pl.get("email") else "",
