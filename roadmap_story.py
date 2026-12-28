@@ -261,14 +261,28 @@ def window_fact(pct, who):
     return f"{_e(pct)}% of {_e(who)} listed in the last 30 days are under contract. "
 
 
+def ninety_pct(p):
+    """Share of the last 90 days' listings that went under contract inside 30
+    days, from the market's own MSS cards: "6 homes, inside 30 days" out of
+    those plus "20 homes that missed the window" (Aldie Family: 6 of 26 =
+    23%). A property's story_figures "uc30_90" wins. None when the page does
+    not carry exactly one of each count."""
+    v = (p.get("story_figures") or {}).get("uc30_90")
+    if v is not None:
+        return v
+    t = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", market_raw(p) or ""))
+    hit = re.findall(r"(\d+) homes?, inside 30 days", t)
+    miss = re.findall(r"(\d+) homes? that missed the window", t)
+    if len(hit) != 1 or len(miss) != 1 or not int(hit[0]) + int(miss[0]):
+        return None
+    return round(100 * int(hit[0]) / (int(hit[0]) + int(miss[0])))
+
+
 def ninety_fact(p, who="homes"):
     """Casey, 28 Dec 2026 (26110 Jawaher): "New rule after % UC in last 30
     days, add % of listings going UC in less than 30 over last 90 days."
-    The figure is the property's story_figures "uc30_90" (Casey gave 35 for
-    Aldie). No MSS figure matches that 35 (the Aldie Family page counts 6
-    homes inside 30 days and 20 that missed, 23%), so a home without its own
-    figure gets no sentence until Casey names the source."""
-    v = (p.get("story_figures") or {}).get("uc30_90")
+    Same day, on the source: use the Market Snapshot count (ninety_pct)."""
+    v = ninety_pct(p)
     return "" if v is None else f"Over the last 90 days, {_e(v)}% of the {_e(who)} went under contract in less than 30 days. "
 
 
