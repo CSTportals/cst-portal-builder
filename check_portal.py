@@ -350,7 +350,8 @@ def check_property(path):
         try:
             from build_portal import buyer_portal_ready, is_example_home
             _ix = sell / "portal.html" if (sell / "portal.html").exists() else sell / "index.html"
-            if (p.get("buyer_portal") and not _sp and not is_example_home(p)
+            import agent_links as _al            # Casey's sample stays off another agent's site
+            if (p.get("buyer_portal") and not _sp and not _al.wanted(p) and not is_example_home(p)
                     and not buyer_portal_ready(p) and _ix.exists()):
                 r.check("buymacarthur" in _ix.read_text(encoding="utf-8"),
                         "Seller portal has no Sample Buyer Portal tile")
@@ -381,6 +382,7 @@ def check_property(path):
         r.check(got == want,
                 f"{'recovery ' if rec else ''}Roadmap sections are out of "
                 "order: " + " / ".join(x.replace("&trade;", "") for x in got))
+        lock_agent_links(r, p, h)
         if not rec and p.get("listing_status") not in ("sold", "pending"):
             lock_new_listing(r, p, h, secs)
         elif rec:
@@ -648,6 +650,25 @@ def lock_exec_summary(r, p, h):
                            ("hard_override", "No One Calls")):
                 if rec.get(k):
                     r.check(money(rec[k]) in e, f"LOCK: Executive Summary does not show {lab} {money(rec[k])}")
+
+
+def lock_agent_links(r, p, h):
+    """Casey, 28 Dec 2026: "Roadmaps from Casey Samson can have all links but
+    no one else" -- no CST or A-listers site on another agent's Roadmap."""
+    import agent_links
+    import exec_summary as _es
+    import press_release as _pr
+    if not agent_links.wanted(p):
+        return
+    out = HERE / "output" / p["prefix"]
+    for f, what in agent_links.left(p, out).items():
+        r.check(False, f"LOCK: {f} sends the client to a CST site: {', '.join(what)}")
+    if 'class="es-press"' in h:
+        r.check(f'class="es-press" href="{_pr.PAGE}"' in h, "LOCK: the Press Release tab does not open the Roadmap's own copy")
+        t = (out / _pr.PAGE).read_text(encoding="utf-8") if (out / _pr.PAGE).exists() else ""
+        r.check(t, f"LOCK: the Roadmap has no {_pr.PAGE}")
+        r.check(not _pr.site_refs(t), f"LOCK: the press release names a website: {_pr.site_refs(t)[:2]}")
+        r.check(_es._e(_es.contact_agent(p).get("display") or "") in t, "LOCK: the press release does not name the home's own agent")
 
 
 def lock_buyer_summary(r, p):

@@ -10710,6 +10710,18 @@ if __name__ == "__main__":
     except Exception as _e:
         print("  !! Roadmap email links skipped --", _e)
 
+    # Casey, 28 Dec 2026: another agent's Roadmap links to no CST site.
+    try:
+        import json as _j, agent_links as _al
+        _a = [x for x in sys.argv[1:] if x.endswith(".json")]
+        if _a:
+            _pp = _j.loads(Path(_a[0]).read_text())
+            _n = _al.apply(_pp, HERE / "output" / _pp["prefix"])
+            if _n:
+                print(f"  CST links taken out of {len(_n)} file(s)")
+    except Exception as _e:
+        print("  !! CST links not taken out --", _e)
+
     # Casey, 26 Nov 2026: every home is saved to GitHub after each build.
     try:
         import save_to_github as _sg

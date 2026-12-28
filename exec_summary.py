@@ -956,6 +956,8 @@ BAR_CSS = """<style>
 # is on Casey's other site and is set to 912 there. The window's
 # scroll bar always has its place and the bar on that tab is centred clear
 # of the framed page's scroll bar (--sb), so the bar never moves between tabs.
+# On another agent's Roadmap the tab opens the home's own copy instead, with no
+# website in it (Casey, 28 Dec 2026; agent_links.py and press_release.py).
 PRESS_URL = "https://cstmarketupdate.netlify.app/northern-virginia-spring-market"
 # Casey, 28 Dec 2026: "remove cstsnapshot from Roadmap. They have it on the exec
 # summary it's just more noise" -- three tabs, no CSTSnapshot tab.
@@ -1045,7 +1047,7 @@ def bar_html(p):
     # Casey, 28 Dec 2026: "Make Contact ferris a tab too. anchored on the bottom
     # of the page with his contact info": a folder tab, flush right, that goes to
     # the agent's contact info at the foot of the view on screen; from the Press
-    # Release, whose foot is Casey's, it opens the Detailed Roadmap's
+    # Release it opens the Detailed Roadmap's
     # (PRESS_VIEW has the click).
     return (UNDER if p.get("under_folders") else "") + add_press_tab(BAR_CSS + '<div class="es-bar es-rmbar"><div class="es-tabs" role="group" aria-label="Roadmap view">'
             '<button type="button" data-es="0" aria-pressed="true">Detailed Roadmap</button>'
@@ -1085,6 +1087,9 @@ def apply(p, out):
             continue
         h = h[:m.end()] + "\n" + block + h[m.end():]
         h = small_hero(p, h, "rm-hero", header_html(p, "Seller Roadmap"))
+        import agent_links
+        if agent_links.wanted(p):              # before the PDF is printed from it
+            h = agent_links.clean(h, agent_links._own(p))
         f.write_text(h, encoding="utf-8")
         done.append(f.name)
     full = out / f"{p['prefix']}_Full_Roadmap.html"
