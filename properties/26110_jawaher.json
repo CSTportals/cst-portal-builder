@@ -217,6 +217,9 @@
  "roadmap_title": "Gold Standard Seller Roadmap",
  "roadmap_sales_record": true,
  "story_windows": true,
+ "story_figures": {
+  "uc30_90": 35
+ },
  "summary_header": true,
  "roadmap_lot_setting": "The sellers paid a 5% premium for this 46,000 square foot lot. The four comparable sales average 11,326 square feet.",
  "private_label": "ferris_eways",
