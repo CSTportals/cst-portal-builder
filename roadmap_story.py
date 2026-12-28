@@ -657,7 +657,11 @@ def window_sections(p, info, fig):
     alluc = re.match(r"(\d+)%", str((cache.get("stats") or {}).get("under_contract") or ""))
     # Casey, 28 Dec 2026: "Average DOM instead of contingent", then "use DOM of
     # contracts": the page's Days to Contract, counted over the last 90 days.
-    one = [("All Homes Under Contract", int(alluc.group(1)) if alluc else None, "%", "of every home on the market now", None),
+    # Casey, same day: "Under % UC should be Buyer's Market neutral or
+    # seller's", with the % Under Contract gauge's cutoffs (40 and 60).
+    allpct = int(alluc.group(1)) if alluc else None
+    side = "" if allpct is None else "Buyer\u2019s" if allpct < 40 else "Neutral" if allpct <= 60 else "Seller\u2019s"
+    one = [("All Homes Under Contract", allpct, "%", f"{side} Market", None),
            ("Listed in Last 30 Days", fig["contracts"], "%",
             f"under contract ({count('New Listings Under Contract')})" if count("New Listings Under Contract") else "under contract", None),
            ("DOM of Contracts", fig["dom_uc"], "", "days to contract" + (", last 90 days" if share is not None else ""), None)]
@@ -682,9 +686,8 @@ def window_sections(p, info, fig):
         out.append(f'<div class="rst-sec"><h3>{_e(heads[i])}</h3><p class="rst-sub">{subs[i]}</p>'
                    + _box_row(labels[i], stats)
                    + (f'<div class="rst-legend">Listing window: {legend}</div>' if i == 0 else competition_summary(p)) + "</div>")
-    f30 = cst_first30()[0]
+    f30 = cst_first30()[0]   # no Contingent here (Casey, 28 Dec 2026)
     rec = [("First 30 Days", f30, "%", "under contract in 30 days", None),
-           ("Contingent", CST_CONTINGENT, "%", "of our contracts", None),
            ("Days on Market", CST_DOM, "", "average (% of assessment)", CST_OA),
            ("Sold Over List", CST_OVER_LIST, "%", "of our sales", None)]
     if p.get("story_white_windows"):   # the Sample leads with its volume
