@@ -632,6 +632,7 @@ def lock_exec_summary(r, p, h):
         e = h[h.find('id="es-view"'):h.find("<!--/ES-->")] if 'id="es-view"' in h else ""
         r.check('class="es-tabs"' in h and e, "LOCK: no Detailed Roadmap | Executive Summary toggle")
         r.check('class="es-contact"' in h, "LOCK: no Contact button in the top bar")
+        r.check('class="es-press"' in h, "LOCK: no Press Release tab in the top bar")
         for cls, what in (("es-win", "Two Windows"), ("es-vals", "Authenticated Values"),
                           ("es-ndl", "Moving the Needle"), ("es-ps", "Pricing Strategy")):
             r.check(re.search(rf'class="es-sec {cls}[" ]', e), f"LOCK: Executive Summary has no {what} section")

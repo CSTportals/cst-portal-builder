@@ -899,6 +899,31 @@ BAR_CSS = """<style>
 </style>"""
 
 
+# Casey, 28 Dec 2026: "Add a tab to the top for the Press Release." A link, in
+# its own browser tab so the Roadmap stays open. On phones the tab labels take
+# two lines, so three tabs and the Contact button fit.
+PRESS_URL = "https://cstmarketupdate.netlify.app/northern-virginia-spring-market"
+PRESS_CSS = """<style data-press>
+.es-rmbar .es-tabs a.es-press{box-sizing:border-box;display:block;white-space:nowrap;padding:8px 20px 7px;border:1px solid #B59A50;border-bottom:0;border-radius:10px 10px 0 0;background:#22384A;color:#E9DDBE;font:600 15px/1.2 Georgia,serif;letter-spacing:.03em;text-align:center;text-decoration:none}
+.es-rmbar .es-tabs a.es-press:focus-visible{outline:2px solid #fff;outline-offset:-4px}
+@media (max-width:760px){.es-rmbar .es-tabs a.es-press{font-size:12px;letter-spacing:0;padding-left:7px;padding-right:7px}
+ .es-rmbar .es-tabs button,.es-rmbar .es-tabs button[aria-pressed="true"]{font-size:12px;letter-spacing:0;padding-left:7px;padding-right:7px}}
+@media (max-width:480px){.es-rmbar .es-tabs a.es-press,.es-rmbar .es-tabs button,.es-rmbar .es-tabs button[aria-pressed="true"]{white-space:normal;width:min-content;line-height:1.2;text-align:center}}
+@media (max-width:400px){.es-rmbar .es-tabs a.es-press,.es-rmbar .es-tabs button,.es-rmbar .es-tabs button[aria-pressed="true"]{font-size:11px;padding-left:5px;padding-right:5px}}
+</style>"""
+PRESS_TAB = f'<a class="es-press" href="{PRESS_URL}" target="_blank" rel="noopener">Press Release</a>'
+
+
+def add_press_tab(h):
+    """The Press Release tab after Executive Summary in a Roadmap's top bar;
+    a page without the folder tabs, or that has the tab, comes back unchanged."""
+    bar = '<div class="es-bar es-rmbar">'
+    m = re.search(re.escape(bar) + r'.*?>Executive Summary</button>', h, re.S)
+    if not m or 'class="es-press"' in h:
+        return h
+    return h[:m.start()] + PRESS_CSS + h[m.start():m.end()] + PRESS_TAB + h[m.end():]
+
+
 def bar_html(p):
     a = p.get("agent") or {}
     first = (a.get("display") or "Casey Samson").split()[0]
@@ -906,7 +931,7 @@ def bar_html(p):
     # build. An agent with no email on file gets a call link instead.
     href = (f"mailto:{a['email']}" if a.get("email")
             else "tel:" + re.sub(r"[^0-9+]", "", a.get("phone") or "703-508-2535"))
-    return (BAR_CSS + '<div class="es-bar es-rmbar"><div class="es-tabs" role="group" aria-label="Roadmap view">'
+    return add_press_tab(BAR_CSS + '<div class="es-bar es-rmbar"><div class="es-tabs" role="group" aria-label="Roadmap view">'
             '<button type="button" data-es="0" aria-pressed="true">Detailed Roadmap</button>'
             '<button type="button" data-es="1" aria-pressed="false">Executive Summary</button></div>'
             f'<a class="es-contact" href="{_e(href)}">Contact {_e(first)}</a></div>')
