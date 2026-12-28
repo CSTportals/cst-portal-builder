@@ -910,16 +910,14 @@ BAR_CSS = """<style>
 # frame's name is new each time, or Safari restores its last page on Back. On phones the tab labels take
 # two lines, so three tabs and the Contact button fit.
 # Casey, 28 Dec 2026: "Lets pick one size-The executive size and make all pages
-# that size": 912 px, the Executive Summary's header, for the bar and all four
-# views, centred, full width on a narrower window, on screen only. The release
-# and the Snapshot are Casey's other site and are set to 912 there. The window's
-# scroll bar always has its place and the bar on those two tabs is centred clear
+# that size": 912 px, the Executive Summary's header, for the bar and every
+# view, centred, full width on a narrower window, on screen only. The release
+# is on Casey's other site and is set to 912 there. The window's
+# scroll bar always has its place and the bar on that tab is centred clear
 # of the framed page's scroll bar (--sb), so the bar never moves between tabs.
 PRESS_URL = "https://cstmarketupdate.netlify.app/northern-virginia-spring-market"
-# Casey, 28 Dec 2026: "a forth tab should open CSTSnapshot" -- the live Snapshot's
-# front page (the site CSTSnapshot.com heads), in the same frame; its box is
-# 1100 px too.
-SNAP_URL = "https://cstmarketupdate.netlify.app/"
+# Casey, 28 Dec 2026: "remove cstsnapshot from Roadmap. They have it on the exec
+# summary it's just more noise" -- three tabs, no CSTSnapshot tab.
 PRESS_CSS = """<style data-press>
 .es-rmbar .es-tabs a.es-press{box-sizing:border-box;display:block;white-space:nowrap;padding:8px 20px 7px;border:1px solid #B59A50;border-bottom:0;border-radius:10px 10px 0 0;background:#22384A;color:#E9DDBE;font:600 15px/1.2 Georgia,serif;letter-spacing:.03em;text-align:center;text-decoration:none}
 .es-rmbar .es-tabs a.es-press.on{padding:11px 20px 9px;background:#B59A50;color:#142736}
@@ -928,7 +926,6 @@ PRESS_CSS = """<style data-press>
  .es-rmbar .es-tabs button,.es-rmbar .es-tabs button[aria-pressed="true"]{font-size:12px;letter-spacing:0;padding-left:7px;padding-right:7px}}
 @media (max-width:480px){.es-rmbar .es-tabs a.es-press,.es-rmbar .es-tabs button,.es-rmbar .es-tabs button[aria-pressed="true"]{white-space:normal;width:min-content;line-height:1.2;text-align:center}}
 @media (max-width:400px){.es-rmbar .es-tabs a.es-press,.es-rmbar .es-tabs a.es-press.on,.es-rmbar .es-tabs button,.es-rmbar .es-tabs button[aria-pressed="true"]{font-size:11px;padding-left:5px;padding-right:5px}}
-@media (min-width:481px){.es-snap wbr{display:none}}
 @media (min-width:761px){.es-rmbar .es-tabs a.es-press,.es-rmbar .es-tabs a.es-press.on,.es-rmbar .es-tabs button,.es-rmbar .es-tabs button[aria-pressed="true"]{font-size:14px;letter-spacing:0;padding-left:13px;padding-right:13px}
  .es-rmbar .es-contact{font-size:14px;padding:8px 13px}}
 @media (min-width:601px) and (max-width:860px){.es-rmbar .es-tabs a.es-press,.es-rmbar .es-tabs a.es-press.on,.es-rmbar .es-tabs button,.es-rmbar .es-tabs button[aria-pressed="true"]{font-size:13px;letter-spacing:0;padding-left:8px;padding-right:8px}
@@ -951,8 +948,7 @@ body.es-pr>#pr-view{display:block;height:calc(100vh - var(--prb,56px));height:ca
 body.es-pr .es-bar.es-rmbar{--w:min(912px,calc(100% - var(--sb,0px)));width:var(--w);margin-left:calc((100% - var(--sb,0px) - var(--w))/2)}
 }
 </style>"""
-PRESS_TAB = (f'<a class="es-press" href="{PRESS_URL}" data-hash="#press-release">Press Release</a>'
-             f'<a class="es-press es-snap" href="{SNAP_URL}" data-hash="#cstsnapshot">CST<wbr>Snapshot</a>')
+PRESS_TAB = (f'<a class="es-press" href="{PRESS_URL}" data-hash="#press-release">Press Release</a>')
 PRESS_VIEW = r"""<div id="pr-view"></div><script data-press>(function(){
 var b=document.body,v=document.getElementById('pr-view'),bar=document.querySelector('.es-rmbar');if(!v||!bar)return;
 var H=document.documentElement,ts=bar.querySelectorAll('.es-press'),bs=bar.querySelectorAll('.es-tabs button'),cur=null;
