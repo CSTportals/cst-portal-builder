@@ -909,14 +909,12 @@ BAR_CSS = """<style>
 # its rules park everything but the summary, the release too, off screen. The
 # frame's name is new each time, or Safari restores its last page on Back. On phones the tab labels take
 # two lines, so three tabs and the Contact button fit.
-# Casey, 28 Dec 2026: the bar fits the page under it. Detailed Roadmap: full
-# width. Executive Summary: its navy header (912 px). Press Release and
-# CSTSnapshot: that page's navy box, clear of its scroll bar (--sb). Those pages
-# are Casey's other site and change width (the release went 1100 to 780 px the
-# same morning), so the box is measured: a hidden copy of the page, fetched
-# through the site's own /mss/ rule (live_mss.py), laid out at the same size and
-# read each time a tab opens or the window changes. data-box is the box's class;
-# data-w is the width used until then, and if the copy or the class is missing.
+# Casey, 28 Dec 2026: "Lets pick one size-The executive size and make all pages
+# that size": 912 px, the Executive Summary's header, for the bar and all four
+# views, centred, full width on a narrower window, on screen only. The release
+# and the Snapshot are Casey's other site and are set to 912 there. The window's
+# scroll bar always has its place and the bar on those two tabs is centred clear
+# of the framed page's scroll bar (--sb), so the bar never moves between tabs.
 PRESS_URL = "https://cstmarketupdate.netlify.app/northern-virginia-spring-market"
 # Casey, 28 Dec 2026: "a forth tab should open CSTSnapshot" -- the live Snapshot's
 # front page (the site CSTSnapshot.com heads), in the same frame; its box is
@@ -931,54 +929,47 @@ PRESS_CSS = """<style data-press>
 @media (max-width:480px){.es-rmbar .es-tabs a.es-press,.es-rmbar .es-tabs button,.es-rmbar .es-tabs button[aria-pressed="true"]{white-space:normal;width:min-content;line-height:1.2;text-align:center}}
 @media (max-width:400px){.es-rmbar .es-tabs a.es-press,.es-rmbar .es-tabs a.es-press.on,.es-rmbar .es-tabs button,.es-rmbar .es-tabs button[aria-pressed="true"]{font-size:11px;padding-left:5px;padding-right:5px}}
 @media (min-width:481px){.es-snap wbr{display:none}}
-@media (min-width:761px) and (max-width:1040px){.es-rmbar .es-tabs a.es-press,.es-rmbar .es-tabs a.es-press.on,.es-rmbar .es-tabs button,.es-rmbar .es-tabs button[aria-pressed="true"]{font-size:14px;letter-spacing:0;padding-left:13px;padding-right:13px}
+@media (min-width:761px){.es-rmbar .es-tabs a.es-press,.es-rmbar .es-tabs a.es-press.on,.es-rmbar .es-tabs button,.es-rmbar .es-tabs button[aria-pressed="true"]{font-size:14px;letter-spacing:0;padding-left:13px;padding-right:13px}
  .es-rmbar .es-contact{font-size:14px;padding:8px 13px}}
 @media (min-width:601px) and (max-width:860px){.es-rmbar .es-tabs a.es-press,.es-rmbar .es-tabs a.es-press.on,.es-rmbar .es-tabs button,.es-rmbar .es-tabs button[aria-pressed="true"]{font-size:13px;letter-spacing:0;padding-left:8px;padding-right:8px}
  .es-rmbar .es-contact{font-size:13px;padding:8px 9px}}
 @media (min-width:601px) and (max-width:700px){.es-rmbar .es-tabs a.es-press,.es-rmbar .es-tabs a.es-press.on,.es-rmbar .es-tabs button,.es-rmbar .es-tabs button[aria-pressed="true"]{font-size:12px;padding-left:7px;padding-right:7px}}
 #pr-view{display:none}
 @media screen{
-body.es-pr{margin:0!important;padding:0!important;overflow:hidden!important}
-body.es-pr>*:not(.es-bar):not(#pr-view):not(script):not(style):not(link){position:absolute!important;left:-200vw!important;top:0!important;width:100vw!important;height:0!important;overflow:hidden!important;visibility:hidden!important;pointer-events:none!important}
-body.es-pr>#pr-view{display:block;height:calc(100vh - var(--prb,56px));height:calc(100dvh - var(--prb,56px));background:#fff}
+html{overflow-y:scroll;background:#f5f3ee}
+html.pr-h{overflow:hidden}
+body{max-width:912px;margin:0 auto!important}
+body.es-on>*:not(.es-bar):not(#es-view):not(script):not(style):not(link){width:min(100vw,912px)!important}
+body #es-view .es-in{max-width:none;padding:0 0 1px}
+body #es-view .es-in .es-sec{margin-left:24px;margin-right:24px}
+body #es-view .es-foot{margin-bottom:0}
+body.es-pr{max-width:none;padding:0!important}
+body.es-pr>*:not(.es-bar):not(#pr-view):not(script):not(style):not(link){position:absolute!important;left:-200vw!important;top:0!important;width:min(100vw,912px)!important;height:0!important;overflow:hidden!important;visibility:hidden!important;pointer-events:none!important}
+body.es-pr>#pr-view{display:block;height:calc(100vh - var(--prb,56px));height:calc(100dvh - var(--prb,56px))}
 #pr-view iframe{display:block;width:100%;height:100%;border:0}
-body.es-on{background:#fff}
-body.es-pr{background:#f5f3ee}
-#pr-view .pr-m{position:absolute;left:0;top:0;visibility:hidden;pointer-events:none}
-body.es-pr>#pr-view{position:relative}
-.es-rmbar.slim .es-tabs a.es-press,.es-rmbar.slim .es-tabs button{font-size:13px!important;letter-spacing:0!important;padding:6px 9px 5px!important}
-.es-rmbar.slim .es-tabs a.es-press.on{padding:9px 9px 7px!important}
-.es-rmbar.slim .es-contact{font-size:13px;padding:6px 11px;margin-bottom:6px}
-body.es-pr .es-bar.es-rmbar{box-sizing:border-box;--w:min(var(--bw,1100px),calc(100% - var(--sb,0px)));width:var(--w);margin-left:calc((100% - var(--sb,0px) - var(--w))/2)}
+.es-bar.es-rmbar{box-sizing:border-box}
+body.es-pr .es-bar.es-rmbar{--w:min(912px,calc(100% - var(--sb,0px)));width:var(--w);margin-left:calc((100% - var(--sb,0px) - var(--w))/2)}
 }
-@media screen and (min-width:701px){body.es-on .es-bar.es-rmbar{box-sizing:border-box;width:min(912px,calc(100% - 48px));margin-left:auto;margin-right:auto}}
 </style>"""
-PRESS_TAB = (f'<a class="es-press" href="{PRESS_URL}" data-hash="#press-release" data-box=".top" data-w="780">Press Release</a>'
-             f'<a class="es-press es-snap" href="{SNAP_URL}" data-hash="#cstsnapshot" data-box=".cst-ban" data-w="1100">CST<wbr>Snapshot</a>')
+PRESS_TAB = (f'<a class="es-press" href="{PRESS_URL}" data-hash="#press-release">Press Release</a>'
+             f'<a class="es-press es-snap" href="{SNAP_URL}" data-hash="#cstsnapshot">CST<wbr>Snapshot</a>')
 PRESS_VIEW = r"""<div id="pr-view"></div><script data-press>(function(){
 var b=document.body,v=document.getElementById('pr-view'),bar=document.querySelector('.es-rmbar');if(!v||!bar)return;
-var ts=bar.querySelectorAll('.es-press'),bs=bar.querySelectorAll('.es-tabs button'),cur=null;
-var m=document.createElement('div');m.style.cssText='position:absolute;left:-200vw;top:0;width:99px;height:99px;overflow-y:scroll';b.appendChild(m);var sb=m.offsetWidth-m.clientWidth;bar.style.setProperty('--sb',sb+'px');m.remove();
-function fit(){var w=+cur.dataset.w,q=v.querySelector('.pr-m'),e=null;
-try{e=q&&q.contentDocument.querySelector(cur.dataset.box);}catch(x){}
-if(e&&e.offsetWidth>300){w=e.getBoundingClientRect().width;if(w<innerWidth-sb-1)cur.dataset.w=w;}
-bar.style.setProperty('--bw',w+'px');bar.classList.toggle('slim',innerWidth>700&&Math.min(w,innerWidth-sb)<900);}
-function measure(t){fetch('/mss'+new URL(t.href).pathname).then(function(r){return r.ok?r.text():'';}).then(function(h){
-if(!h||t!==cur)return;h=h.replace(/<script[\s\S]*?<\/script>/gi,'').replace(/<(img|iframe|source|video)\b[^>]*>/gi,'').replace(/<head[^>]*>/i,'$&<base href="'+t.href+'">');
-var q=document.createElement('iframe');q.className='pr-m';q.tabIndex=-1;q.setAttribute('aria-hidden','true');q.setAttribute('sandbox','allow-same-origin');q.onload=size;q.srcdoc=h;v.appendChild(q);}).catch(function(){});}
-function size(){if(!cur)return;fit();v.style.setProperty('--prb',bar.offsetHeight+'px');}
+var H=document.documentElement,ts=bar.querySelectorAll('.es-press'),bs=bar.querySelectorAll('.es-tabs button'),cur=null;
+var m=document.createElement('div');m.style.cssText='position:absolute;left:-200vw;top:0;width:99px;height:99px;overflow-y:scroll';b.appendChild(m);bar.style.setProperty('--sb',(m.offsetWidth-m.clientWidth)+'px');m.remove();
+function size(){v.style.setProperty('--prb',bar.offsetHeight+'px');}
 function load(){v.textContent='';var f=document.createElement('iframe');f.title=cur.textContent;f.name='pr'+Date.now();f.allow='clipboard-write';f.src=cur.href;v.appendChild(f);}
 function mark(){ts.forEach(function(x){x.classList.toggle('on',x===cur);if(x===cur)x.setAttribute('aria-current','page');else x.removeAttribute('aria-current');});}
-function open(t){cur=t;load();measure(t);
-b.classList.remove('es-on');b.classList.add('es-pr');mark();
+function open(t){cur=t;load();
+b.classList.remove('es-on');b.classList.add('es-pr');H.classList.add('pr-h');mark();
 bs.forEach(function(x){x.setAttribute('aria-pressed','false');});window.scrollTo(0,0);size();
 try{history.replaceState(null,'',t.dataset.hash);}catch(e){}}
-function close(){v.textContent='';b.classList.remove('es-pr');bar.classList.remove('slim');cur=null;mark();}
+function close(){v.textContent='';b.classList.remove('es-pr');H.classList.remove('pr-h');cur=null;mark();}
 function hash(){ts.forEach(function(t){if(location.hash===t.dataset.hash)open(t);});}
 ts.forEach(function(t){t.addEventListener('click',function(e){if(e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();open(t);});});
 bs.forEach(function(x){x.addEventListener('click',close);});
 window.addEventListener('resize',function(){if(cur)size();});
-window.addEventListener('pageshow',function(e){if(e.persisted&&cur){load();measure(cur);}});
+window.addEventListener('pageshow',function(e){if(e.persisted&&cur)load();});
 window.addEventListener('hashchange',hash);hash();
 })();</script>"""
 
