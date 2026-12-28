@@ -20,6 +20,8 @@ source of truth for the CST portal builder.
    (also rebuilds the "Two Windows for <Town> Sellers" pages in mss_windows/ and links them from
    mss_pages/; see market_windows.py), swap templates/MSS_Map.html, commit. Run `python3 mss_cta.py
    <package folder>` so the package Casey uploads carries the *_Market_Windows.html pages and links.
+   Also run `python3 state_market.py <index.html> <th_index.html> <co_index.html>` on the package's front
+   pages: Virginia's figures beside the home's market on the Executive Summary (mss_state.json).
 6. Town home MSS package (csttownhomes.netlify.app, same page names): copy its
    *_Market_Snapshot.html pages into mss_pages_townhome/, save its map_embed.html as
    templates/MSS_Map_Townhome.html (keep the ?seg=/resize snippet), run

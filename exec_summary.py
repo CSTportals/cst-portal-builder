@@ -48,6 +48,7 @@ import re
 from pathlib import Path
 
 import roadmap_story as rs
+import state_market
 
 HERE = Path(__file__).resolve().parent
 ES_RE = re.compile(r"<!--ES-->.*?<!--/ES-->\s*", re.S)
@@ -312,9 +313,11 @@ def windows_html(p):
     seg = info.get("seg")
     mname = f"{info['town']} {seg + ' ' if seg else ''}{kind + ' ' if kind != 'Home' else ''}Market"
     addr = p.get("hero_address") or p.get("address")
-    # "exec_summary": {"micro": false}: no usable micro market pull on file.
+    # Casey, 28 Dec 2026: "Remove Micro markets until I iron them out. Go back
+    # to VA compared to Aldie Family." Virginia sits beside the home's market;
+    # micro markets show only on a property with "exec_summary": {"micro": true}.
     es = p.get("exec_summary") if isinstance(p.get("exec_summary"), dict) else {}
-    micro = micro_figures(p) if es.get("micro", True) else None
+    micro = micro_figures(p) if es.get("micro") is True else None
     l30, src = _market_counts(p)
     sr = rs._success_rate(p)
     mk1 = _box(mname, [_fig(fig.get("contracts"), "%", "Last 30", l30), _fig(fig.get("dom_uc"), "", "Avg. DOM"),
@@ -329,12 +332,21 @@ def windows_html(p):
         mi2 = _box(mname2, [_fig(micro["sr"], "%", "Success Rate",
                                  f"{micro['sr_n']} out of {micro['sr_of']}" if micro["sr_of"] else None),
                             _fig(micro["miss_dom"], "", "Avg. DOM"), _fig(micro["miss_oa"], "%", "% of Assess")], gold=True)
+    va = None if micro else state_market.figures(info)
+    if va:   # state first, then the home's market, as on the MSS front page
+        vname = f"Virginia {seg} {kind + ' ' if kind != 'Home' else ''}Market"
+        mi1 = mk1.replace('class="es-box"', 'class="es-box gold"', 1)
+        mi2 = mk2.replace('class="es-box"', 'class="es-box gold"', 1)
+        mk1 = _box(vname, [_fig(va["contracts"], "%", "Last 30", f"{va['won']} out of {va['new']}" if va["new"] else None),
+                           _fig(va["dom_uc"], "", "Avg. DOM"), _fig(va["oa_uc"], "%", "% of Assess")])
+        mk2 = _box(vname, [_fig(va["sr"], "%", "Success Rate"), _fig(va["dom_rest"], "", "Avg. DOM"),
+                           _fig(va["oa_rest"], "%", "% of Assess")])
     line = missed_line(p, info, fig, micro)
     if line:   # Casey, 27 Dec 2026: the Competition Summary sits under this line
         line += rs.competition_summary(p, "es-mw")
     date = f'<em class="es-wk">week of {_e(info["date"])}</em>' if info.get("date") else ""
     # Casey, 21 Dec 2026: the source note "can be pulled" (it is on the Detailed Roadmap).
-    one = "" if micro else " one"
+    one = "" if micro or va else " one"
     return f"""<section class="es-sec es-win"><div class="es-sh"><span>1</span>Market Stats from CSTSnapshot.com{date}</div>
 <h3 class="es-rt">Contracts in First 30 Days</h3>
 <div class="es-pair{one}">{mk1}{mi1}</div>
