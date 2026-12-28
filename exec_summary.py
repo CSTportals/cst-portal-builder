@@ -913,6 +913,10 @@ BAR_CSS = """<style>
 # width. Executive Summary: its navy header (912 px). Press Release: the
 # release's navy box (1100 px), centred clear of the release's scroll bar (--sb).
 PRESS_URL = "https://cstmarketupdate.netlify.app/northern-virginia-spring-market"
+# Casey, 28 Dec 2026: "a forth tab should open CSTSnapshot" -- the live Snapshot's
+# front page (the site CSTSnapshot.com heads), in the same frame; its box is
+# 1100 px too.
+SNAP_URL = "https://cstmarketupdate.netlify.app/"
 PRESS_CSS = """<style data-press>
 .es-rmbar .es-tabs a.es-press{box-sizing:border-box;display:block;white-space:nowrap;padding:8px 20px 7px;border:1px solid #B59A50;border-bottom:0;border-radius:10px 10px 0 0;background:#22384A;color:#E9DDBE;font:600 15px/1.2 Georgia,serif;letter-spacing:.03em;text-align:center;text-decoration:none}
 .es-rmbar .es-tabs a.es-press.on{padding:11px 20px 9px;background:#B59A50;color:#142736}
@@ -921,6 +925,12 @@ PRESS_CSS = """<style data-press>
  .es-rmbar .es-tabs button,.es-rmbar .es-tabs button[aria-pressed="true"]{font-size:12px;letter-spacing:0;padding-left:7px;padding-right:7px}}
 @media (max-width:480px){.es-rmbar .es-tabs a.es-press,.es-rmbar .es-tabs button,.es-rmbar .es-tabs button[aria-pressed="true"]{white-space:normal;width:min-content;line-height:1.2;text-align:center}}
 @media (max-width:400px){.es-rmbar .es-tabs a.es-press,.es-rmbar .es-tabs a.es-press.on,.es-rmbar .es-tabs button,.es-rmbar .es-tabs button[aria-pressed="true"]{font-size:11px;padding-left:5px;padding-right:5px}}
+@media (min-width:481px){.es-snap wbr{display:none}}
+@media (min-width:761px) and (max-width:1040px){.es-rmbar .es-tabs a.es-press,.es-rmbar .es-tabs a.es-press.on,.es-rmbar .es-tabs button,.es-rmbar .es-tabs button[aria-pressed="true"]{font-size:14px;letter-spacing:0;padding-left:13px;padding-right:13px}
+ .es-rmbar .es-contact{font-size:14px;padding:8px 13px}}
+@media (min-width:601px) and (max-width:860px){.es-rmbar .es-tabs a.es-press,.es-rmbar .es-tabs a.es-press.on,.es-rmbar .es-tabs button,.es-rmbar .es-tabs button[aria-pressed="true"]{font-size:13px;letter-spacing:0;padding-left:8px;padding-right:8px}
+ .es-rmbar .es-contact{font-size:13px;padding:8px 9px}}
+@media (min-width:601px) and (max-width:700px){.es-rmbar .es-tabs a.es-press,.es-rmbar .es-tabs a.es-press.on,.es-rmbar .es-tabs button,.es-rmbar .es-tabs button[aria-pressed="true"]{font-size:12px;padding-left:7px;padding-right:7px}}
 #pr-view{display:none}
 @media screen{
 body.es-pr{margin:0!important;padding:0!important;overflow:hidden!important}
@@ -933,24 +943,26 @@ body.es-pr .es-bar.es-rmbar{box-sizing:border-box;--w:min(1100px,calc(100% - var
 }
 @media screen and (min-width:701px){body.es-on .es-bar.es-rmbar{box-sizing:border-box;width:min(912px,calc(100% - 48px));margin-left:auto;margin-right:auto}}
 </style>"""
-PRESS_TAB = f'<a class="es-press" href="{PRESS_URL}">Press Release</a>'
+PRESS_TAB = (f'<a class="es-press" href="{PRESS_URL}" data-hash="#press-release">Press Release</a>'
+             f'<a class="es-press es-snap" href="{SNAP_URL}" data-hash="#cstsnapshot">CST<wbr>Snapshot</a>')
 PRESS_VIEW = """<div id="pr-view"></div><script data-press>(function(){
-var b=document.body,t=document.querySelector('.es-press'),v=document.getElementById('pr-view'),bar=document.querySelector('.es-rmbar');if(!t||!v||!bar)return;
-var bs=document.querySelectorAll('.es-rmbar .es-tabs button');
+var b=document.body,v=document.getElementById('pr-view'),bar=document.querySelector('.es-rmbar');if(!v||!bar)return;
+var ts=bar.querySelectorAll('.es-press'),bs=bar.querySelectorAll('.es-tabs button'),cur=null;
 var m=document.createElement('div');m.style.cssText='position:absolute;left:-200vw;top:0;width:99px;height:99px;overflow-y:scroll';b.appendChild(m);bar.style.setProperty('--sb',(m.offsetWidth-m.clientWidth)+'px');m.remove();
 function size(){v.style.setProperty('--prb',bar.offsetHeight+'px');}
-function load(){v.textContent='';var f=document.createElement('iframe');f.title='Press Release';f.name='pr'+Date.now();f.allow='clipboard-write';f.src=t.href;v.appendChild(f);}
-function open(){load();
-b.classList.remove('es-on');b.classList.add('es-pr');t.classList.add('on');t.setAttribute('aria-current','page');
+function load(){v.textContent='';var f=document.createElement('iframe');f.title=cur.textContent;f.name='pr'+Date.now();f.allow='clipboard-write';f.src=cur.href;v.appendChild(f);}
+function mark(){ts.forEach(function(x){x.classList.toggle('on',x===cur);if(x===cur)x.setAttribute('aria-current','page');else x.removeAttribute('aria-current');});}
+function open(t){cur=t;load();
+b.classList.remove('es-on');b.classList.add('es-pr');mark();
 bs.forEach(function(x){x.setAttribute('aria-pressed','false');});window.scrollTo(0,0);size();
-try{history.replaceState(null,'','#press-release');}catch(e){}}
-function close(){v.textContent='';b.classList.remove('es-pr');t.classList.remove('on');t.removeAttribute('aria-current');}
-t.addEventListener('click',function(e){if(e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();open();});
+try{history.replaceState(null,'',t.dataset.hash);}catch(e){}}
+function close(){v.textContent='';b.classList.remove('es-pr');cur=null;mark();}
+function hash(){ts.forEach(function(t){if(location.hash===t.dataset.hash)open(t);});}
+ts.forEach(function(t){t.addEventListener('click',function(e){if(e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();open(t);});});
 bs.forEach(function(x){x.addEventListener('click',close);});
-window.addEventListener('resize',function(){if(b.classList.contains('es-pr'))size();});
-window.addEventListener('pageshow',function(e){if(e.persisted&&b.classList.contains('es-pr'))load();});
-window.addEventListener('hashchange',function(){if(location.hash==='#press-release')open();});
-if(location.hash==='#press-release')open();
+window.addEventListener('resize',function(){if(cur)size();});
+window.addEventListener('pageshow',function(e){if(e.persisted&&cur)load();});
+window.addEventListener('hashchange',hash);hash();
 })();</script>"""
 
 
