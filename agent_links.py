@@ -139,7 +139,7 @@ def apply(p, out):
         if n != h:
             f.write_text(n, encoding="utf-8")
             done.append(f.name)
-            if f.name.endswith("_Flier.html") and f.with_suffix(".pdf").exists():
+            if f.name.lower().endswith("_flier.html") and f.with_suffix(".pdf").exists():
                 import private_label
                 private_label.flier_pdf(out, f.name)         # its QR code is drawn, not a link
     done += [f.name for f in sorted(out.glob("*.pdf")) if clean_pdf(f, own)]
