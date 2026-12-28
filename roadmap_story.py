@@ -639,6 +639,7 @@ def window_sections(p, info, fig, white=False):
     count = lambda title: (mw._card(raw, title)[1] or "").split(",")[0].strip()
     b = mw.band(fig["contracts"]) if fig["contracts"] is not None else None
     legend = (" &middot; " if white else " &nbsp;|&nbsp; ").join(f"<b>{t}</b>" if i == b else t for i, t in enumerate(LEGEND))
+    import json
     share = ninety_pct(p)
     miss = missed_window(p, info, fig)
     line = ""
@@ -650,11 +651,18 @@ def window_sections(p, info, fig, white=False):
     of90 = re.search(r"(\d+) [a-z ]+, inside 30 days", mw._card(raw, "Days to Contract")[1] or "")
     rest90 = re.match(r"(\d+) ", mw._card(raw, "Days on Market, The Rest")[1] or "")
     n90 = f"{of90.group(1)} of {int(of90.group(1)) + int(rest90.group(1))} {kind}" if of90 and rest90 else f"of {kind}"
-    one = [("Under Contract", fig["contracts"], "%", count("New Listings Under Contract") or "of new listings", None),
+    # Casey, same day: "Add % of homes UC, the second number is % Listed in
+    # last 30 days": the whole market first, as on the % Under Contract gauge.
+    cache = json.loads(market_freeze.src("market_cache.json").read_text()).get(p["market"]["slug"]) or {}
+    alluc = re.match(r"(\d+)%", str((cache.get("stats") or {}).get("under_contract") or ""))
+    one = [("All Homes Under Contract", int(alluc.group(1)) if alluc else None, "%", "of every home on the market now", None),
+           ("Listed in Last 30 Days", fig["contracts"], "%",
+            f"under contract ({count('New Listings Under Contract')})" if count("New Listings Under Contract") else "under contract", None),
            ("Contingent", fig["contingent"], "%", count("Of Those, Contingent") or "of those contracts", None)]
     two = [("Sold in 30 Days", share, "%", n90, None),
            ("DOM, Sold in 30 Days" if share is not None else "DOM, Contracts in 30 Days", fig["dom_uc"], "", oa("oa_uc"), fig.get("oa_uc")),
            ("DOM, The Rest", fig["dom_rest"], "", oa("oa_rest"), fig.get("oa_rest"))]
+    one = [x for x in one if x[1] is not None or x[0] != "All Homes Under Contract"]
     two = [x for x in two if x[1] is not None]
     heads = (HEADS[b] if b is not None else "The Listing Window",
              "Missing the Window Costs Time and Money" if miss else "The Selling Window")
