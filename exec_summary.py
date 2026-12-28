@@ -1027,6 +1027,18 @@ def add_press_tab(h):
             + PRESS_VIEW + h[e.end():])
 
 
+# Casey, 28 Dec 2026: "I think it should have Detailed Roadmap and executive summary and stay on top folder thread.
+# Press release is already in it": SamsonSnapshot shows the Sample Roadmap in a frame under its own folders
+# (cstmarketupdate.netlify.app/samson_roadmap.html, which adds ?folders=above). There this bar is hidden, and the
+# folders above are told which view is open so the right one is gold. Opened any other way the bar shows as ever.
+# Only for a property with "under_folders": true.
+UNDER = """<style data-under>@media screen{html.es-under .es-bar.es-rmbar{display:none!important}}</style><script data-under>(function(){
+if(window.self===window.top||!/[?&]folders=above(&|$)/.test(location.search))return;
+var b=document.body;document.documentElement.classList.add('es-under');
+new MutationObserver(function(){window.parent.postMessage({cstRoadmap:b.classList.contains('es-on')?'summary':'detailed'},'*');}).observe(b,{attributes:true,attributeFilter:['class']});
+})();</script>"""
+
+
 def bar_html(p):
     a = contact_agent(p)
     first = (a.get("display") or "Casey Samson").split()[0]
@@ -1035,7 +1047,7 @@ def bar_html(p):
     # the agent's contact info at the foot of the view on screen; from the Press
     # Release, whose foot is Casey's, it opens the Detailed Roadmap's
     # (PRESS_VIEW has the click).
-    return add_press_tab(BAR_CSS + '<div class="es-bar es-rmbar"><div class="es-tabs" role="group" aria-label="Roadmap view">'
+    return (UNDER if p.get("under_folders") else "") + add_press_tab(BAR_CSS + '<div class="es-bar es-rmbar"><div class="es-tabs" role="group" aria-label="Roadmap view">'
             '<button type="button" data-es="0" aria-pressed="true">Detailed Roadmap</button>'
             '<button type="button" data-es="1" aria-pressed="false">Executive Summary</button></div>'
             f'<a class="es-contact" href="#pl-letterhead">Contact {_e(first)}</a></div>')
