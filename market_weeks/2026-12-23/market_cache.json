@@ -539,6 +539,47 @@
    "momentum": "Vienna Family year to date: sales up 21%, inventory up 46%, and 42% of this year\u2019s listings have sold"
   }
  },
+ "TH_Chantilly_Family_Market_Snapshot": {
+  "stats": {
+   "under_contract": "11%",
+   "uc_30": "9%",
+   "avg_dom": "54",
+   "success_rate": "54%",
+   "uc_14": "15%",
+   "control": "Buyer's"
+  },
+  "refreshed_from": "mss_pages_townhome (December 23, 2026)",
+  "headline": "Chantilly Family Town Homes: Only 9% of New Listings Went Under Contract as Buyers Remain Selective",
+  "conditions": {
+   "headline": "Chantilly Family Town Homes: Only 9% of New Listings Went Under Contract as Buyers Remain Selective",
+   "capsule": "MOMENTUM \u2014 RED FLAG",
+   "read": "The current market confirms it: 46% of listings withdrew unsold \u2014 31 of the last 67 \u2014 and 89% of the 37 town homes standing today have no contract \u2014 a buyer\u2019s market.",
+   "meta": "AS OF December 23, 2026",
+   "stats": [
+    [
+     "54%",
+     "Success rate"
+    ],
+    [
+     "11%",
+     "Under contract"
+    ],
+    [
+     "54",
+     "Days on market, active and pending"
+    ],
+    [
+     "9%",
+     "Under contract on homes listed 30 days"
+    ]
+   ],
+   "flags": 1,
+   "flag_color": "red",
+   "flag_hex": "#B3261E",
+   "momentum": "MOMENTUM \u2014 RED FLAG",
+   "sub": "With 46% of Listings Withdrawing Unsold, Testing the Market Is a High-Risk Strategy"
+  }
+ },
  "TH_Sterling_Family_Market_Snapshot": {
   "stats": {
    "under_contract": "18%",

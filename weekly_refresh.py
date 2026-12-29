@@ -86,7 +86,7 @@ def keep(day, slugs):
         if (HERE / n).exists() and not (out / n).exists():
             (out / n).parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(HERE / n, out / n)
-    c = json.loads((out / "market_cache.json").read_text())
+    c = json.loads((HERE / "market_cache.json").read_text())
     (out / "market_cache.json").write_text(json.dumps({k: v for k, v in c.items() if k in slugs}, indent=1))
     for old in sorted(x for x in WEEKS.iterdir() if x.is_dir())[:-5]:
         shutil.rmtree(old)
@@ -305,6 +305,8 @@ def main(a):
         if new is None:
             # a second try the same week: homes that failed or were held before
             left = cfg.get("again") or {}
+            if str(saved_week()) > (cfg.get("last") or {}).get("week", ""):   # loaded here by hand, homes not done yet
+                left = homes
             if not left:
                 print("NOT IN YET:", held)
                 return 3

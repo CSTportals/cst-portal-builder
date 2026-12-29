@@ -43,5 +43,10 @@
   "samplerecoveryroadmap": "a sample, not a listing",
   "24938dahlia": "sold November 13, 2026"
  },
- "again": {}
+ "again": {},
+ "last": {
+  "week": "2026-12-23",
+  "ran": "2026-12-29 by hand",
+  "done": {}
+ }
 }
