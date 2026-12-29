@@ -40,8 +40,8 @@ HERE = Path(__file__).resolve().parent
 # 2026): 6 average days on market, 74% sold over list, 90% with no
 # inspection -> 10% contingent (Casey, 15 Dec 2026: "% contingent 10%").
 CST_DOM = 6
-# Casey, 17 Dec 2026: "our avg % of assessment is 113%".
-CST_OA = 113
+# No % of assessment on the CST track record (Casey, 29 Dec 2026: "remove (113 % of assessment on
+# CST track record"); the market boxes keep theirs.
 CST_OVER_LIST = 74
 CST_CONTINGENT = 10
 # Casey, 19 Dec 2026: "In track record Add $296M under it 2026 Volume".
@@ -617,7 +617,7 @@ def new_home_block(p, info, n):
     f30, hit, tot = cst_first30()
     cst = (_stat("First 30 Days", f30, "%", "under contract in 30 days")
            + _stat("Contingent", CST_CONTINGENT, "%", "of our contracts")
-           + _stat("Days on Market", CST_DOM, "", "average (% of assessment)", CST_OA)
+           + _stat("Days on Market", CST_DOM, "", "average", None)
            + _stat("Sold Over List", CST_OVER_LIST, "%", "of our sales"))
     date = f", week of {info['date']}" if info.get("date") else ""
     cols = "" if n["ppsf"] else ' style="grid-template-columns:repeat(3,minmax(0,1fr))"'
@@ -710,7 +710,7 @@ def window_sections(p, info, fig):
                    + (f'<div class="rst-legend">Listing window: {legend}</div>' if i == 0 else competition_summary(p)) + "</div>")
     f30 = cst_first30()[0]   # no Contingent here (Casey, 28 Dec 2026)
     rec = [("First 30 Days", f30, "%", "under contract in 30 days", None),
-           ("Days on Market", CST_DOM, "", "average (% of assessment)", CST_OA),
+           ("Days on Market", CST_DOM, "", "average", None),
            ("Sold Over List", CST_OVER_LIST, "%", "of our sales", None)]
     if p.get("story_white_windows"):   # the Sample leads with its volume
         rec.insert(0, (CST_VOLUME_LABEL, CST_VOLUME, "", "sold", None))
@@ -766,7 +766,7 @@ def block_html(p):
     _mw, _miss = _mw + _cs, _miss + _cs
     cst = (_stat("First 30 Days", f30, "%", "under contract in 30 days")
            + _stat("Contingent", CST_CONTINGENT, "%", "of our contracts")
-           + _stat("Days on Market", CST_DOM, "", "average (% of assessment)", CST_OA)
+           + _stat("Days on Market", CST_DOM, "", "average", None)
            + _stat("Sold Over List", CST_OVER_LIST, "%", "of our sales"))
     label = p.get("cst_row_label") or "CST Roadmap Track Record"
     cst_row = (f'<div class="rst-row cst"><div class="rst-lab">{_e(label)}</div>'
@@ -803,7 +803,7 @@ def block_html(p):
                         f'<div class="rst-wn">{win1}</div></div>'
                         f'<div class="rst-wb"><h4>Listings Missing Window</h4><div class="rst-wn">{win2}</div></div></div>'
                         f'<p class="rst-pl">% Sold in first 30: {pleg}</p>{_mw}</div>')
-        cnums = nums((CST_VOLUME, "", CST_VOLUME_LABEL), (f30, "%", "First 30 Days"), (CST_DOM, "", "Avg. DOM"), (CST_OA, "%", "% of Assess"),
+        cnums = nums((CST_VOLUME, "", CST_VOLUME_LABEL), (f30, "%", "First 30 Days"), (CST_DOM, "", "Avg. DOM"),
                      (CST_CONTINGENT, "%", "Contingent"), (CST_OVER_LIST, "%", "Sold Over List"))
         cst_row = (f'<div class="rst-pan cst"><div class="rst-wb"><h4>{_e(label)}</h4>'
                    f'<div class="rst-wn five">{cnums}</div></div></div>')
@@ -822,6 +822,8 @@ def block_html(p):
                        "and how fast they sell.")
     date = f", week of {info['date']}" if info.get("date") else ""
     rec = f"CST: MLS Bright{f', {hit} of {tot} sales under contract within 30 days' if tot else ''}."
+    if (p.get("story_figures") or {}).get("missed_90"):   # the Sample (Casey, 29 Dec 2026)
+        rec += " Missed the Window share is an example."
     return f"""<!--RST--><style>{css}</style>
 <section class="rst" id="two-windows"><div class="rst-in{' wide' if white else ''}">
 <h2 class="rst-h">Two Windows for {_e(town)} Sellers</h2>
