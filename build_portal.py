@@ -10730,6 +10730,16 @@ if __name__ == "__main__":
     except Exception as _e:
         print("  !! CST links not taken out --", _e)
 
+    # Casey, 29 Dec 2026: Roadmaps produced from today on get each new press
+    # release; the build date tells press_release.py --sync which they are.
+    try:
+        import json as _j, press_release as _pr
+        _a = [x for x in sys.argv[1:] if x.endswith(".json")]
+        if _a:
+            _pr.stamp(HERE / "output" / _j.loads(Path(_a[0]).read_text())["prefix"])
+    except Exception as _e:
+        print("  !! Build date not stamped --", _e)
+
     # Casey, 26 Nov 2026: every home is saved to GitHub after each build.
     try:
         import save_to_github as _sg
