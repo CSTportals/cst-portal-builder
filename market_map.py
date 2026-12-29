@@ -246,9 +246,11 @@ def _map(p, mid, title, items, kind):
     _slug = (p.get("market") or {}).get("slug")
     _mss_foot = (f'<p class="rmm-mss"><a href="https://cstmarketupdate.netlify.app/{_slug}.html" '
                  'target="_blank" rel="noopener">Full Market Snapshot &rarr;</a></p>') if _slug else ""
+    import state_market
+    _now = state_market.now_lines(p) if kind != "sold" else ""
     data = {"s": [lat, lng], "sl": p["address"], "sv": f"Customary Value ${cv:,}", "pins": pins,
             "sdir": mm.get("subject_dir_solds" if kind == "sold" else "subject_dir", "left")}
-    return f"""<div class="rmm"><div class="rmm-h">{title}</div>
+    return f"""<div class="rmm"><div class="rmm-h">{title}</div>{_now}
 <div style="position:relative;"><div class="rmm-map" id="{mid}"></div>{_compass.html(p.get("facing"), 62)}</div>
 <div class="rmm-leg"><span><i style="background:#221C14"></i>Subject</span>{legend}<span class="rmm-note">{"Sale price" if kind == "sold" else "List price / CST customary value" if any(a.get("_ours") for a in items) else "List price"}{" &middot; over or under each home&rsquo;s own Customary Value" if any(a.get("customary") for a in items) else ""}</span></div>
 <ol class="rmm-key">{key}</ol>{_mss_foot}</div>

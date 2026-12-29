@@ -13,7 +13,8 @@ It waits for the figures, not the clock: the Snapshot's front pages must show a
 later week than the one saved here, and a home whose own market page still shows
 the old week is held. Then, on each home's live files, only the numbers and the
 words that carry them change in the two market blocks: the Two Windows story
-(Roadmap) and the Market Stats windows (Executive Summary). The block the
+(Roadmap) and the Market Stats windows (Executive Summary), and the two lines
+under "The Current Market" where a Roadmap has them. The block the
 builder makes from the figures the page has now is compared with the page;
 where the two are the same, the new week's block takes its place, and where the
 page has its own wording only the pieces that moved are swapped. Anything else
@@ -45,6 +46,7 @@ import exec_summary as es
 import live_edit
 import market_freeze
 import roadmap_story as rs
+import state_market
 
 HERE = Path(__file__).resolve().parent
 LIST = HERE / "weekly_refresh.json"
@@ -53,6 +55,7 @@ HOST = "https://cstmarketupdate.netlify.app"
 NEVER = {"samplesellerportal"}
 RST = re.compile(r'<section class="rst".*?</section>', re.S)
 WIN = re.compile(r'<section class="es-sec es-win">.*?</section>', re.S)
+NOW = re.compile(r"<!--NOW-->.*?<!--/NOW-->", re.S)      # % and counts under "The Current Market" (state_market.now_lines)
 WEEK = re.compile(r"Week of (\w+ \d+, \d{4})", re.I)
 missed_count = rs.missed_count
 
@@ -82,7 +85,7 @@ def saved_week():
 def keep(day, slugs):
     """A copy of the figures now saved, for telling a page's old numbers."""
     out = WEEKS / str(day)
-    for n in ["market_cache.json", "mss_state.json"] + [page_file(s) for s in slugs]:
+    for n in ["market_cache.json", "mss_state.json", "mss_counts.json"] + [page_file(s) for s in slugs]:
         if (HERE / n).exists() and not (out / n).exists():
             (out / n).parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(HERE / n, out / n)
@@ -175,8 +178,21 @@ def swap(live, old, new):
     return "".join(L)
 
 
+def now_swap(p, h, folder=None):
+    """The two lines under "The Current Market", from the week in folder (else the one saved here)."""
+    if not NOW.search(h):
+        return h
+    market_freeze.FOLDER = folder
+    try:
+        new = state_market.now_lines(p) or "<!--NOW--><!--/NOW-->"
+    finally:
+        market_freeze.FOLDER = None
+    return NOW.sub(lambda m: new, h)
+
+
 def refresh(p, h, old_dir, new_dir=None):
     """(page with the new week's figures, note). Page None: leave the home alone."""
+    h = now_swap(p, h, new_dir)
     if not RST.search(h) and not WIN.search(h):
         return h, "no market block"
     note = ""
@@ -327,7 +343,7 @@ def main(a):
         else:
             def edit(p, h):
                 if not RST.search(h) and not WIN.search(h):
-                    return h, "no market block"
+                    return now_swap(p, h, as_dir), "no market block"
                 m = re.search(r"week of (\w+ \d+, \d{4})", "".join(x[0] for x in (WIN.search(h), RST.search(h)) if x))
                 was = datetime.datetime.strptime(m.group(1), "%B %d, %Y").date() if m else None
                 if was == new and not dry:

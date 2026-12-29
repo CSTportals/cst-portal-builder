@@ -56,3 +56,6 @@ source of truth for the CST portal builder.
   a row that does not add up shows the list price alone). Never on the Buyer Portal (LOCK).
 - Thursday (Casey, 29 Dec 2026): `python3 weekly_refresh.py` puts each new week's market figures on the live Roadmaps in
   weekly_refresh.json. Add every new listing's site there; take a sold home off. Never the Sample.
+- Under "The Current Market" on the Roadmap's map (Casey, 29 Dec 2026): "Vienna Family: 35% Under Contract - Buyer's Market", then
+  "22 Active, 4 Contingent, 8 Pending" (state_market.now_lines). The whole market's counts from the Snapshot's front pages
+  (mss_counts.json), never the worksheet's homes; counts that do not make the percentage are left off.

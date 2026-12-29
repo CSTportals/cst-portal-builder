@@ -47,6 +47,73 @@ def parse(raw):
     return out
 
 
+COUNTS = Path(__file__).resolve().parent / "mss_counts.json"
+
+
+def counts(raw):
+    """{market page: its listings now} from a front page's town table: n listed, uc % under contract,
+    pending, contingent. The table leaves the split at 0 / 0 for small markets; those read None."""
+    out = {}
+    week = re.search(r"Week of (\w+ \d+, \d{4})", re.sub(r"<[^>]+>", " ", raw))
+    for m in re.finditer(r"var DATA\s*=\s*(?=\{)", raw):
+        for seg, rows in json.JSONDecoder().raw_decode(raw[m.end():])[0].items():
+            for x in rows:
+                h = x.get("href")
+                h = h.get(seg) if isinstance(h, dict) else h
+                if not h or not x.get("n") or x.get("uc") is None:
+                    continue
+                pnd, ac, nuc = x.get("pnd") or 0, x.get("ac") or 0, x.get("nuc")
+                if nuc is None or x.get("ucn") != x["n"] or round(100 * nuc / x["n"]) != x["uc"]:
+                    continue
+                ok = pnd + ac == nuc
+                out[h.rstrip("/").split("/")[-1].removesuffix(".html").lower()] = {
+                    "week": week and week.group(1), "n": x["n"], "uc": x["uc"], "under": nuc,
+                    "pending": pnd if ok else None, "contingent": ac if ok else None}
+    return out
+
+
+def now(p):
+    """The home's market today: {uc, active, contingent, pending}, all of one count, or None.
+    Casey, 29 Dec 2026: "On roadmap under current market add % Under contract-Buyers market then next
+    line # active, # Contingent # Pending". The split comes from the front page's town table, or for a
+    small market from its own page's list when that list holds every home counted."""
+    import html as _h
+    f = market_freeze.src("mss_counts.json")
+    if p.get("market_frozen") and f == COUNTS:
+        return None                     # the Sample's saved week has no such table
+    slug = ((p.get("market") or {}).get("slug") or "").lower()
+    c = json.loads(f.read_text()).get(slug) if f.exists() else None
+    if not c:
+        return None
+    pend, cont = c["pending"], c["contingent"]
+    if pend is None:
+        import roadmap_story
+        raw = roadmap_story.market_raw(p) or ""
+        i = raw.find("Active and Under Contract</div>")
+        j = raw.find('class="hm-head"', i + 40)
+        st = [_h.unescape(x).split("\u00b7")[-1].strip() for x in re.findall(r'class="hm-a">([^<]*)<', raw[i:j if j > 0 else None])] if i > 0 else []
+        if len(st) == c["n"] and sum(x in ("Pending", "Contingent") for x in st) == c["under"]:
+            pend, cont = st.count("Pending"), st.count("Contingent")
+    return {"week": c["week"], "uc": c["uc"], "active": c["n"] - c["under"], "contingent": cont, "pending": pend}
+
+
+def now_lines(p):
+    """The two lines under "The Current Market" on the Roadmap's map, or ""."""
+    import html as _h
+    import roadmap_story
+    c = now(p)
+    if not c:
+        return ""
+    info = roadmap_story.market_figures(p)[1] or {}
+    kind = info.get("kind", "Home")
+    name = " ".join(x for x in (info.get("town"), info.get("seg"), "" if kind == "Home" else kind + "s") if x)
+    side = "Buyer\u2019s" if c["uc"] < 40 else "Neutral" if c["uc"] <= 60 else "Seller\u2019s"
+    two = "" if c["pending"] is None else (f'<div class="rmm-n2">{c["active"]} Active, {c["contingent"]} Contingent, '
+                                           f'{c["pending"]} Pending</div>')
+    return (f'<!--NOW--><div class="rmm-now" style="text-align:center;margin:-4px 0 12px;font:600 14px/1.5 Georgia,serif;color:#5A5446">'
+            f'<div class="rmm-n1">{_h.escape(name)}: {c["uc"]}% Under Contract &ndash; {side} Market</div>{two}</div><!--/NOW-->')
+
+
 def figures(info):
     """Virginia's row for the home's property type and segment, or None."""
     ty = {"Home": "R", "Town Home": "TH", "Condo": "CO"}.get(info.get("kind", "Home"))
@@ -61,5 +128,9 @@ if __name__ == "__main__":
         new = parse(Path(f).read_text(encoding="utf-8", errors="ignore"))
         want = "TH" if "th_index" in f.lower() else "CO" if "co_index" in f.lower() else "R"
         d.update({k: v for k, v in new.items() if k.startswith(want + "|")})
+    k = json.loads(COUNTS.read_text()) if COUNTS.exists() else {}
+    for f in sys.argv[1:]:
+        k.update(counts(Path(f).read_text(encoding="utf-8", errors="ignore")))
+    COUNTS.write_text(json.dumps(k, indent=1) + "\n")
     STORE.write_text(json.dumps(d, indent=1) + "\n")
     print(json.dumps(d, indent=1))
