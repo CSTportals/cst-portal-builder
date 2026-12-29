@@ -1,4 +1,9 @@
 {
+  "top_tabs": true,
+  "no_standard_band": true,
+  "bookmark_pill": true,
+  "summary_header": true,
+  "track_price": 2149999,
   "address": "Sample",
   "hero_address": "502 MacArthur Ave",
   "city": "Vienna",
