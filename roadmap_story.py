@@ -219,6 +219,16 @@ def _pull_ratios(p):
     return uc, rest
 
 
+def missed_count(p):
+    """(withdrew, missed): the market's homes that missed the 30 day window and
+    withdrew unsold, from its MSS page ("(33 of 53)"). None when the page does
+    not carry it, and on the frozen Sample, which keeps its own figures."""
+    if p.get("market_frozen"):
+        return None
+    m = re.search(r"withdraw unsold \((\d+) of (\d+)\)", market_raw(p) or "")
+    return (int(m.group(1)), int(m.group(2))) if m and int(m.group(2)) else None
+
+
 def missed_window(p, info=None, fig=None):
     """(times, less, withdraw) for the missed-window line, or None.
     Casey, 20 Dec 2026: "This should be at the bottom of every window stats
@@ -228,7 +238,11 @@ def missed_window(p, info=None, fig=None):
       times    = DOM Rest / DOM Contracts, as on the tiles (rounded, 2+)
       less     = % of assessment, DOM Contracts minus DOM Rest (must be > 0)
       withdraw = 100% minus the market's Success Rate (Casey, 20 Dec 2026:
-                 "The % chance of withdrawing is 100%- Success rate")
+                 "The % chance of withdrawing is 100%- Success rate").
+                 Since 29 Dec 2026 (Casey: "all numbers are based on town and
+                 market") that is the Success Rate of the homes that missed
+                 the window (missed_count), as on the Two Windows page; the
+                 whole market's only when the page lacks the count.
     A property's story_figures miss_times / miss_less / miss_chance win
     (miss_withdraw belongs to the older "withdraw unsold" line).
     Any figure missing (or no gap in the right direction): no line."""
@@ -236,7 +250,8 @@ def missed_window(p, info=None, fig=None):
         fig, info = market_figures(p)
     fig, info = fig or {}, info or {}
     sr = _success_rate(p)
-    d = {"withdraw": 100 - sr if sr is not None else None}
+    n = missed_count(p)
+    d = {"withdraw": round(100 * n[0] / n[1]) if n else 100 - sr if sr is not None else None}
     du, dr, ou, orr = fig.get("dom_uc"), fig.get("dom_rest"), fig.get("oa_uc"), fig.get("oa_rest")
     d["times"] = round(dr / du) if du and dr else None
     d["less"] = ou - orr if ou is not None and orr is not None else None

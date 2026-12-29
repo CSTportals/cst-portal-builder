@@ -113,14 +113,13 @@ def windows_facts(p):
     va = state_market.figures(info) if fig and info else None
     if not va or not va.get("missed"):
         return None
-    m = re.search(r"withdraw unsold \((\d+) of (\d+)\)", rs.market_raw(p) or "")
     stats = (json.loads(market_freeze.src("market_cache.json").read_text()).get(p["market"]["slug"]) or {}).get("stats") or {}
     uc = re.match(r"(\d+)%", str(stats.get("under_contract") or ""))
     row = lambda f, last30, w, n: {
         "win": [(f["contracts"], "%", "Last 30", last30), (f["dom_uc"], "", "Avg. DOM", ""), (f["oa_uc"], "%", "% of Assess", "")],
         "miss": [(100 - round(100 * w / n) if n else None, "%", "Success Rate", f"{n - w} out of {n}" if n else ""),
                  (f["dom_rest"], "", "Avg. DOM", ""), (f["oa_rest"], "%", "% of Assess", "")]}
-    w, n = (int(m.group(1)), int(m.group(2))) if m else (0, 0)
+    w, n = rs.missed_count(p) or (0, 0)
     kind = "" if info["kind"] == "Home" else info["kind"] + " "
     return {"info": info, "uc": int(uc.group(1)) if uc else None,
             "names": (f"Virginia {info['seg']} {kind}Market", f"{info['town']} {info['seg']} {kind}Market"),
@@ -173,7 +172,7 @@ body{{max-width:912px;margin:0 auto;color:#142736;font-family:'Playfair Display'
 main{{padding:40px 10px 34px}}h2{{font-size:31px;line-height:1.2}}
 .two{{display:grid;grid-template-columns:1fr 1fr;gap:56px;padding:24px 50px 36px}}.two small,.wk{{font-size:12.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#8C713E}}
 .two h3{{font-size:21px;margin:5px 0 8px}}.two b{{font-size:15.5px}}.two p{{font-size:15.5px;line-height:1.45;margin-top:8px}}
-.card{{background:#fff;border:2px solid #142736;padding:28px 26px 26px}}.card h2{{font-size:26px;margin:8px 0 6px}}.uc{{font-size:17px;font-weight:700;color:#8C713E}}
+.card{{background:#fff;border:2px solid #142736;padding:28px 26px 26px}}.card h2{{font-size:26px;margin:8px 0 6px}}.uc{{font-size:17px;font-weight:700;color:#8C713E}}.upd{{font-style:italic;font-size:14.5px;color:#4c5660;margin-top:5px}}
 .card h3{{font-size:20px;margin:30px 0 14px}}.pair{{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding-bottom:22px;border-bottom:1px solid #B59A50}}
 .box{{border:2px solid #142736;padding:18px 10px 14px}}.box.gold{{border-color:#8C713E}}h4{{font-size:16.5px;margin-bottom:14px}}
 .row{{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}}.row b{{display:block;font-size:33px;line-height:1.2;color:#8C713E}}.row span{{display:block;font-size:14px;font-weight:700;margin-top:4px}}.row i{{display:block;font-size:13px;color:#4c5660;margin-top:3px}}
@@ -189,6 +188,7 @@ main{{padding:26px 8px}}h2{{font-size:25px}}.two{{grid-template-columns:1fr;gap:
 <div><small>After you launch</small><h3>The Selling Window</h3><b>Selling in the window matters!!</b><p>Homes selling in the window sell quickly. Those that miss, face extended market time and an uncertain future.</p></div></div>
 <section class="card"><div class="wk">Market Update &middot; Week of {e(info["date"])}</div><h2>{e(f["names"][1])}</h2>
 {f'<div class="uc">{f["uc"]}% Under Contract &middot; {side}</div>' if side else ""}
+<div class="upd">Updated every Thursday</div>
 <h3>Contracts in First 30 Days</h3>{pair("win")}<h3>Listings That Miss the Window</h3>{pair("miss")}
 <h3>Don&rsquo;t Miss The Window</h3><p class="say">{windows_say(f["home"])}</p>
 <p class="n">30 days DOM is calculated from homes sold in first 30 days over last 90 day period.</p><p class="n">Source: Bright MLS Sponsored by Cardinal Title</p></section></main></body></html>"""

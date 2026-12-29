@@ -323,6 +323,9 @@ def windows_html(p):
     micro = micro_figures(p) if es.get("micro") is True else None
     l30, src = _market_counts(p)
     sr = rs._success_rate(p)
+    n = rs.missed_count(p)   # Success Rate of the homes that missed the window (Casey, 29 Dec 2026)
+    if n:
+        sr, src = 100 - round(100 * n[0] / n[1]), f"{n[1] - n[0]} out of {n[1]}"
     mk1 = _box(mname, [_fig(fig.get("contracts"), "%", "Last 30", l30), _fig(fig.get("dom_uc"), "", "Avg. DOM"),
                        *([_fig(fig.get("oa_uc"), "%", "% of Assess")] if fig.get("oa_uc") is not None or kind != "New Home" else [])])
     mk2 = _box(mname, [_fig(sr, "%", "Success Rate", src), _fig(fig.get("dom_rest"), "", "Avg. DOM"),
@@ -342,7 +345,11 @@ def windows_html(p):
         mi2 = mk2.replace('class="es-box"', 'class="es-box gold"', 1)
         mk1 = _box(vname, [_fig(va["contracts"], "%", "Last 30", f"{va['won']} out of {va['new']}" if va["new"] else None),
                            _fig(va["dom_uc"], "", "Avg. DOM"), _fig(va["oa_uc"], "%", "% of Assess")])
-        mk2 = _box(vname, [_fig(va["sr"], "%", "Success Rate"), _fig(va["dom_rest"], "", "Avg. DOM"),
+        vsr, vn = va["sr"], None
+        if n and va.get("missed"):
+            vsr = 100 - round(100 * va["withdrew"] / va["missed"])
+            vn = f"{va['missed'] - va['withdrew']} out of {va['missed']}"
+        mk2 = _box(vname, [_fig(vsr, "%", "Success Rate", vn), _fig(va["dom_rest"], "", "Avg. DOM"),
                            _fig(va["oa_rest"], "%", "% of Assess")])
     line = missed_line(p, info, fig, micro)
     if line:   # Casey, 27 Dec 2026: the Competition Summary sits under this line
