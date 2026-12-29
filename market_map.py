@@ -102,6 +102,20 @@ def list_grade(status, dom):
     return 1
 
 
+def sheet_value(c):
+    """Our customary value of a home still for sale, from the pricing worksheet, or None.
+    Casey, 29 Dec 2026: "I have what we consider customary value of listings sitting on the market. On the
+    active homes map list the list price/our customary value"; "just roadmap"; "and update builder".
+    On every worksheet row that is not one of the main comps the Sales Price column holds that value and
+    the Customary column its gap from the list price. Both go on the competition row ("cst_value",
+    "cst_gap"); when they do not add up to the list price the sheet is laid out some other way and the
+    list price stands alone. Actives only, and never on the Buyer Portal."""
+    v, g, lp = c.get("cst_value"), c.get("cst_gap"), c.get("list")
+    if c.get("status") != "Active" or not (v and lp) or g is None:
+        return None
+    return v if abs(abs(lp - v) - abs(g)) <= 1 else None
+
+
 def _k(x):
     k = int(abs(x) / 1000 + 0.5)
     return ("+" if x > 0 else "&minus;" if x < 0 else "") + f"${k:,}K"
@@ -139,7 +153,14 @@ def _map(p, mid, title, items, kind):
         # home to this one's value is the reading Casey corrected. Without its
         # own Customary the pin shows the price alone.
         own = a.get("customary")
-        if not own and kind != "sold":
+        ours = None
+        if kind != "sold":
+            ours = sheet_value(next((c for c in p.get("competition") or [] if c.get("address") == a["address"]
+                                     and c.get("list") == price), {}))
+        if ours:
+            own = None
+            a["_ours"] = True
+        if not own and not ours and kind != "sold":
             # Casey, 7 Nov 2026: every active / under-contract home priced with
             # the CST Pricing Model (pricing_model.py run). Thin sets (<3 comps)
             # stay off the map.
@@ -201,7 +222,7 @@ def _map(p, mid, title, items, kind):
         else:
             _xk = ""
         pins.append({"lat": a["lat"], "lng": a["lng"], "n": i + 1, "c": col, "x": _xk,
-                     "t": f'<b>{a["address"]}</b><br>{(LIST_WORD if kind != "sold" else SHORT).get(st, st)} &middot; ${price:,}{vs}',
+                     "t": f'<b>{a["address"]}</b><br>{(LIST_WORD if kind != "sold" else SHORT).get(st, st)} &middot; ${price:,}{f" / ${ours:,}" if ours else ""}{vs}',
                      "dir": a.get("dir", ["right", "left", "top", "bottom"][i % 4]),
                      "off": a.get("off")})
     seen = []
@@ -229,7 +250,7 @@ def _map(p, mid, title, items, kind):
             "sdir": mm.get("subject_dir_solds" if kind == "sold" else "subject_dir", "left")}
     return f"""<div class="rmm"><div class="rmm-h">{title}</div>
 <div style="position:relative;"><div class="rmm-map" id="{mid}"></div>{_compass.html(p.get("facing"), 62)}</div>
-<div class="rmm-leg"><span><i style="background:#221C14"></i>Subject</span>{legend}<span class="rmm-note">{"Sale price" if kind == "sold" else "List price"}{" &middot; over or under each home&rsquo;s own Customary Value" if any(a.get("customary") for a in items) else ""}</span></div>
+<div class="rmm-leg"><span><i style="background:#221C14"></i>Subject</span>{legend}<span class="rmm-note">{"Sale price" if kind == "sold" else "List price / CST customary value" if any(a.get("_ours") for a in items) else "List price"}{" &middot; over or under each home&rsquo;s own Customary Value" if any(a.get("customary") for a in items) else ""}</span></div>
 <ol class="rmm-key">{key}</ol>{_mss_foot}</div>
 <script>window.addEventListener('load',function(){{var D={json.dumps(data)};
 if(!window.L||!document.getElementById('{mid}'))return;

@@ -50,3 +50,9 @@ source of truth for the CST portal builder.
 - If /home/claude/pbc2 is missing at session start, clone this repo there
   (`git clone --depth 1 https://github.com/CSTportals/cst-portal-builder /home/claude/pbc2`)
   before building anything.
+- Pricing worksheet (Casey, 29 Dec 2026): on every row that is not a main comp, the "Sales Price" column is our customary
+  value of that home and "Customary" is its gap from the list price. For each ACT row put both on the competition row as
+  `cst_value` and `cst_gap`: the Roadmap's active homes map then shows list price / our customary value (market_map.sheet_value;
+  a row that does not add up shows the list price alone). Never on the Buyer Portal (LOCK).
+- Thursday (Casey, 29 Dec 2026): `python3 weekly_refresh.py` puts each new week's market figures on the live Roadmaps in
+  weekly_refresh.json. Add every new listing's site there; take a sold home off. Never the Sample.

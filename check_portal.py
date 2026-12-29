@@ -624,6 +624,17 @@ def lock_new_listing(r, p, h, secs):
     r.check(fd.exists() and 'class="rm-hero"' in fd.read_text(encoding="utf-8"),
             "LOCK: the site's front page (index.html) is not the Roadmap")
     lock_buyer_summary(r, p)
+    # Casey, 29 Dec 2026: our value of each active home beside its list price, on the Roadmap only.
+    import market_map as _mm
+    for c in p.get("competition") or []:
+        if c.get("status") != "Active":
+            continue
+        val = _mm.sheet_value(c)
+        if not val:
+            r.warn.append(f"{c.get('address')}: list price alone on the active homes map (no worksheet value, or it does not add up)")
+            continue
+        for f in (HERE / "output" / f"{p['prefix']}_Buyer").glob("*.html"):
+            r.check(f"${val:,}" not in f.read_text(encoding="utf-8"), f"LOCK: {f.name} on the Buyer Portal shows our value of {c.get('address')}")
 
 
 def lock_exec_summary(r, p, h):
