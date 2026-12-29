@@ -93,6 +93,20 @@ b.addEventListener('click',function(){p.hidden=!p.hidden;p.innerHTML=p.hidden?''
 """
 
 
+def under_header(h):
+    """The pill moved to just under the navy header, so the header sits in the
+    same place on every tab (Casey, 29 Dec 2026: "so everything looks uniform")."""
+    pill = re.search(r'<!--cst-save-->.*?<!--/cst-save-->\n?', h, re.S)
+    if not pill or 'id="cstPill"' not in pill.group(0):
+        return h
+    rest = h[:pill.start()] + h[pill.end():]
+    head = re.search(r'<div class="rm-hero" data-sh="1">.*?</header></div>', rest, re.S)
+    if not head:
+        return h
+    t = pill.group(0).replace("</style>", ".cst-pill{background:none;color:#142736}.cst-pill button,.cst-pill b{color:#7a5c22}</style>", 1)
+    return rest[:head.end()] + "\n" + t + rest[head.end():]
+
+
 def _icons(out, short):
     """Home-screen icon (the gold seal on cream) and the web manifest."""
     from PIL import Image

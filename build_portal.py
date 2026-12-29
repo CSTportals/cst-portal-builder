@@ -6022,6 +6022,8 @@ def build_roadmap(p, s, out):
                     ".rm-std-f{text-align:center;color:#F3EBDC;font:italic 18px Georgia,serif;margin:20px auto 0;max-width:760px}"
                     ".rm-std-f b{color:#E9C77B;font-style:normal;font-size:22px}"
                     "@media(max-width:600px){.rm-std-h .t{font-size:12px;letter-spacing:.18em}.rm-std-f{font-size:15px}}</style>")
+        if p.get("no_standard_band"):
+            rm_facts = ""   # Casey, 29 Dec 2026 (200 Tapawingo): "remove from header so everything looks uniform"
         _subj4 = _facts[:4]
         # Casey, 27 Nov 2026: "Add 5th index bring up Money at Risk" -- the
         # Subject card ends with it; the box under Net Proceeds is gone.
@@ -10724,6 +10726,9 @@ if __name__ == "__main__":
         _a = [x for x in sys.argv[1:] if x.endswith(".json")]
         if _a:
             _pp = _j.loads(Path(_a[0]).read_text())
+            import miss_sentence as _ms
+            for _b in ("", "_Buyer"):
+                _ms.apply_dir(HERE / "output" / (_pp["prefix"] + _b))
             _n = _al.apply(_pp, HERE / "output" / _pp["prefix"])
             if _n:
                 print(f"  CST links taken out of {len(_n)} file(s)")

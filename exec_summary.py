@@ -718,7 +718,7 @@ def small_hero(p, h, cls, head):
     Executive Summary's navy header, photo small in the corner (Casey, 25 Dec
     2026, 1108 Themis: the photo is "small and blurry so go with executive
     summary header"). `cls` is the hero's class on that page. Re-runs cleanly."""
-    if "data-sh" in h or not bad_photo(p):
+    if 'data-sh="1"' in h or not bad_photo(p):
         return h
     a = h.find(f'<div class="{cls}">')
     if a < 0:
@@ -1107,6 +1107,9 @@ def apply(p, out):
             continue
         h = h[:m.end()] + "\n" + block + h[m.end():]
         h = small_hero(p, h, "rm-hero", header_html(p, "Seller Roadmap"))
+        if p.get("no_standard_band"):
+            import bookmark
+            h = bookmark.under_header(h)
         import agent_links
         if agent_links.wanted(p):              # before the PDF is printed from it
             h = agent_links.clean(h, agent_links._own(p))
