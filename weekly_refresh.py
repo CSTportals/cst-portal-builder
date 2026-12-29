@@ -3,6 +3,7 @@
 
     python3 weekly_refresh.py              do it: exit 0 done, 3 this week's MSS is not in yet
     python3 weekly_refresh.py --dry [site] same work on copies in output/, nothing published or saved
+                                           (--as=folder: with another week's figures, laid out as in market_weeks/)
     python3 weekly_refresh.py --only site [site ...]
 
 The homes are in weekly_refresh.json ("homes": site -> property file; "off":
@@ -128,7 +129,9 @@ def toks(h):
 
 
 def norm(t):
-    return re.sub(r"\s+", " ", html.unescape(re.sub(r"\s*/?>$", ">", re.sub(r"[\"']", "", t)) if t[0] == "<" else t)).strip()
+    if t[0] == "<":
+        t = re.sub(r"\s*/?>$", ">", re.sub(r"[\"']", "", t))
+    return re.sub(r"\s+", " ", html.unescape(t)).strip()
 
 
 def made(p, live, folder, missed, sections=None):
@@ -158,7 +161,7 @@ def swap(live, old, new):
     l, o, n = [norm(t) for t in L], [norm(t) for t in O], [norm(t) for t in N]
     if l == o:
         return new
-    if len(o) != len(n) or any(a != b for a, b in zip(o, n) if a[0] == "<" or b[0] == "<"):
+    if len(o) != len(n) or any(a != b for a, b in zip(o, n) if a[:1] == "<" or b[:1] == "<"):
         return None
     at = {}
     for tag, i1, i2, j1, j2 in difflib.SequenceMatcher(None, o, l, autojunk=False).get_opcodes():
@@ -250,6 +253,9 @@ def home(site, prop, edit, dry, exec_pdf=True):
             continue
         h = x.read_text(encoding="utf-8")
         n, note = edit(p, h)
+        if n is None and "_full_" in f:   # the long page behind "View the Full Roadmap" never holds a home back
+            print(f"  note {x.name} left as it is: {note}")
+            continue
         if n is None:
             raise RuntimeError(f"{x.name}: {note}")
         if n != h:
@@ -288,12 +294,12 @@ def main(a):
     cfg = json.loads(LIST.read_text())
     homes = {s: f for s, f in cfg["homes"].items() if s not in NEVER and (not only or s in only)}
     slug = {s: json.loads((HERE / "properties" / f).read_text())["market"]["slug"] for s, f in cfg["homes"].items()}
-    held = {}
+    held, as_dir = {}, None
     if dry:
         have = saved_week()
         keep(have, set(slug.values()))
-        new = have
-        print(f"DRY RUN with the week of {have} on both sides")
+        new, as_dir = have, next((HERE / x[5:] for x in a if x.startswith("--as=")), None)
+        print(f"DRY RUN, page's week against {as_dir or have}")
     else:
         new, held = load(set(slug.values()))
         if new is None:
@@ -318,13 +324,15 @@ def main(a):
             bad[s] = held[slug[s]]
         else:
             def edit(p, h):
-                m = re.search(r"week of (\w+ \d+, \d{4})", h)
+                if not RST.search(h) and not WIN.search(h):
+                    return h, "no market block"
+                m = re.search(r"week of (\w+ \d+, \d{4})", "".join(x[0] for x in (WIN.search(h), RST.search(h)) if x))
                 was = datetime.datetime.strptime(m.group(1), "%B %d, %Y").date() if m else None
                 if was == new and not dry:
                     return h, "already this week"
                 if not was or not (WEEKS / str(was)).exists():
                     return None, f"no saved figures for the week it shows ({was})"
-                return refresh(p, h, WEEKS / str(was))
+                return refresh(p, h, WEEKS / str(was), as_dir)
             try:
                 done[s] = home(s, f, edit, dry)
             except Exception as e:                   # noqa: BLE001
