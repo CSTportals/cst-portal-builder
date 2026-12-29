@@ -421,6 +421,7 @@
   "url": "https://buytapawingo.netlify.app",
   "deploy_to": "https://buytapawingo.netlify.app",
   "list_price": 1500000,
+  "price_only": true,
   "status_line": "Coming Soon",
   "contacts": {
    "names": "Casey Samson",
