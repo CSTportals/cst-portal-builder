@@ -657,6 +657,7 @@ def window_sections(p, info, fig):
     legend = " &nbsp;|&nbsp; ".join(f"<b>{t}</b>" if i == b else t for i, t in enumerate(LEGEND))
     import json
     share = ninety_pct(p)
+    given = (p.get("story_figures") or {}).get("missed_90")   # [missed, of]: Casey's own count (the Sample)
     miss = missed_window(p, info, fig)
     line = ""
     if miss:
@@ -679,11 +680,13 @@ def window_sections(p, info, fig):
     one = [("All Homes Under Contract", allpct, "%", f"{side} Market", None),
            ("Listed in Last 30 Days", fig["contracts"], "%",
             f"under contract ({count('New Listings Under Contract')})" if count("New Listings Under Contract") else "under contract", None),
-           ("DOM of Contracts", fig["dom_uc"], "", "days to contract" + (", last 90 days" if share is not None else ""), None)]
+           ("DOM of Contracts", fig["dom_uc"], "", "days to contract" + (", last 90 days" if share is not None and not given else ""), None)]
     # Casey, 29 Dec 2026: "Row two should start with % of listings missing the
     # window so you have a scope of the problem and balance of 3 #s each".
     # A page without the 90 day count (the Sample's) keeps two numbers.
     m90 = f"{int(rest90.group(1))} of {int(of90.group(1)) + int(rest90.group(1))} {kind}" if of90 and rest90 else f"of {kind}"
+    if given:
+        m90 = f"{given[0]} of {given[1]} {kind}"
     two = [("Missed the Window", None if share is None else 100 - share, "%", m90, None),
            ("DOM, Sold in 30 Days" if share is not None else "DOM, Contracts in 30 Days", fig["dom_uc"], "", oa("oa_uc"), fig.get("oa_uc")),
            ("DOM Missed the Window", fig["dom_rest"], "", oa("oa_rest"), fig.get("oa_rest"))]

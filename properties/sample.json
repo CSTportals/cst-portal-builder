@@ -499,5 +499,13 @@
     ]
   },
   "roadmap_lot_address": "502 MacArthur Ave NE",
-  "engine_fold_full": true
+  "engine_fold_full": true,
+  "story_figures": {
+    "uc30_90": 25,
+    "missed_90": [
+      15,
+      20
+    ],
+    "note": "Casey, 29 Dec 2026, from memory, not from the Snapshot: \"Remebering back 5 out of 20hit the 30 day window. Let go with 75% did not hit the window and the second section has to say Last 90 days\". The December 9 page has no 90 day count."
+  }
 }
