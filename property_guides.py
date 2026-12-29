@@ -403,8 +403,9 @@ def roadmap_guide(p, s_dir):
           "different price range.",
           "<b>Detriment (10)</b> is an adjustment for issues with the lot or functionality.",
           f"Your values: <b>Dated {money(v['dated'])}</b>, <b>Customary {money(v['customary'])}</b>, "
-          f"<b>Premium {money(v['premium'])}</b>. CST listings are listed at the first threshold under "
-          "Customary Value, and historically sell between Customary and Premium Values (sometimes more) "
+          f"<b>Premium {money(v['premium'])}</b>. CST listings "
+          + ("are listed at the first threshold under Customary Value, and " if cs <= v["customary"] else "")
+          + "historically sell between Customary and Premium Values (sometimes more) "
           "within 6 days."],
          # Casey, 27 Nov 2026: the cylinder explanations for this home, moved
          # here from the Roadmap.
@@ -462,7 +463,8 @@ def roadmap_guide(p, s_dir):
           if cs <= v["customary"] else
           f"The strategy brings the home out Coming Soon at {money(cs)}, against a Customary Value of "
           f"{money(v['customary'])}."]
-         + ([" ".join(p["best_way_lines"])] + _ask_paras(v)[1:] if p.get("best_way_lines") else
+         + ([" ".join(p.get("if_you_want_lines") or p["best_way_lines"])] + _ask_paras(v)[1:]
+            if p.get("if_you_want_lines") or p.get("best_way_lines") else
             _ask_paras(v)[1:] if p.get("hide_if_you_want") else _ask_paras(v))),
         (sh.get(names[5]), "Preview", "The home goes public before it goes live",
          ["Within two days of a signed Listing Agreement the home is posted on Preview with photographs and "

@@ -6128,7 +6128,11 @@ def build_roadmap(p, s, out):
             f"The {s.anchor_basis_label} of <b>{money(s.anchor_basis)}</b> is the basis "
             "for positioning, so the strategy begins at the first buyer threshold below "
             f"it &mdash; the <b>{abbrev(s.closest_buyer_threshold)} mark</b>.")
-        if _sf.get("safe_haven"):
+        if (p["values"].get("coming_soon_override") or 0) > p["values"]["customary"]:   # set above it for this home
+            strategy_para = (
+                f"The {s.anchor_basis_label} is <b>{money(s.anchor_basis)}</b>. Coming Soon is set at "
+                f'<b>{money(p["values"]["coming_soon_override"])}</b> for this home.')
+        elif _sf.get("safe_haven"):
             # The paragraph named the grid line the price no longer uses.
             strategy_para = (
                 f"The {s.anchor_basis_label} of <b>{money(s.anchor_basis)}</b> "
