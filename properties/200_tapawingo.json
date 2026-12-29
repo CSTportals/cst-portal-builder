@@ -755,5 +755,7 @@
   "active": 3,
   "dom": 87,
   "withdrawn": 8
- }
+ },
+ "top_tabs": true,
+ "window_sections": true
 }
