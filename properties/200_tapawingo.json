@@ -178,7 +178,9 @@
    "sf": 2026,
    "lot": 10052,
    "assessment": 1015880,
-   "list": 1249999
+   "list": 1249999,
+   "cst_value": 1004670,
+   "cst_gap": 245329
   },
   {
    "status": "Active",
@@ -188,7 +190,9 @@
    "sf": 2544,
    "lot": 2933,
    "assessment": 1064190,
-   "list": 1130000
+   "list": 1130000,
+   "cst_value": 1159685,
+   "cst_gap": 29685
   },
   {
    "status": "Active",
@@ -198,7 +202,9 @@
    "sf": 2528,
    "lot": 2877,
    "assessment": 1034370,
-   "list": 1150000
+   "list": 1150000,
+   "cst_value": 1136703,
+   "cst_gap": 13297
   },
   {
    "status": "Temp Off",
