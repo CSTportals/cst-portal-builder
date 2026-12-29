@@ -27,11 +27,9 @@
   "4608freedman": "4608_freedmen.json",
   "4908sinker": "4908_sinker.json",
   "5990norham": "5990_norham.json",
-  "6032erinblair": "6032_erinblair.json",
   "6522spring": "6522_spring.json",
   "6804lakeanna": "6804_lake_anne.json",
   "706nutley": "706_nutley.json",
-  "7300oriole": "7300_oriole.json",
   "7783beadfield": "7783_beadfield.json",
   "8302wolftrap": "8302_wolftrap.json",
   "9002lupineden": "9002_lupine_den.json",
@@ -41,7 +39,9 @@
  "off": {
   "samplesellerportal": "the Sample keeps its December 9 figures (Casey, 28 Dec 2026)",
   "samplerecoveryroadmap": "a sample, not a listing",
-  "24938dahlia": "sold November 13, 2026"
+  "24938dahlia": "sold November 13, 2026",
+  "7300oriole": "sold; built as an example of how it would have looked before the sale (26 Dec 2026)",
+  "6032erinblair": "sold; built as an example of how it would have looked before the sale (26 Dec 2026)"
  },
  "again": {},
  "last": {
