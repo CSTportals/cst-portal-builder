@@ -77,6 +77,21 @@ document.getElementById('cstSaveX').addEventListener('click',function(){{bar.sty
 }})();</script>
 """
 
+# Casey, 29 Dec 2026 (200 Tapawingo): "all of this not necessary ... Just have a
+# Bookmark this page pill that opens with instructions if activated". On with
+# "bookmark_pill": true; the steps fit the device and show only on a click.
+PILL = """<style>.cst-pill{background:#142736;color:#F2EDE2;text-align:center;padding:7px 14px;font:500 13px/1.5 Georgia,serif}
+.cst-pill button{font:600 12px/1 Georgia,serif;color:#E9C77B;background:none;border:1px solid #B59A50;border-radius:999px;padding:7px 14px;cursor:pointer}
+.cst-pill p{margin:7px auto 3px;max-width:620px}.cst-pill b{color:#E9C77B}@media print{.cst-pill{display:none!important}}</style>
+<div class="cst-pill" id="cstPill"><button type="button" aria-expanded="false" aria-controls="cstPillHow">Bookmark this page</button><p id="cstPillHow" role="status" hidden></p></div>
+<script>(function(){var d=document.getElementById('cstPill'),b=d.querySelector('button'),p=d.querySelector('p'),ua=navigator.userAgent||'',
+ios=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),mac=/Mac/.test(navigator.platform||ua);
+var t=ios?'Tap the <b>Share</b> button (the square with the arrow; if you don\u2019t see it, tap <b>\u22ef</b> first), then <b>Add Bookmark</b> or <b>Add to Home Screen</b>.'
+:/Android/.test(ua)?'Tap the <b>\u22ee</b> menu at the top right, then the <b>star</b> to bookmark it, or <b>Add to Home screen</b>.'
+:'Press <b>'+(mac?'\u2318 Command + D':'Ctrl + D')+'</b>.';
+b.addEventListener('click',function(){p.hidden=!p.hidden;p.innerHTML=p.hidden?'':t;b.setAttribute('aria-expanded',String(!p.hidden));});})();</script>
+"""
+
 
 def _icons(out, short):
     """Home-screen icon (the gold seal on cream) and the web manifest."""
@@ -122,9 +137,12 @@ def apply(out, p, url, note=print):
         what = "Seller Portal" if f.name == "index.html" else "Seller Roadmap"
         bar = BAR.format(what=what, url=json.dumps(page), name=json.dumps(short),
                          slug=json.dumps(p["prefix"]))
-        h = h.replace("</head>", f"<!--cst-save-head-->{head}{CSS}<!--/cst-save-head-->\n</head>", 1)
+        pill = p.get("bookmark_pill")
+        if pill:
+            bar = PILL
+        h = h.replace("</head>", f"<!--cst-save-head-->{head}{'' if pill else CSS}<!--/cst-save-head-->\n</head>", 1)
         h = re.sub(r"(<body[^>]*>)", lambda m: m.group(1) + "\n<!--cst-save-->" + bar + "<!--/cst-save-->\n", h, count=1)
         f.write_text(h, encoding="utf-8")
         n += 1
-    note(f"Save bar (save to phone + text me this link) on {n} page(s); icon name \"{short}\".")
+    note(f"{'Bookmark pill' if p.get('bookmark_pill') else 'Save bar (save to phone + text me this link)'} on {n} page(s); icon name \"{short}\".")
     return n

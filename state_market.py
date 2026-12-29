@@ -12,7 +12,8 @@ weekly MSS package:
 Each row: contracts (Last 30 %), won / new (its count), dom_uc, dom_rest, oa_uc
 and oa_rest (% of assessment), and sr (Success Rate) from the front page's
 Virginia story: printed there, or 100 minus its "N% of Listings Withdrawing
-Unsold". A figure the page does not carry stays None.
+Unsold". withdrew / missed: homes that missed the window and withdrew, for
+the Two Windows page (top_tabs.py). A figure the page does not carry stays None.
 """
 import html
 import json
@@ -41,7 +42,8 @@ def parse(raw):
             b = re.search(r"With (\d+)% of Listings Withdrawing Unsold", s.group(1))
             sr = int(a.group(1)) if a else 100 - int(b.group(1)) if b else None
         out[f"{ty}|{seg}"] = {"week": week and week.group(1), "contracts": r[0], "won": r[1], "new": r[2], "dom_uc": r[6],
-                              "dom_rest": r[7], "oa_uc": r[10], "oa_rest": r[11], "sr": sr}
+                              "dom_rest": r[7], "oa_uc": r[10], "oa_rest": r[11], "sr": sr,
+                              "withdrew": r[8], "missed": r[9]}
     return out
 
 

@@ -209,6 +209,9 @@ def deploy(folder, dry=False, p=None, allow_new=False, draft=True):
         prev = d.get("deploy_ssl_url") or f"https://{d['id']}--{name}.netlify.app"
         return (f"{folder.name} -> PREVIEW {prev}  (live {url} unchanged, "
                 f"{len(payload) / 1e6:.1f} MB, deploy {d['id']})", (site["id"], d["id"], prev, url))
+    if site.get("sso_login_context") == "all":   # Netlify's default on a new site; 200 Tapawingo, 29 Dec 2026
+        print(f"  !! {url} asks for a Netlify login, so nobody else can see it: "
+              "set the site's sso_login_context to non_production")
     return (f"{folder.name} -> {url}  ({'new site' if created else 'updated'}, "
             f"{len(payload) / 1e6:.1f} MB, deploy {d['id']})", None)
 

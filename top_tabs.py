@@ -102,29 +102,96 @@ td:first-child,th:first-child{{text-align:left}}th{{font-size:12px;letter-spacin
 <p class="src">{period.rstrip(".")}. Sorted by list price. Source: MLS Bright.</p></main></body></html>"""
 
 
+def windows_facts(p):
+    """The Two Windows page's numbers: Virginia and the home's own market."""
+    import json
+    import exec_summary as es
+    import market_freeze
+    import roadmap_story as rs
+    import state_market
+    fig, info = rs.market_figures(p)
+    va = state_market.figures(info) if fig and info else None
+    if not va or not va.get("missed"):
+        return None
+    m = re.search(r"withdraw unsold \((\d+) of (\d+)\)", rs.market_raw(p) or "")
+    stats = (json.loads(market_freeze.src("market_cache.json").read_text()).get(p["market"]["slug"]) or {}).get("stats") or {}
+    uc = re.match(r"(\d+)%", str(stats.get("under_contract") or ""))
+    row = lambda f, last30, w, n: {
+        "win": [(f["contracts"], "%", "Last 30", last30), (f["dom_uc"], "", "Avg. DOM", ""), (f["oa_uc"], "%", "% of Assess", "")],
+        "miss": [(100 - round(100 * w / n) if n else None, "%", "Success Rate", f"{n - w} out of {n}" if n else ""),
+                 (f["dom_rest"], "", "Avg. DOM", ""), (f["oa_rest"], "%", "% of Assess", "")]}
+    w, n = (int(m.group(1)), int(m.group(2))) if m else (0, 0)
+    kind = "" if info["kind"] == "Home" else info["kind"] + " "
+    return {"info": info, "uc": int(uc.group(1)) if uc else None,
+            "names": (f"Virginia {info['seg']} {kind}Market", f"{info['town']} {info['seg']} {kind}Market"),
+            "va": row(va, f"{va['won']} out of {va['new']}" if va["new"] else "", va["withdrew"], va["missed"]),
+            "home": row(fig, es._market_counts(p)[0] or "", w, n)}
+
+
+def windows_say(h):
+    """The Market Snapshot's own sentence (its tw2-say script): a part that is
+    not true in this market, or a gain over 30%, is left out."""
+    (_, fd, fa), (sr, sd, sa) = ([x[0] for x in h[k]] for k in ("win", "miss"))
+    pp = []
+    if fd and sd and round(sd / fd, 1) > 1:
+        pp.append(f"selling {round(sd / fd, 1):g} times faster")
+    if fa and sa and 0 < round(100 * (fa / sa - 1)) <= 30:
+        pp.append(f"making {round(100 * (fa / sa - 1))}% more")
+    if sr is not None and sr < 100 and int(h["miss"][0][3].split()[-1]) >= 5:
+        pp.append(f"eliminating the risk of withdrawal that {100 - sr}% of sellers face")
+    t = ((", ".join(pp[:-1]) + " and " if len(pp) > 1 else "") + pp[-1] + " makes a strong case for selling in the first 30 days."
+         if pp else "It is critical to sell in the first 30 days.")
+    return t[0].upper() + t[1:] + (" Fortunately, our Pricing Strategy and home preparation protocols make selling in the "
+                                   "first month, over list price with no inspection our Standard.")
+
+
 def windows_page(p):
-    """The market's own Two Windows page (mss_windows/, rebuilt from the saved
-    MSS page), at 912 px, stacked on a phone, without the link back to the MSS."""
-    slug = (p.get("market") or {}).get("slug") or ""
-    src = HERE / "mss_windows" / f"{slug.replace('_Market_Snapshot', '')}_Market_Windows.html"
-    if not src.exists():
+    """Casey, 29 Dec 2026, with two screenshots of SamsonSnapshot.com: "On Market
+    update it should have this type header and this format. You already know the
+    market based on roadmap": the navy photo header, Two Windows for Home
+    Sellers, then the home's market card beside Virginia. The header is worded
+    for the seller, not the agent."""
+    f = windows_facts(p)
+    if not f:
         return ""
-    h = src.read_text(encoding="utf-8")
-    fonts = HERE / "mss_fliers" / "flier-fonts.css"
-    h = h.replace('<link rel="stylesheet" href="flier-fonts.css">',
-                  f"<style>{fonts.read_text(encoding='utf-8')}</style>" if fonts.exists() else "")
-    h = re.sub(r'<p class="w-back">.*?</p>', "", h, flags=re.S)
-    return h.replace("</head>", """<style>html{background:#f5f3ee}body{background:none;padding:0}
-.wcard{--u:min(calc(912px/1240),calc(100vw/1240));box-shadow:none}
-@media(max-width:700px){.wcard{--u:calc(100vw/660);width:100%}
-.w-hero{height:auto;padding:calc(26*var(--u)) calc(30*var(--u))}.w-dom{--s:24}.w-date{position:static;--s:22;margin-top:4px}
-.w-title{--s:62!important}.w-subt{--s:34}.w-house{opacity:.3;width:calc(330*var(--u));height:calc(212*var(--u))}
-.w-cols{grid-template-columns:1fr;padding:calc(30*var(--u))}.w-col+.w-col{border-left:0;padding-left:0;border-top:1px solid #CDBF9F;margin-top:calc(26*var(--u));padding-top:calc(26*var(--u))}
-.w-h{--s:48}.w-p,.w-q{--s:27;white-space:normal}.w-stats{grid-template-columns:1fr 1fr;margin:0 calc(20*var(--u));row-gap:calc(20*var(--u))}
-.w-stat:nth-child(3):before{display:none}.w-num{--s:84}.w-lab{--s:28}
-.w-legend{flex-wrap:wrap;gap:6px}.w-legend i{display:none}.w-legend span{--s:24}
-.w-team{--s:36;gap:calc(16*var(--u))}.w-team:before,.w-team:after{width:calc(50*var(--u))}.w-contact{--s:26}.w-contact b{margin:0 calc(14*var(--u))}}
-</style></head>""")
+    e, info = _html.escape, f["info"]
+    photo = p.get("hero_photo") or ((p.get("photos") or [None])[0])
+    side = "" if f["uc"] is None else "Buyers Market" if f["uc"] < 40 else "Neutral Market" if f["uc"] <= 60 else "Sellers Market"
+    box = lambda name, k, gold: (f'<div class="box{" gold" if gold else ""}"><h4>{e(name)}</h4><div class="row">' + "".join(
+        f'<div><b>{"&ndash;" if v is None else f"{v}{u}"}</b><span>{l}</span><i>{n or "&nbsp;"}</i></div>'
+        for v, u, l, n in f["home" if gold else "va"][k]) + "</div></div>")
+    pair = lambda k: f'<div class="pair">{box(f["names"][0], k, False)}{box(f["names"][1], k, True)}</div>'
+    return f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Two Windows for Home Sellers, {e(f["names"][1])}</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,500&display=swap">
+<style>*{{box-sizing:border-box;margin:0}}html{{background:#f5f3ee;-webkit-text-size-adjust:100%}}
+body{{max-width:912px;margin:0 auto;color:#142736;font-family:'Playfair Display',Georgia,'Times New Roman',serif;text-align:center}}
+.hd{{position:relative;background:#1a2636;color:#fff;border-bottom:4px solid #B59A50;min-height:188px;display:flex;flex-direction:column;justify-content:center;align-items:flex-end;text-align:right;padding:26px 36px;overflow:hidden}}
+.hd img{{position:absolute;left:0;top:0;width:52%;height:100%;object-fit:cover;opacity:.75;-webkit-mask-image:linear-gradient(90deg,#000 45%,transparent);mask-image:linear-gradient(90deg,#000 45%,transparent)}}
+.hd>*:not(img){{position:relative}}.hd small{{font-size:12px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:#C6A95C}}
+.hd h1{{font-size:32px;line-height:1.2;margin:8px 0 6px}}.hd p{{font-style:italic;font-size:15px;line-height:1.5}}.hd p b{{font-style:normal;font-size:18px;color:#C6A95C}}.hd p+p{{margin-top:6px;font-size:14px}}
+main{{padding:40px 10px 34px}}h2{{font-size:31px;line-height:1.2}}
+.two{{display:grid;grid-template-columns:1fr 1fr;gap:56px;padding:24px 50px 36px}}.two small,.wk{{font-size:12.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#8C713E}}
+.two h3{{font-size:21px;margin:5px 0 8px}}.two b{{font-size:15.5px}}.two p{{font-size:15.5px;line-height:1.45;margin-top:8px}}
+.card{{background:#fff;border:2px solid #142736;padding:28px 26px 26px}}.card h2{{font-size:26px;margin:8px 0 6px}}.uc{{font-size:17px;font-weight:700;color:#8C713E}}
+.card h3{{font-size:20px;margin:30px 0 14px}}.pair{{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding-bottom:22px;border-bottom:1px solid #B59A50}}
+.box{{border:2px solid #142736;padding:18px 10px 14px}}.box.gold{{border-color:#8C713E}}h4{{font-size:16.5px;margin-bottom:14px}}
+.row{{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}}.row b{{display:block;font-size:33px;line-height:1.2;color:#8C713E}}.row span{{display:block;font-size:14px;font-weight:700;margin-top:4px}}.row i{{display:block;font-size:13px;color:#4c5660;margin-top:3px}}
+.say{{font-size:16.5px;line-height:1.5;padding:0 8px}}.n{{font-size:13px;color:#5c6570;margin-top:12px}}.n+.n{{margin-top:6px}}
+@media(max-width:640px){{.hd{{min-height:0;padding:22px 16px;align-items:center;text-align:center}}.hd img{{width:100%;opacity:.28;-webkit-mask-image:none;mask-image:none}}.hd small{{font-size:10px;letter-spacing:.14em}}.hd h1{{font-size:25px}}.hd p{{font-size:13.5px}}.hd p+p{{font-size:12.5px}}
+main{{padding:26px 8px}}h2{{font-size:25px}}.two{{grid-template-columns:1fr;gap:22px;padding:18px 12px 26px}}.card{{padding:22px 10px}}.card h2{{font-size:23px}}.pair{{grid-template-columns:1fr;gap:12px}}.row b{{font-size:29px}}.row span{{font-size:13px}}.say{{font-size:15.5px;padding:0 4px}}}}
+@media print{{*{{-webkit-print-color-adjust:exact;print-color-adjust:exact}}}}</style></head><body>
+<header class="hd">{f'<img src="{e(photo)}" alt="">' if photo else ""}<small>The Casey Samson Team &middot; Seller Resource</small>
+<h1>Your {e(info["town"])} Market Snapshot</h1><p><b>CSTSnapshot.com</b> &middot; Powered by CST Market Update</p>
+<p>Week of {e(info["date"])} &middot; Source: Bright MLS Sponsored by Cardinal Title</p></header>
+<main><h2>Two Windows for Home Sellers</h2><div class="two">
+<div><small>Before you list</small><h3>The Listing Window</h3><b>Are buyers out?</b><p>The % of homes listed in the last 30 day period that go under contract tell us whether buyers are in the market or not.</p></div>
+<div><small>After you launch</small><h3>The Selling Window</h3><b>Selling in the window matters!!</b><p>Homes selling in the window sell quickly. Those that miss, face extended market time and an uncertain future.</p></div></div>
+<section class="card"><div class="wk">Market Update &middot; Week of {e(info["date"])}</div><h2>{e(f["names"][1])}</h2>
+{f'<div class="uc">{f["uc"]}% Under Contract &middot; {side}</div>' if side else ""}
+<h3>Contracts in First 30 Days</h3>{pair("win")}<h3>Listings That Miss the Window</h3>{pair("miss")}
+<h3>Don&rsquo;t Miss The Window</h3><p class="say">{windows_say(f["home"])}</p>
+<p class="n">30 days DOM is calculated from homes sold in first 30 days over last 90 day period.</p><p class="n">Source: Bright MLS Sponsored by Cardinal Title</p></section></main></body></html>"""
 
 
 def build(p, out):
@@ -151,9 +218,8 @@ def check(r, p, h, out):
     rows, cs, _ = range_sales(p)
     t = (Path(out) / TRACK).read_text() if (Path(out) / TRACK).exists() else ""
     r.check(t and t.count("<tr><td>") == len(rows), "LOCK: the Track Record page does not hold the range's sales")
-    import roadmap_story as rs
-    fig, _info = rs.market_figures(p)
+    f = windows_facts(p)
     w = (Path(out) / WINDOWS).read_text() if (Path(out) / WINDOWS).exists() else ""
-    nums = re.findall(r'class="w-num u">(\d+)', w)
-    r.check(fig and nums == [str(fig[k]) for k in ("contracts", "contingent", "dom_uc", "dom_rest")],
-            f"LOCK: the Two Windows page does not match the Roadmap's market figures: {nums}")
+    nums = re.findall(r"<div><b>(.*?)</b>", w)
+    want = [("&ndash;" if x[0] is None else f"{x[0]}{x[1]}") for k in ("win", "miss") for who in ("va", "home") for x in f[who][k]] if f else None
+    r.check(nums == want, f"LOCK: the Two Windows page does not match the market figures: {nums}")
