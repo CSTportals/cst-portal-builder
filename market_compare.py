@@ -19,7 +19,8 @@ PAGES = HERE / "mss_pages"
 
 def read_row(slug):
     import townhome_mss as _th
-    f = _th.mss_page(slug)
+    import market_freeze
+    f = market_freeze.src(f"mss_pages/{slug}.html") if market_freeze.FOLDER else _th.mss_page(slug)   # the Sample's own week
     if not f or not f.exists():
         return None
     s = f.read_text(encoding="utf-8", errors="ignore")
