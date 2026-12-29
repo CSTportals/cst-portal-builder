@@ -81,7 +81,7 @@ def tabs(p):
 def bar_html(p):
     import exec_summary as es
     links = "".join(f'<a class="es-press" href="{_html.escape(u)}" data-hash="{h}">{t}</a>' for t, u, h in tabs(p))
-    return (es.BAR_CSS + es.PRESS_CSS + CSS + f'<style>{UNI}</style>' + '<div class="es-bar es-rmbar es-six"><div class="es-tabs" role="group" aria-label="Roadmap view">'
+    return ((es.UNDER if p.get("under_folders") else "") + es.BAR_CSS + es.PRESS_CSS + CSS + f'<style>{UNI}</style>' + '<div class="es-bar es-rmbar es-six"><div class="es-tabs" role="group" aria-label="Roadmap view">'
             '<button type="button" data-es="0" aria-pressed="true">Roadmap</button>'
             f'<button type="button" data-es="1" aria-pressed="false">{_two("Exec.", "Summary")}</button>{links}<a class="es-contact" href="#pl-letterhead">{_two("Contact", _html.escape((es.contact_agent(p).get("display") or "Casey Samson").split()[0]))}</a></div></div>'
             + es.PRESS_VIEW.replace("f.title=cur.textContent", "f.title=cur.textContent.trim()"))
@@ -91,7 +91,7 @@ def range_sales(p):
     """(rows, Coming Soon price, period): every CST sale listed within $300K of
     the home's Coming Soon price (gimmicks_pdf.range_sales)."""
     import gimmicks_pdf
-    cs = int((p.get("values") or {}).get("coming_soon_override") or 0)
+    cs = int((p.get("values") or {}).get("coming_soon_override") or p.get("track_price") or 0)
     period, _, rows = gimmicks_pdf.range_sales(p, cs)
     return rows, cs, period
 

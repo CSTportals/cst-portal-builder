@@ -682,7 +682,7 @@ def window_sections(p, info, fig):
            ("DOM of Contracts", fig["dom_uc"], "", "days to contract" + (", last 90 days" if share is not None else ""), None)]
     two = [("Sold in 30 Days", share, "%", n90, None),
            ("DOM, Sold in 30 Days" if share is not None else "DOM, Contracts in 30 Days", fig["dom_uc"], "", oa("oa_uc"), fig.get("oa_uc")),
-           ("DOM, The Rest", fig["dom_rest"], "", oa("oa_rest"), fig.get("oa_rest"))]
+           ("DOM Missed the Window", fig["dom_rest"], "", oa("oa_rest"), fig.get("oa_rest"))]
     one = [x for x in one if x[1] is not None or x[0] == "Listed in Last 30 Days"]
     two = [x for x in two if x[1] is not None]
     heads = (HEADS[b] if b is not None else "The Listing Window",

@@ -4922,7 +4922,7 @@ def sales_record_section(p, cs):
     """CST sales over or under $1.5M (templates/Luxury_Experience.html or
     Portfolio_Under_1_5M.html, by show_luxury), sorted by list price, with
     the homes listed within $300K of the Coming Soon price highlighted, taken
-    from both records (Casey, 29 Dec 2026). The frozen Sample keeps $150K."""
+    from both records (Casey, 29 Dec 2026)."""
     import gimmicks_pdf as _g
     title, period, rows = _g._sales(p)
     if not rows or not cs:
@@ -4931,13 +4931,12 @@ def sales_record_section(p, cs):
     for r in rows:
         r["lp"] = num(r["orig"])
     rows.sort(key=lambda r: -r["lp"])
-    span = 150_000 if p.get("market_frozen") else _g.TRACK_RANGE
-    if span == _g.TRACK_RANGE:   # homes in the range from the other record join the list
-        have = {r["addr"] for r in rows}
-        extra = [r for r in _g.range_sales(p, cs)[2] if r["addr"] not in have]
-        if extra:
-            rows = sorted(rows + extra, key=lambda r: -r["lp"])
-            title, period = "CST Homes Sold", _g.range_sales(p, cs)[0]
+    span = _g.TRACK_RANGE
+    have = {r["addr"] for r in rows}   # homes in the range from the other record join the list
+    extra = [r for r in _g.range_sales(p, cs)[2] if r["addr"] not in have]
+    if extra:
+        rows = sorted(rows + extra, key=lambda r: -r["lp"])
+        title, period = "CST Homes Sold", _g.range_sales(p, cs)[0]
     band = [r for r in rows if abs(r["lp"] - cs) <= span]
     # A price the record has no sale near (13639 Orchard, a $250K condo, 21 Dec
     # 2026): highlight the closest list prices and say so, never "within $300K".
@@ -10627,7 +10626,7 @@ def main():
     _nh1.apply_dir(out)
     # Casey, 14 Nov 2026: "Save to my phone" / "Text me this link" bar on the
     # seller index and the Roadmap. On by default; off on the Sample.
-    if p.get("save_bar", not p.get("sample")) and "samplesellerportal" not in (p.get("portal_url") or ""):
+    if p.get("bookmark_pill") or p.get("save_bar", not p.get("sample")) and "samplesellerportal" not in (p.get("portal_url") or ""):
         try:
             import bookmark as _bm
             _bm.apply(out, p, seller_host(p) or p.get("portal_url"), note=note)

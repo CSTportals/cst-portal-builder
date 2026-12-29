@@ -365,7 +365,7 @@ def apply(p, out):
     homes, dist = fit(p, h, m.end(), out)
     h = h[:m.end()] + "\n" + summary_html(p, h, homes, dist) + h[m.end():]
     import top_tabs
-    if top_tabs.on(p) and "data-framed" not in h:   # it opens under the Roadmap's tabs
+    if (top_tabs.on(p) or p.get("buyer_uniform")) and "data-framed" not in h:   # it opens under the Roadmap's tabs
         h = h.replace("</head>", top_tabs.FRAMED + f'<style>{top_tabs.UNI}{top_tabs.BLUE}</style>' + "</head>", 1)
     f.write_text(h, encoding="utf-8")
     done = [f.name]

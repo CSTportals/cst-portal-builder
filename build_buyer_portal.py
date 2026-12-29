@@ -2910,6 +2910,10 @@ if __name__ == "__main__":
             _sd = HERE / "output" / _pp["prefix"]
             if _sd.exists():
                 _re.apply_dir(_sd)
+                # It also puts the Buyer Portal preview back on the Roadmap,
+                # with its link to the Sample, so another agent's is cleaned again.
+                import agent_links as _al
+                _al.apply(_pp, _sd)
     except Exception as _e:
         print("  !! Buyer Portal email links skipped --", _e)
 
