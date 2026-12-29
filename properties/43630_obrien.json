@@ -188,7 +188,9 @@
    "sf": 1749,
    "lot": 1307,
    "assessment": 532030,
-   "list": 565000
+   "list": 565000,
+   "cst_value": 536142,
+   "cst_gap": 28858
   },
   {
    "status": "Active",
@@ -198,7 +200,9 @@
    "sf": 2184,
    "lot": 3920,
    "assessment": 621890,
-   "list": 699000
+   "list": 699000,
+   "cst_value": 622569,
+   "cst_gap": 76431
   },
   {
    "status": "Active Under Contract",
