@@ -366,7 +366,7 @@ def apply(p, out):
     h = h[:m.end()] + "\n" + summary_html(p, h, homes, dist) + h[m.end():]
     import top_tabs
     if top_tabs.on(p) and "data-framed" not in h:   # it opens under the Roadmap's tabs
-        h = h.replace("</head>", top_tabs.FRAMED + f'<style>{top_tabs.UNI}</style>' + "</head>", 1)
+        h = h.replace("</head>", top_tabs.FRAMED + f'<style>{top_tabs.UNI}{top_tabs.BLUE}</style>' + "</head>", 1)
     f.write_text(h, encoding="utf-8")
     done = [f.name]
     pdf = (p.get("buyer_portal") or {}).get("pricing_pdf") or f"{p['prefix']}_Buyer_Summary.pdf"

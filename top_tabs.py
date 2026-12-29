@@ -40,6 +40,10 @@ UNI = """@media screen{.es-head,[data-sh] .es-head{min-height:156px!important;pa
 .es-head h1{font-size:28px!important}.es-head .es-photo{width:46%!important}}
 @media screen and (max-width:700px){.es-head,[data-sh] .es-head{min-height:240px!important;padding:122px 18px 16px!important;align-items:flex-start!important}.es-head h1{font-size:25px!important}.es-head .es-photo{width:100%!important;height:150px!important}}"""
 
+# Casey, 29 Dec 2026: "Buyer Portal Header should be in same blue": the menu block
+# and the under construction strip take the top bar's blue.
+BLUE = "@media screen{.site-bar,.site-head,.site-head+div[style],.band{background:#142736!important}}"
+
 
 def head_html(p, eye, title, gold, rest, by):
     """That header for the pages built here (Track Record, Two Windows)."""
