@@ -1051,6 +1051,9 @@ new MutationObserver(function(){window.parent.postMessage({cstRoadmap:b.classLis
 
 
 def bar_html(p):
+    import top_tabs
+    if top_tabs.on(p):   # six tabs, no Contact (Casey, 29 Dec 2026, 200 Tapawingo)
+        return top_tabs.bar_html(p)
     a = contact_agent(p)
     first = (a.get("display") or "Casey Samson").split()[0]
     # Casey, 28 Dec 2026: "Make Contact ferris a tab too. anchored on the bottom
@@ -1106,6 +1109,9 @@ def apply(p, out):
         h = full.read_text(encoding="utf-8")
         full.write_text(small_hero(p, h, "rm-hero", header_html(p, "Seller Roadmap")), encoding="utf-8")
     if done:
+        import top_tabs
+        if top_tabs.on(p):
+            done += top_tabs.build(p, out)
         tr = track_record_doc(p, out)
         if tr:
             done.append(tr.replace(".html", ".pdf"))

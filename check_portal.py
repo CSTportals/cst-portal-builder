@@ -633,8 +633,12 @@ def lock_exec_summary(r, p, h):
     if _es.wanted(p):
         e = h[h.find('id="es-view"'):h.find("<!--/ES-->")] if 'id="es-view"' in h else ""
         r.check('class="es-tabs"' in h and e, "LOCK: no Detailed Roadmap | Executive Summary toggle")
-        r.check('class="es-contact" href="#pl-letterhead"' in h, "LOCK: no Contact tab in the top bar")
-        r.check('class="es-press"' in h and 'id="pr-view"' in h, "LOCK: no Press Release tab in the top bar")
+        import top_tabs as _tt
+        if _tt.on(p):
+            _tt.check(r, p, h, HERE / "output" / p["prefix"])
+        else:
+            r.check('class="es-contact" href="#pl-letterhead"' in h, "LOCK: no Contact tab in the top bar")
+            r.check('class="es-press"' in h and 'id="pr-view"' in h, "LOCK: no Press Release tab in the top bar")
         r.check('es-snap"' not in h, "LOCK: CSTSnapshot tab in the top bar (Casey took it out 28 Dec 2026)")
         for cls, what in (("es-win", "Two Windows"), ("es-vals", "Authenticated Values"),
                           ("es-ndl", "Moving the Needle"), ("es-ps", "Pricing Strategy")):

@@ -101,9 +101,33 @@ table.sl td.z{color:#999}
 """
 
 
-def _sales(p):
+TRACK_RANGE = 300_000
+
+
+def range_sales(p, cs):
+    """(period, every CST sale, the ones in the home's range). Casey, 29 Dec
+    2026: "You have the entire track record. When preparing the track record for
+    a home the range should be all homes within $300k of coming soon price" --
+    both records, under and over $1.5M, by list price, highest first."""
+    seen, rows, periods = set(), [], []
+    for lux in (True, False):
+        _, per, part = _sales(p, lux)
+        periods.append(("$1.5M and above, " if lux else "under $1.5M, ")
+                       + re.split(r"&mdash;|—", per)[-1].strip().rstrip("."))
+        for r in part:
+            r["lp"] = int(re.sub(r"[^\d]", "", r["orig"]) or 0)
+            k = (r["addr"].lower(), r["sale"])
+            if k not in seen:
+                seen.add(k)
+                rows.append(r)
+    rows.sort(key=lambda r: -r["lp"])
+    period = "CST sales: " + "; ".join(reversed(periods))
+    return period, rows, [r for r in rows if abs(r["lp"] - int(cs or 0)) <= TRACK_RANGE]
+
+
+def _sales(p, lux=None):
     import build_portal as bp
-    lux = bp.show_luxury(p)
+    lux = bp.show_luxury(p) if lux is None else lux
     src = TPL / ("Luxury_Experience.html" if lux else "Portfolio_Under_1_5M.html")
     raw = src.read_text(encoding="utf-8")
     sub = re.search(r'<p class="subtitle">(.*?)</p>', raw, re.S)
