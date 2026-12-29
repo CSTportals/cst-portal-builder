@@ -1008,6 +1008,45 @@ h3[style="display:none"]+table{min-width:0;font-size:11px!important}h3[style="di
 body.es-pr .es-bar.es-rmbar{--w:min(912px,calc(100% - var(--sb,0px)));width:var(--w);margin-left:calc((100% - var(--sb,0px) - var(--w))/2)}
 }
 </style>"""
+# Casey, 29 Dec 2026: "when you hit Contact agent the folder does not light up. Roadmap does", then "contact agent
+# still does not work" (the Sample): it scrolled to the foot of the Roadmap, where the contact line is small print
+# under other sections. Contact is now a page of its own, like the other tabs, with the agent's name, phone and
+# email from the Executive Summary's contact band.
+CONTACT_PAGE = r"""<style data-ct>.es-rmbar .es-contact.on{padding-top:11px;padding-bottom:9px;background:#B59A50!important;color:#142736!important}#ct-view{display:none}
+@media screen{body.es-ct>*:not(.es-bar):not(#ct-view):not(script):not(style):not(link){position:absolute!important;left:-200vw!important;top:0!important;width:min(100vw,912px)!important;height:0!important;overflow:hidden!important;visibility:hidden!important;pointer-events:none!important}
+body.es-ct>#ct-view{display:block;box-sizing:border-box;min-height:calc(100vh - 60px);padding:56px 20px;background:#FAF7F0;color:#142736;text-align:center;font-family:Georgia,serif}}
+#ct-view h2{margin:0;font:700 34px/1.2 "Playfair Display",Georgia,serif;color:#142736}#ct-view .ct-n{margin:18px 0 4px;font-size:22px;font-weight:700}#ct-view .ct-o{font-size:15px;color:#5F6A73}
+#ct-view .ct-b{display:block;box-sizing:border-box;width:100%;max-width:420px;margin:16px auto 0;padding:15px 12px;border-radius:8px;background:#142736;color:#fff;font:700 19px/1.3 Georgia,serif;text-decoration:none;overflow-wrap:anywhere}#ct-view .ct-n+.ct-o+.ct-b{margin-top:28px}
+#ct-view .ct-c{margin-top:36px;font-size:13px;color:#5F6A73}@media (max-width:420px){#ct-view h2{font-size:28px}#ct-view .ct-b{font-size:17px}}</style><script data-ct>(function(){
+var d=document,b=d.body,bar=d.querySelector('.es-rmbar'),c=bar&&bar.querySelector('.es-contact'),v=null;if(!c)return;
+var bs=bar.querySelectorAll('.es-tabs button');
+function el(t,k,x){var e=d.createElement(t);if(k)e.className=k;if(x)e.textContent=x;v.appendChild(e);return e;}
+function make(){var f=d.querySelector('#es-view .es-foot');if(!f)return false;v=d.createElement('div');v.id='ct-view';
+var n=f.querySelector('.es-fc b'),o=f.querySelectorAll('.es-fco');el('h2','',f.querySelector('.es-fh').textContent);if(n)el('div','ct-n',n.textContent);el('div','ct-o',o[0]?o[0].textContent.replace(n?n.textContent+' \u00b7 ':'',''):'');
+f.querySelectorAll('.es-fc a').forEach(function(a){var x=el('a','ct-b',(/^tel:/.test(a.href)?'Call ':'Email ')+a.textContent);x.href=a.href;});
+if(o[1])el('div','ct-c',o[1].textContent);b.appendChild(v);return true;}
+function leave(){if(!b.classList.contains('es-ct'))return;b.classList.remove('es-ct');c.classList.remove('on');c.removeAttribute('aria-current');}
+function open(){if(!v&&!make())return;bs[0].click();b.classList.add('es-ct');bs.forEach(function(x){x.setAttribute('aria-pressed','false');});
+c.classList.add('on');c.setAttribute('aria-current','page');window.scrollBy(0,-1e7);try{history.replaceState(null,'','#contact');}catch(e){}}
+c.addEventListener('click',function(e){if(e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();open();});
+bar.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('.es-tabs>*')&&!e.target.closest('.es-contact'))leave();},true);
+window.addEventListener('hashchange',function(){if(location.hash==='#contact')open();else if(b.classList.contains('es-ct')&&!b.classList.contains('es-pr'))bs[0].click(),leave();else leave();});
+if(location.hash==='#contact')d.addEventListener('DOMContentLoaded',open);
+})();</script>"""
+
+SCROLL_CONTACT = re.compile(r"var c=bar\.querySelector\('\.es-contact'\);\nfunction foot\(\)\{.*?\},350\);\}\);\n", re.S)
+OLD_LIT = re.compile(r"<style data-ct>.*?</style><script data-ct>.*?</script>", re.S)
+
+
+def contact_page(h):
+    """The Contact page on a Roadmap whose Contact tab still scrolls to the foot."""
+    if 'class="es-contact"' not in h or "<script data-press>" not in h:
+        return h
+    h = SCROLL_CONTACT.sub("", OLD_LIT.sub("", h), count=1)
+    i = h.index("</script>", h.index("<script data-press>")) + 9
+    return h[:i] + CONTACT_PAGE + h[i:]
+
+
 PRESS_TAB = (f'<a class="es-press" href="{PRESS_URL}" data-hash="#press-release">Press Release</a>')
 PRESS_VIEW = r"""<div id="pr-view"></div><script data-press>(function(){
 var b=document.body,v=document.getElementById('pr-view'),bar=document.querySelector('.es-rmbar');if(!v||!bar)return;
@@ -1027,11 +1066,7 @@ bs.forEach(function(x){x.addEventListener('click',close);});
 window.addEventListener('resize',function(){if(cur)size();});
 window.addEventListener('pageshow',function(e){if(e.persisted&&cur)load();});
 window.addEventListener('hashchange',hash);hash();
-var c=bar.querySelector('.es-contact');
-function foot(){var t=b.classList.contains('es-on')?document.querySelector('#es-view .es-foot'):document.getElementById('pl-letterhead')||document.querySelector('body>footer:last-of-type');
-if(t)window.scrollBy(0,t.getBoundingClientRect().top-bar.offsetHeight-8);return window.pageYOffset;}
-if(c)c.addEventListener('click',function(e){e.preventDefault();if(cur)bs[0].click();var y=foot();setTimeout(function(){if(Math.abs(window.pageYOffset-y)<3)foot();},350);});
-})();</script>"""
+})();</script>""" + CONTACT_PAGE
 
 
 def add_press_tab(h):
@@ -1064,11 +1099,8 @@ def bar_html(p):
         return top_tabs.bar_html(p)
     a = contact_agent(p)
     first = (a.get("display") or "Casey Samson").split()[0]
-    # Casey, 28 Dec 2026: "Make Contact ferris a tab too. anchored on the bottom
-    # of the page with his contact info": a folder tab, flush right, that goes to
-    # the agent's contact info at the foot of the view on screen; from the Press
-    # Release it opens the Detailed Roadmap's
-    # (PRESS_VIEW has the click).
+    # Casey, 28 Dec 2026: "Make Contact ferris a tab too": a folder tab, flush
+    # right. It opens a page of its own since 29 Dec 2026 (CONTACT_PAGE).
     return (UNDER if p.get("under_folders") else "") + add_press_tab(BAR_CSS + '<div class="es-bar es-rmbar"><div class="es-tabs" role="group" aria-label="Roadmap view">'
             '<button type="button" data-es="0" aria-pressed="true">Detailed Roadmap</button>'
             '<button type="button" data-es="1" aria-pressed="false">Executive Summary</button></div>'
