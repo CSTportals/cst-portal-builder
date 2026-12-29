@@ -85,7 +85,7 @@ def market_raw(p):
     if not slug:
         return None
     th = slug.upper().startswith("TH_")
-    f = (HERE / "mss_pages_townhome" / f"{slug[3:]}.html") if th else market_freeze.src(f"mss_pages/{slug}.html")
+    f = market_freeze.src(f"mss_pages_townhome/{slug[3:]}.html") if th else market_freeze.src(f"mss_pages/{slug}.html")
     return f.read_text(encoding="utf-8", errors="ignore") if f.exists() else None
 
 
@@ -95,7 +95,7 @@ def market_figures(p):
     if not slug:
         return None, None
     th = slug.upper().startswith("TH_")
-    f = (HERE / "mss_pages_townhome" / f"{slug[3:]}.html") if th else market_freeze.src(f"mss_pages/{slug}.html")
+    f = market_freeze.src(f"mss_pages_townhome/{slug[3:]}.html") if th else market_freeze.src(f"mss_pages/{slug}.html")
     if not f.exists():
         return None, None
     raw = f.read_text(encoding="utf-8", errors="ignore")
@@ -640,7 +640,8 @@ def window_sections(p, info, fig):
     Listing window now 2 sections": the last 30 days (headline, subheadline,
     % under contract, DOM of contracts, scale) and the last 90 days (headline,
     subheadline, % sold in 30 days, DOM and % of assessment of those homes and
-    of the rest). On trial with "window_sections": true on the property.
+    of the rest). Every new build has it since 29 Dec 2026 ("window_sections":
+    false on the property keeps the older layout).
 
     The MSS page has no separate last-30-days DOM: its Days to Contract is
     counted over the last 90 days, so it sits in the second section. Pages
@@ -665,7 +666,6 @@ def window_sections(p, info, fig):
     oa = lambda k: "days (% of assessment)" if fig.get(k) is not None else "days"
     of90 = re.search(r"(\d+) [a-z ]+, inside 30 days", mw._card(raw, "Days to Contract")[1] or "")
     rest90 = re.match(r"(\d+) ", mw._card(raw, "Days on Market, The Rest")[1] or "")
-    n90 = f"{of90.group(1)} of {int(of90.group(1)) + int(rest90.group(1))} {kind}" if of90 and rest90 else f"of {kind}"
     # Casey, same day: "Add % of homes UC, the second number is % Listed in
     # last 30 days": the whole market first, as on the % Under Contract gauge.
     cache = json.loads(market_freeze.src("market_cache.json").read_text()).get(p["market"]["slug"]) or {}
@@ -680,7 +680,11 @@ def window_sections(p, info, fig):
            ("Listed in Last 30 Days", fig["contracts"], "%",
             f"under contract ({count('New Listings Under Contract')})" if count("New Listings Under Contract") else "under contract", None),
            ("DOM of Contracts", fig["dom_uc"], "", "days to contract" + (", last 90 days" if share is not None else ""), None)]
-    two = [("Sold in 30 Days", share, "%", n90, None),
+    # Casey, 29 Dec 2026: "Row two should start with % of listings missing the
+    # window so you have a scope of the problem and balance of 3 #s each".
+    # A page without the 90 day count (the Sample's) keeps two numbers.
+    m90 = f"{int(rest90.group(1))} of {int(of90.group(1)) + int(rest90.group(1))} {kind}" if of90 and rest90 else f"of {kind}"
+    two = [("Missed the Window", None if share is None else 100 - share, "%", m90, None),
            ("DOM, Sold in 30 Days" if share is not None else "DOM, Contracts in 30 Days", fig["dom_uc"], "", oa("oa_uc"), fig.get("oa_uc")),
            ("DOM Missed the Window", fig["dom_rest"], "", oa("oa_rest"), fig.get("oa_rest"))]
     one = [x for x in one if x[1] is not None or x[0] == "Listed in Last 30 Days"]
@@ -807,7 +811,7 @@ def block_html(p):
     css = CSS
     listing_ask = ("Look at the percentage of homes listed in the last 30 days that are already under contract, "
                    "and the percentage of those contracts that are contingent.")
-    if p.get("window_sections"):
+    if p.get("window_sections", True):
         market_panel, css = window_sections(p, info, fig), CSS + SECTIONS_CSS
         _miss = story = cst_row = ""
         white = False

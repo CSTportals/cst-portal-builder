@@ -329,12 +329,12 @@ def _shots(page_url, wanted, viewport=(1280, 900), before=None, max_h=1500, hide
         el = pg.query_selector("section.pitch")
         if el:
             out["_headlines"] = el.screenshot()
-        el = pg.query_selector(".values-grid")
+        el = pg.query_selector(".values-grid:visible")
         if el:
             box = el.bounding_box()
-            lab = pg.query_selector(".values-label")
+            lab = pg.query_selector(".values-label:visible")
             y0 = lab.bounding_box()["y"] - 10 if lab else box["y"] - 10
-            risk = pg.query_selector(".money-at-risk")
+            risk = pg.query_selector(".money-at-risk:visible")
             y1 = (risk.bounding_box()["y"] + risk.bounding_box()["height"]) if risk else box["y"] + box["height"]
             out["_values"] = pg.screenshot(full_page=True, clip={
                 "x": max(box["x"] - 30, 0), "y": max(y0, 0),
