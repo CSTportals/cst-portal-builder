@@ -27,15 +27,15 @@
  },
  "values": {
   "dated": 1180342,
-  "customary": 1311491,
+  "customary": 1400000,
   "customary_list": null,
-  "premium": 1416410,
+  "premium": 1585000,
   "upgrades": 0,
   "preview_override": 1600000,
   "coming_soon_override": 1500000,
   "fallback_override": 1450000,
   "deep_override": 1399000,
-  "worksheet_note": "PRICES: Casey, 29 Dec 2026: preview $1,600,000, Coming Soon $1,500,000, Fall Back $1,450,000, no showings $1,399,000; they replace the worksheet's line below. CST worksheet dated Sunday, December 27, 2026 (200 Tapawingo, Vienna). Values: Functional Issues $0, Dated $1,180,342, Customary $1,311,491, Premium $1,416,410, Extraordinary Upgrades $0. New listing line: Preview $1,350,000, Coming Soon $1,299,000, Fall Back $1,249,000; 0 Showings blank, so it is the builder's standard $50K step below Fall Back, $1,199,000. Recovery line has labels only and the Agent 360 shows no listing since the 1998 sale, so built as a new listing. COMPS: on 1813 Brentridge and 8038 Kidwell Town Ct the worksheet's Sales Price and Customary columns hold other figures ($1,048,323 / $13,323; $1,018,296 / $18,296; the second is the gap from list). Their closed prices here are Fairfax County's recorded sales: $1,045,000 (2 Nov 2026) and $960,000 (29 Sep 2026); customary left blank on both. Both are town homes. The Age and Size row (3 sales) is the worksheet's and does not match any three of the listed sales. The Subdivision row is empty and left out; % under contract and success rate show #REF!, so the gauges read the MSS (December 23, 2026). COMPETITION: the two expired 9830 Faust rows (it later sold and is a comp) and the expired 1816 Brentridge row (now active) are earlier listings of homes already shown, and are left out."
+  "worksheet_note": "VALUES: Casey, 29 Dec 2026: Customary $1,400,000, Premium $1,585,000 (Dated not given, left at the worksheet's $1,180,342). PRICES: Casey, 29 Dec 2026: preview $1,600,000, Coming Soon $1,500,000, Fall Back $1,450,000, no showings $1,399,000; they replace the worksheet's line below. CST worksheet dated Sunday, December 27, 2026 (200 Tapawingo, Vienna). Values: Functional Issues $0, Dated $1,180,342, Customary $1,311,491, Premium $1,416,410, Extraordinary Upgrades $0. New listing line: Preview $1,350,000, Coming Soon $1,299,000, Fall Back $1,249,000; 0 Showings blank, so it is the builder's standard $50K step below Fall Back, $1,199,000. Recovery line has labels only and the Agent 360 shows no listing since the 1998 sale, so built as a new listing. COMPS: on 1813 Brentridge and 8038 Kidwell Town Ct the worksheet's Sales Price and Customary columns hold other figures ($1,048,323 / $13,323; $1,018,296 / $18,296; the second is the gap from list). Their closed prices here are Fairfax County's recorded sales: $1,045,000 (2 Nov 2026) and $960,000 (29 Sep 2026); customary left blank on both. Both are town homes. The Age and Size row (3 sales) is the worksheet's and does not match any three of the listed sales. The Subdivision row is empty and left out; % under contract and success rate show #REF!, so the gauges read the MSS (December 23, 2026). COMPETITION: the two expired 9830 Faust rows (it later sold and is a comp) and the expired 1816 Brentridge row (now active) are earlier listings of homes already shown, and are left out."
  },
  "comps": {
   "rows": [
@@ -421,7 +421,6 @@
   "url": "https://buytapawingo.netlify.app",
   "deploy_to": "https://buytapawingo.netlify.app",
   "list_price": 1500000,
-  "price_only": true,
   "status_line": "Coming Soon",
   "contacts": {
    "names": "Casey Samson",
