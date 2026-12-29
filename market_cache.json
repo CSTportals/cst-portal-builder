@@ -2914,27 +2914,27 @@
  },
  "TH_Chantilly_Family_Market_Snapshot": {
   "stats": {
-   "under_contract": "16%",
-   "uc_30": "17%",
+   "under_contract": "11%",
+   "uc_30": "9%",
    "avg_dom": "54",
-   "success_rate": "53%",
+   "success_rate": "54%",
    "uc_14": "15%",
    "control": "Buyer's"
   },
-  "refreshed_from": "mss_pages_townhome (December 9, 2026)",
-  "headline": "Chantilly Family Town Homes: Only 17% of New Listings Went Under Contract as Buyers Remain Selective",
+  "refreshed_from": "mss_pages_townhome (December 23, 2026)",
+  "headline": "Chantilly Family Town Homes: Only 9% of New Listings Went Under Contract as Buyers Remain Selective",
   "conditions": {
-   "headline": "Chantilly Family Town Homes: Only 17% of New Listings Went Under Contract as Buyers Remain Selective",
+   "headline": "Chantilly Family Town Homes: Only 9% of New Listings Went Under Contract as Buyers Remain Selective",
    "capsule": "MOMENTUM \u2014 RED FLAG",
-   "read": "The current market confirms it: 47% of listings withdrew unsold \u2014 33 of the last 70 \u2014 and 84% of the 37 town homes standing today have no contract \u2014 a buyer\u2019s market.",
-   "meta": "AS OF December 9, 2026",
+   "read": "The current market confirms it: 46% of listings withdrew unsold \u2014 31 of the last 67 \u2014 and 89% of the 37 town homes standing today have no contract \u2014 a buyer\u2019s market.",
+   "meta": "AS OF December 23, 2026",
    "stats": [
     [
-     "53%",
+     "54%",
      "Success rate"
     ],
     [
-     "16%",
+     "11%",
      "Under contract"
     ],
     [
@@ -2942,7 +2942,7 @@
      "Days on market, active and pending"
     ],
     [
-     "17%",
+     "9%",
      "Under contract on homes listed 30 days"
     ]
    ],
@@ -2950,7 +2950,7 @@
    "flag_color": "red",
    "flag_hex": "#B3261E",
    "momentum": "MOMENTUM \u2014 RED FLAG",
-   "sub": "With 47% of Listings Withdrawing Unsold, Testing the Market Is a High-Risk Strategy"
+   "sub": "With 46% of Listings Withdrawing Unsold, Testing the Market Is a High-Risk Strategy"
   }
  },
  "TH_Chantilly_Luxury_Market_Snapshot": {

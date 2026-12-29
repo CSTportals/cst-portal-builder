@@ -7,7 +7,6 @@ https://cstmarketupdate.netlify.app/vienna_luxury_market_snapshot".
 How it works
   * Every seller site gets a Netlify `_redirects` rule that proxies
         /mss/*     -> https://cstmarketupdate.netlify.app/*
-        /mss-th/*  -> https://csttownhomes.netlify.app/*
     so the page can read its market's live MSS page from its own domain
     (a browser will not read another site's page without CORS headers; a
     Netlify rewrite makes it same-origin).
@@ -26,21 +25,18 @@ How it works
 import re
 
 MSS_HOST = "https://cstmarketupdate.netlify.app"
-TH_HOST = "https://csttownhomes.netlify.app"
 
-REDIRECTS = (f"/mss/*  {MSS_HOST}/:splat  200\n"
-             f"/mss-th/*  {TH_HOST}/:splat  200\n")
+# Town home pages are on the same site as th_<page> (29 Dec 2026).
+REDIRECTS = f"/mss/*  {MSS_HOST}/:splat  200\n"
 
 
 def page_path(slug):
     """Market slug -> the proxied live path. "Vienna_Luxury_Market_Snapshot"
     -> /mss/vienna_luxury_market_snapshot; "TH_Arlington_Family_Market_Snapshot"
-    -> /mss-th/arlington_family_market_snapshot."""
+    -> /mss/th_arlington_family_market_snapshot."""
     if not slug:
         return None
     s = re.sub(r"\.html$", "", slug)
-    if s.startswith("TH_"):
-        return "/mss-th/" + s[3:].lower()
     return "/mss/" + s.lower()
 
 
