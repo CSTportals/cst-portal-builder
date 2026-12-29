@@ -757,6 +757,7 @@
   "withdrawn": 8
  },
  "bookmark_pill": true,
+ "no_standard_band": true,
  "top_tabs": true,
  "window_sections": true
 }
