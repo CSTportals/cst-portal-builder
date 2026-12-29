@@ -964,7 +964,8 @@ BAR_CSS = """<style>
 # too, so size() measures what really went away.
 # On another agent's Roadmap the tab opens the home's own copy instead, with no
 # website in it (Casey, 28 Dec 2026; agent_links.py and press_release.py).
-PRESS_URL = "https://cstmarketupdate.netlify.app/northern-virginia-spring-market"
+# The address is kept in templates/press_release.json (press_release.py --moved).
+PRESS_URL = json.loads((Path(__file__).resolve().parent / "templates" / "press_release.json").read_text(encoding="utf-8"))["address"]
 # Casey, 28 Dec 2026: "remove cstsnapshot from Roadmap. They have it on the exec
 # summary it's just more noise" -- three tabs, no CSTSnapshot tab.
 PRESS_CSS = """<style data-press>

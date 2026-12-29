@@ -383,6 +383,9 @@ def check_property(path):
                 f"{'recovery ' if rec else ''}Roadmap sections are out of "
                 "order: " + " / ".join(x.replace("&trade;", "") for x in got))
         lock_agent_links(r, p, h)
+        if 'class="es-press"' in h:
+            import press_release as _pr
+            r.check(_pr.STAMPED.search(h), "LOCK: no build date, so new press releases would miss this Roadmap (press_release.stamp)")
         if not rec and p.get("listing_status") not in ("sold", "pending"):
             lock_new_listing(r, p, h, secs)
         elif rec:
