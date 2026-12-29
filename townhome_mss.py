@@ -1,15 +1,15 @@
 """Town home Market Snapshot support (Casey, 24 Nov 2026: "Townhome MSS").
 
-The town home MSS is published at csttownhomes.netlify.app and uses the same
-page names as the detached MSS (cstmarketupdate.netlify.app). So:
+The town home MSS pages are on cstmarketupdate.netlify.app as th_<page> (moved
+there from csttownhomes.netlify.app, which no longer answers, 29 Dec 2026). So:
 
   * its weekly pages are saved in mss_pages_townhome/ (not mss_pages/);
   * refresh_cache_from_mss.py caches them under "TH_" + page name;
   * a town home property points its market block at that key, e.g.
         "market": {"name": "Prince William County Town Home Market",
                    "slug": "TH_Prince_William_County_Market_Snapshot"}
-  * at the end of each build, fix_outputs() rewrites the Market Snapshot links
-    the builder wrote for the detached site to the town home site.
+  * at the end of each build, fix_outputs() moves any old csttownhomes link to
+    its th_ page.
 
 Weekly update: copy the town home package's *_Market_Snapshot.html pages into
 mss_pages_townhome/, save its map_embed.html as templates/MSS_Map_Townhome.html
@@ -19,7 +19,7 @@ import re
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-TH_SITE = "https://csttownhomes.netlify.app"
+TH_SITE = "https://cstmarketupdate.netlify.app"
 DETACHED_SITE = "https://cstmarketupdate.netlify.app"
 PREFIX = "TH_"
 
@@ -51,16 +51,17 @@ def map_template(p):
     return HERE / "templates" / t
 
 
-_TH_LINK = re.compile(r"https://cstmarketupdate\.netlify\.app/th_([A-Za-z0-9_]+?)(?:\.html)?(?=[\"'#?\s<)&]|$)",
-                      re.I)
+_OLD_TH = "https://csttownhomes.netlify.app"
+_OLD_LINK = re.compile(re.escape(_OLD_TH) + r"/([A-Za-z0-9_]+_market_snapshot)(?:\.html)?", re.I)
 
 
 def fix_text(s):
-    s = _TH_LINK.sub(lambda m: f"{TH_SITE}/{m.group(1).lower()}", s)
-    # The general MSS links (navigator, home page) go to the town home site.
-    s = s.replace(f"{DETACHED_SITE}/index.html", f"{TH_SITE}/")
-    s = s.replace(f"{DETACHED_SITE}/#", f"{TH_SITE}/#")
-    s = re.sub(re.escape(DETACHED_SITE) + r"/(?=[\"'\s<])", TH_SITE + "/", s)
+    """29 Dec 2026: csttownhomes.netlify.app no longer answers. The town home
+    pages are on cstmarketupdate.netlify.app under th_<page>, which is what
+    the builder writes to begin with; only old addresses need moving."""
+    s = _OLD_LINK.sub(lambda m: f"{DETACHED_SITE}/th_{m.group(1).lower()}", s)
+    s = re.sub(re.escape(_OLD_TH) + r"(?:/#?)?(?=[\"'\s<])", f"{DETACHED_SITE}/#townhomes", s)
+    s = s.replace(_OLD_TH, DETACHED_SITE)
     return s
 
 
