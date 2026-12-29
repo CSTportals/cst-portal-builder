@@ -285,7 +285,9 @@ def home(site, prop, edit, dry, exec_pdf=True):
             with contextlib.redirect_stdout(io.StringIO()):
                 ok = es.render_pdf(p, out)
             pdf = out / f"{p['prefix']}_Executive_Summary.pdf"
-            if not ok or pages(pdf) != had:
+            if not ok:
+                raise RuntimeError("the Executive Summary PDF could not be printed (is the browser there?)")
+            if pages(pdf) != had:
                 raise RuntimeError(f"Executive Summary PDF came out at {pages(pdf)} pages, was {had}")
             agent_links.wanted(p) and agent_links.clean_pdf(pdf, agent_links._own(p))
             for g in where:
@@ -305,7 +307,24 @@ def home(site, prop, edit, dry, exec_pdf=True):
     return d
 
 
+def browser():
+    """Python's Playwright can ask for a newer browser folder than the machine has: point it at the one here."""
+    from playwright.sync_api import sync_playwright
+    with sync_playwright() as p:
+        want = Path(p.chromium.executable_path)
+    if want.exists():
+        return
+    num, src, dst = re.search(r"chromium-(\d+)", str(want)), Path("/opt/pw-browsers"), Path("/tmp/pwb")
+    dst.mkdir(exist_ok=True)
+    for x in src.iterdir():
+        for n in {x.name, re.sub(r"-\d+$", f"-{num.group(1)}", x.name) if num and x.name.startswith("chromium") else x.name}:
+            if not (dst / n).is_symlink():
+                (dst / n).symlink_to(x)
+    os.environ["PLAYWRIGHT_BROWSERS_PATH"] = str(dst)
+
+
 def main(a):
+    browser()
     dry, only = "--dry" in a, [x for x in a if not x.startswith("--")]
     cfg = json.loads(LIST.read_text())
     homes = {s: f for s, f in cfg["homes"].items() if s not in NEVER and (not only or s in only)}
