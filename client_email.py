@@ -27,6 +27,29 @@ FADE = """(fade)=>{const d=document,m=d.querySelector('main'),h=m.querySelector(
  add('background:linear-gradient(to bottom,rgba(255,255,255,0) '+(H-fade-20)+'px,rgba(255,255,255,.75) '+(H-fade*.45)+'px,#fff '+(H-6)+'px)');return H}"""
 
 
+def sheet_now(p):
+    """Current market conditions, from the pricing worksheet's rows. Casey, 30 Dec 2026 (2078 Hunters Crest): "Under the
+    two windows stats we need correct conditions % UC buyers or sellers market. # Active, Contingent, pending, Avg DOM",
+    then "This comes from PM I send over to build roadmap" -- not the whole market's Snapshot counts."""
+    import roadmap_story as rs
+    import state_market
+    act, con, pnd, dom = 0, 0, 0, []
+    for c in p.get("competition") or []:
+        st = str(c.get("status") or "").strip().lower()
+        kind = rs.ON_MARKET.get(st) or ("uc" if st == "contingent" else None)
+        if kind not in ("active", "uc"):
+            continue
+        act, con, pnd = act + (kind == "active"), con + (kind == "uc" and st not in ("pending", "pnd")), pnd + (st in ("pending", "pnd"))
+        if c.get("dom") is not None:
+            dom.append(float(c["dom"]))
+    n = act + con + pnd
+    if not n:
+        return []
+    uc = int(100 * (con + pnd) / n + .5)
+    return [f"{uc}% Under Contract \u2013 {state_market.side(uc)} Market", f"{act} Active, {con} Contingent, {pnd} Pending"] + (
+        [f"{int(sum(dom) / len(dom) + .5)} days Avg. DOM"] if dom else [])
+
+
 def data(p):
     """The market's and Virginia's figures as the page wants them, or None."""
     import agent_links
@@ -54,13 +77,7 @@ def data(p):
     s = v and {"title": name("Virginia"), "last30": {"listed": v["new"], "underContract": v["won"]},
                "inWindow": {"dom": v["dom_uc"], "assessPct": v["oa_uc"]},
                "missed": {"dom": v["dom_rest"], "assessPct": v["oa_rest"], "withdrew": v["withdrew"], "total": v["missed"]}}
-    # Casey, 30 Dec 2026 (2078 Hunters Crest): "Under the two windows stats we need correct conditions
-    # % UC buyers or sellers market. # Active, Contingent, pending, Avg DOM"; the whole market's, as on the Roadmap.
-    c = json.loads(rs.market_freeze.src("market_cache.json").read_text()).get(p["market"]["slug"]) or {}
-    dom = (c.get("stats") or {}).get("avg_dom")
-    m["now"] = [x for x in (now and f"{now['uc']}% Under Contract \u2013 {state_market.side(now['uc'])} Market",
-                            now and now["pending"] is not None and f"{now['active']} Active, {now['contingent']} Contingent, {now['pending']} Pending",
-                            dom and f"{dom} days Avg. DOM") if x]
+    m["now"] = sheet_now(p)
     return {"week": f"Week of {info['date']}", "market": m, "state": s or None}
 
 
