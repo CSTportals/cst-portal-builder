@@ -94,7 +94,7 @@ function email(kind, m, agent, client, home) {        // home: {address, url} of
   var pr = CONFIG.press && !(CONFIG.banned && CONFIG.banned.test(CONFIG.press.headline)) ? { press: CONFIG.press } : null, B;
   if (kind !== 'weekly') B = [{ blank: 1 }, client && { p: 'Hi ' + client + ',' }, { p: '\ud83d\udc49 [Agent greeting]' }].concat(
     // Casey's words, 30 Dec 2026, 9:03 AM ET.
-    kind === 'roadmap' ? [{ p: 'Here is the Roadmap for ' + home.address + '. It outlines our pricing, preparation, marketing and negotiating strategies for your home. More importantly, it outlines market conditions at this time and the Two Windows we need to hit.' },
+    kind === 'roadmap' ? [{ p: 'Here is the Pricing Strategy for ' + home.address + '. It outlines our pricing, preparation, marketing and negotiating strategies for your home. More importantly, it outlines market conditions at this time and the Two Windows we need to hit.' },
       { exec: home }] : [],
     [{ p: (kind === 'roadmap' ? 'Here' : 'There') + ' are Two Windows sellers need to know:' }], windows(m).filter(function (b) { return !(b.chart && kind === 'roadmap'); }), [   // the Executive Summary picture carries the market boxes
     { p: 'I\u2019ll send you weekly updates so we can keep our finger on the pulse of the market and be ready '
@@ -108,7 +108,7 @@ function email(kind, m, agent, client, home) {        // home: {address, url} of
     pr, { p: 'Warmest regards,\n' + sign }]);
   return B.filter(Boolean);
 }
-function subject(kind, m, home) { return kind === 'roadmap' ? 'Your Seller Roadmap for ' + home.address   // suggested
+function subject(kind, m, home) { return kind === 'roadmap' ? 'Your Pricing Strategy for ' + home.address   // suggested
     : kind === 'weekly' ? m.title + ' Weekly Update \u00b7 ' + CONFIG.week : 'Your Home and the ' + m.title; }
 
 /* ===== 4. THE FORMATTED EMAIL (and the plain copy that goes with it) ===== */
@@ -126,7 +126,7 @@ function toHtml(B, m, chart, pressPic, execPic) {              // every style is
     if (b.list) return '<ul style="' + st + 'margin:0 0 24px 0;padding-left:54px">' + b.list.map(function (t) { return '<li style="' + st + 'margin:0">' + bold(t) + '</li>'; }).join('') + '</ul>';
     if (b.exec) { var x = '<a href="' + esc(b.exec.url) + '">';   // Casey, 30 Dec 2026: "a picture of the executive summary fading out with text under it"
       return (execPic ? P(x + '<img src="' + execPic + '" width="600" style="width:600px;max-width:100%;height:auto;border:0" alt="Executive Summary, ' + esc(b.exec.address) + '"></a>', '0', 'center') : '')
-        + P('<b>' + x + 'View your Seller Roadmap</a></b>', '0 0 24px 0', 'center'); }
+        + P('<b>' + x + 'View your Pricing Strategy</a></b>', '0 0 24px 0', 'center'); }
     if (b.note) return P(bold(b.note), '0 0 24px 0');
     if (b.chart) return P('<img src="' + chart + '" width="675" style="width:675px;max-width:100%;height:auto" alt="' + esc(m.title) + ' Market Update">', '0 0 24px 0', 'center');
     if (b.press) { var a = '<a href="' + esc(b.press.url) + '">';
@@ -138,7 +138,7 @@ function toHtml(B, m, chart, pressPic, execPic) {              // every style is
 function toText(B) {
   return B.filter(function (b) { return !b.chart; }).map(function (b) {
     return b.blank ? '\u00a0\n\u00a0' : b.list ? b.list.map(function (t) { return '\u00a0\u00a0\u00a0\u00a0\u2022 ' + t; }).join('\n')
-      : b.press ? b.press.say + '\nView full Press release:\n' + b.press.url : b.exec ? 'View your Seller Roadmap:\n' + b.exec.url : b.head || b.note || b.p; }).join('\n\n');
+      : b.press ? b.press.say + '\nView full Press release:\n' + b.press.url : b.exec ? 'View your Pricing Strategy:\n' + b.exec.url : b.head || b.note || b.p; }).join('\n\n');
 }
 
 /* ===== 5. THE CHART, drawn as a picture ===== */
