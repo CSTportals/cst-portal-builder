@@ -425,8 +425,8 @@
     "head": "Less Than a Mile to the VRE",
     "sub": [
      "Manassas Park Station, 0.8 miles",
-     "Cougar Elementary School, 0.5 miles",
-     "Signal Hill Park, 0.5 miles"
+     "Signal Hill Park, 0.5 miles",
+     "City library, 0.8 miles"
     ]
    }
   ],
@@ -442,16 +442,9 @@
    "The Property and the Neighborhood": [
     "11,500 square foot lot",
     "Blooms Crossing",
-    "City of Manassas Park",
-    "Manassas Park City Public Schools"
+    "City of Manassas Park"
    ]
   },
-  "schools": [
-   "Cougar Elementary School",
-   "Manassas Park Elementary School",
-   "Manassas Park Middle School",
-   "Manassas Park High School"
-  ],
   "lot": {
    "pin": "37-2-19",
    "area_sf": 11630,
@@ -491,7 +484,7 @@
     ]
    ]
   },
-  "amenities_lede": "The VRE station, the city library and two elementary schools are all within a mile, and Liberia Avenue has the groceries.",
+  "amenities_lede": "The VRE station, the city library and Signal Hill Park are all within a mile, and Liberia Avenue has the groceries.",
   "amenities": [
    {
     "title": "Getting Around",
@@ -559,7 +552,7 @@
     ]
    },
    {
-    "title": "Schools and Parks",
+    "title": "Parks and Recreation",
     "items": [
      [
       "Signal Hill Park",
@@ -572,29 +565,9 @@
       0.47
      ],
      [
-      "Cougar Elementary School",
-      "Manassas Park City Public Schools",
-      0.5
-     ],
-     [
-      "Manassas Park Elementary School",
-      "Manassas Park City Public Schools",
-      0.61
-     ],
-     [
       "Blooms Park",
       "City of Manassas Park",
       1.19
-     ],
-     [
-      "Manassas Park Middle School",
-      "Manassas Park City Public Schools",
-      1.48
-     ],
-     [
-      "Manassas Park High School",
-      "Manassas Park City Public Schools",
-      1.55
      ],
      [
       "Manassas National Battlefield Park",
@@ -606,7 +579,7 @@
   ],
   "locator_map": {
    "title": "The Neighborhood",
-   "lede": "Blooms Crossing, with the elementary schools to the northeast and the VRE station to the northwest. The arrows point to everything past the edge of the map.",
+   "lede": "Blooms Crossing, with the VRE station and the city library to the northwest and Liberia Avenue to the west. The arrows point to everything past the edge of the map.",
    "center": {
     "lat": 38.7568031,
     "lng": -77.4325076,
@@ -614,28 +587,10 @@
    },
    "pins": [
     {
-     "name": "Manassas Park High School",
-     "sub": "Manassas Park City Public Schools",
-     "lat": 38.7784221,
-     "lng": -77.4405195
-    },
-    {
      "name": "Blooms Park",
      "sub": "City of Manassas Park",
      "lat": 38.7738948,
      "lng": -77.4293366
-    },
-    {
-     "name": "Cougar Elementary School",
-     "sub": "Manassas Park City Public Schools",
-     "lat": 38.759724,
-     "lng": -77.42403
-    },
-    {
-     "name": "Manassas Park Elementary School",
-     "sub": "Manassas Park City Public Schools",
-     "lat": 38.7614514,
-     "lng": -77.4229182
     },
     {
      "name": "Manassas Park Station",
@@ -654,6 +609,18 @@
      "sub": "Liberia Avenue",
      "lat": 38.7527514,
      "lng": -77.4485246
+    },
+    {
+     "name": "Manassas Park City Library",
+     "sub": "Manassas Drive",
+     "lat": 38.7661876,
+     "lng": -77.4418344
+    },
+    {
+     "name": "Glory Days Grill",
+     "sub": "Liberia Avenue",
+     "lat": 38.7511115,
+     "lng": -77.4503973
     }
    ],
    "arrows": [
@@ -673,5 +640,12 @@
     ]
    ]
   }
- }
+ },
+ "school_ratings": {
+  "Cougar Elementary School": 2,
+  "Manassas Park Middle School": 3,
+  "Manassas Park High School": 3
+ },
+ "school_ratings_year": 2026,
+ "school_ratings_source": "greatschools.org ratings shown on Redfin and Compass, checked 30 Dec 2026"
 }
