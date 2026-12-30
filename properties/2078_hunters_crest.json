@@ -583,5 +583,6 @@
  ],
  "competition_source": "CST worksheet, December 30, 2026",
  "competition_summary": false,
- "summary_header": true
+ "summary_header": true,
+ "market_path_only": true
 }
