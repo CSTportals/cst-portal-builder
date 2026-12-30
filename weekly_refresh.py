@@ -396,4 +396,7 @@ def main(a):
 
 
 if __name__ == "__main__":
+    if {"-h", "--help"} & set(sys.argv):   # asking for help must never publish
+        print(__doc__)
+        sys.exit(0)
     sys.exit(main(sys.argv[1:]))
