@@ -720,5 +720,6 @@
  ],
  "competition_source": "Vienna Luxury Market Snapshot, week of December 23, 2026 (replaces the September 12 worksheet rows: 10301 Forest Maple sold $2,179,200, 1950 Limb Tree sold $1,900,000)",
  "competition_summary": false,
- "comp_dom_source": "Abbey Oak: list $2,095,000, 2 days, homes.com and MLS page, 30 Dec 2026. Aryness: listed Apr 30 2026 at $2,199,000, closed Jun 11; days to contract not published. Windy Knoll: 2159 Bonaventure worksheet."
+ "comp_dom_source": "Abbey Oak: list $2,095,000, 2 days, homes.com and MLS page, 30 Dec 2026. Aryness: listed Apr 30 2026 at $2,199,000, closed Jun 11; days to contract not published. Windy Knoll: 2159 Bonaventure worksheet.",
+ "summary_header": true
 }
