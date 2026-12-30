@@ -23,15 +23,15 @@
   "assessment": 1988000
  },
  "values": {
-  "dated": 2399000,
-  "customary": 2500000,
+  "dated": 2279788,
+  "customary": 2533098,
   "customary_list": null,
-  "premium": 2650000,
-  "preview_override": 2550000,
-  "coming_soon_override": 2499999,
-  "fallback_override": 2449999,
-  "deep_override": 2399999,
-  "worksheet_note": "CST worksheet dated Wednesday, December 30, 2026, REVISED 8:31 AM ET (replaces the first one sent 8:29 AM). Values are its second row, typed in round figures: Dated $2,399,000, Customary $2,500,000, Premium $2,650,000. The top row ($2,279,788 / $2,533,098 / $3,028,098) is the sheet's calculation: Premium is Customary plus 33% of $1,500,000 Extraordinary Upgrades. Neither it nor the $1.5M is on the pages. The subject line still says Customary $2,038,098. No strategy prices on the sheet: the live ones stay (Preview $2,550,000, $2,499,999, $2,449,999, $2,399,999). 8316 Westchester: $1 assessment left blank. The Age and Size row's 4 sales are not listed on the sheet."
+  "premium": 2735000,
+  "preview_override": 2650000,
+  "coming_soon_override": 2500000,
+  "fallback_override": 2399000,
+  "deep_override": 2250000,
+  "worksheet_note": "CST worksheet, revised, Wednesday, December 30, 2026, then Casey, 8:33 AM ET: \"Start 2650000, coming soon is $2.5 fall back is $2.399 this is an old PM. Authenticated value is 2.533 and premium is $2.735\". Dated $2,279,788 is the sheet's (90% of Customary); Casey did not mention it. 0 Showings: \"$2.25\" (Casey, 8:34 AM ET). $1,500,000 Extraordinary Upgrades is not on the pages. 8316 Westchester: $1 assessment left blank. The Age and Size row's 4 sales are not listed on the sheet."
  },
  "comps": {
   "rows": [
@@ -94,7 +94,7 @@
    "Age &amp; Size &mdash; 4 sales": 1989787,
    "Price Range &mdash; 2 sales": 2086409
   },
-  "subject_value": 2500000
+  "subject_value": 2533098
  },
  "market": {
   "name": "Vienna Luxury Market",
@@ -578,8 +578,8 @@
  "window_sections": true,
  "buyer_summary": true,
  "if_you_want_lines": [
-  "If you want $2.55M, ask for $2.5M.",
-  "If you want $2.5M, ask $2.45M."
+  "If you want $2.65M, ask for $2.5M.",
+  "If you want $2.5M, ask $2.4M."
  ],
  "competition_source": "CST worksheet, December 30, 2026",
  "competition_summary": false,
