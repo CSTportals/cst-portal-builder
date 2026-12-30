@@ -64,9 +64,10 @@ def page(p):
     d = data(p)
     if not d:
         return ""
+    d["own"] = {k: v for k, v in (p.get("client_email") or {}).items() if k != "note"} or None     # {subject, client, top: [paragraphs], link, next, close, sign}, or None
     h = (HERE / "templates" / "Client_Email.html").read_text(encoding="utf-8")
     for k, v in (("ADDRESS", p["address"]), ("AGENT", es.contact_agent(p).get("display") or "Casey Samson"),
-                 ("CLIENT", p.get("seller_names") or ""), ("ROADMAP", (build_portal.seller_host(p) or "").rstrip("/") + "/")):
+                 ("CLIENT", (d["own"] or {}).get("client") or p.get("seller_names") or ""), ("ROADMAP", (build_portal.seller_host(p) or "").rstrip("/") + "/")):
         h = h.replace("{{" + k + "}}", html.escape(v))
     return h.replace("{{PICTURE}}", PICTURE).replace("{{EXEC}}", EXEC).replace("{{DATA}}", json.dumps(d).replace("<", "\\u003c"))
 

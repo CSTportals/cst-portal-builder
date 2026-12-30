@@ -585,5 +585,19 @@
  "competition_summary": false,
  "summary_header": true,
  "market_path_only": true,
- "window_last90": true
+ "window_last90": true,
+ "client_email": {
+  "note": "Casey, 30 Dec 2026, 9:15 AM ET: the whole email for this home, for the 10 AM Zoom that day. This home only.",
+  "subject": "Your Seller Roadmap for 2078 Hunters Crest Way",
+  "client": "Steve and Maia",
+  "top": [
+   "Steve and Maia:",
+   "Here is the updated Roadmap for 2078 Hunters Crest Way. It outlines our Pricing Strategy*, preparation, marketing, buyer portals and negotiating strategies for your home. More importantly, it outlines market conditions at this time and the Two Windows we need to hit.",
+   "* As far as pricing goes, these are preliminary estimates based on age, size and lot of recent comps within the projected price range in the direct market area. Final pricing is determined by final condition, upgrades and market conditions when we get closer to launching the listing."
+  ],
+  "link": "View your Seller Roadmap",
+  "next": "I’ll discuss current market conditions at 10 when we have our Zoom.",
+  "close": "I look forward to seeing you at 10.",
+  "sign": "Casey Samson"
+ }
 }
