@@ -1,0 +1,672 @@
+{
+ "bookmark_pill": true,
+ "window_sections": true,
+ "address": "9211 Zachary Ct",
+ "city": "Manassas Park",
+ "state": "Virginia",
+ "state_abbr": "VA",
+ "zip": "20111",
+ "county": "City of Manassas Park",
+ "congestion_fees": false,
+ "report_date": "Wednesday, December 30, 2026",
+ "prefix": "9211_Zachary",
+ "listing_url": "9211Zachary.com",
+ "portal_url": "https://9211zachary.netlify.app",
+ "include_tracker": true,
+ "listing_status": "new",
+ "property_type": "single family",
+ "asset_dir": "assets/9211_Zachary",
+ "subject": {
+  "built": 1995,
+  "sf": 2456,
+  "lot": 11500,
+  "assessment": 648000
+ },
+ "values": {
+  "dated": 654929,
+  "customary": 727699,
+  "customary_list": null,
+  "premium": 785915,
+  "upgrades": 0,
+  "preview_override": 725000,
+  "coming_soon_override": 699000,
+  "fallback_override": 650000,
+  "deep_override": 600000,
+  "worksheet_note": "CST worksheet dated Wednesday, December 30, 2026 (9211 Zachary, Manassas Park), PL Ferris. Values and the New Listing line are the worksheet's, unchanged. Subdivision row empty (#DIV/0!) and left out; % under contract and success rate show #REF!, so the gauges read the MSS (Prince William County, December 23, 2026: the MSS has no Manassas Park page). On rows that are not main comps 'Sales Price' is our customary value and 'Customary' its gap from list. 9313 Paul Dr: $665,000 is the sale price inside the worksheet's own five-home average ($696,000); Zillow/Redfin show $670,000. 9316 Nancy: worksheet $680,000 used; public sites show $685,000. 9260 Matthew: closed at $654,000 (Zillow, Redfin; in no worksheet average). 9317 Paul's $8,726 assessment is not one (value and gap unusable), left blank. 8035 Station's cancelled rows are earlier listings of the home that sold, 9302 Becky's of the active one. Tax record: 2,426 SF, 11,630 SF lot; worksheet 2,456 and 11,500 used."
+ },
+ "comps": {
+  "rows": [
+   [
+    "9199 Matthew Dr",
+    1998,
+    2964,
+    9931,
+    750700,
+    741000
+   ],
+   [
+    "9303 Payne Ct",
+    2000,
+    2957,
+    13460,
+    775830,
+    750000
+   ],
+   [
+    "9261 Matthew Dr",
+    1994,
+    2112,
+    10890,
+    664900,
+    690000
+   ],
+   [
+    "8035 Station Rd",
+    1994,
+    2120,
+    10245,
+    604400,
+    695000
+   ],
+   [
+    "9316 Nancy St",
+    1996,
+    2512,
+    10541,
+    425200,
+    680000
+   ],
+   [
+    "9313 Paul Dr",
+    1997,
+    2106,
+    9234,
+    650100,
+    665000
+   ],
+   [
+    "9260 Matthew Dr",
+    1993,
+    2360,
+    13155,
+    686600,
+    654000
+   ]
+  ],
+  "customary": {
+   "9199 Matthew Dr": 807898,
+   "9303 Payne Ct": 829528,
+   "9261 Matthew Dr": 702405,
+   "8035 Station Rd": 668563,
+   "9316 Nancy St": 598902,
+   "9313 Paul Dr": 703388,
+   "9260 Matthew Dr": 728696
+  },
+  "dom": {
+   "9199 Matthew Dr": 43,
+   "9303 Payne Ct": 35,
+   "9261 Matthew Dr": 18,
+   "8035 Station Rd": 65,
+   "9316 Nancy St": 5,
+   "9313 Paul Dr": 8,
+   "9260 Matthew Dr": 61
+  },
+  "list": {
+   "9199 Matthew Dr": 755000,
+   "9303 Payne Ct": 774900,
+   "9261 Matthew Dr": 699900,
+   "8035 Station Rd": 700000,
+   "9316 Nancy St": 669900,
+   "9313 Paul Dr": 675000,
+   "9260 Matthew Dr": 650000
+  },
+  "summary": [
+   [
+    "Age &amp; Size &mdash; 5 sales",
+    1996,
+    2361,
+    10874,
+    624086,
+    696000
+   ],
+   [
+    "Price Range &mdash; 4 sales",
+    1996,
+    2425,
+    11284,
+    617583,
+    703750
+   ]
+  ],
+  "summary_ppsf": {
+   "Age &amp; Size &mdash; 5 sales": {
+    "ppsf": 293
+   },
+   "Price Range &mdash; 4 sales": {
+    "ppsf": 300
+   }
+  },
+  "summary_customary": {
+   "Age &amp; Size &mdash; 5 sales": 719485,
+   "Price Range &mdash; 4 sales": 735913
+  },
+  "subject_value": 727699
+ },
+ "market": {
+  "name": "Prince William County Market",
+  "slug": "Prince_William_County_Market_Snapshot",
+  "stats": null,
+  "absorption": null
+ },
+ "competition": [
+  {
+   "status": "Active",
+   "address": "9302 Becky Ct",
+   "dom": 80,
+   "built": 1997,
+   "sf": 2124,
+   "lot": 8712,
+   "assessment": 628500,
+   "list": 639000,
+   "cst_value": 692541,
+   "cst_gap": 53541
+  },
+  {
+   "status": "Active Under Contract",
+   "address": "9317 Paul Dr",
+   "dom": 64,
+   "built": 1997,
+   "sf": 2156,
+   "lot": 10759,
+   "assessment": null,
+   "list": 649900
+  },
+  {
+   "status": "Active Under Contract",
+   "address": "9309 Nancy St",
+   "dom": 34,
+   "built": 1997,
+   "sf": 2228,
+   "lot": 10019,
+   "assessment": 658300,
+   "list": 650000
+  },
+  {
+   "status": "Expired",
+   "address": "9215 Arrington Farm Ct",
+   "dom": 14,
+   "built": 1999,
+   "sf": 2616,
+   "lot": 10567,
+   "assessment": 752900,
+   "list": 824000
+  },
+  {
+   "status": "Cancelled",
+   "address": "9402 Luke Dr",
+   "dom": 94,
+   "built": 1997,
+   "sf": 2197,
+   "lot": 8712,
+   "assessment": 582900,
+   "list": 635000
+  }
+ ],
+ "competition_source": "CST worksheet, December 30, 2026",
+ "notes": [],
+ "zillow_compare": true,
+ "standard_pct": 2,
+ "market_map": {
+  "subject": [
+   38.7568031,
+   -77.4325076
+  ],
+  "subject_dir": "bottom",
+  "subject_dir_solds": "bottom",
+  "solds": [
+   {
+    "address": "9199 Matthew Dr",
+    "sale": 741000,
+    "list": 755000,
+    "orig_list": 755000,
+    "dom": 43,
+    "status": "Sold",
+    "lat": 38.761033,
+    "lng": -77.429664
+   },
+   {
+    "address": "9303 Payne Ct",
+    "sale": 750000,
+    "list": 774900,
+    "orig_list": 774900,
+    "dom": 35,
+    "status": "Sold",
+    "lat": 38.7669292,
+    "lng": -77.4284481
+   },
+   {
+    "address": "9261 Matthew Dr",
+    "sale": 690000,
+    "list": 699900,
+    "orig_list": 699900,
+    "dom": 18,
+    "status": "Sold",
+    "lat": 38.7562538,
+    "lng": -77.4268748
+   },
+   {
+    "address": "8035 Station Rd",
+    "sale": 695000,
+    "list": 700000,
+    "orig_list": 700000,
+    "dom": 65,
+    "status": "Sold",
+    "lat": 38.7450521,
+    "lng": -77.4422489
+   },
+   {
+    "address": "9316 Nancy St",
+    "sale": 680000,
+    "list": 669900,
+    "orig_list": 669900,
+    "dom": 5,
+    "status": "Sold",
+    "lat": 38.7585352,
+    "lng": -77.4280049
+   },
+   {
+    "address": "9313 Paul Dr",
+    "sale": 665000,
+    "list": 675000,
+    "orig_list": 675000,
+    "dom": 8,
+    "status": "Sold",
+    "lat": 38.757615,
+    "lng": -77.424542
+   },
+   {
+    "address": "9260 Matthew Dr",
+    "sale": 654000,
+    "list": 650000,
+    "orig_list": 650000,
+    "dom": 61,
+    "status": "Sold",
+    "lat": 38.7557762,
+    "lng": -77.4267621
+   }
+  ],
+  "listings": [
+   {
+    "address": "9302 Becky Ct",
+    "status": "Active",
+    "list": 639000,
+    "dom": 80,
+    "lat": 38.7585005,
+    "lng": -77.4324167
+   },
+   {
+    "address": "9317 Paul Dr",
+    "status": "Active Under Contract",
+    "list": 649900,
+    "dom": 64,
+    "lat": 38.7576319,
+    "lng": -77.4245321
+   },
+   {
+    "address": "9309 Nancy St",
+    "status": "Active Under Contract",
+    "list": 650000,
+    "dom": 34,
+    "lat": 38.7594794,
+    "lng": -77.4290549
+   }
+  ]
+ },
+ "roadmap_title": "Gold Standard Seller Roadmap",
+ "roadmap_sales_record": true,
+ "story_windows": true,
+ "summary_header": true,
+ "roadmap_lot_setting": "The home sits on a pipestem and backs to a major road. Its 11,500 square foot lot compares with an average of 10,874 square feet for the five Age and Size sales.",
+ "private_label": "ferris_eways",
+ "listing_agent_name": "Ferris",
+ "listing_agent_email": "feways01@yahoo.com",
+ "agent": {
+  "lookup": "Ferris Eways",
+  "display": "Ferris Eways",
+  "title": "Real Estate Consultant",
+  "phone": "(410) 245-6167",
+  "email": "feways01@yahoo.com"
+ },
+ "local_snapshot": {
+  "skip": true
+ },
+ "schools": {
+  "elementary": "Cougar Elementary School",
+  "middle": "Manassas Park Middle School",
+  "high": "Manassas Park High School"
+ },
+ "buyer_portal": {
+  "live": true,
+  "display_address": "9211 Zachary Ct",
+  "asset_dir": "assets/9211_Zachary/buyer",
+  "pricing_pdf": "9211_Zachary_Buyer_Report.pdf",
+  "url": "https://buyzachary.netlify.app",
+  "deploy_to": "https://buyzachary.netlify.app",
+  "list_price": 699000,
+  "status_line": "Coming Soon",
+  "contacts": {
+   "names": "Ferris Eways",
+   "team": "The Eways Team &middot; Samson Properties",
+   "lines": [
+    [
+     "Ferris Eways",
+     "(410) 245-6167",
+     "feways01@yahoo.com"
+    ]
+   ],
+   "office": "Samson Properties"
+  },
+  "headline": "A 1995 colonial in Blooms Crossing with 4 bedrooms, 2.5 baths and a fireplace, less than a mile from the VRE.",
+  "facts": [
+   [
+    "4",
+    "Bedrooms"
+   ],
+   [
+    "2.5",
+    "Baths"
+   ],
+   [
+    "2,456",
+    "Above grade SF"
+   ],
+   [
+    "1995",
+    "Year built"
+   ],
+   [
+    "11,500",
+    "Lot SF"
+   ]
+  ],
+  "highlights": [
+   "Built 1995",
+   "4 bedrooms, 2.5 baths",
+   "Fireplace",
+   "Deck and patio",
+   "Blooms Crossing"
+  ],
+  "feature_headlines": [
+   {
+    "head": "Four Bedrooms",
+    "sub": [
+     "2 full baths and 1 half bath",
+     "Two-story colonial",
+     "Eight rooms in all"
+    ]
+   },
+   {
+    "head": "2,456 Square Feet Above Grade",
+    "sub": [
+     "Built in 1995",
+     "Fireplace",
+     "Lower level below"
+    ]
+   },
+   {
+    "head": "Deck, Patio and Porch",
+    "sub": [
+     "Porch",
+     "Deck and patio",
+     "11,500 square foot lot"
+    ]
+   },
+   {
+    "head": "Less Than a Mile to the VRE",
+    "sub": [
+     "Manassas Park Station, 0.8 miles",
+     "Cougar Elementary School, 0.5 miles",
+     "Signal Hill Park, 0.5 miles"
+    ]
+   }
+  ],
+  "features": {
+   "Top Features": [
+    "4 bedrooms, 2 full baths and 1 half bath",
+    "2,456 square feet above grade",
+    "Two-story colonial, built 1995",
+    "Lower level",
+    "Fireplace",
+    "Porch, deck and patio"
+   ],
+   "The Property and the Neighborhood": [
+    "11,500 square foot lot",
+    "Blooms Crossing",
+    "City of Manassas Park",
+    "Manassas Park City Public Schools"
+   ]
+  },
+  "schools": [
+   "Cougar Elementary School",
+   "Manassas Park Elementary School",
+   "Manassas Park Middle School",
+   "Manassas Park High School"
+  ],
+  "lot": {
+   "pin": "37-2-19",
+   "area_sf": 11630,
+   "source": "Lot outline and dimensions on the Bright MLS Agent 360 for tax ID 37-2-19 (lot 19, section 1, Blooms Crossing; 30 Dec 2026), placed on the map from that drawing",
+   "polygon": [
+    [
+     38.757258,
+     -77.432255
+    ],
+    [
+     38.757236,
+     -77.432222
+    ],
+    [
+     38.756954,
+     -77.432471
+    ],
+    [
+     38.756849,
+     -77.432329
+    ],
+    [
+     38.756574,
+     -77.432295
+    ],
+    [
+     38.756642,
+     -77.432508
+    ],
+    [
+     38.756692,
+     -77.432751
+    ],
+    [
+     38.757258,
+     -77.432255
+    ]
+   ]
+  },
+  "amenities_lede": "The VRE station, the city library and two elementary schools are all within a mile, and Liberia Avenue has the groceries.",
+  "amenities": [
+   {
+    "title": "Getting Around",
+    "items": [
+     [
+      "Manassas Park Station",
+      "VRE Manassas Line",
+      0.75
+     ],
+     [
+      "Dulles International",
+      "IAD",
+      13.62
+     ]
+    ]
+   },
+   {
+    "title": "Dining",
+    "items": [
+     [
+      "Preston&rsquo;s Pub",
+      "Andrew Drive",
+      0.21
+     ],
+     [
+      "Jirani Coffee House",
+      "Manassas Drive",
+      0.84
+     ],
+     [
+      "Glory Days Grill",
+      "Liberia Avenue",
+      1.04
+     ],
+     [
+      "Red Robin",
+      "Liberia Avenue",
+      1.06
+     ]
+    ]
+   },
+   {
+    "title": "Shopping and Every Day",
+    "items": [
+     [
+      "Manassas Park City Library",
+      "Manassas Drive",
+      0.82
+     ],
+     [
+      "Walmart Supercenter",
+      "Liberia Avenue",
+      0.91
+     ],
+     [
+      "Aldi",
+      "Liberia Avenue",
+      1.26
+     ],
+     [
+      "Harris Teeter",
+      "Hastings Drive",
+      1.65
+     ]
+    ]
+   },
+   {
+    "title": "Schools and Parks",
+    "items": [
+     [
+      "Signal Hill Park",
+      "City of Manassas Park",
+      0.47
+     ],
+     [
+      "Signal Bay Waterpark",
+      "City of Manassas Park",
+      0.47
+     ],
+     [
+      "Cougar Elementary School",
+      "Manassas Park City Public Schools",
+      0.5
+     ],
+     [
+      "Manassas Park Elementary School",
+      "Manassas Park City Public Schools",
+      0.61
+     ],
+     [
+      "Blooms Park",
+      "City of Manassas Park",
+      1.19
+     ],
+     [
+      "Manassas Park Middle School",
+      "Manassas Park City Public Schools",
+      1.48
+     ],
+     [
+      "Manassas Park High School",
+      "Manassas Park City Public Schools",
+      1.55
+     ],
+     [
+      "Manassas National Battlefield Park",
+      "National Park Service",
+      7.08
+     ]
+    ]
+   }
+  ],
+  "locator_map": {
+   "title": "The Neighborhood",
+   "lede": "Blooms Crossing, with the elementary schools to the northeast and the VRE station to the northwest. The arrows point to everything past the edge of the map.",
+   "center": {
+    "lat": 38.7568031,
+    "lng": -77.4325076,
+    "label": "9211 Zachary Ct"
+   },
+   "pins": [
+    {
+     "name": "Cougar Elementary School",
+     "sub": "Manassas Park City Public Schools",
+     "lat": 38.759724,
+     "lng": -77.42403
+    },
+    {
+     "name": "Manassas Park Elementary School",
+     "sub": "Manassas Park City Public Schools",
+     "lat": 38.7614514,
+     "lng": -77.4229182
+    },
+    {
+     "name": "Manassas Park Station",
+     "sub": "VRE Manassas Line",
+     "lat": 38.7656097,
+     "lng": -77.4406971
+    },
+    {
+     "name": "Signal Hill Park",
+     "sub": "City of Manassas Park",
+     "lat": 38.7542535,
+     "lng": -77.4405321
+    },
+    {
+     "name": "Walmart Supercenter",
+     "sub": "Liberia Avenue",
+     "lat": 38.7527514,
+     "lng": -77.4485246
+    }
+   ],
+   "arrows": [
+    [
+     340.8,
+     [
+      "Manassas Park Middle School",
+      "1.5 mi"
+     ]
+    ],
+    [
+     354.5,
+     [
+      "Dulles International",
+      "IAD &middot; 13.6 mi"
+     ]
+    ],
+    [
+     307.0,
+     [
+      "Manassas National Battlefield Park",
+      "National Park Service &middot; 7.1 mi"
+     ]
+    ]
+   ]
+  }
+ }
+}
