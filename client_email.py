@@ -39,7 +39,10 @@ FADE = """(fade)=>{const d=document,m=d.querySelector('main'),h=m.querySelector(
 def sheet_now(p):
     """Current market conditions, from the pricing worksheet's rows. Casey, 30 Dec 2026 (2078 Hunters Crest): "Under the
     two windows stats we need correct conditions % UC buyers or sellers market. # Active, Contingent, pending, Avg DOM",
-    then "This comes from PM I send over to build roadmap" -- not the whole market's Snapshot counts."""
+    then "This comes from PM I send over to build roadmap" -- not the whole market's Snapshot counts. In every Roadmap Email
+    since 30 Dec 2026, 10:36 AM ("my latest roadmap email had * explaining pricing is temporary and have direct market
+    conditions"). One or two homes are no market: their percent is left off. Casey's own DOM in "competition_summary" wins,
+    as in the Competition Alert on the picture above it."""
     import roadmap_story as rs
     import state_market
     act, con, pnd, dom = 0, 0, 0, []
@@ -55,8 +58,10 @@ def sheet_now(p):
     if not n:
         return []
     uc = int(100 * (con + pnd) / n + .5)
-    return [f"{uc}% Under Contract \u2013 {state_market.side(uc)} Market", f"{act} Active, {con} Contingent, {pnd} Pending"] + (
-        [f"{int(sum(dom) / len(dom) + .5)} days Avg. DOM"] if dom else [])
+    own = p.get("competition_summary")
+    avg = own["dom"] if isinstance(own, dict) and own.get("dom") else int(sum(dom) / len(dom) + .5) if dom else None
+    return ([f"{uc}% Under Contract \u2013 {state_market.side(uc)} Market"] if n > 2 else []) + [f"{act} Active, {con} Contingent, {pnd} Pending"] + (
+        [f"{avg} days {'Avg. ' if n > 1 else ''}DOM"] if avg is not None else [])
 
 
 def data(p):

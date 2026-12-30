@@ -34,8 +34,10 @@ CONFIG.press = {                                      // null leaves the whole p
 CONFIG.onCopied = function () {};
 
 /* ===== 2. NUMBERS: one record for the market, one for its state. null = no figure ===== */
-var ROADMAP_LINK = DATA.own && DATA.own.link || 'View your Pricing Strategy';
+var ROADMAP_LINK = DATA.own && DATA.own.link || 'View your Seller Roadmap';
 var MARKET = DATA.market, STATE = DATA.state;
+var PRICING_NOTE = '* As far as pricing goes, these are preliminary estimates based on age, size and lot of recent comps within the projected price range in the direct market area. Final pricing is determined by final condition, upgrades and market conditions when we get closer to launching the listing.';
+var NOW = MARKET.now.length ? [{ head: 'Current Market Conditions: Direct Market Area' }, { list: MARKET.now }] : [];   // the pricing worksheet's homes
 
 /* ===== 3. WORDING ===== */
 function pct(k, n) { return n ? Math.round(100 * k / n) : null; }
@@ -83,12 +85,13 @@ function email(kind, m, agent, client, home) {        // home: {address, url} of
   // A home's own wording for its Roadmap Email ("client_email" on the property); the figures stay the market's.
   var own = kind === 'roadmap' && DATA.own;
   if (own) B = [{ blank: 1 }].concat(own.top.map(function (t) { return { p: t }; }), [{ exec: home }, { p: 'Here are Two Windows sellers need to know:' }],
-    windows(m).filter(function (b) { return !b.chart; }), m.now.length ? [{ head: 'Current Market Conditions: Direct Market Area' }, { list: m.now }] : [], [{ p: own.next }, pr, { p: own.close }, { p: own.sign }]);
-  else if (kind !== 'weekly') B = [{ blank: 1 }, client && { p: 'Hi ' + client + ',' }, { p: '\ud83d\udc49 [Agent greeting]' }].concat(
+    windows(m).filter(function (b) { return !b.chart; }), NOW, [{ p: own.next }, pr, { p: own.close }, { p: own.sign }]);
+  else if (kind !== 'weekly') B = [{ blank: 1 }, client && { p: kind === 'roadmap' ? client + ':' : 'Hi ' + client + ',' }, !(client && kind === 'roadmap') && { p: '\ud83d\udc49 [Agent greeting]' }].concat(
     // approved wording
-    kind === 'roadmap' ? [{ p: 'Here is the Pricing Strategy for ' + home.address + '. It outlines our pricing, preparation, marketing and negotiating strategies for your home. More importantly, it outlines market conditions at this time and the Two Windows we need to hit.' },
+    kind === 'roadmap' ? [{ p: 'Here is the Roadmap for ' + home.address + '. It outlines our Pricing Strategy*, preparation, marketing, buyer portals and negotiating strategies for your home. More importantly, it outlines market conditions at this time and the Two Windows we need to hit.' },
+      { p: PRICING_NOTE },
       { exec: home }] : [],
-    [{ p: (kind === 'roadmap' ? 'Here' : 'There') + ' are Two Windows sellers need to know:' }], windows(m).filter(function (b) { return !(b.chart && kind === 'roadmap'); }), [   // the Executive Summary picture carries the market boxes
+    [{ p: (kind === 'roadmap' ? 'Here' : 'There') + ' are Two Windows sellers need to know:' }], windows(m).filter(function (b) { return !(b.chart && kind === 'roadmap'); }), kind === 'roadmap' ? NOW : [], [   // the Executive Summary picture carries the market boxes
     { p: 'I\u2019ll send you weekly updates so we can keep our finger on the pulse of the market and be ready '
       + (p == null ? 'to list at the right time.' : p < 30 ? 'when the window opens.' : 'while the window is open.') },
     pr, { p: 'I look forward to talking to you.' }, { p: sign }]);
@@ -100,7 +103,7 @@ function email(kind, m, agent, client, home) {        // home: {address, url} of
     pr, { p: 'Warmest regards,\n' + sign }]);
   return B.filter(Boolean);
 }
-function subject(kind, m, home) { return kind === 'roadmap' && DATA.own ? DATA.own.subject : kind === 'roadmap' ? 'Your Pricing Strategy for ' + home.address   // suggested
+function subject(kind, m, home) { return kind === 'roadmap' && DATA.own ? DATA.own.subject : kind === 'roadmap' ? 'Your Seller Roadmap for ' + home.address   // suggested
     : kind === 'weekly' ? m.title + ' Weekly Update \u00b7 ' + CONFIG.week : 'Your Home and the ' + m.title; }
 
 /* ===== 4. THE FORMATTED EMAIL (and the plain copy that goes with it) ===== */
