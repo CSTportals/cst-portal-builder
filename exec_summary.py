@@ -326,8 +326,11 @@ def windows_html(p):
     n = rs.missed_count(p)   # Success Rate of the homes that missed the window (Casey, 29 Dec 2026)
     if n:
         sr, src = 100 - round(100 * n[0] / n[1]), f"{n[1] - n[0]} out of {n[1]}"
-    mk1 = _box(mname, [_fig(fig.get("contracts"), "%", "Last 30", l30), _fig(fig.get("dom_uc"), "", "Avg. DOM"),
-                       *([_fig(fig.get("oa_uc"), "%", "% of Assess")] if fig.get("oa_uc") is not None or kind != "New Home" else [])])
+    # Casey, 30 Dec 2026: "No listings and 8DOM doesn't make sense. so add last 90 under Dom and % of
+    # assessment start with Hunters crest" -- those two are homes sold inside 30 days, over the last 90.
+    d90 = "Last 90 days" if p.get("window_last90") else None
+    mk1 = _box(mname, [_fig(fig.get("contracts"), "%", "Last 30", l30), _fig(fig.get("dom_uc"), "", "Avg. DOM", d90),
+                       *([_fig(fig.get("oa_uc"), "%", "% of Assess", d90)] if fig.get("oa_uc") is not None or kind != "New Home" else [])])
     mk2 = _box(mname, [_fig(sr, "%", "Success Rate", src), _fig(fig.get("dom_rest"), "", "Avg. DOM"),
                        *([_fig(fig.get("oa_rest"), "%", "% of Assess")] if fig.get("oa_rest") is not None or kind != "New Home" else [])])
     mi1 = mi2 = ""
@@ -344,7 +347,7 @@ def windows_html(p):
         mi1 = mk1.replace('class="es-box"', 'class="es-box gold"', 1)
         mi2 = mk2.replace('class="es-box"', 'class="es-box gold"', 1)
         mk1 = _box(vname, [_fig(va["contracts"], "%", "Last 30", f"{va['won']} out of {va['new']}" if va["new"] else None),
-                           _fig(va["dom_uc"], "", "Avg. DOM"), _fig(va["oa_uc"], "%", "% of Assess")])
+                           _fig(va["dom_uc"], "", "Avg. DOM", d90), _fig(va["oa_uc"], "%", "% of Assess", d90)])
         vsr, vn = va["sr"], None
         if n and va.get("missed"):
             vsr = 100 - round(100 * va["withdrew"] / va["missed"])
