@@ -130,9 +130,11 @@ img{max-width:100%;}
 .hero{position:relative; min-height:520px; display:flex; align-items:flex-end; overflow:hidden;}
 .hero.noshot{min-height:0;}  /* Casey, 20 Nov 2026: compact hero with no photo */
 .hero.noshot .hero-inner{padding:44px 0 34px;}
+.hero.noshot,.hero.noshot .hero-shade{background:#142736;}
 .hero > img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover;}
 .hero-shade{position:absolute; inset:0;
   background:linear-gradient(to bottom, rgba(12,10,6,.45) 0%, rgba(12,10,6,.10) 38%, rgba(12,10,6,.80) 100%);}
+.hero.noshot .hero-shade{background:#142736;}
 .hero-inner{position:relative; z-index:2; width:100%; padding:40px 0 34px; text-align:center;}
 .hero-inner img.seal{width:66px; display:block; margin:0 auto 12px;
   filter:drop-shadow(0 2px 8px rgba(0,0,0,.6));}

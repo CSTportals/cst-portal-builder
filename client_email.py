@@ -79,6 +79,12 @@ def data(p):
     s = v and {"title": name("Virginia"), "last30": {"listed": v["new"], "underContract": v["won"]},
                "inWindow": {"dom": v["dom_uc"], "assessPct": v["oa_uc"]},
                "missed": {"dom": v["dom_rest"], "assessPct": v["oa_rest"], "withdrew": v["withdrew"], "total": v["missed"]}}
+    # A county page (Prince William; first 9211 Zachary, 30 Dec 2026) prints the last-30 share and the Success Rate
+    # without the counts behind them: say the share, never "No homes were listed".
+    if not new and fig.get("contracts") is not None and not rs.none_listed(p):
+        m["last30"]["pct"] = fig["contracts"]
+    if missed is None and rs._success_rate(p) is not None:
+        m["missed"]["successPct"] = rs._success_rate(p)
     m["now"] = sheet_now(p)
     return {"week": f"Week of {info['date']}", "market": m, "state": s or None}
 

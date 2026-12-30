@@ -39,7 +39,8 @@ var MARKET = DATA.market, STATE = DATA.state;
 
 /* ===== 3. WORDING ===== */
 function pct(k, n) { return n ? Math.round(100 * k / n) : null; }
-function pct30(m) { var k = m.last30.underContract, n = m.last30.listed, x = 100 * k / n; return !n ? null : x % 1 === 0.5 ? 2 * Math.round(x / 2) : Math.round(x); }   // 12.5 is 12, as on our site
+function pct30(m) { if (m.last30.pct != null) return m.last30.pct;   // the county pages print the share without its counts
+  var k = m.last30.underContract, n = m.last30.listed, x = 100 * k / n; return !n ? null : x % 1 === 0.5 ? 2 * Math.round(x / 2) : Math.round(x); }   // 12.5 is 12, as on our site
 function withdrewPct(m) { return m.missed.total && m.missed.withdrew != null ? pct(Math.min(m.missed.withdrew, m.missed.total), m.missed.total) : null; }
 function days(d) { return d < 1 ? 'less than a day' : d === 1 ? '1 day' : d + ' days'; }
 function few(k, n) {                                  // small numbers are said in words, never as a percent
@@ -62,9 +63,10 @@ function windows(m) {
   var at = ' listed in ' + m.place + ' over the last 30 days ';
   function lx(t) { return t.replace(/homes?$/, lux + '$&'); }
   if (p == null) L.push('No ' + lux + 'homes were' + at.trimEnd(), 'This indicates a new listing would stand out.');
+  else if (m.last30.pct != null) L.push(p + '% of ' + lux + 'homes' + at + 'went UC', meaning(p, 99));
   else L.push(k === 0 ? lx(few(0, n)) + at + (n < 3 ? 'has' : 'have') + (n === 1 ? ' not' : '') + ' gone under contract yet'
     : (n < 5 ? lx(few(k, n)) : p + '% (' + k + ' out of ' + n + ') of ' + lux + 'homes') + at + 'went UC', meaning(p, n));
-  if (!n || n < 3) L.length = 1;                      // fewer than 3 new listings: no "This indicates"
+  if (m.last30.pct == null && (!n || n < 3)) L.length = 1;                      // fewer than 3 new listings: no "This indicates"
   var a = m.last90 || {};
   if (a.listed) L.push('Over the past 90 days, ' + (a.listed < 5 ? lx(few(a.underContract, a.listed)).replace(/^[A-Z]/, function (t) { return t.toLowerCase(); })
     : pct(a.underContract, a.listed) + '% (' + a.underContract + ' out of ' + a.listed + ') of ' + lux + 'homes') + ' listed '
@@ -95,7 +97,7 @@ function email(kind, m, agent, client, home) {        // home: {address, url} of
   else B = [{ p: 'Hi' + (client ? ' ' + client : '') + ',' },
     { p: 'I hope all is well with the family. Here is your weekly update for the ' + m.title + ', ' + CONFIG.week.charAt(0).toLowerCase() + CONFIG.week.slice(1) + '. The chart has the details.' }]
     .concat(windows(m), [
-    { p: (p >= 30 && m.last30.listed >= 3 ? 'The window is open for sellers and homes should be going under contract in the first week (our standard). ' : '')
+    { p: (p >= 30 && (m.last30.pct != null || m.last30.listed >= 3) ? 'The window is open for sellers and homes should be going under contract in the first week (our standard). ' : '')
       + 'If you have any friends, family or neighbors struggling let us know.' },
     pr, { p: 'Warmest regards,\n' + sign }]);
   return B.filter(Boolean);
@@ -165,8 +167,9 @@ function drawChart(m, state, agent, client) {
   y += 46;
   var boxes = state ? [state, m] : [m], bw = (W - 170) / 2;
   function z(v, s) { return (v == null ? 0 : v) + (s || ''); }
-  function sold(b) { var t = b.missed.total || 0, w = Math.min(b.missed.withdrew || 0, t); return t ? [100 - pct(w, t) + '%', (t - w) + ' out of ' + t] : ['0%', '0 out of 0']; }
-  [['Contracts in First 30 Days', function (b) { return [b.last30.listed ? [pct30(b) + '%', 'Last 30', b.last30.underContract + ' out of ' + b.last30.listed] : ['\u2013', 'Last 30', 'none listed'], [z(b.inWindow.dom), 'Avg. DOM'], [z(b.inWindow.assessPct, '%'), '% of Assess']]; }],
+  function sold(b) { if (b.missed.successPct != null) return [b.missed.successPct + '%', ''];
+    var t = b.missed.total || 0, w = Math.min(b.missed.withdrew || 0, t); return t ? [100 - pct(w, t) + '%', (t - w) + ' out of ' + t] : ['0%', '0 out of 0']; }
+  [['Contracts in First 30 Days', function (b) { return [b.last30.pct != null ? [b.last30.pct + '%', 'Last 30'] : b.last30.listed ? [pct30(b) + '%', 'Last 30', b.last30.underContract + ' out of ' + b.last30.listed] : ['\u2013', 'Last 30', 'none listed'], [z(b.inWindow.dom), 'Avg. DOM'], [z(b.inWindow.assessPct, '%'), '% of Assess']]; }],
    ['Listings That Miss the Window', function (b) { var s = sold(b); return [[s[0], 'Success Rate', s[1]], [z(b.missed.dom), 'Avg. DOM'], [z(b.missed.assessPct, '%'), '% of Assess']]; }]].forEach(function (sec, si) {
     text(sec[0], '700 34px', NAVY, W / 2, y + 34); y += 56;
     boxes.forEach(function (b, i) {
