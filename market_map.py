@@ -62,6 +62,8 @@ def comp_grade(p, addr):
     olp = ((c.get("orig_list") or {}).get(addr) or (c.get("list") or {}).get(addr)
            or pin.get("orig_list") or pin.get("list"))
     sale = next((r[5] for r in c.get("rows", []) if r[0] == addr), None) or pin.get("sale")
+    if dom is None and pin.get("closed_in"):
+        dom = 0                             # days to contract not on file: the price alone grades it
     if dom is None or not olp or not sale:
         return None
     return sold_grade(dom, sale, olp)
@@ -211,6 +213,13 @@ def _map(p, mid, title, items, kind):
             _w = "original list" if a.get("orig_list") else "list"
             vs = (f'<br>{a["dom"]} day{"s" if a["dom"] != 1 else ""} &middot; '
                   f'{price / _base * 100:.1f}% of {_w} ${_base:,}') + vs
+        elif kind == "sold" and a.get("closed_in") and _base:
+            # days to contract not on file: listing-to-closing days, said as such, and the color the price alone gives
+            g = sold_grade(0, price, _base)
+            a["_grade"] = g
+            col = SOLD_GRADE[g][1]
+            vs = (f'<br>Closed {a["closed_in"]} days after listing &middot; '
+                  f'{price / _base * 100:.1f}% of {"original list" if a.get("orig_list") else "list"} ${_base:,}') + vs
         # Casey, 27 Nov 2026: size and age on each listed home.
         if kind != "sold":
             _c = next((c for c in p.get("competition") or [] if c.get("address") == a["address"]), {})

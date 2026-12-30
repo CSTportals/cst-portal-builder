@@ -1,11 +1,11 @@
-"""Six folder tabs on a Roadmap (Casey, 29 Dec 2026, 200 Tapawingo): Roadmap,
-Exec. Summary, Buyer Portal, Track Record (homes in that range), Press Release
+"""Folder tabs on a Roadmap (Casey, 29 Dec 2026, 200 Tapawingo; Executive Summary
+moved to a switch under Roadmap 30 Dec): Roadmap, Buyer Portal, Track Record (homes in that range), Press Release
 and Contact; "I don't want it look crowded so the text should be small or broken
 into two lines". A Two Windows tab was on it that morning and came off ("they
 have that"). On with "top_tabs": true on the property; every other Roadmap keeps
 its three tabs and Contact.
 
-The first two are the Roadmap's own views; the next three open under the bar in
+The first is the Roadmap itself, in two views; the next three open under the bar in
 the Press Release's frame (exec_summary.PRESS_VIEW), so the tabs stay. Contact
 goes to the agent's contact info at the foot, as on 26110 Jawaher. The Track
 Record page is written into the site by build()."""
@@ -82,9 +82,47 @@ def bar_html(p):
     import exec_summary as es
     links = "".join(f'<a class="es-press" href="{_html.escape(u)}" data-hash="{h}">{t}</a>' for t, u, h in tabs(p))
     return ((es.UNDER if p.get("under_folders") else "") + es.BAR_CSS + es.PRESS_CSS + CSS + f'<style>{UNI}</style>' + '<div class="es-bar es-rmbar es-six"><div class="es-tabs" role="group" aria-label="Roadmap view">'
-            '<button type="button" data-es="0" aria-pressed="true">Roadmap</button>'
-            f'<button type="button" data-es="1" aria-pressed="false">{_two("Exec.", "Summary")}</button>{links}<a class="es-contact" href="#pl-letterhead">{_two("Contact", _html.escape((es.contact_agent(p).get("display") or "Casey Samson").split()[0]))}</a></div></div>'
-            + es.PRESS_VIEW.replace("f.title=cur.textContent", "f.title=cur.textContent.trim()"))
+            f'<button type="button" data-es="0" aria-pressed="true">Roadmap</button>{links}<a class="es-contact" href="#pl-letterhead">{_two("Contact", _html.escape((es.contact_agent(p).get("display") or "Casey Samson").split()[0]))}</a></div></div>'
+            + SUB + es.PRESS_VIEW.replace("f.title=cur.textContent", "f.title=cur.textContent.trim()") + email_client(p))
+
+
+# Casey, 30 Dec 2026: "On the folder bar remove executive summary and make that a subcategory like you do for
+# buyer portal": the Buyer Portal's switch, under the Roadmap folder. exec_summary.JS runs its two buttons; the
+# script here keeps the Roadmap folder gold in both views and the switch off the other folders.
+SUB = """<style data-sub>@media screen{.es-bar.es-subbar{top:var(--subtop,44px);z-index:4990;box-sizing:border-box}
+body.es-pr .es-subbar,body.es-ct .es-subbar,html.es-under .es-subbar{display:none!important}}
+@media (max-width:480px){.es-subbar .es-tabs button{padding:8px 14px;font-size:14px}}</style>
+<div class="es-bar es-subbar"><div class="es-tabs" role="group" aria-label="Roadmap view"><button type="button" data-es="0" aria-pressed="true">Detailed Roadmap</button><button type="button" data-es="1" aria-pressed="false">Executive Summary</button></div></div>
+<script data-sub>(function(){var b=document.body,bar=document.querySelector('.es-rmbar'),r=bar.querySelector('button');
+function s(){var c=b.classList;r.setAttribute('aria-pressed',String(!c.contains('es-pr')&&!c.contains('es-ct')));}
+function t(){document.documentElement.style.setProperty('--subtop',bar.offsetHeight+'px');}
+new MutationObserver(s).observe(b,{attributes:true,attributeFilter:['class']});
+document.addEventListener('DOMContentLoaded',s);window.addEventListener('resize',t);window.addEventListener('load',t);t();})();</script>"""
+
+
+def email_client(p):
+    """Casey, 30 Dec 2026: "I need some thing that allows me to have an email client button that when the client
+    sees it it disappears". Opening the Roadmap once with ?agent on its address turns the button on in that
+    browser only (?agent=off turns it off); the address bar goes back to the plain address, and the email it
+    starts carries the plain address, so the client's copy never has the button."""
+    import json
+    import exec_summary as es
+    a = es.contact_agent(p)
+    who = p.get("seller_names")
+    lines = [f"Hello {who}," if who else "Hello,", "", f"Here is your Seller Roadmap for {p['address']}:", "{URL}", "",
+             *[x for x in (a.get("display"), a.get("phone")) if x]]
+    d = json.dumps({"s": f"Your Seller Roadmap: {p['address']}", "b": "\n".join(lines)}).replace("<", "\\u003c")
+    return ("<script data-agent>(function(){var K='cst-agent',q=new URLSearchParams(location.search),on=false;"
+            "if(q.has('agent')){on=q.get('agent')!=='off';try{on?localStorage.setItem(K,'1'):localStorage.removeItem(K);}catch(e){}"
+            "q.delete('agent');var z=q.toString();try{history.replaceState(null,'',location.pathname+(z?'?'+z:'')+location.hash);}catch(e){}}"
+            "else{try{on=localStorage.getItem(K)==='1';}catch(e){}}if(!on||window.self!==window.top)return;"
+            f"var D={d},a=document.createElement('a');a.id='es-agent';a.textContent='Email client';"
+            "a.href='mai'+'lto:?subject='+encodeURIComponent(D.s)+'&body='+encodeURIComponent(D.b.replace('{URL}',location.origin+'/').replace(/\\n/g,'\\r\\n'));"
+            "a.title='Only you see this button';"
+            "a.style.cssText='position:fixed;right:16px;bottom:16px;z-index:6000;padding:13px 22px;border-radius:999px;background:#B59A50;color:#142736;border:2px solid #142736;font:700 16px/1.2 Georgia,serif;text-decoration:none;box-shadow:0 3px 12px rgba(0,0,0,.35)';"
+            "var c=document.createElement('style');c.textContent='@media print{#es-agent{display:none!important}}';document.head.appendChild(c);"
+            # not a direct child of body: the views park body's children off screen
+            "document.querySelector('.es-rmbar').appendChild(a);})();</script>")
 
 
 def range_sales(p):
@@ -142,9 +180,11 @@ def check(r, p, h, out):
     bar = re.search(r'<div class="es-bar es-rmbar es-six">(.*?)</div></div>', h, re.S)
     names = [re.sub(r"<[^>]+>", "", x) for x in re.findall(r"<(?:button|a)\b[^>]*>(.*?)</(?:button|a)>", bar.group(1), re.S)] if bar else []
     import exec_summary as es
-    want = ["Roadmap", "Exec. Summary", "Buyer Portal", "Track Record", "Press Release",
+    want = ["Roadmap", "Buyer Portal", "Track Record", "Press Release",
             f"Contact {(es.contact_agent(p).get('display') or 'Casey Samson').split()[0]}"]
     r.check(names == want, f"LOCK: the top tabs are not {', '.join(want)}: {names}")
+    r.check('class="es-bar es-subbar"' in h and h.count('data-es="1"') == 1, "LOCK: no Detailed Roadmap | Executive Summary switch under the Roadmap tab")
+    r.check("<script data-agent>" in h and h.count(">Email client<") == 0, "LOCK: the Email client button is missing, or shows to the client")
     r.check('id="pr-view"' in h, "LOCK: no frame for the tabs to open in")
     r.check(all(u for _, u, _ in tabs(p)), "LOCK: a tab has no page to open")
     rows, cs, _ = range_sales(p)

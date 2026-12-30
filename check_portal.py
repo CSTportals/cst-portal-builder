@@ -337,7 +337,7 @@ def check_property(path):
         # each sold's DOM and list price; listings only Active, A/C, Pending.
         _sp = (p.get("buyer_portal") or {}).get("sponsor")
         _nocol = [a.get("address") for a in _mm.get("solds") or []
-                  if a.get("dom") is None or not a.get("list")]
+                  if (a.get("dom") is None and not a.get("closed_in")) or not a.get("list")]
         r.check(not _nocol, "Comparable Sales map: no DOM / list price for "
                 + ", ".join(map(str, _nocol)) + " -- those pins cannot be colored",
                 hard=not _sp)
