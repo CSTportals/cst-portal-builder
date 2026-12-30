@@ -32,7 +32,7 @@
   "coming_soon_override": 699000,
   "fallback_override": 650000,
   "deep_override": 600000,
-  "worksheet_note": "CST worksheet dated Wednesday, December 30, 2026 (9211 Zachary, Manassas Park), PL Ferris. Values and the New Listing line are the worksheet's, unchanged. Subdivision row empty (#DIV/0!) and left out; % under contract and success rate show #REF!, so the gauges read the MSS (Prince William County, December 23, 2026: the MSS has no Manassas Park page). On rows that are not main comps 'Sales Price' is our customary value and 'Customary' its gap from list. 9313 Paul Dr: $665,000 is the sale price inside the worksheet's own five-home average ($696,000); Zillow/Redfin show $670,000. 9316 Nancy: worksheet $680,000 used; public sites show $685,000. 9260 Matthew: closed at $654,000 (Zillow, Redfin; in no worksheet average). 9317 Paul's $8,726 assessment is not one (value and gap unusable), left blank. 8035 Station's cancelled rows are earlier listings of the home that sold, 9302 Becky's of the active one. Tax record: 2,426 SF, 11,630 SF lot; worksheet 2,456 and 11,500 used."
+  "worksheet_note": "CST worksheet dated Wednesday, December 30, 2026 (9211 Zachary, Manassas Park), PL Ferris. Values and the New Listing line are the worksheet's, unchanged. Subdivision row empty (#DIV/0!) and left out; % under contract and success rate show #REF!, so the gauges read the MSS (Prince William County, December 23, 2026: the MSS has no Manassas Park page). On rows that are not main comps 'Sales Price' is our customary value and 'Customary' its gap from list. 9313 Paul Dr: $665,000 is the sale price inside the worksheet's own five-home average ($696,000); Zillow/Redfin show $670,000. 9316 Nancy: worksheet $680,000 used; public sites show $685,000. 9260 Matthew: closed at $654,000 (Zillow, Redfin; in no worksheet average). 9317 Paul's $8,726 assessment is not one (value and gap unusable), left blank. 8035 Station's cancelled rows are earlier listings of the home that sold, 9302 Becky's of the active one. Tax record: 2,426 SF, 11,630 SF lot; worksheet 2,456 and 11,500 used. Alerts: Pipestem and backs to major road."
  },
  "comps": {
   "rows": [
@@ -647,5 +647,6 @@
   "Manassas Park High School": 3
  },
  "school_ratings_year": 2026,
- "school_ratings_source": "greatschools.org ratings shown on Redfin and Compass, checked 30 Dec 2026"
+ "school_ratings_source": "greatschools.org ratings shown on Redfin and Compass, checked 30 Dec 2026",
+ "pm_alert": "This home is on a pipestem and backs to a major road, with road noise."
 }
