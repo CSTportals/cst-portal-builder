@@ -3,7 +3,7 @@
  "city": "Vienna",
  "state": "Virginia",
  "state_abbr": "VA",
- "zip": "22182",
+ "zip": "22181",
  "county": "Fairfax County",
  "congestion_fees": true,
  "report_date": "Saturday, September 12, 2026",
@@ -27,7 +27,10 @@
   "customary": 2502212,
   "customary_list": null,
   "premium": 2702388,
-  "preview_override": 2550000
+  "preview_override": 2550000,
+  "coming_soon_override": 2499999,
+  "fallback_override": 2449999,
+  "deep_override": 2399999
  },
  "comps": {
   "rows": [
@@ -85,21 +88,190 @@
  "competition": [
   {
    "status": "Pending",
-   "address": "10301 Forest Maple Rd",
-   "dom": 8,
-   "built": 1997,
-   "sf": 5716,
-   "lot": 76370,
-   "list": 2200000
+   "address": "1613 Chathams Ford Pl",
+   "dom": 88,
+   "built": null,
+   "sf": 4532,
+   "lot": null,
+   "assessment": null,
+   "list": 1799999,
+   "from": "mss"
   },
   {
    "status": "Pending",
-   "address": "1950 Limb Tree Ln",
-   "dom": 12,
-   "built": 1982,
-   "sf": 3801,
-   "lot": 48234,
-   "list": 2000000
+   "address": "2206 Central Ave",
+   "dom": 43,
+   "built": null,
+   "sf": 3900,
+   "lot": null,
+   "assessment": null,
+   "list": 1438888,
+   "from": "mss"
+  },
+  {
+   "status": "Active",
+   "address": "1683 Drewlaine Dr",
+   "dom": 30,
+   "built": null,
+   "sf": 3959,
+   "lot": null,
+   "assessment": null,
+   "list": 1999999,
+   "from": "mss"
+  },
+  {
+   "status": "Active",
+   "address": "8302 Wolftrap Rd",
+   "dom": 34,
+   "built": null,
+   "sf": 3800,
+   "lot": null,
+   "assessment": null,
+   "list": 1574888,
+   "from": "mss"
+  },
+  {
+   "status": "Active",
+   "address": "10900 Hunter Station Rd",
+   "dom": 42,
+   "built": null,
+   "sf": 5935,
+   "lot": null,
+   "assessment": null,
+   "list": 2000000,
+   "from": "mss"
+  },
+  {
+   "status": "Active",
+   "address": "516 Druid Hill Rd NE",
+   "dom": 48,
+   "built": null,
+   "sf": 3982,
+   "lot": null,
+   "assessment": null,
+   "list": 2499000,
+   "from": "mss"
+  },
+  {
+   "status": "Active",
+   "address": "1405 Wolftrap Run Rd",
+   "dom": 65,
+   "built": null,
+   "sf": 4296,
+   "lot": null,
+   "assessment": null,
+   "list": 2690000,
+   "from": "mss"
+  },
+  {
+   "status": "Active",
+   "address": "8419 Overlook St",
+   "dom": 83,
+   "built": null,
+   "sf": 4968,
+   "lot": null,
+   "assessment": null,
+   "list": 2700000,
+   "from": "mss"
+  },
+  {
+   "status": "Active",
+   "address": "2094 Hunters Crest Way",
+   "dom": 122,
+   "built": null,
+   "sf": 7200,
+   "lot": null,
+   "assessment": null,
+   "list": 1999000,
+   "from": "mss"
+  },
+  {
+   "status": "Active",
+   "address": "10217 Cedar Pond Dr",
+   "dom": 156,
+   "built": null,
+   "sf": 7000,
+   "lot": null,
+   "assessment": null,
+   "list": 4125000,
+   "from": "mss"
+  },
+  {
+   "status": "Active",
+   "address": "202 Branch Rd SE",
+   "dom": 191,
+   "built": null,
+   "sf": 5500,
+   "lot": null,
+   "assessment": null,
+   "list": 3300000,
+   "from": "mss"
+  },
+  {
+   "status": "Active",
+   "address": "9311 Talisman Dr",
+   "dom": 195,
+   "built": null,
+   "sf": 4162,
+   "lot": null,
+   "assessment": null,
+   "list": 2099900,
+   "from": "mss"
+  },
+  {
+   "status": "Active",
+   "address": "2368 Hunter Mill Rd",
+   "dom": 265,
+   "built": null,
+   "sf": 7325,
+   "lot": null,
+   "assessment": null,
+   "list": 4549999,
+   "from": "mss"
+  },
+  {
+   "status": "Active",
+   "address": "9116 Leesburg Pike",
+   "dom": 272,
+   "built": null,
+   "sf": 8113,
+   "lot": null,
+   "assessment": null,
+   "list": 3599000,
+   "from": "mss"
+  },
+  {
+   "status": "Pending",
+   "address": "10313 Forest Maple Rd",
+   "dom": 2,
+   "built": null,
+   "sf": 4387,
+   "lot": null,
+   "assessment": null,
+   "list": 2199900,
+   "from": "mss"
+  },
+  {
+   "status": "Active Under Contract",
+   "address": "609 Kingsley Rd SW",
+   "dom": 261,
+   "built": null,
+   "sf": 4980,
+   "lot": null,
+   "assessment": null,
+   "list": 2200000,
+   "from": "mss"
+  },
+  {
+   "status": "Active Under Contract",
+   "address": "1770 Beulah Rd",
+   "dom": 6,
+   "built": null,
+   "sf": 4214,
+   "lot": null,
+   "assessment": null,
+   "list": 1600000,
+   "from": "mss"
   }
  ],
  "notes": [],
@@ -136,32 +308,6 @@
   ],
   "url": "https://buyhunterscrest.netlify.app",
   "deploy_to": "https://buyhunterscrest.netlify.app",
-  "snapshot": {
-   "title": "Market Snapshot",
-   "lede": "Every home 2078 Hunters Crest Way is competing with, and what each one is asking.",
-   "rows": [
-    [
-     "PND",
-     "10301 Forest Maple Rd",
-     8,
-     1997,
-     5716,
-     "",
-     "",
-     2200000
-    ],
-    [
-     "PND",
-     "1950 Limb Tree Ln",
-     12,
-     1982,
-     3801,
-     "",
-     "",
-     2000000
-    ]
-   ]
-  },
   "contacts": {
    "names": "Casey Samson",
    "team": "The Casey Samson Team &middot; Samson Properties",
@@ -389,39 +535,166 @@
     "sale": 2370000,
     "status": "Sold",
     "lat": 38.9371481,
-    "lng": -77.2913478
+    "lng": -77.2913478,
+    "list": 2095000,
+    "dom": 2
    },
    {
     "address": "2207 Aryness Dr",
     "sale": 2160000,
     "status": "Sold",
     "lat": 38.9190164,
-    "lng": -77.3081315
+    "lng": -77.3081315,
+    "list": 2199000,
+    "closed_in": 42
    },
    {
     "address": "10101 Windy Knoll Ln",
     "sale": 1965000,
     "status": "Sold",
     "lat": 38.9537662,
-    "lng": -77.2930573
+    "lng": -77.2930573,
+    "list": 1975000,
+    "orig_list": 1975000,
+    "dom": 13
    }
   ],
   "listings": [
    {
-    "address": "10301 Forest Maple Rd",
+    "address": "1613 Chathams Ford Pl",
     "status": "Pending",
-    "list": 2200000,
-    "dom": 8,
-    "lat": 38.9494337,
-    "lng": -77.3012093
+    "list": 1799999,
+    "dom": 88,
+    "lat": 38.940786,
+    "lng": -77.277047
    },
    {
-    "address": "1950 Limb Tree Ln",
+    "address": "2206 Central Ave",
     "status": "Pending",
+    "list": 1438888,
+    "dom": 43,
+    "lat": 38.901421,
+    "lng": -77.230744
+   },
+   {
+    "address": "1683 Drewlaine Dr",
+    "status": "Active",
+    "list": 1999999,
+    "dom": 30,
+    "lat": 38.925332,
+    "lng": -77.25847
+   },
+   {
+    "address": "8302 Wolftrap Rd",
+    "status": "Active",
+    "list": 1574888,
+    "dom": 34,
+    "lat": 38.905309,
+    "lng": -77.232129
+   },
+   {
+    "address": "10900 Hunter Station Rd",
+    "status": "Active",
     "list": 2000000,
-    "dom": 12,
-    "lat": 38.9280595,
-    "lng": -77.3000592
+    "dom": 42,
+    "lat": 38.926363,
+    "lng": -77.321111
+   },
+   {
+    "address": "516 Druid Hill Rd NE",
+    "status": "Active",
+    "list": 2499000,
+    "dom": 48,
+    "lat": 38.914356,
+    "lng": -77.262138
+   },
+   {
+    "address": "1405 Wolftrap Run Rd",
+    "status": "Active",
+    "list": 2690000,
+    "dom": 65,
+    "lat": 38.943694,
+    "lng": -77.259193
+   },
+   {
+    "address": "8419 Overlook St",
+    "status": "Active",
+    "list": 2700000,
+    "dom": 83,
+    "lat": 38.89745,
+    "lng": -77.236817
+   },
+   {
+    "address": "2094 Hunters Crest Way",
+    "status": "Active",
+    "list": 1999000,
+    "dom": 122,
+    "lat": 38.926347,
+    "lng": -77.312861
+   },
+   {
+    "address": "10217 Cedar Pond Dr",
+    "status": "Active",
+    "list": 4125000,
+    "dom": 156,
+    "lat": 38.926918,
+    "lng": -77.301297
+   },
+   {
+    "address": "202 Branch Rd SE",
+    "status": "Active",
+    "list": 3300000,
+    "dom": 191,
+    "lat": 38.905155,
+    "lng": -77.256828
+   },
+   {
+    "address": "9311 Talisman Dr",
+    "status": "Active",
+    "list": 2099900,
+    "dom": 195,
+    "lat": 38.917663,
+    "lng": -77.2684
+   },
+   {
+    "address": "2368 Hunter Mill Rd",
+    "status": "Active",
+    "list": 4549999,
+    "dom": 265,
+    "lat": 38.908418,
+    "lng": -77.303083
+   },
+   {
+    "address": "9116 Leesburg Pike",
+    "status": "Active",
+    "list": 3599000,
+    "dom": 272,
+    "lat": 38.947987,
+    "lng": -77.260036
+   },
+   {
+    "address": "10313 Forest Maple Rd",
+    "status": "Pending",
+    "list": 2199900,
+    "dom": 2,
+    "lat": 38.949616,
+    "lng": -77.301515
+   },
+   {
+    "address": "609 Kingsley Rd SW",
+    "status": "Active Under Contract",
+    "list": 2200000,
+    "dom": 261,
+    "lat": 38.885806,
+    "lng": -77.263679
+   },
+   {
+    "address": "1770 Beulah Rd",
+    "status": "Active Under Contract",
+    "list": 1600000,
+    "dom": 6,
+    "lat": 38.928207,
+    "lng": -77.273004
    }
   ],
   "note": "24 Nov 2026: geocoded; comp DOM/list not on file (plain Sold pins)."
@@ -445,6 +718,7 @@
   "If you want $2.55M, ask for $2.5M.",
   "If you want $2.5M, ask $2.45M."
  ],
- "competition_source": "CST worksheet, September 12, 2026",
- "competition_summary": false
+ "competition_source": "Vienna Luxury Market Snapshot, week of December 23, 2026 (replaces the September 12 worksheet rows: 10301 Forest Maple sold $2,179,200, 1950 Limb Tree sold $1,900,000)",
+ "competition_summary": false,
+ "comp_dom_source": "Abbey Oak: list $2,095,000, 2 days, homes.com and MLS page, 30 Dec 2026. Aryness: listed Apr 30 2026 at $2,199,000, closed Jun 11; days to contract not published. Windy Knoll: 2159 Bonaventure worksheet."
 }
