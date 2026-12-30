@@ -148,6 +148,29 @@ def apply(p, out):
     return done
 
 
+def buyer_wanted(p):
+    """Another agent's Buyer Portal opens under the Roadmap's folders, so it keeps the same rule (first 9211 Zachary
+    Ct, 30 Dec 2026). Portals of homes without the folders are as they were: Casey has not said."""
+    import top_tabs
+    return wanted(p) and top_tabs.on(p)
+
+
+def apply_buyer(p, out):
+    """The Buyer Portal's folder: no caseysamson.com menu, no link to another home's portal."""
+    if not buyer_wanted(p):
+        return []
+    out, own, done = Path(out), _own(p), []
+    for f in sorted(out.glob("*.html")):
+        h = f.read_text(encoding="utf-8")
+        n = re.sub(r'<nav class="sh-nav">.*?</nav>', "", h, flags=re.S)
+        n = re.sub(r'\s*<a\b[^>]*>See a completed Buyer Portal.*?</a>', "", n, flags=re.S)
+        n = clean(n, own)
+        if n != h:
+            f.write_text(n, encoding="utf-8")
+            done.append(f.name)
+    return done + [f.name for f in sorted(out.glob("*.pdf")) if clean_pdf(f, own)]
+
+
 def left(p, out):
     """{file: what is left} for check_portal."""
     out, own, bad = Path(out), _own(p), {}

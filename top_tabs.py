@@ -9,6 +9,7 @@ The first is the Roadmap itself, in two views; the next three open under the bar
 the Press Release's frame (exec_summary.PRESS_VIEW), so the tabs stay. Contact
 goes to the agent's contact info at the foot, as on 26110 Jawaher. The Track
 Record page is written into the site by build()."""
+import datetime
 import html as _html
 import re
 from pathlib import Path
@@ -60,8 +61,26 @@ def head_css():
     return es.CSS[a:b] + "@media (max-width:700px){" + es.CSS[m:n] + "}" + UNI
 
 
+NEW_FROM = datetime.date(2026, 12, 30)
+
+
 def on(p):
-    return bool(p.get("top_tabs"))
+    """"top_tabs" on the property decides; without it, every new listing whose report_date is 30 Dec 2026 or later
+    has the folders, another agent's included. Casey that day, of 9211 Zachary Ct (Ferris Eways), built like 26110
+    Jawaher: "this is an old roadmap no folders for buyer portal or email"."""
+    if "top_tabs" in p:
+        return bool(p["top_tabs"])
+    import exec_summary as es
+    try:
+        d = datetime.datetime.strptime(str(p.get("report_date") or ""), "%A, %B %d, %Y").date()
+    except ValueError:
+        return False
+    return d >= NEW_FROM and es.new_listing(p) and not p.get("sample") and bool((p.get("buyer_portal") or {}).get("url"))
+
+
+def no_band(p):
+    """These homes have no "Our Standard" band."""
+    return bool(p.get("no_standard_band", on(p)))
 
 
 def _two(a, b):
@@ -163,6 +182,7 @@ def track_page(p):
     tiles.append((round(sum(dom) / len(dom)), "average days on market"))
     body = "".join(f'<tr><td>{r["addr"]}, {r["city"]}</td><td>{r["orig"]}</td><td>{r["sale"]}</td>'
                    f'<td class="{"up" if r["over"] > 0 else "no"}">{m(r["over"])}</td><td>{r["dom"]}</td></tr>' for r in rows)
+    import exec_summary as es   # another agent's page carries that agent's name in its header
     return f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>CST Track Record, {short(cs - span)} to {short(cs + span)}</title>
 <style>@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,500&display=swap');
@@ -174,7 +194,7 @@ table{{width:100%;border-collapse:collapse;margin-top:18px;font-size:15px}}td,th
 td:first-child,th:first-child{{text-align:left}}th{{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#8A6A2E;border-bottom:2px solid #A5813B}}
 .up{{color:#7a5c22;font-weight:700}}.no{{color:#767676}}.src{{font-size:13px;color:#666;margin:12px 0 0}}
 @media(max-width:600px){{main{{padding:16px 10px 26px}}.t{{grid-template-columns:1fr 1fr}}table{{font-size:12px}}td,th{{padding:7px 3px}}th{{font-size:10px;letter-spacing:0}}}}
-</style></head><body>{head_html(p, "The Casey Samson Team &middot; Track Record", "CST Track Record", f"{short(cs - span)} to {short(cs + span)}", "by list price", f"Every CST sale listed within {gimmicks_pdf.TRACK_PCT}% of the ${cs:,} Coming Soon price")}
+</style></head><body>{es.pl_block(p, head_html(p, "The Casey Samson Team &middot; Track Record", "CST Track Record", f"{short(cs - span)} to {short(cs + span)}", "by list price", f"Every CST sale listed within {gimmicks_pdf.TRACK_PCT}% of the ${cs:,} Coming Soon price"))}
 <main><div class="t">{"".join(f"<div><b>{a}</b><span>{b}</span></div>" for a, b in tiles)}</div>
 <table><thead><tr><th>Home</th><th>List Price</th><th>Sale Price</th><th>Over List</th><th>DOM</th></tr></thead><tbody>{body}</tbody></table>
 <p class="src">{period.rstrip(".")}. Sorted by list price. Source: MLS Bright.</p></main></body></html>"""
@@ -201,6 +221,9 @@ def check(r, p, h, out):
     r.check('class="es-bar es-subbar"' in h and h.count('data-es="1"') == 1, "LOCK: no Detailed Roadmap | Executive Summary switch under the Roadmap tab")
     r.check('id="pr-view"' in h, "LOCK: no frame for the tabs to open in")
     r.check(all(u for _, u, _ in tabs(p)), "LOCK: a tab has no page to open")
+    got = re.findall(r'<a class="es-press" href="([^"]*)"', bar.group(1)) if bar else []
+    r.check(len(got) == 3 and [_html.unescape(u) for u in got[:2]] == [u for _, u, _ in tabs(p)[:2]],
+            f"LOCK: the Buyer Portal or Track Record folder opens the wrong page: {got}")
     rows, cs, _ = range_sales(p)
     t = (Path(out) / TRACK).read_text() if (Path(out) / TRACK).exists() else ""
     r.check(t and t.count("<tr><td>") == len(rows), "LOCK: the Track Record page does not hold the range's sales")

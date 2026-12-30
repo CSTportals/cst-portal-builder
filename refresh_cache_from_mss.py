@@ -169,6 +169,10 @@ def main():
         old = e.get("stats") or {}
         if mssed and not st.get("uc_30"):
             old.pop("uc_30", None)   # never carry last week's share over a week with no new listings
+        if slug == "Prince_William_County_Market_Snapshot" and not st.get("under_contract"):
+            # Its page has said "% Under Contract: Not available" since 9 Dec 2026; the 22% shown until
+            # 30 Dec was the 2 Dec page's. Show no share rather than an old one.
+            old.pop("under_contract", None)
         old.update(st)
         e["stats"] = old
         if head:

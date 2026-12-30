@@ -6021,7 +6021,7 @@ def build_roadmap(p, s, out):
                     ".rm-std-f{text-align:center;color:#F3EBDC;font:italic 18px Georgia,serif;margin:20px auto 0;max-width:760px}"
                     ".rm-std-f b{color:#E9C77B;font-style:normal;font-size:22px}"
                     "@media(max-width:600px){.rm-std-h .t{font-size:12px;letter-spacing:.18em}.rm-std-f{font-size:15px}}</style>")
-        if p.get("no_standard_band"):
+        if __import__("top_tabs").no_band(p):
             rm_facts = ""   # Casey, 29 Dec 2026 (200 Tapawingo): "remove from header so everything looks uniform"
         _subj4 = _facts[:4]
         # Casey, 27 Nov 2026: "Add 5th index bring up Money at Risk" -- the
@@ -6203,6 +6203,9 @@ def build_roadmap(p, s, out):
         _ps_read = (f"The {_mname} leans toward sellers, but only <b>{_mk.get('under_contract') or '&mdash;'}</b> of its homes are "
                     f"under contract and <b>{_mk.get('uc_30') or '&mdash;'}</b> of the last 30 days&rsquo; listings went under contract. "
                     f"An aggressive position needs both in the green (60% and 40%), so the strategy stays <b>conservative</b>.")
+        if not _mk.get("under_contract"):      # the market's page gives no share of all homes (Prince William County)
+            _ps_read = (f"The {_mname} leans toward sellers: <b>{_mk.get('uc_30') or '&mdash;'}</b> of the last 30 days&rsquo; listings "
+                        f"went under contract. The share of all homes under contract is not available, so the strategy stays <b>conservative</b>.")
     elif _mk.get("team_set"):
         _ps_read = (f"{'Sellers hold the advantage in' if 'seller' in (_mk.get('control') or '').lower() else 'Buyers control'} the {_mname}, "
                     f"and the CST Pricing Team has set {'an' if _post[:1] in 'aeiou' else 'a'} <b>{_post}</b> position for this home, "
@@ -10560,6 +10563,10 @@ def main():
             except Exception as _e:
                 print(f"\n  !! flier PDF not printed: {_e}")
     if not args.no_pdf:
+        import exec_summary as _esn             # the worksheet's Alert prints in the Roadmap PDF too
+        _rmf = out / f'{p["prefix"]}_Roadmap.html'
+        if _esn.evaluator_note(p):
+            _rmf.write_text(_esn.add_evaluator_note(p, _rmf.read_text()))
         render_pdfs(out, p["prefix"])
         # Casey, 9 Dec 2026: Gimmicks vs. Successful Strategies for every listing.
         try:
@@ -10630,7 +10637,7 @@ def main():
     _nh1.apply_dir(out)
     # Casey, 14 Nov 2026: "Save to my phone" / "Text me this link" bar on the
     # seller index and the Roadmap. On by default; off on the Sample.
-    if p.get("bookmark_pill") or p.get("save_bar", not p.get("sample")) and "samplesellerportal" not in (p.get("portal_url") or ""):
+    if p.get("bookmark_pill", __import__("top_tabs").on(p)) or p.get("save_bar", not p.get("sample")) and "samplesellerportal" not in (p.get("portal_url") or ""):
         try:
             import bookmark as _bm
             _bm.apply(out, p, seller_host(p) or p.get("portal_url"), note=note)

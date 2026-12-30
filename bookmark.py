@@ -151,7 +151,7 @@ def apply(out, p, url, note=print):
         what = "Seller Portal" if f.name == "index.html" else "Seller Roadmap"
         bar = BAR.format(what=what, url=json.dumps(page), name=json.dumps(short),
                          slug=json.dumps(p["prefix"]))
-        pill = p.get("bookmark_pill")
+        pill = p.get("bookmark_pill", __import__("top_tabs").on(p))
         if pill:
             bar = PILL
         h = h.replace("</head>", f"<!--cst-save-head-->{head}{'' if pill else CSS}<!--/cst-save-head-->\n</head>", 1)

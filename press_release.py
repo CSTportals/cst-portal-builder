@@ -146,7 +146,7 @@ def write(p, out):
 
 def point_tab(h):
     """A Roadmap page with its Press Release tab on the home's own copy."""
-    return re.sub(r'(<a class="es-press" href=")[^"]*', r"\g<1>" + PAGE, h)
+    return re.sub(r'(<a class="es-press" href=")[^"]*(?=" data-hash="#press-release")', r"\g<1>" + PAGE, h)   # not the other folders
 
 
 def _files(site):

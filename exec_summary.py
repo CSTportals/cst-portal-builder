@@ -390,16 +390,33 @@ def evaluator_note(p):
     intalics "Evaluator Notes"" and the home's own text. Only on a property
     with "evaluator_notes"; for the seller, so never on the Buyer Portal."""
     t = p.get("evaluator_notes")
-    return (f'<p class="ev-note" style="margin:18px auto 0;text-align:center;font-size:16px;line-height:1.5">'
-            f'<b><i>Evaluator Notes:</i></b> {_e(t)}</p>') if t else ""
+    return pm_alert(p) + ("" if not t else f'<p class="ev-note" style="margin:18px auto 0;text-align:center;font-size:16px;line-height:1.5">'
+            f'<b><i>Evaluator Notes:</i></b> {_e(t)}</p>')
+
+
+def pm_alert(p):
+    """The pricing worksheet's Alerts line, under Authenticated Values. Casey, 30 Dec 2026 (9211 Zachary): "alert I
+    had in roadmap about pipestem and road noise needs to appear under or over Authenticated value". "pm_alert" on
+    the property states the facts, no dollar effect; for the seller, so never on the Buyer Portal. Nothing to do
+    with the Competition Alert, which is on hold."""
+    t = p.get("pm_alert")
+    return (f'<p class="ev-note" data-pm-alert="1" style="margin:18px auto 0;max-width:640px;padding:10px 16px;border:2px solid #9E1B1B;'
+            f'text-align:center;font-size:16px;line-height:1.5;color:#142736"><b style="color:#9E1B1B">Alert:</b> {_e(t)}</p>') if t else ""
 
 
 def add_evaluator_note(p, h):
     """The note under the value cards on the Detailed Roadmap."""
     h = re.sub(r'<p class="ev-note".*?</p>', "", h, flags=re.S)
-    m = re.search(r'<div class="values-grid" id="s-css-values-grid">', h)
+    m = re.search(r'<div class="values-grid"[^>]*>', h)
     e = m and evaluator_note(p) and re.compile(VALS_END, re.S).search(h, m.end())
     k = e and e.start() + len("</div>")
+    if m and evaluator_note(p):            # the end of the value cards, whatever follows them (the PDF's page too)
+        depth = 0
+        for t in re.finditer(r"<(/?)div\b", h[m.start():]):
+            depth += -1 if t.group(1) else 1
+            if depth == 0:
+                e, k = t, h.index(">", m.start() + t.start()) + 1
+                break
     return h[:k] + evaluator_note(p) + h[k:] if e else h
 
 
@@ -1149,7 +1166,7 @@ def apply(p, out):
             continue
         h = h[:m.end()] + "\n" + block + h[m.end():]
         h = small_hero(p, h, "rm-hero", header_html(p, "Seller Roadmap"))
-        if p.get("no_standard_band"):
+        if __import__("top_tabs").no_band(p):
             import bookmark
             h = bookmark.under_header(h)
         import agent_links
@@ -1160,7 +1177,7 @@ def apply(p, out):
     full = out / f"{p['prefix']}_Full_Roadmap.html"
     if done and full.exists():
         h = full.read_text(encoding="utf-8")
-        full.write_text(small_hero(p, h, "rm-hero", header_html(p, "Seller Roadmap")), encoding="utf-8")
+        full.write_text(small_hero(p, add_evaluator_note(p, h), "rm-hero", header_html(p, "Seller Roadmap")), encoding="utf-8")
     if done:
         import top_tabs
         import client_email

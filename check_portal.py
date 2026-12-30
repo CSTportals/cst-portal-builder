@@ -383,6 +383,7 @@ def check_property(path):
                 f"{'recovery ' if rec else ''}Roadmap sections are out of "
                 "order: " + " / ".join(x.replace("&trade;", "") for x in got))
         lock_agent_links(r, p, h)
+        lock_pm_alert(r, p, h)
         if 'class="es-press"' in h:
             import press_release as _pr
             r.check(_pr.STAMPED.search(h), "LOCK: no build date, so new press releases would miss this Roadmap (press_release.stamp)")
@@ -584,7 +585,12 @@ def lock_new_listing(r, p, h, secs):
     r.check('class="rmm"' in c, "LOCK: comps have no Comparable Sales map")
     r.check("cmi-card" in c, "LOCK: comps have no gauges")
     # Casey, 12 Dec 2026: three gauges under the comps, side by side.
+    # 30 Dec 2026: a market whose own page gives no share ("% Under Contract: Not available", Prince William
+    # County) has two gauges; an old share is never shown in its place.
+    _st = ((json.loads(__import__("market_freeze").src("market_cache.json").read_text()).get((p.get("market") or {}).get("slug") or "") or {}).get("stats") or {})
     for g in ("Success Rate", "% of Homes Under Contract", "Average Days on Market"):
+        if g.startswith("%") and _st and not _st.get("under_contract"):
+            continue
         r.check(g in c, f"LOCK: comps gauges are missing {g}")
     # Authenticated Values = the worksheet
     v = p.get("values") or {}
@@ -675,6 +681,19 @@ def lock_exec_summary(r, p, h):
                     r.check(money(rec[k]) in e, f"LOCK: Executive Summary does not show {lab} {money(rec[k])}")
 
 
+def lock_pm_alert(r, p, h):
+    """Casey, 30 Dec 2026: the worksheet's Alerts line shows under Authenticated Values, on both views."""
+    import html as _h
+    b = HERE / "output" / f"{p['prefix']}_Buyer" / "index.html"
+    if p.get("pm_alert"):
+        n = 2 if 'id="es-view"' in h else 1
+        r.check(h.count('data-pm-alert="1"') == n and h.count(_h.escape(str(p["pm_alert"]))) >= n,
+                "LOCK: the worksheet's Alert is not under Authenticated Values on every view")
+        r.check(not b.exists() or "data-pm-alert" not in b.read_text(encoding="utf-8"), "LOCK: the Alert is on the Buyer Portal")
+    elif "alerts:" in str((p.get("values") or {}).get("worksheet_note") or "").lower():
+        r.check(False, 'LOCK: the worksheet has an Alerts line; put it in "pm_alert"')
+
+
 def lock_agent_links(r, p, h):
     """Casey, 28 Dec 2026: "Roadmaps from Casey Samson can have all links but
     no one else" -- no CST or A-listers site on another agent's Roadmap."""
@@ -686,6 +705,10 @@ def lock_agent_links(r, p, h):
     out = HERE / "output" / p["prefix"]
     for f, what in agent_links.left(p, out).items():
         r.check(False, f"LOCK: {f} sends the client to a CST site: {', '.join(what)}")
+    if agent_links.buyer_wanted(p):   # it opens under the Roadmap's folders
+        b = HERE / "output" / f"{p['prefix']}_Buyer"
+        for f, what in (agent_links.left(p, b) if b.exists() else {}).items():
+            r.check(False, f"LOCK: Buyer Portal {f} sends the client to a CST site: {', '.join(what)}")
     if 'class="es-press"' in h:
         r.check(f'class="es-press" href="{_pr.PAGE}"' in h, "LOCK: the Press Release tab does not open the Roadmap's own copy")
         t = (out / _pr.PAGE).read_text(encoding="utf-8") if (out / _pr.PAGE).exists() else ""

@@ -61,3 +61,10 @@ source of truth for the CST portal builder.
   (mss_counts.json), never the worksheet's homes; counts that do not make the percentage are left off.
 - Track record range (Casey, 30 Dec 2026): CST sales listed from 20% below to 20% above the home's Coming Soon price
   (gimmicks_pdf.track_span), from the whole track record. Replaces "within $300K".
+- Folder tabs (Casey, 30 Dec 2026): every new listing with a report_date of 30 Dec 2026 or later, private label included, gets
+  200 Tapawingo's folders (Roadmap with its Detailed | Executive Summary switch, Buyer Portal, Track Record, Press Release,
+  Contact) by default; "top_tabs": true / false on the property overrides it (top_tabs.on). An agent's Buyer Portal then
+  has no caseysamson.com menu and no CST links either (agent_links.apply_buyer; LOCK-checked).
+- The pricing worksheet's Alerts line (Casey, 30 Dec 2026): put it on the property as "pm_alert", a sentence of the facts with no
+  dollar effect, and copy the line into worksheet_note ("Alerts: ..."). It shows under Authenticated Values on the Roadmap and
+  the Executive Summary, never on the Buyer Portal (LOCK). No line, nothing shows.
