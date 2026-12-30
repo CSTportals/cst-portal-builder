@@ -12,7 +12,12 @@ weekly_refresh.py rewrites the page and the picture on Thursdays.
 Casey, same day: "I do roadmaps for me and PL When I send agent the web address they should have ability to email
 but when they send to client the client should not see email" -- the agent gets the address ending in ?agent, and
 the email always carries the plain one. Another agent's email is in that agent's name and links to the press
-release copy on their own Roadmap (agent_links.py). A market without the two windows (new homes) keeps the
+release copy on their own Roadmap (agent_links.py).
+
+"realtor_email": true (200 Tapawingo; Casey, same day: its Roadmap is "shown on Samsonstats page Private to realtors.
+Can we have a email link on that one too", then "For that one, put "agent name" "agent signature"): a second page and
+Executive Summary picture that say Agent Name and Agent Signature, with no seller names. Its button shows only where
+the Roadmap stands inside that site (top_tabs.REALTOR_HOSTS). A market without the two windows (new homes) keeps the
 plain email draft."""
 import html
 import json
@@ -22,6 +27,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 PRESS = "https://cstmarketupdate.netlify.app/press-release"   # always the newest one; another agent's Roadmap uses its own copy
 PAGE, PICTURE, EXEC = "client_email.html", "press_release_picture.jpg", "executive_summary_picture.jpg"
+REALTOR_PAGE, REALTOR_EXEC = "client_email_realtor.html", "executive_summary_picture_realtor.jpg"
 FADE = """(fade)=>{const d=document,m=d.querySelector('main'),h=m.querySelector('h2');
  d.querySelectorAll('.act,#done').forEach(e=>e.remove());d.body.style.background='#fff';d.querySelector('.top').style.paddingTop='6px';
  const end=h?h.getBoundingClientRect().top:700,H=Math.round(Math.min(end,1000)+fade);
@@ -83,25 +89,27 @@ def data(p):
     return {"week": f"Week of {info['date']}", "market": m, "state": s or None}
 
 
-def page(p):
-    """The page's HTML, or "" where the home keeps the plain draft."""
+def page(p, realtor=False):
+    """The page's HTML, or "" where the home keeps the plain draft. realtor: the one with Agent Name and Agent Signature."""
     import build_portal
     import exec_summary as es
     d = data(p)
     if not d:
         return ""
-    d["own"] = {k: v for k, v in (p.get("client_email") or {}).items() if k != "note"} or None     # {subject, client, top: [paragraphs], link, next, close, sign}, or None
+    d["own"] = None if realtor else {k: v for k, v in (p.get("client_email") or {}).items() if k != "note"} or None     # {subject, client, top: [paragraphs], link, next, close, sign}, or None
     import agent_links
     import private_label
     host = (build_portal.seller_host(p) or "").rstrip("/")
     pl = private_label.resolve(dict(p)).get("private_label") if agent_links.wanted(p) else None
     d["company"] = (pl.get("team_name") or pl.get("office") or "") if pl else "The Casey Samson Team"
+    if realtor:
+        d["company"], d["by"] = "Agent Signature", "Agent Name"
     d["press"] = f"{host}/press_release.html" if pl else PRESS
     h = (HERE / "templates" / "Client_Email.html").read_text(encoding="utf-8")
-    for k, v in (("ADDRESS", p["address"]), ("AGENT", es.contact_agent(p).get("display") or "Casey Samson"),
-                 ("CLIENT", (d["own"] or {}).get("client") or p.get("seller_names") or ""), ("ROADMAP", host + "/")):
+    for k, v in (("ADDRESS", p["address"]), ("AGENT", "Agent Name" if realtor else es.contact_agent(p).get("display") or "Casey Samson"),
+                 ("CLIENT", "" if realtor else (d["own"] or {}).get("client") or p.get("seller_names") or ""), ("ROADMAP", host + "/")):
         h = h.replace("{{" + k + "}}", html.escape(v))
-    return h.replace("{{PICTURE}}", PICTURE).replace("{{EXEC}}", EXEC).replace("{{DATA}}", json.dumps(d).replace("<", "\\u003c"))
+    return h.replace("{{PICTURE}}", PICTURE).replace("{{EXEC}}", REALTOR_EXEC if realtor else EXEC).replace("{{DATA}}", json.dumps(d).replace("<", "\\u003c"))
 
 
 def picture(fresh=False, p=None):
@@ -129,7 +137,7 @@ def picture(fresh=False, p=None):
     return f.read_bytes()
 
 
-def exec_picture(p, out):
+def exec_picture(p, out, realtor=False):
     """The Executive Summary down to its first section, fading out as the prices begin, from the built Roadmap."""
     from playwright.sync_api import sync_playwright
     with sync_playwright() as w:
@@ -138,6 +146,8 @@ def exec_picture(p, out):
         g.goto((Path(out) / f"{p['prefix']}_Roadmap.html").resolve().as_uri() + "#executive-summary", wait_until="load")
         g.evaluate("document.fonts.ready")
         g.wait_for_timeout(800)
+        if realtor:
+            g.evaluate("""()=>{const q=s=>document.querySelector('#es-view '+s);q('.es-eye').textContent='Gold Standard';q('.es-by').textContent='Prepared by Agent Name'}""")
         box = g.evaluate("""()=>{const d=document,p=d.querySelector('#es-view .es-page'),v=p.querySelector('.es-vals'),
           r=p.getBoundingClientRect(),t=r.top+scrollY,H=Math.round(v.getBoundingClientRect().top-r.top+150),
           e=d.createElement('div');d.querySelectorAll('.es-bar,#es-agent').forEach(x=>x.style.visibility='hidden');
@@ -145,7 +155,7 @@ def exec_picture(p, out):
           p.appendChild(e);return {x:r.left+scrollX,y:t,width:r.width,height:H}}""")
         shot = g.screenshot(type="jpeg", quality=84, clip=box, full_page=True)
         b.close()
-    (Path(out) / EXEC).write_bytes(shot)
+    (Path(out) / (REALTOR_EXEC if realtor else EXEC)).write_bytes(shot)
     return shot
 
 
@@ -156,7 +166,11 @@ def build(p, out):
     (Path(out) / PAGE).write_text(h, encoding="utf-8")
     (Path(out) / PICTURE).write_bytes(picture(p=p))
     exec_picture(p, out)
-    return [PAGE, PICTURE, EXEC]
+    if not p.get("realtor_email"):
+        return [PAGE, PICTURE, EXEC]
+    (Path(out) / REALTOR_PAGE).write_text(page(p, True), encoding="utf-8")
+    exec_picture(p, out, True)
+    return [PAGE, PICTURE, EXEC, REALTOR_PAGE, REALTOR_EXEC]
 
 
 def check(r, p, h, out):
@@ -169,6 +183,12 @@ def check(r, p, h, out):
         r.check(t == page(p) and all((Path(out) / f).exists() for f in (PICTURE, EXEC)),
                 "LOCK: the client email page or one of its pictures is missing or not this home's current figures")
         r.check(h.count(PAGE) == 1, "LOCK: the client email page is linked where a client could see it")
+        if p.get("realtor_email"):
+            m = Path(out) / REALTOR_PAGE
+            t2 = m.read_text(encoding="utf-8") if m.exists() else ""
+            r.check(t2 == page(p, True) and (Path(out) / REALTOR_EXEC).exists() and h.count(REALTOR_PAGE) == 1 and not agent_links.wanted(p)
+                    and not re.search(r"casey ?samson", t2, re.I) and not (p.get("seller_names") and p["seller_names"] in t2),
+                    "LOCK: the realtors' email page is missing, out of date, or names Casey or the sellers")
         if agent_links.wanted(p):
             r.check(not re.search(r"cst(?:snapshot|marketupdate)|casey ?samson|a-?listers", t, re.I),
                     "LOCK: another agent's client email names Casey or a CST site")

@@ -151,7 +151,7 @@ function why(m) {                                     // a part that is not true
 function drawChart(m, state, agent, client) {
   var W = 1200, K = 1.125, F = '"Playfair Display",Georgia,serif', NAVY = '#142736', GOLD = '#94743c', LINE = '#B59A50';
   var cv = document.createElement('canvas'), x = cv.getContext('2d'), ctl = control(m), wv = m.state === 'WV', lines = [], l = '';
-  var by = (client ? 'Prepared for ' + client : '') + (agent ? (client ? ' by ' : 'Prepared by ') + agent + ', ' + CONFIG.company : '');
+  var by = (client ? 'Prepared for ' + client : '') + (agent ? (client ? ' by ' : 'Prepared by ') + agent + (DATA.by ? '' : ', ' + CONFIG.company) : '');
   x.font = '26px ' + F; why(m).split(' ').forEach(function (s) { var q = l ? l + ' ' + s : s; if (x.measureText(q).width > W - 140 && l) { lines.push(l); l = s; } else l = q; }); if (l) lines.push(l);
   var H = 1095 + (ctl ? 52 : 0) + (by ? 48 : 0) + lines.length * 36 + (wv ? 34 : 0);
   cv.width = Math.round(W * K); cv.height = Math.round(H * K); x.setTransform(K, 0, 0, K, 0, 0);

@@ -102,6 +102,9 @@ new MutationObserver(s).observe(b,{attributes:true,attributeFilter:['class']});
 document.addEventListener('DOMContentLoaded',s);window.addEventListener('resize',t);window.addEventListener('load',t);t();})();</script>"""
 
 
+REALTOR_HOSTS = r"^https:\/\/(www\.)?(cstmarketupdate\.netlify\.app|(samsonstats|samsonsnapshot|cstsnapshot)\.com)(\/|$)"
+
+
 def email_client(p):
     """Casey, 30 Dec 2026: "I need some thing that allows me to have an email client button that when the client
     sees it it disappears". Opening the Roadmap once with ?agent on its address turns the button on in that
@@ -113,16 +116,22 @@ def email_client(p):
     import exec_summary as es
     a = es.contact_agent(p)
     who = p.get("seller_names")
+    # inside the realtors' section of SamsonStats: always on, and it opens the page with Agent Name and Agent Signature
+    realtor = bool(p.get("realtor_email") and client_email.data(p))
+    inside = ("var R=false;try{R=window.self!==window.top&&/" + REALTOR_HOSTS + "/.test((location.ancestorOrigins||[])[0]||document.referrer);}catch(e){}"
+              if realtor else "")
+    stop = "if(!R&&(!on||window.self!==window.top))return;" if realtor else "if(!on||window.self!==window.top)return;"
     lines = [f"Hello {who}," if who else "Hello,", "", f"Here is your Seller Roadmap for {p['address']}:", "{URL}", "",
              *[x for x in (a.get("display"), a.get("phone")) if x]]
     d = json.dumps({"s": f"Your Seller Roadmap: {p['address']}", "b": "\n".join(lines),
-                    "p": client_email.PAGE if client_email.data(p) else ""}).replace("<", "\\u003c")
+                    "p": client_email.PAGE if client_email.data(p) else "",
+                    **({"r": client_email.REALTOR_PAGE} if realtor else {})}).replace("<", "\\u003c")
     return ("<script data-agent>(function(){var K='cst-agent',q=new URLSearchParams(location.search),on=false;"
             "if(q.has('agent')){on=q.get('agent')!=='off';try{on?localStorage.setItem(K,'1'):localStorage.removeItem(K);}catch(e){}"
             "q.delete('agent');var z=q.toString();try{history.replaceState(null,'',location.pathname+(z?'?'+z:'')+location.hash);}catch(e){}}"
-            "else{try{on=localStorage.getItem(K)==='1';}catch(e){}}if(!on||window.self!==window.top)return;"
+            "else{try{on=localStorage.getItem(K)==='1';}catch(e){}}" + inside + stop +
             f"var D={d},a=document.createElement('a');a.id='es-agent';a.textContent='Email client';"
-            "if(D.p){a.href=D.p;a.target='_blank';}else a.href='mai'+'lto:?subject='+encodeURIComponent(D.s)+'&body='+encodeURIComponent(D.b.replace('{URL}',location.origin+'/').replace(/\\n/g,'\\r\\n'));"
+            + ("if(R)D.p=D.r;" if realtor else "") + "if(D.p){a.href=D.p;a.target='_blank';}else a.href='mai'+'lto:?subject='+encodeURIComponent(D.s)+'&body='+encodeURIComponent(D.b.replace('{URL}',location.origin+'/').replace(/\\n/g,'\\r\\n'));"
             "a.title='Only you see this button';"
             "a.style.cssText='position:fixed;right:16px;bottom:16px;z-index:6000;padding:13px 22px;border-radius:999px;background:#B59A50;color:#142736;border:2px solid #142736;font:700 16px/1.2 Georgia,serif;text-decoration:none;box-shadow:0 3px 12px rgba(0,0,0,.35)';"
             "var c=document.createElement('style');c.textContent='@media print{#es-agent{display:none!important}}';document.head.appendChild(c);"
