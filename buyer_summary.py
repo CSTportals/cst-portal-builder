@@ -258,14 +258,10 @@ TIGHT = """
 }"""
 
 
-# Same switch as the Roadmap's, but the summary is the default view: the
-# detail view has its own hash (#buyer-portal-detail) so links can open it.
-JS = (es.JS
-      .replace("history.replaceState(null,'',on?'#executive-summary':location.pathname+location.search)",
-               "history.replaceState(null,'',on?location.pathname+location.search:'#buyer-portal-detail')")
-      .replace("if(/executive-summary/.test(location.hash))set(true,false);",
-               "set(!/buyer-portal-detail|^#(?!buyer-summary)[A-Za-z]/.test(location.hash),false);"))
-assert "buyer-portal-detail" in JS and "executive-summary" not in JS
+# The Roadmap's switch, order and default. Casey, 30 Dec 2026: "Make the two subfolders sync Detailed first as
+# default, Summary second. They should both be the same" (it opened on the summary until then). The summary has
+# its own hash (#buyer-summary); older #buyer-portal-detail links open the detailed view, as anything else does.
+JS = es.JS.replace("executive-summary", "buyer-summary")
 
 
 def summary_html(p, h, homes=True, dist=0):
@@ -274,11 +270,10 @@ def summary_html(p, h, homes=True, dist=0):
                               values_html(p)) if x)
     pg2 = "".join(x for x in (upgrades_html(b), loves_html(b), distances_html(b, dist),
                               contact_html(p, b, h)) if x)
-    # Casey, 21 Dec: the Buyer Portal opens on the Buyer Summary; the full
-    # portal is the other tab, "Buyer Portal Detail".
-    bar = ('<div class="es-bar"><div class="es-tabs" role="group" aria-label="Portal view">'
-           '<button type="button" data-es="1" aria-pressed="true">Buyer Summary</button>'
-           '<button type="button" data-es="0" aria-pressed="false">Buyer Portal Detail</button></div></div>')
+    import top_tabs
+    bar = (f'<style>{top_tabs.SWITCH}</style><div class="es-bar es-subbar"><div class="es-tabs" role="group" aria-label="Portal view">'
+           '<button type="button" data-es="0" aria-pressed="true">Detailed Portal</button>'
+           '<button type="button" data-es="1" aria-pressed="false">Buyer Summary</button></div></div>')
     js = JS
     # Nine comps (3270 History Dr, 23 Dec 2026) ran page 1 past Safari's sheet:
     # keep every home and tighten the spacing (Casey, 21 Dec).

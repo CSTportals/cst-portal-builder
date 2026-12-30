@@ -89,9 +89,11 @@ def bar_html(p):
 # Casey, 30 Dec 2026: "On the folder bar remove executive summary and make that a subcategory like you do for
 # buyer portal": the Buyer Portal's switch, under the Roadmap folder. exec_summary.JS runs its two buttons; the
 # script here keeps the Roadmap folder gold in both views and the switch off the other folders.
+SWITCH = """.es-subbar .es-tabs button{box-sizing:border-box;width:184px;padding:9px 6px;text-align:center;white-space:nowrap}
+@media (max-width:480px){.es-subbar .es-tabs button{width:152px;padding:8px 4px;font-size:14px}}"""   # both switches, one size
 SUB = """<style data-sub>@media screen{.es-bar.es-subbar{top:var(--subtop,44px);z-index:4990;box-sizing:border-box}
 body.es-pr .es-subbar,body.es-ct .es-subbar,html.es-under .es-subbar{display:none!important}}
-@media (max-width:480px){.es-subbar .es-tabs button{padding:8px 14px;font-size:14px}}</style>
+""" + SWITCH + """</style>
 <div class="es-bar es-subbar"><div class="es-tabs" role="group" aria-label="Roadmap view"><button type="button" data-es="0" aria-pressed="true">Detailed Roadmap</button><button type="button" data-es="1" aria-pressed="false">Executive Summary</button></div></div>
 <script data-sub>(function(){var b=document.body,bar=document.querySelector('.es-rmbar'),r=bar.querySelector('button');
 function s(){var c=b.classList;r.setAttribute('aria-pressed',String(!c.contains('es-pr')&&!c.contains('es-ct')));}

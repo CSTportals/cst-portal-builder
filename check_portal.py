@@ -700,7 +700,8 @@ def lock_buyer_summary(r, p):
     if _bs.wanted(p) and bf.exists():
         bh = bf.read_text(encoding="utf-8")
         be = bh[bh.find('id="es-view"'):bh.find("<!--/ES-->")] if 'id="es-view"' in bh else ""
-        r.check('class="es-tabs"' in bh and be, "LOCK: no Buyer Summary | Buyer Portal Detail switch")
+        r.check('data-es="0" aria-pressed="true">Detailed Portal</button><button type="button" data-es="1"' in bh and be,
+                "LOCK: no Detailed Portal | Buyer Summary switch, detailed first")
         for k, lab in (("customary", "Customary"), ("premium", "Premium")):
             if v.get(k):
                 r.check(money(v[k]) in be, f"LOCK: Buyer Summary does not show {lab} {money(v[k])}")
