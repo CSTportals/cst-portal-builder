@@ -276,8 +276,8 @@
  "standard_pct": 2,
  "market_map": {
   "subject": [
-   38.8276738,
-   -77.6376653
+   38.8281712,
+   -77.6375328
   ],
   "subject_dir": "bottom",
   "subject_dir_solds": "bottom",
@@ -336,7 +336,7 @@
     "address": "5777 Waterloo Bridge Cir",
     "sale": 958000,
     "list": 999900,
-    "orig_list": 999900,
+    "orig_list": 1050000,
     "dom": 41,
     "status": "Sold",
     "lat": 38.838018,
@@ -346,7 +346,7 @@
     "address": "5434 Sherman Oaks Ct",
     "sale": 900000,
     "list": 900000,
-    "orig_list": 900000,
+    "orig_list": 950000,
     "dom": 81,
     "status": "Sold",
     "lat": 38.821339,
@@ -522,7 +522,7 @@
     "head": "0.63 Acre Lot in Westmarket",
     "sub": [
      "Town museum and Washington Street, 1.1 miles",
-     "Giant at Dominion Valley, 1.2 miles",
+     "Giant at Dominion Valley, 1.1 miles",
      "James S. Long Park, 1.5 miles"
     ]
    }
@@ -543,7 +543,149 @@
     "Prince William County Public Schools"
    ]
   },
-  "lot": null,
+  "lot": {
+   "pin": "7298-85-7084",
+   "area_sf": 27330,
+   "source": "Prince William County GIS parcels (GPIN 7298-85-7084, lot 05, Westmarket section 3, landbay 2; 30 Dec 2026)",
+   "polygon": [
+    [
+     38.8280246,
+     -77.637603
+    ],
+    [
+     38.8279941,
+     -77.6376995
+    ],
+    [
+     38.8279942,
+     -77.6376996
+    ],
+    [
+     38.8279943,
+     -77.6376996
+    ],
+    [
+     38.8281633,
+     -77.6378013
+    ],
+    [
+     38.8281649,
+     -77.6378021
+    ],
+    [
+     38.8281662,
+     -77.6378027
+    ],
+    [
+     38.8281675,
+     -77.6378033
+    ],
+    [
+     38.8281687,
+     -77.6378039
+    ],
+    [
+     38.82817,
+     -77.6378046
+    ],
+    [
+     38.8281713,
+     -77.6378053
+    ],
+    [
+     38.8281726,
+     -77.6378059
+    ],
+    [
+     38.8281738,
+     -77.6378066
+    ],
+    [
+     38.8281751,
+     -77.6378073
+    ],
+    [
+     38.8281763,
+     -77.637808
+    ],
+    [
+     38.8281776,
+     -77.6378088
+    ],
+    [
+     38.8281788,
+     -77.6378095
+    ],
+    [
+     38.8281801,
+     -77.6378102
+    ],
+    [
+     38.8281813,
+     -77.637811
+    ],
+    [
+     38.8281825,
+     -77.6378118
+    ],
+    [
+     38.8281838,
+     -77.6378126
+    ],
+    [
+     38.828185,
+     -77.6378134
+    ],
+    [
+     38.8281862,
+     -77.6378142
+    ],
+    [
+     38.8281874,
+     -77.637815
+    ],
+    [
+     38.8281886,
+     -77.6378158
+    ],
+    [
+     38.8281898,
+     -77.6378167
+    ],
+    [
+     38.828191,
+     -77.6378175
+    ],
+    [
+     38.8281916,
+     -77.6378179
+    ],
+    [
+     38.828464,
+     -77.6370748
+    ],
+    [
+     38.8283713,
+     -77.6368889
+    ],
+    [
+     38.8282402,
+     -77.6368706
+    ],
+    [
+     38.8281286,
+     -77.6368981
+    ],
+    [
+     38.8281124,
+     -77.6369069
+    ],
+    [
+     38.8280246,
+     -77.637603
+    ]
+   ]
+  },
   "amenities_lede": "Washington Street in the Town of Haymarket, the hospital and the Giant at Dominion Valley are all within about a mile, with Virginia Gateway to the southeast.",
   "amenities": [
    {
@@ -552,7 +694,17 @@
      [
       "Dulles International",
       "IAD",
-      13.04
+      13.01
+     ],
+     [
+      "Reagan National",
+      "DCA",
+      32.19
+     ],
+     [
+      "Washington, DC",
+      "Union Station",
+      34.3
      ]
     ]
    },
@@ -562,12 +714,12 @@
      [
       "Giuseppe&rsquo;s",
       "Italian, Washington Street",
-      0.99
+      1.03
      ],
      [
       "Hidden Julles",
       "Brunch and caf&eacute;",
-      1.08
+      1.11
      ]
     ]
    },
@@ -577,22 +729,22 @@
      [
       "UVA Health Haymarket Medical Center",
       "Hospital and ER",
-      0.55
+      0.58
      ],
      [
       "Giant",
       "Dominion Valley Market Square",
-      1.19
+      1.15
      ],
      [
       "Virginia Gateway",
       "Shops, dining and cinema",
-      2.92
+      2.95
      ],
      [
       "Wegmans",
       "Stonewall Shops, Gainesville",
-      3.12
+      3.15
      ]
     ]
    },
@@ -602,22 +754,22 @@
      [
       "Haymarket Iceplex",
       "Two rinks, Washington Street",
-      1.05
+      1.09
      ],
      [
       "Haymarket Museum",
       "Washington Street",
-      1.05
+      1.09
      ],
      [
       "James S. Long Park",
       "Prince William County",
-      1.52
+      1.49
      ],
      [
       "Silver Lake Regional Park",
       "Prince William County",
-      1.79
+      1.77
      ],
      [
       "Manassas National Battlefield Park",
@@ -631,8 +783,8 @@
    "title": "The Neighborhood",
    "lede": "Westmarket, with Washington Street and the Town of Haymarket to the south and the Giant and Battlefield High School to the north. The arrows point to everything past the edge of the map.",
    "center": {
-    "lat": 38.8276738,
-    "lng": -77.6376653,
+    "lat": 38.8281712,
+    "lng": -77.6375328,
     "label": "5943 Tumble Creek Ct"
    },
    "pins": [
@@ -675,28 +827,28 @@
    ],
    "arrows": [
     [
-     195.7,
+     195.6,
      [
       "Wegmans",
       "Gainesville &middot; 3.1 mi"
      ]
     ],
     [
-     142.8,
+     143.3,
      [
       "Virginia Gateway",
-      "Shops, dining &middot; 2.9 mi"
+      "Shops, dining &middot; 3.0 mi"
      ]
     ],
     [
-     99.3,
+     99.6,
      [
       "Manassas Battlefield",
       "6.3 mi"
      ]
     ],
     [
-     48.3,
+     48.4,
      [
       "Dulles International",
       "IAD &middot; 13.0 mi"
