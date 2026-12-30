@@ -96,7 +96,7 @@ function email(kind, m, agent, client, home) {        // home: {address, url} of
   // A home's own wording for its Roadmap Email ("client_email" on the property); the figures stay the market's.
   var own = kind === 'roadmap' && DATA.own;
   if (own) B = [{ blank: 1 }].concat(own.top.map(function (t) { return { p: t }; }), [{ exec: home }, { p: 'Here are Two Windows sellers need to know:' }],
-    windows(m).filter(function (b) { return !b.chart; }), [{ p: own.next }, pr, { p: own.close }, { p: own.sign }]);
+    windows(m).filter(function (b) { return !b.chart; }), m.now.length ? [{ head: 'Current Market Conditions: ' + m.title }, { list: m.now }] : [], [{ p: own.next }, pr, { p: own.close }, { p: own.sign }]);
   else if (kind !== 'weekly') B = [{ blank: 1 }, client && { p: 'Hi ' + client + ',' }, { p: '\ud83d\udc49 [Agent greeting]' }].concat(
     // Casey's words, 30 Dec 2026, 9:03 AM ET.
     kind === 'roadmap' ? [{ p: 'Here is the Pricing Strategy for ' + home.address + '. It outlines our pricing, preparation, marketing and negotiating strategies for your home. More importantly, it outlines market conditions at this time and the Two Windows we need to hit.' },

@@ -54,6 +54,13 @@ def data(p):
     s = v and {"title": name("Virginia"), "last30": {"listed": v["new"], "underContract": v["won"]},
                "inWindow": {"dom": v["dom_uc"], "assessPct": v["oa_uc"]},
                "missed": {"dom": v["dom_rest"], "assessPct": v["oa_rest"], "withdrew": v["withdrew"], "total": v["missed"]}}
+    # Casey, 30 Dec 2026 (2078 Hunters Crest): "Under the two windows stats we need correct conditions
+    # % UC buyers or sellers market. # Active, Contingent, pending, Avg DOM"; the whole market's, as on the Roadmap.
+    c = json.loads(rs.market_freeze.src("market_cache.json").read_text()).get(p["market"]["slug"]) or {}
+    dom = (c.get("stats") or {}).get("avg_dom")
+    m["now"] = [x for x in (now and f"{now['uc']}% Under Contract \u2013 {state_market.side(now['uc'])} Market",
+                            now and now["pending"] is not None and f"{now['active']} Active, {now['contingent']} Contingent, {now['pending']} Pending",
+                            dom and f"{dom} days Avg. DOM") if x]
     return {"week": f"Week of {info['date']}", "market": m, "state": s or None}
 
 
