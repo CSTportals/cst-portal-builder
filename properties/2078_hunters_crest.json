@@ -23,15 +23,15 @@
   "assessment": 1988000
  },
  "values": {
-  "dated": 1834288,
-  "customary": 2038098,
+  "dated": 2399000,
+  "customary": 2500000,
   "customary_list": null,
-  "premium": 2533098,
+  "premium": 2650000,
   "preview_override": 2550000,
   "coming_soon_override": 2499999,
   "fallback_override": 2449999,
   "deep_override": 2399999,
-  "worksheet_note": "CST worksheet dated Wednesday, December 30, 2026. Values are its shaded top row: Dated $1,834,288, Customary $2,038,098, Premium $2,533,098. Extraordinary Upgrades $1,500,000 is the amount spent: Premium is Customary plus 33% of it; the second row's Premium, $2,788,098, is Customary plus 50% (pricing.UPGRADE_BOTTOM / UPGRADE_TOP). Second row ($1,893,111 / $2,103,457 / $2,788,098) not used. The $1.5M is not on the pages until Casey says. No strategy prices on the sheet: the live ones stay (Preview $2,550,000, $2,499,999, $2,449,999, $2,399,999). 8316 Westchester: $1 assessment left blank. The Age and Size row's 4 sales are not listed on the sheet."
+  "worksheet_note": "CST worksheet dated Wednesday, December 30, 2026, REVISED 8:31 AM ET (replaces the first one sent 8:29 AM). Values are its second row, typed in round figures: Dated $2,399,000, Customary $2,500,000, Premium $2,650,000. The top row ($2,279,788 / $2,533,098 / $3,028,098) is the sheet's calculation: Premium is Customary plus 33% of $1,500,000 Extraordinary Upgrades. Neither it nor the $1.5M is on the pages. The subject line still says Customary $2,038,098. No strategy prices on the sheet: the live ones stay (Preview $2,550,000, $2,499,999, $2,449,999, $2,399,999). 8316 Westchester: $1 assessment left blank. The Age and Size row's 4 sales are not listed on the sheet."
  },
  "comps": {
   "rows": [
@@ -94,7 +94,7 @@
    "Age &amp; Size &mdash; 4 sales": 1989787,
    "Price Range &mdash; 2 sales": 2086409
   },
-  "subject_value": 2038098
+  "subject_value": 2500000
  },
  "market": {
   "name": "Vienna Luxury Market",
