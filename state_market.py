@@ -97,6 +97,26 @@ def now(p):
     return {"week": c["week"], "uc": c["uc"], "active": c["n"] - c["under"], "contingent": cont, "pending": pend}
 
 
+def side(uc):
+    return "Buyer\u2019s" if uc < 40 else "Neutral" if uc <= 60 else "Seller\u2019s"
+
+
+def es_line(p):
+    """Over the Executive Summary's market boxes. Casey, 30 Dec 2026: "in the window section of exec
+    summary Title of market then % UC and buyers or sellers market". Same % as under "The Current Market";
+    "es_market_line": false on the property leaves it off."""
+    import html as _h
+    import roadmap_story
+    c = now(p) if p.get("es_market_line", True) else None
+    if not c:
+        return ""
+    info = roadmap_story.market_figures(p)[1] or {}
+    kind = info.get("kind", "Home")
+    name = " ".join(x for x in (info.get("town"), info.get("seg"), "" if kind == "Home" else kind, "Market") if x)
+    return (f'<!--UCM--><p class="es-ucm" style="margin:12px 0 4px;text-align:center;font:700 19px/1.35 Georgia,serif;color:#1F2A44">'
+            f'{_h.escape(name)}: {c["uc"]}% Under Contract &ndash; {side(c["uc"])} Market</p><!--/UCM-->\n')
+
+
 def now_lines(p):
     """The two lines under "The Current Market" on the Roadmap's map, or ""."""
     import html as _h
@@ -107,11 +127,10 @@ def now_lines(p):
     info = roadmap_story.market_figures(p)[1] or {}
     kind = info.get("kind", "Home")
     name = " ".join(x for x in (info.get("town"), info.get("seg"), "" if kind == "Home" else kind + "s") if x)
-    side = "Buyer\u2019s" if c["uc"] < 40 else "Neutral" if c["uc"] <= 60 else "Seller\u2019s"
     two = "" if c["pending"] is None else (f'<div class="rmm-n2">{c["active"]} Active, {c["contingent"]} Contingent, '
                                            f'{c["pending"]} Pending</div>')
     return (f'<!--NOW--><div class="rmm-now" style="text-align:center;margin:-4px 0 12px;font:600 14px/1.5 Georgia,serif;color:#5A5446">'
-            f'<div class="rmm-n1">{_h.escape(name)}: {c["uc"]}% Under Contract &ndash; {side} Market</div>{two}</div><!--/NOW-->')
+            f'<div class="rmm-n1">{_h.escape(name)}: {c["uc"]}% Under Contract &ndash; {side(c["uc"])} Market</div>{two}</div><!--/NOW-->')
 
 
 def figures(info):

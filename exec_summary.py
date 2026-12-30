@@ -358,7 +358,7 @@ def windows_html(p):
     # Casey, 21 Dec 2026: the source note "can be pulled" (it is on the Detailed Roadmap).
     one = "" if micro or va else " one"
     return f"""<section class="es-sec es-win"><div class="es-sh"><span>1</span>Market Stats from CSTSnapshot.com{date}</div>
-<h3 class="es-rt">Contracts in First 30 Days</h3>
+{state_market.es_line(p)}<h3 class="es-rt">Contracts in First 30 Days</h3>
 <div class="es-pair{one}">{mk1}{mi1}</div>
 <h3 class="es-rt">Consequences of Missing the Window</h3>
 <div class="es-pair{one}">{mk2}{mi2}</div>
@@ -572,6 +572,9 @@ def _tr_page(fn, title):
 
 
 def track_html(p):
+    import top_tabs
+    if top_tabs.on(p):   # Casey, 30 Dec 2026: both links off, "we now have tabs for that"
+        return ""
     label = p.get("cst_row_label") or "CST Roadmap Track Record"
     # Casey, 21 Dec 2026: "End with no Track record summary, just link to
     # Track record of CST Roadmaps".
@@ -867,6 +870,10 @@ body.es-on #es-view{display:block}
  .es-page:not(.es-p2) .es-box{padding:12px 8px 9px}.es-page:not(.es-p2) .es-box h4{font-size:18px;margin-bottom:6px}
  .es-page:not(.es-p2) .es-f strong{font-size:34px}.es-page:not(.es-p2) .es-f span{font-size:13.5px}.es-page:not(.es-p2) .es-f em{font-size:12px}
  .es-page:not(.es-p2) .es-mw{font-size:16px}
+ /* the market line (30 Dec 2026) takes its room from the boxes, so page 1 keeps its height */
+ .es-ucm{font-size:17px!important;margin:4px 0 0!important}
+ .es-page:not(.es-p2) .es-ucm~.es-rt{margin:6px 0 5px}
+ .es-page:not(.es-p2) .es-ucm~.es-pair .es-box{padding:7px 8px 5px}.es-page:not(.es-p2) .es-ucm~.es-pair .es-box h4{margin-bottom:3px}
  .es-page:not(.es-p2) .value-card{padding:12px 14px!important}
  .es-page:not(.es-p2) .value-card h3{font-size:13px!important}.es-page:not(.es-p2) .value-num{font-size:27px!important}
  .es-page:not(.es-p2) .value-card ul{font-size:12.5px!important}.es-page:not(.es-p2) .es-pos{font-size:16px}
