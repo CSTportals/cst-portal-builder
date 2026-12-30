@@ -36,7 +36,7 @@ def patch(h):
 def apply_dir(folder):
     done = []
     for f in Path(folder).glob("*.html"):
-        if f.name == "client_email.html":   # Casey's approved email wording stays as it is
+        if f.name.startswith("client_email"):   # Casey's approved email wording stays as it is
             continue
         h = f.read_text(encoding="utf-8")
         n = patch(h)
