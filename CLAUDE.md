@@ -59,3 +59,5 @@ source of truth for the CST portal builder.
 - Under "The Current Market" on the Roadmap's map (Casey, 29 Dec 2026): "Vienna Family: 35% Under Contract - Buyer's Market", then
   "22 Active, 4 Contingent, 8 Pending" (state_market.now_lines). The whole market's counts from the Snapshot's front pages
   (mss_counts.json), never the worksheet's homes; counts that do not make the percentage are left off.
+- Track record range (Casey, 30 Dec 2026): CST sales listed from 20% below to 20% above the home's Coming Soon price
+  (gimmicks_pdf.track_span), from the whole track record. Replaces "within $300K".

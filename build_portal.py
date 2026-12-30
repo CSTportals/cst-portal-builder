@@ -4921,8 +4921,8 @@ GUIDE_NOTES = {}
 def sales_record_section(p, cs):
     """CST sales over or under $1.5M (templates/Luxury_Experience.html or
     Portfolio_Under_1_5M.html, by show_luxury), sorted by list price, with
-    the homes listed within $300K of the Coming Soon price highlighted, taken
-    from both records (Casey, 29 Dec 2026)."""
+    the homes listed within 20% of the Coming Soon price highlighted, taken
+    from both records (Casey, 29 and 30 Dec 2026; gimmicks_pdf.track_span)."""
     import gimmicks_pdf as _g
     title, period, rows = _g._sales(p)
     if not rows or not cs:
@@ -4931,7 +4931,7 @@ def sales_record_section(p, cs):
     for r in rows:
         r["lp"] = num(r["orig"])
     rows.sort(key=lambda r: -r["lp"])
-    span = _g.TRACK_RANGE
+    span = _g.track_span(cs)
     have = {r["addr"] for r in rows}   # homes in the range from the other record join the list
     extra = [r for r in _g.range_sales(p, cs)[2] if r["addr"] not in have]
     if extra:
@@ -4939,7 +4939,7 @@ def sales_record_section(p, cs):
         title, period = "CST Homes Sold", _g.range_sales(p, cs)[0]
     band = [r for r in rows if abs(r["lp"] - cs) <= span]
     # A price the record has no sale near (13639 Orchard, a $250K condo, 21 Dec
-    # 2026): highlight the closest list prices and say so, never "within $300K".
+    # 2026): highlight the closest list prices and say so, never "within 20%".
     near = not band
     if near:
         gap = min(abs(r["lp"] - cs) for r in rows)
@@ -4966,7 +4966,7 @@ def sales_record_section(p, cs):
                  f'<td style="{td}text-align:right;color:{"#7a5c22" if r["over"] > 0 else "#888"};">{m(r["over"])}</td>'
                  f'<td style="{td}text-align:right;">{r["dom"]}</td></tr>')
     th = "padding:8px 10px;border-bottom:2px solid #A5813B;font:700 12px Georgia,serif;letter-spacing:.1em;text-transform:uppercase;color:#8A6A2E;"
-    lead = (f'{len(band)} of our sales were listed within ${span // 1000}K of the {money(cs)} Coming Soon price. '
+    lead = (f'{len(band)} of our sales were listed {_g.range_words(cs)}. '
             f'{len(over)} of them sold over list, by an average of +${avg:,}.') if not near else (
             f'The highlighted sales are the closest on our record to the {money(cs)} Coming Soon price. '
             f'{len(over)} of {len(band)} sold over list, by an average of +${avg:,}.' if over else "")
@@ -4982,7 +4982,7 @@ def sales_record_section(p, cs):
             f'<tr><th style="{th}text-align:left;">Home</th><th style="{th}text-align:right;">List Price</th>'
             f'<th style="{th}text-align:right;">Sale Price</th><th style="{th}text-align:right;">Over List</th>'
             f'<th style="{th}text-align:right;">DOM</th></tr>{body}</table>'
-            f'<p style="font-size:13px;color:#666;margin-top:8px;">{period.rstrip(".")}. Sorted by list price. Highlighted: {"the closest list prices to" if near else f"listed within ${span // 1000}K of"} {money(cs)}. Source: MLS Bright.</p>'
+            f'<p style="font-size:13px;color:#666;margin-top:8px;">{period.rstrip(".")}. Sorted by list price. Highlighted: {"the closest list prices to" if near else f"listed within {_g.TRACK_PCT}% of"} {money(cs)}. Source: MLS Bright.</p>'
             '</div></section>')
 
 

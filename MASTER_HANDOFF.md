@@ -70,7 +70,7 @@ Every new-listing Roadmap (`<street>.netlify.app`) runs this lineup, locked 11�
 7. **Marketing** — "Show the Marketing Strategy" link.
 8. **Negotiation** — "Show the Negotiating Strategy" link.
 9. **Buyer Portal** card ("What the Buyers See").
-10. **List Price Rarely Means Sales Price** — the CST sales record: sales over or under $1.5M (by the home's price), sorted by list price, with homes listed within $150K of the Coming Soon price highlighted and a line such as "10 of our sales were listed within $150K of the $899,000 Coming Soon price. 9 of them sold over list, by an average of +$64,214."
+10. **List Price Rarely Means Sales Price** — the CST sales record: sales over or under $1.5M (by the home's price), sorted by list price, with homes listed from 20% below to 20% above the Coming Soon price highlighted (Casey, 30 Dec 2026) and a line such as "10 of our sales were listed from $719,200 to $1,078,800, within 20% of the $899,000 Coming Soon price. 9 of them sold over list, by an average of +$64,214."
 11. Team section and footer.
 
 ## Recovery Roadmap and the standard Recovery Email

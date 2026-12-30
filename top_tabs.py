@@ -15,7 +15,6 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 TRACK = "Track_Record_In_Range.html"
-RANGE = 300_000   # Casey, 29 Dec 2026; as on the Roadmap's highlighted sales
 
 CSS = """<style data-six>
 .es-bar.es-rmbar.es-six{padding:8px 14px 0}
@@ -140,7 +139,7 @@ def email_client(p):
 
 
 def range_sales(p):
-    """(rows, Coming Soon price, period): every CST sale listed within $300K of
+    """(rows, Coming Soon price, period): every CST sale listed within 20% of
     the home's Coming Soon price (gimmicks_pdf.range_sales)."""
     import gimmicks_pdf
     cs = int((p.get("values") or {}).get("coming_soon_override") or p.get("track_price") or 0)
@@ -152,6 +151,8 @@ def track_page(p):
     rows, cs, period = range_sales(p)
     if not cs or not rows:
         return ""
+    import gimmicks_pdf
+    span = gimmicks_pdf.track_span(cs)
     m = lambda v: ("+$" if v > 0 else "&minus;$" if v < 0 else "$") + f"{abs(v):,}"
     over = [r for r in rows if r["over"] > 0]
     dom = [int(re.sub(r"[^\d]", "", str(r["dom"])) or 0) for r in rows]
@@ -163,7 +164,7 @@ def track_page(p):
     body = "".join(f'<tr><td>{r["addr"]}, {r["city"]}</td><td>{r["orig"]}</td><td>{r["sale"]}</td>'
                    f'<td class="{"up" if r["over"] > 0 else "no"}">{m(r["over"])}</td><td>{r["dom"]}</td></tr>' for r in rows)
     return f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>CST Track Record, {short(cs - RANGE)} to {short(cs + RANGE)}</title>
+<title>CST Track Record, {short(cs - span)} to {short(cs + span)}</title>
 <style>@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,500&display=swap');
 *{{box-sizing:border-box}}body{{margin:0 auto;max-width:912px;background:#fff;color:#142736;font-family:Georgia,'Times New Roman',serif}}html{{background:#f5f3ee}}
 {head_css()}
@@ -173,7 +174,7 @@ table{{width:100%;border-collapse:collapse;margin-top:18px;font-size:15px}}td,th
 td:first-child,th:first-child{{text-align:left}}th{{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#8A6A2E;border-bottom:2px solid #A5813B}}
 .up{{color:#7a5c22;font-weight:700}}.no{{color:#767676}}.src{{font-size:13px;color:#666;margin:12px 0 0}}
 @media(max-width:600px){{main{{padding:16px 10px 26px}}.t{{grid-template-columns:1fr 1fr}}table{{font-size:12px}}td,th{{padding:7px 3px}}th{{font-size:10px;letter-spacing:0}}}}
-</style></head><body>{head_html(p, "The Casey Samson Team &middot; Track Record", "CST Track Record", f"{short(cs - RANGE)} to {short(cs + RANGE)}", "by list price", f"Every CST sale listed within $300K of the ${cs:,} Coming Soon price")}
+</style></head><body>{head_html(p, "The Casey Samson Team &middot; Track Record", "CST Track Record", f"{short(cs - span)} to {short(cs + span)}", "by list price", f"Every CST sale listed within {gimmicks_pdf.TRACK_PCT}% of the ${cs:,} Coming Soon price")}
 <main><div class="t">{"".join(f"<div><b>{a}</b><span>{b}</span></div>" for a, b in tiles)}</div>
 <table><thead><tr><th>Home</th><th>List Price</th><th>Sale Price</th><th>Over List</th><th>DOM</th></tr></thead><tbody>{body}</tbody></table>
 <p class="src">{period.rstrip(".")}. Sorted by list price. Source: MLS Bright.</p></main></body></html>"""

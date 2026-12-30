@@ -101,13 +101,24 @@ table.sl td.z{color:#999}
 """
 
 
-TRACK_RANGE = 300_000
+TRACK_PCT = 20   # percent of the Coming Soon price, each way
+
+
+def track_span(cs):
+    """How far from the Coming Soon price a sale's list price may be. Casey, 30 Dec 2026: "when pulling sales for
+    track record go 20% higher then coming soon price and 20% higher", read as 20% below to 20% above. Replaces the
+    29 Dec rule (all homes within $300K)."""
+    return round(int(cs or 0) * TRACK_PCT / 100)
+
+
+def range_words(cs):
+    s = track_span(cs)
+    return f"from ${cs - s:,} to ${cs + s:,}, within {TRACK_PCT}% of the ${cs:,} Coming Soon price"
 
 
 def range_sales(p, cs):
-    """(period, every CST sale, the ones in the home's range). Casey, 29 Dec
-    2026: "You have the entire track record. When preparing the track record for
-    a home the range should be all homes within $300k of coming soon price" --
+    """(period, every CST sale, the ones in the home's range, track_span).
+    Casey, 29 Dec 2026: "You have the entire track record" --
     both records, under and over $1.5M, by list price, highest first."""
     seen, rows, periods = set(), [], []
     for lux in (True, False):
@@ -122,7 +133,7 @@ def range_sales(p, cs):
                 rows.append(r)
     rows.sort(key=lambda r: -r["lp"])
     period = "CST sales: " + "; ".join(reversed(periods))
-    return period, rows, [r for r in rows if abs(r["lp"] - int(cs or 0)) <= TRACK_RANGE]
+    return period, rows, [r for r in rows if abs(r["lp"] - int(cs or 0)) <= track_span(cs)]
 
 
 def _sales(p, lux=None):
