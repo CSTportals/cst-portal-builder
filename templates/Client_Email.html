@@ -20,21 +20,8 @@ button:disabled{opacity:.45;cursor:default}#download{background:#94743c}
 <p style="margin:26px 0 0;font-size:15px">The Weekly Email carries this chart:</p><img id="chart" alt="">
 <script>
 /* ===== 1. SETTINGS: what to swap for your own page ===== */
-// 'roadmap' = our own Seller Roadmap clients. 'samson' = exactly what SamsonSnapshot sends today.
 var DATA = {{DATA}};
-var MODE = 'roadmap';
-var CONFIG = {
-  roadmap: {
-    company: 'The Casey Samson Team',                 // waiting on Casey: the team name to sign with
-    pressUrl: 'https://cstmarketupdate.netlify.app/press-release',   // public version, with our name on it
-    banned: null                                      // our own clients: naming us and linking the Roadmap is fine
-  },
-  samson: {
-    company: 'Samson Properties',
-    pressUrl: 'https://cstmarketupdate.netlify.app/press-release?from=client',   // version with no names or links of ours
-    banned: /\bCST|roadmap|casey|snapshot|samson ?stats|a-lister/i   // SAMSON ONLY: words those clients must never see
-  }
-}[MODE];
+var MODE = 'roadmap', CONFIG = { company: DATA.company, pressUrl: DATA.press, banned: null };
 CONFIG.week = DATA.week;
 CONFIG.promise = 'Fortunately, our Pricing Strategy and home preparation protocols make selling in the first month, over list price with no inspection our Standard.';
 CONFIG.source = 'Source: Bright MLS Sponsored by Cardinal Title';
@@ -98,7 +85,7 @@ function email(kind, m, agent, client, home) {        // home: {address, url} of
   if (own) B = [{ blank: 1 }].concat(own.top.map(function (t) { return { p: t }; }), [{ exec: home }, { p: 'Here are Two Windows sellers need to know:' }],
     windows(m).filter(function (b) { return !b.chart; }), m.now.length ? [{ head: 'Current Market Conditions: Direct Market Area' }, { list: m.now }] : [], [{ p: own.next }, pr, { p: own.close }, { p: own.sign }]);
   else if (kind !== 'weekly') B = [{ blank: 1 }, client && { p: 'Hi ' + client + ',' }, { p: '\ud83d\udc49 [Agent greeting]' }].concat(
-    // Casey's words, 30 Dec 2026, 9:03 AM ET.
+    // approved wording
     kind === 'roadmap' ? [{ p: 'Here is the Pricing Strategy for ' + home.address + '. It outlines our pricing, preparation, marketing and negotiating strategies for your home. More importantly, it outlines market conditions at this time and the Two Windows we need to hit.' },
       { exec: home }] : [],
     [{ p: (kind === 'roadmap' ? 'Here' : 'There') + ' are Two Windows sellers need to know:' }], windows(m).filter(function (b) { return !(b.chart && kind === 'roadmap'); }), [   // the Executive Summary picture carries the market boxes
@@ -129,7 +116,7 @@ function toHtml(B, m, chart, pressPic, execPic) {              // every style is
     if (b.blank) return '<p style="' + st + 'margin:0"><br></p><p style="' + st + 'margin:0"><br></p>';
     if (b.head) return P('<b>' + esc(b.head) + '</b>', '0 0 8px 0');
     if (b.list) return '<ul style="' + st + 'margin:0 0 24px 0;padding-left:54px">' + b.list.map(function (t) { return '<li style="' + st + 'margin:0">' + bold(t) + '</li>'; }).join('') + '</ul>';
-    if (b.exec) { var x = '<a href="' + esc(b.exec.url) + '">';   // Casey, 30 Dec 2026: "a picture of the executive summary fading out with text under it"
+    if (b.exec) { var x = '<a href="' + esc(b.exec.url) + '">';
       return (execPic ? P(x + '<img src="' + execPic + '" width="600" style="width:600px;max-width:100%;height:auto;border:0" alt="Executive Summary, ' + esc(b.exec.address) + '"></a>', '0', 'center') : '')
         + P('<b>' + x + '' + ROADMAP_LINK + '</a></b>', '0 0 24px 0', 'center'); }
     if (b.note) return P(bold(b.note), '0 0 24px 0');

@@ -283,7 +283,7 @@ def home(site, prop, edit, dry, exec_pdf=True):
             changed[f] = n.encode()
     if not changed:
         return "no change"
-    for f, b in (("/" + client_email.PAGE, lambda: client_email.page(p).encode()), ("/" + client_email.PICTURE, client_email.picture),
+    for f, b in (("/" + client_email.PAGE, lambda: client_email.page(p).encode()), ("/" + client_email.PICTURE, lambda: client_email.picture(p=p)),
                  ("/" + client_email.EXEC, lambda: client_email.exec_picture(p, out))):
         if f in where:              # the client email's figures and its two pictures
             changed[f] = b()

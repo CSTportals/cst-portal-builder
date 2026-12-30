@@ -1114,7 +1114,7 @@ def bar_html(p):
     return (UNDER if p.get("under_folders") else "") + add_press_tab(BAR_CSS + '<div class="es-bar es-rmbar"><div class="es-tabs" role="group" aria-label="Roadmap view">'
             '<button type="button" data-es="0" aria-pressed="true">Detailed Roadmap</button>'
             '<button type="button" data-es="1" aria-pressed="false">Executive Summary</button></div>'
-            f'<a class="es-contact" href="#pl-letterhead">Contact {_e(first)}</a></div>')
+            f'<a class="es-contact" href="#pl-letterhead">Contact {_e(first)}</a></div>') + top_tabs.email_client(p)
 
 
 def summary_html(p, h):
@@ -1163,6 +1163,8 @@ def apply(p, out):
         full.write_text(small_hero(p, h, "rm-hero", header_html(p, "Seller Roadmap")), encoding="utf-8")
     if done:
         import top_tabs
+        import client_email
+        done += client_email.build(p, out)
         if top_tabs.on(p):
             done += top_tabs.build(p, out)
         tr = track_record_doc(p, out)

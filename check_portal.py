@@ -653,6 +653,8 @@ def lock_exec_summary(r, p, h):
         else:
             r.check('class="es-contact" href="#pl-letterhead"' in h, "LOCK: no Contact tab in the top bar")
             r.check('class="es-press"' in h and 'id="pr-view"' in h, "LOCK: no Press Release tab in the top bar")
+        import client_email
+        client_email.check(r, p, h, HERE / "output" / p["prefix"])
         r.check("<script data-ct>" in h and "'es-ct'" in h and "function foot()" not in h, "LOCK: the Contact tab does not open the Contact page")
         r.check('es-snap"' not in h, "LOCK: CSTSnapshot tab in the top bar (Casey took it out 28 Dec 2026)")
         for cls, what in (("es-win", "Two Windows"), ("es-vals", "Authenticated Values"),

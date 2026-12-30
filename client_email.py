@@ -9,15 +9,18 @@ top of the Executive Summary and of the press release as pictures, each fading o
 weekly email on the same page keeps the market chart. Figures are the Roadmap's own, same week, and
 weekly_refresh.py rewrites the page and the picture on Thursdays.
 
-Casey's own Roadmaps only: another agent's, and a market without the two windows (new homes), keep the plain
-email draft."""
+Casey, same day: "I do roadmaps for me and PL When I send agent the web address they should have ability to email
+but when they send to client the client should not see email" -- the agent gets the address ending in ?agent, and
+the email always carries the plain one. Another agent's email is in that agent's name and links to the press
+release copy on their own Roadmap (agent_links.py). A market without the two windows (new homes) keeps the
+plain email draft."""
 import html
 import json
 import re
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-PRESS = "https://cstmarketupdate.netlify.app/press-release"   # always the newest one; also in the template
+PRESS = "https://cstmarketupdate.netlify.app/press-release"   # always the newest one; another agent's Roadmap uses its own copy
 PAGE, PICTURE, EXEC = "client_email.html", "press_release_picture.jpg", "executive_summary_picture.jpg"
 FADE = """(fade)=>{const d=document,m=d.querySelector('main'),h=m.querySelector('h2');
  d.querySelectorAll('.act,#done').forEach(e=>e.remove());d.body.style.background='#fff';d.querySelector('.top').style.paddingTop='6px';
@@ -52,11 +55,10 @@ def sheet_now(p):
 
 def data(p):
     """The market's and Virginia's figures as the page wants them, or None."""
-    import agent_links
     import exec_summary as es
     import roadmap_story as rs
     import state_market
-    if agent_links.wanted(p) or rs.is_new_homes(p):
+    if rs.is_new_homes(p):
         return None
     fig, info = rs.market_figures(p)
     if not info or not info.get("date") or fig.get("dom_uc") is None:
@@ -89,23 +91,37 @@ def page(p):
     if not d:
         return ""
     d["own"] = {k: v for k, v in (p.get("client_email") or {}).items() if k != "note"} or None     # {subject, client, top: [paragraphs], link, next, close, sign}, or None
+    import agent_links
+    import private_label
+    host = (build_portal.seller_host(p) or "").rstrip("/")
+    pl = private_label.resolve(dict(p)).get("private_label") if agent_links.wanted(p) else None
+    d["company"] = (pl.get("team_name") or pl.get("office") or "") if pl else "The Casey Samson Team"
+    d["press"] = f"{host}/press_release.html" if pl else PRESS
     h = (HERE / "templates" / "Client_Email.html").read_text(encoding="utf-8")
     for k, v in (("ADDRESS", p["address"]), ("AGENT", es.contact_agent(p).get("display") or "Casey Samson"),
-                 ("CLIENT", (d["own"] or {}).get("client") or p.get("seller_names") or ""), ("ROADMAP", (build_portal.seller_host(p) or "").rstrip("/") + "/")):
+                 ("CLIENT", (d["own"] or {}).get("client") or p.get("seller_names") or ""), ("ROADMAP", host + "/")):
         h = h.replace("{{" + k + "}}", html.escape(v))
     return h.replace("{{PICTURE}}", PICTURE).replace("{{EXEC}}", EXEC).replace("{{DATA}}", json.dumps(d).replace("<", "\\u003c"))
 
 
-def picture(fresh=False):
-    """The top of the public press release, fading out; saved in templates/ and made again when it is not there or fresh."""
-    f = HERE / "templates" / PICTURE
-    if f.exists() and not fresh:
+def picture(fresh=False, p=None):
+    """The top of the press release, fading out. The public one is saved in templates/ and made again when it is
+    not there or fresh; another agent's comes from their own copy."""
+    import agent_links
+    f, url = HERE / "templates" / PICTURE, PRESS
+    if p and agent_links.wanted(p):
+        import press_release
+        import tempfile
+        t = Path(tempfile.mkdtemp())
+        (t / "release.html").write_text(press_release.page(p), encoding="utf-8")
+        f, url = t / PICTURE, (t / "release.html").as_uri()
+    elif f.exists() and not fresh:
         return f.read_bytes()
     from playwright.sync_api import sync_playwright
     with sync_playwright() as w:
         b = w.chromium.launch()
         g = b.new_page(viewport={"width": 560, "height": 1400}, device_scale_factor=2.4)
-        g.goto(PRESS, wait_until="networkidle")
+        g.goto(url, wait_until="networkidle")
         g.evaluate("document.fonts.ready")
         t = g.evaluate(FADE, 210)
         g.screenshot(path=str(f), type="jpeg", quality=82, clip={"x": 0, "y": 0, "width": 560, "height": t})
@@ -138,6 +154,21 @@ def build(p, out):
     if not h:
         return []
     (Path(out) / PAGE).write_text(h, encoding="utf-8")
-    (Path(out) / PICTURE).write_bytes(picture())
+    (Path(out) / PICTURE).write_bytes(picture(p=p))
     exec_picture(p, out)
     return [PAGE, PICTURE, EXEC]
+
+
+def check(r, p, h, out):
+    """check_portal: the button is there for the agent only, and its page is this home's."""
+    r.check("<script data-agent>" in h and h.count(">Email client<") == 0, "LOCK: the Email client button is missing, or shows to the client")
+    if data(p):
+        import agent_links
+        m = Path(out) / PAGE
+        t = m.read_text(encoding="utf-8") if m.exists() else ""
+        r.check(t == page(p) and all((Path(out) / f).exists() for f in (PICTURE, EXEC)),
+                "LOCK: the client email page or one of its pictures is missing or not this home's current figures")
+        r.check(h.count(PAGE) == 1, "LOCK: the client email page is linked where a client could see it")
+        if agent_links.wanted(p):
+            r.check(not re.search(r"cst(?:snapshot|marketupdate)|casey ?samson|a-?listers", t, re.I),
+                    "LOCK: another agent's client email names Casey or a CST site")

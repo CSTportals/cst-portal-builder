@@ -172,14 +172,12 @@ td:first-child,th:first-child{{text-align:left}}th{{font-size:12px;letter-spacin
 
 def build(p, out):
     """Write the Track Record page into the Roadmap's folder."""
-    import client_email
-    mail = client_email.build(p, out)
     page = track_page(p)
     if not page:
         print(f"  !! {TRACK} not written: no sales in the range")
-        return mail
+        return []
     (Path(out) / TRACK).write_text(page, encoding="utf-8")
-    return [TRACK] + mail
+    return [TRACK]
 
 
 def check(r, p, h, out):
@@ -191,13 +189,6 @@ def check(r, p, h, out):
             f"Contact {(es.contact_agent(p).get('display') or 'Casey Samson').split()[0]}"]
     r.check(names == want, f"LOCK: the top tabs are not {', '.join(want)}: {names}")
     r.check('class="es-bar es-subbar"' in h and h.count('data-es="1"') == 1, "LOCK: no Detailed Roadmap | Executive Summary switch under the Roadmap tab")
-    r.check("<script data-agent>" in h and h.count(">Email client<") == 0, "LOCK: the Email client button is missing, or shows to the client")
-    import client_email
-    if client_email.data(p):
-        m = Path(out) / client_email.PAGE
-        r.check(m.exists() and m.read_text(encoding="utf-8") == client_email.page(p) and all((Path(out) / f).exists() for f in (client_email.PICTURE, client_email.EXEC)),
-                "LOCK: the client email page or one of its pictures is missing or not this home's current figures")
-        r.check(h.count(client_email.PAGE) == 1, "LOCK: the client email page is linked where a client could see it")
     r.check('id="pr-view"' in h, "LOCK: no frame for the tabs to open in")
     r.check(all(u for _, u, _ in tabs(p)), "LOCK: a tab has no page to open")
     rows, cs, _ = range_sales(p)
