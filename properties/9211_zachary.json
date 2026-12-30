@@ -614,6 +614,18 @@
    },
    "pins": [
     {
+     "name": "Manassas Park High School",
+     "sub": "Manassas Park City Public Schools",
+     "lat": 38.7784221,
+     "lng": -77.4405195
+    },
+    {
+     "name": "Blooms Park",
+     "sub": "City of Manassas Park",
+     "lat": 38.7738948,
+     "lng": -77.4293366
+    },
+    {
      "name": "Cougar Elementary School",
      "sub": "Manassas Park City Public Schools",
      "lat": 38.759724,
@@ -646,13 +658,6 @@
    ],
    "arrows": [
     [
-     340.8,
-     [
-      "Manassas Park Middle School",
-      "1.5 mi"
-     ]
-    ],
-    [
      354.5,
      [
       "Dulles International",
@@ -662,8 +667,8 @@
     [
      307.0,
      [
-      "Manassas National Battlefield Park",
-      "National Park Service &middot; 7.1 mi"
+      "Manassas Battlefield",
+      "7.1 mi"
      ]
     ]
    ]
