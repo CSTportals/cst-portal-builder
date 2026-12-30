@@ -267,7 +267,7 @@ def home(site, prop, edit, dry, exec_pdf=True):
     i, out, where = pull(site, p)
     before, changed = locks(p["prefix"]), {}
     for f, x in where.items():
-        if f == "/" + client_email.PAGE:
+        if f in ("/" + client_email.PAGE, "/" + client_email.REALTOR_PAGE):
             continue
         if not (f == "/index.html" or re.search(r"_(full_)?roadmap\.html$", f)):
             continue
@@ -284,7 +284,9 @@ def home(site, prop, edit, dry, exec_pdf=True):
     if not changed:
         return "no change"
     for f, b in (("/" + client_email.PAGE, lambda: client_email.page(p).encode()), ("/" + client_email.PICTURE, lambda: client_email.picture(p=p)),
-                 ("/" + client_email.EXEC, lambda: client_email.exec_picture(p, out))):
+                 ("/" + client_email.EXEC, lambda: client_email.exec_picture(p, out)),
+                 ("/" + client_email.REALTOR_PAGE, lambda: client_email.page(p, True).encode()),
+                 ("/" + client_email.REALTOR_EXEC, lambda: client_email.exec_picture(p, out, True))):
         if f in where:              # the client email's figures and its two pictures
             changed[f] = b()
             where[f].write_bytes(changed[f])
