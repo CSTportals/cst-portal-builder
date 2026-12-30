@@ -93,10 +93,10 @@ function email(kind, m, agent, client, home) {        // home: {address, url} of
   var p = pct30(m), sign = (agent ? agent + '\n' : '') + CONFIG.company;
   var pr = CONFIG.press && !(CONFIG.banned && CONFIG.banned.test(CONFIG.press.headline)) ? { press: CONFIG.press } : null, B;
   if (kind !== 'weekly') B = [{ blank: 1 }, client && { p: 'Hi ' + client + ',' }, { p: '\ud83d\udc49 [Agent greeting]' }].concat(
-    // SUGGESTED WORDING, not yet approved by Casey: these two blocks are the only new words in the Roadmap Email.
-    kind === 'roadmap' ? [{ p: 'Your personalized Seller Roadmap\u2122 for ' + home.address + ' is ready. It outlines our pricing, preparation, marketing and negotiating strategies for your home.' },
+    // Casey's words, 30 Dec 2026, 9:03 AM ET.
+    kind === 'roadmap' ? [{ p: 'Here is the Roadmap for ' + home.address + '. It outlines our pricing, preparation, marketing and negotiating strategies for your home. More importantly, it outlines market conditions at this time and the Two Windows we need to hit.' },
       { exec: home }] : [],
-    [{ p: 'There are Two Windows sellers need to know:' }], windows(m).filter(function (b) { return !(b.chart && kind === 'roadmap'); }), [   // the Executive Summary picture carries the market boxes
+    [{ p: (kind === 'roadmap' ? 'Here' : 'There') + ' are Two Windows sellers need to know:' }], windows(m).filter(function (b) { return !(b.chart && kind === 'roadmap'); }), [   // the Executive Summary picture carries the market boxes
     { p: 'I\u2019ll send you weekly updates so we can keep our finger on the pulse of the market and be ready '
       + (p == null ? 'to list at the right time.' : p < 30 ? 'when the window opens.' : 'while the window is open.') },
     pr, { p: 'I look forward to talking to you.' }, { p: sign }]);
