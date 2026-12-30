@@ -863,5 +863,6 @@
   "Battlefield High School": 9
  },
  "school_ratings_year": 2026,
- "school_ratings_source": "greatschools.org ratings shown on Redfin for this address, checked 30 Dec 2026"
+ "school_ratings_source": "greatschools.org ratings shown on Redfin for this address, checked 30 Dec 2026",
+ "hide_if_you_want": true
 }
