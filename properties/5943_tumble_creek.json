@@ -1,0 +1,715 @@
+{
+ "bookmark_pill": true,
+ "window_sections": true,
+ "address": "5943 Tumble Creek Ct",
+ "city": "Haymarket",
+ "state": "Virginia",
+ "state_abbr": "VA",
+ "zip": "20169",
+ "county": "Prince William",
+ "congestion_fees": false,
+ "report_date": "Wednesday, December 30, 2026",
+ "prefix": "5943_Tumble_Creek",
+ "listing_url": "5943TumbleCreek.com",
+ "portal_url": "https://5943tumblecreek.netlify.app",
+ "include_tracker": true,
+ "listing_status": "new",
+ "property_type": "single family",
+ "asset_dir": "assets/5943_Tumble_Creek",
+ "subject": {
+  "built": 2002,
+  "sf": 3716,
+  "lot": 27200,
+  "assessment": 944000
+ },
+ "values": {
+  "dated": 903796,
+  "customary": 1004218,
+  "customary_list": null,
+  "premium": 1084556,
+  "upgrades": 0,
+  "preview_override": 1000000,
+  "coming_soon_override": 999000,
+  "fallback_override": 949000,
+  "deep_override": 899000,
+  "worksheet_note": "CST worksheet dated Wednesday, December 30, 2026 (5943 Tumble Creek, Haymarket), PL John G. Values and the New Listing line are the worksheet's, unchanged (Preview $1,000,000 is $1,000 above Coming Soon). Westmarket row empty (#DIV/0!) and left out; % under contract and success rate show #REF!, so the gauges read the MSS. Haymarket Luxury page: the MSS sorts Haymarket by size, 3,500 SF and up is Luxury (5950 Tumble Creek, 3,723 SF, is on it). On rows that are not main comps 'Sales Price' is our customary value and 'Customary' its gap from list: 5777 Waterloo Bridge closed at $958,000 (28 Sep, public listing page) and 5434 Sherman Oaks at $900,000 (7 Oct, Redfin); in no worksheet average. The worksheet's Age and Size row ($1,155,190, 25,772 SF lots) is not the average of the five comps shown (they average $1,091,990); used as given. Price Range row is Ryder Cup, Seven Pines, Jupiter Hills and Coachview. Expired rows for 14562 Stoney Creek (since sold) and 5008 Shortgrass (since relisted, under contract) are earlier listings and left out. Tax record: $944,800 assessment, 27,329 SF lot; worksheet $944,000 and 27,200 used. No photo."
+ },
+ "comps": {
+  "rows": [
+   [
+    "14562 Stoney Creek Ct",
+    2008,
+    3736,
+    20542,
+    1092500,
+    1150000
+   ],
+   [
+    "15792 Ryder Cup Dr",
+    2005,
+    4140,
+    22216,
+    1089100,
+    1090950
+   ],
+   [
+    "5809 Seven Pines Ct",
+    2005,
+    3361,
+    17572,
+    966200,
+    1125000
+   ],
+   [
+    "15107 Jupiter Hills Ln",
+    2002,
+    3540,
+    13207,
+    998200,
+    1046000
+   ],
+   [
+    "5775 Coachview Ct",
+    2001,
+    3522,
+    9857,
+    966900,
+    1048000
+   ],
+   [
+    "5777 Waterloo Bridge Cir",
+    2007,
+    3396,
+    11360,
+    976400,
+    958000
+   ],
+   [
+    "5434 Sherman Oaks Ct",
+    2003,
+    3268,
+    12745,
+    937600,
+    900000
+   ]
+  ],
+  "customary": {
+   "14562 Stoney Creek Ct": 1155599,
+   "15792 Ryder Cup Dr": 1155824,
+   "5809 Seven Pines Ct": 1047275,
+   "15107 Jupiter Hills Ln": 1060921,
+   "5775 Coachview Ct": 1037683,
+   "5777 Waterloo Bridge Cir": 1065761,
+   "5434 Sherman Oaks Ct": 1014572
+  },
+  "dom": {
+   "14562 Stoney Creek Ct": 133,
+   "15792 Ryder Cup Dr": 116,
+   "5809 Seven Pines Ct": 2,
+   "15107 Jupiter Hills Ln": 40,
+   "5775 Coachview Ct": 5,
+   "5777 Waterloo Bridge Cir": 41,
+   "5434 Sherman Oaks Ct": 81
+  },
+  "list": {
+   "14562 Stoney Creek Ct": 1175000,
+   "15792 Ryder Cup Dr": 1199000,
+   "5809 Seven Pines Ct": 1099000,
+   "15107 Jupiter Hills Ln": 1050000,
+   "5775 Coachview Ct": 1050000,
+   "5777 Waterloo Bridge Cir": 999900,
+   "5434 Sherman Oaks Ct": 900000
+  },
+  "summary": [
+   [
+    "Age &amp; Size &mdash; 5 sales",
+    2006,
+    3732,
+    25772,
+    1076400,
+    1155190
+   ],
+   [
+    "Price Range &mdash; 4 sales",
+    2003,
+    3641,
+    15713,
+    1005100,
+    1077488
+   ]
+  ],
+  "summary_ppsf": {
+   "Age &amp; Size &mdash; 5 sales": {
+    "ppsf": 269
+   },
+   "Price Range &mdash; 4 sales": {
+    "ppsf": 271
+   }
+  },
+  "summary_customary": {
+   "Age &amp; Size &mdash; 5 sales": 1000789,
+   "Price Range &mdash; 4 sales": 1007647
+  },
+  "subject_value": 1004218
+ },
+ "market": {
+  "name": "Haymarket Luxury Market",
+  "slug": "Haymarket_Luxury_Market_Snapshot",
+  "stats": null,
+  "absorption": null
+ },
+ "competition": [
+  {
+   "status": "Active",
+   "address": "5022 Burnside Farm Pl",
+   "dom": 267,
+   "built": 2006,
+   "sf": 3990,
+   "lot": 13142,
+   "assessment": 1010700,
+   "list": 1030000,
+   "cst_value": 1113489,
+   "cst_gap": 83489
+  },
+  {
+   "status": "Active",
+   "address": "5856 Brandon Hill Loop",
+   "dom": 57,
+   "built": 2003,
+   "sf": 3376,
+   "lot": 15498,
+   "assessment": 964600,
+   "list": 1149000,
+   "cst_value": 1037096,
+   "cst_gap": 111904
+  },
+  {
+   "status": "Active",
+   "address": "15080 Almansor Pl",
+   "dom": 78,
+   "built": 2003,
+   "sf": 3850,
+   "lot": 13172,
+   "assessment": 933900,
+   "list": 969000,
+   "cst_value": 1049266,
+   "cst_gap": 80266
+  },
+  {
+   "status": "Active",
+   "address": "15081 Sycamore Hills Pl",
+   "dom": 107,
+   "built": 2002,
+   "sf": 4004,
+   "lot": 12610,
+   "assessment": 1038900,
+   "list": 1199000,
+   "cst_value": 1106925,
+   "cst_gap": 92075
+  },
+  {
+   "status": "Active",
+   "address": "13188 Piedmont Vista Dr",
+   "dom": 112,
+   "built": 2001,
+   "sf": 3744,
+   "lot": 21784,
+   "assessment": 1190800,
+   "list": 1100000,
+   "cst_value": 1170623,
+   "cst_gap": 70623
+  },
+  {
+   "status": "Active Under Contract",
+   "address": "5008 Shortgrass Ln",
+   "dom": 58,
+   "built": 2004,
+   "sf": 3355,
+   "lot": 8468,
+   "assessment": 1049600,
+   "list": 999900
+  },
+  {
+   "status": "Active Under Contract",
+   "address": "5589 Tournament Dr",
+   "dom": 24,
+   "built": 2002,
+   "sf": 3949,
+   "lot": 12440,
+   "assessment": 1064700,
+   "list": 1050000
+  },
+  {
+   "status": "Pending",
+   "address": "15261 Golf View Dr",
+   "dom": 60,
+   "built": 2003,
+   "sf": 3426,
+   "lot": 14109,
+   "assessment": 961900,
+   "list": 975000
+  },
+  {
+   "status": "Expired",
+   "address": "5950 Tumble Creek Ct",
+   "dom": 77,
+   "built": 2002,
+   "sf": 3723,
+   "lot": 10890,
+   "assessment": 911100,
+   "list": 1050000
+  },
+  {
+   "status": "Expired",
+   "address": "13621 Piedmont Vista Dr",
+   "dom": 132,
+   "built": 2002,
+   "sf": 4142,
+   "lot": 12092,
+   "assessment": 1066900,
+   "list": 1189900
+  }
+ ],
+ "competition_source": "CST worksheet, December 30, 2026",
+ "notes": [],
+ "zillow_compare": true,
+ "standard_pct": 2,
+ "market_map": {
+  "subject": [
+   38.8276738,
+   -77.6376653
+  ],
+  "subject_dir": "bottom",
+  "subject_dir_solds": "bottom",
+  "solds": [
+   {
+    "address": "14562 Stoney Creek Ct",
+    "sale": 1150000,
+    "list": 1175000,
+    "orig_list": 1175000,
+    "dom": 133,
+    "status": "Sold",
+    "lat": 38.838052,
+    "lng": -77.624148
+   },
+   {
+    "address": "15792 Ryder Cup Dr",
+    "sale": 1090950,
+    "list": 1199000,
+    "orig_list": 1199000,
+    "dom": 116,
+    "status": "Sold",
+    "lat": 38.832683,
+    "lng": -77.662895
+   },
+   {
+    "address": "5809 Seven Pines Ct",
+    "sale": 1125000,
+    "list": 1099000,
+    "orig_list": 1099000,
+    "dom": 2,
+    "status": "Sold",
+    "lat": 38.831693,
+    "lng": -77.661197
+   },
+   {
+    "address": "15107 Jupiter Hills Ln",
+    "sale": 1046000,
+    "list": 1050000,
+    "orig_list": 1050000,
+    "dom": 40,
+    "status": "Sold",
+    "lat": 38.831858,
+    "lng": -77.638744
+   },
+   {
+    "address": "5775 Coachview Ct",
+    "sale": 1048000,
+    "list": 1050000,
+    "orig_list": 1050000,
+    "dom": 5,
+    "status": "Sold",
+    "lat": 38.8239998,
+    "lng": -77.6123872
+   },
+   {
+    "address": "5777 Waterloo Bridge Cir",
+    "sale": 958000,
+    "list": 999900,
+    "orig_list": 999900,
+    "dom": 41,
+    "status": "Sold",
+    "lat": 38.838018,
+    "lng": -77.658947
+   },
+   {
+    "address": "5434 Sherman Oaks Ct",
+    "sale": 900000,
+    "list": 900000,
+    "orig_list": 900000,
+    "dom": 81,
+    "status": "Sold",
+    "lat": 38.821339,
+    "lng": -77.616187
+   }
+  ],
+  "listings": [
+   {
+    "address": "5022 Burnside Farm Pl",
+    "status": "Active",
+    "list": 1030000,
+    "dom": 267,
+    "lat": 38.848657,
+    "lng": -77.635455
+   },
+   {
+    "address": "5856 Brandon Hill Loop",
+    "status": "Active",
+    "list": 1149000,
+    "dom": 57,
+    "lat": 38.820132,
+    "lng": -77.614396
+   },
+   {
+    "address": "15080 Almansor Pl",
+    "status": "Active",
+    "list": 969000,
+    "dom": 78,
+    "lat": 38.834924,
+    "lng": -77.638139
+   },
+   {
+    "address": "15081 Sycamore Hills Pl",
+    "status": "Active",
+    "list": 1199000,
+    "dom": 107,
+    "lat": 38.837206,
+    "lng": -77.639177
+   },
+   {
+    "address": "13188 Piedmont Vista Dr",
+    "status": "Active",
+    "list": 1100000,
+    "dom": 112,
+    "lat": 38.829681,
+    "lng": -77.615557
+   },
+   {
+    "address": "5008 Shortgrass Ln",
+    "status": "Active Under Contract",
+    "list": 999900,
+    "dom": 58,
+    "lat": 38.835405,
+    "lng": -77.644814
+   },
+   {
+    "address": "5589 Tournament Dr",
+    "status": "Active Under Contract",
+    "list": 1050000,
+    "dom": 24,
+    "lat": 38.835338,
+    "lng": -77.638497
+   },
+   {
+    "address": "15261 Golf View Dr",
+    "status": "Pending",
+    "list": 975000,
+    "dom": 60,
+    "lat": 38.836543,
+    "lng": -77.64404
+   }
+  ]
+ },
+ "roadmap_title": "Gold Standard Seller Roadmap",
+ "roadmap_sales_record": true,
+ "story_windows": true,
+ "summary_header": true,
+ "roadmap_lot_setting": "The home's 27,200 square foot lot compares with an average of 25,772 square feet for the five Age and Size sales and 15,713 for the four Price Range sales.",
+ "private_label": "john_grzejka_gteam",
+ "listing_agent_name": "John",
+ "listing_agent_email": "john@novahomesales.net",
+ "agent": {
+  "lookup": "John E Grzejka",
+  "display": "John Grzejka",
+  "phone": "703-926-8412",
+  "email": "john@novahomesales.net"
+ },
+ "local_snapshot": {
+  "skip": true
+ },
+ "schools": {
+  "elementary": "Haymarket Elementary School",
+  "middle": "Ronald Wilson Reagan Middle School",
+  "high": "Battlefield High School"
+ },
+ "buyer_portal": {
+  "live": true,
+  "display_address": "5943 Tumble Creek Ct",
+  "asset_dir": "assets/5943_Tumble_Creek/buyer",
+  "pricing_pdf": "5943_Tumble_Creek_Buyer_Report.pdf",
+  "url": "https://buytumblecreek.netlify.app",
+  "deploy_to": "https://buytumblecreek.netlify.app",
+  "list_price": 999000,
+  "status_line": "Coming Soon",
+  "contacts": {
+   "names": "John Grzejka",
+   "team": "G-TEAM Realty Group &middot; Samson Properties",
+   "lines": [
+    [
+     "John Grzejka",
+     "703-926-8412",
+     "john@novahomesales.net"
+    ]
+   ],
+   "office": "Samson Properties &middot; Northern Virginia"
+  },
+  "headline": "A 2002 Pulte home in Westmarket with 4 bedrooms, 4.5 baths and a finished walk-out lower level on 0.63 acres.",
+  "facts": [
+   [
+    "4",
+    "Bedrooms"
+   ],
+   [
+    "4.5",
+    "Baths"
+   ],
+   [
+    "3,716",
+    "Above grade SF"
+   ],
+   [
+    "2002",
+    "Year built"
+   ],
+   [
+    "27,200",
+    "Lot SF"
+   ]
+  ],
+  "highlights": [
+   "Built 2002 by Pulte",
+   "4 bedrooms, 4.5 baths",
+   "Finished walk-out lower level",
+   "Two-car garage",
+   "Westmarket"
+  ],
+  "feature_headlines": [
+   {
+    "head": "Four Bedrooms, Four and a Half Baths",
+    "sub": [
+     "4 full baths and 1 half bath",
+     "Two stories",
+     "Ten rooms in all"
+    ]
+   },
+   {
+    "head": "3,716 Square Feet Above Grade",
+    "sub": [
+     "Briarwood model by Pulte",
+     "Built in 2002",
+     "Fireplace"
+    ]
+   },
+   {
+    "head": "Finished Walk-Out Lower Level",
+    "sub": [
+     "1,942 finished square feet",
+     "A full level below the main floor",
+     "4 full baths in the home"
+    ]
+   },
+   {
+    "head": "0.63 Acre Lot in Westmarket",
+    "sub": [
+     "Town museum and Washington Street, 1.1 miles",
+     "Giant at Dominion Valley, 1.2 miles",
+     "James S. Long Park, 1.5 miles"
+    ]
+   }
+  ],
+  "features": {
+   "Top Features": [
+    "4 bedrooms, 4 full baths and 1 half bath",
+    "3,716 square feet above grade",
+    "Finished walk-out lower level, 1,942 finished square feet",
+    "Built 2002 by Pulte, Briarwood model",
+    "Fireplace",
+    "Attached two-car garage"
+   ],
+   "The Property and the Neighborhood": [
+    "27,200 square foot lot, 0.63 acres",
+    "Westmarket",
+    "Town of Haymarket",
+    "Prince William County Public Schools"
+   ]
+  },
+  "lot": null,
+  "amenities_lede": "Washington Street in the Town of Haymarket, the hospital and the Giant at Dominion Valley are all within about a mile, with Virginia Gateway to the southeast.",
+  "amenities": [
+   {
+    "title": "Getting Around",
+    "items": [
+     [
+      "Dulles International",
+      "IAD",
+      13.04
+     ]
+    ]
+   },
+   {
+    "title": "Dining",
+    "items": [
+     [
+      "Giuseppe&rsquo;s",
+      "Italian, Washington Street",
+      0.99
+     ],
+     [
+      "Hidden Julles",
+      "Brunch and caf&eacute;",
+      1.08
+     ]
+    ]
+   },
+   {
+    "title": "Shopping and Every Day",
+    "items": [
+     [
+      "UVA Health Haymarket Medical Center",
+      "Hospital and ER",
+      0.55
+     ],
+     [
+      "Giant",
+      "Dominion Valley Market Square",
+      1.19
+     ],
+     [
+      "Virginia Gateway",
+      "Shops, dining and cinema",
+      2.92
+     ],
+     [
+      "Wegmans",
+      "Stonewall Shops, Gainesville",
+      3.12
+     ]
+    ]
+   },
+   {
+    "title": "Parks and Recreation",
+    "items": [
+     [
+      "Haymarket Iceplex",
+      "Two rinks, Washington Street",
+      1.05
+     ],
+     [
+      "Haymarket Museum",
+      "Washington Street",
+      1.05
+     ],
+     [
+      "James S. Long Park",
+      "Prince William County",
+      1.52
+     ],
+     [
+      "Silver Lake Regional Park",
+      "Prince William County",
+      1.79
+     ],
+     [
+      "Manassas National Battlefield Park",
+      "National Park Service",
+      6.33
+     ]
+    ]
+   }
+  ],
+  "locator_map": {
+   "title": "The Neighborhood",
+   "lede": "Westmarket, with Washington Street and the Town of Haymarket to the south and the Giant and Battlefield High School to the north. The arrows point to everything past the edge of the map.",
+   "center": {
+    "lat": 38.8276738,
+    "lng": -77.6376653,
+    "label": "5943 Tumble Creek Ct"
+   },
+   "pins": [
+    {
+     "name": "Giant",
+     "sub": "Dominion Valley Market Square",
+     "lat": 38.8448494,
+     "lng": -77.6384117
+    },
+    {
+     "name": "Battlefield High School",
+     "sub": "Prince William County Public Schools",
+     "lat": 38.8453425,
+     "lng": -77.6299884
+    },
+    {
+     "name": "James S. Long Park",
+     "sub": "Prince William County",
+     "lat": 38.8489777,
+     "lng": -77.6304291
+    },
+    {
+     "name": "UVA Health Haymarket Medical Center",
+     "sub": "Hospital and ER",
+     "lat": 38.820752,
+     "lng": -77.6425481
+    },
+    {
+     "name": "Haymarket Iceplex",
+     "sub": "Two rinks, Washington Street",
+     "lat": 38.8125705,
+     "lng": -77.6400865
+    },
+    {
+     "name": "Giuseppe&rsquo;s",
+     "sub": "Italian, Washington Street",
+     "lat": 38.813343,
+     "lng": -77.6381454
+    }
+   ],
+   "arrows": [
+    [
+     195.7,
+     [
+      "Wegmans",
+      "Gainesville &middot; 3.1 mi"
+     ]
+    ],
+    [
+     142.8,
+     [
+      "Virginia Gateway",
+      "Shops, dining &middot; 2.9 mi"
+     ]
+    ],
+    [
+     99.3,
+     [
+      "Manassas Battlefield",
+      "6.3 mi"
+     ]
+    ],
+    [
+     48.3,
+     [
+      "Dulles International",
+      "IAD &middot; 13.0 mi"
+     ]
+    ]
+   ]
+  }
+ },
+ "school_ratings": {
+  "Haymarket Elementary School": 10,
+  "Ronald Wilson Reagan Middle School": 8,
+  "Battlefield High School": 9
+ },
+ "school_ratings_year": 2026,
+ "school_ratings_source": "greatschools.org ratings shown on Redfin for this address, checked 30 Dec 2026"
+}
