@@ -106,20 +106,23 @@ def email_client(p):
     """Casey, 30 Dec 2026: "I need some thing that allows me to have an email client button that when the client
     sees it it disappears". Opening the Roadmap once with ?agent on its address turns the button on in that
     browser only (?agent=off turns it off); the address bar goes back to the plain address, and the email it
-    starts carries the plain address, so the client's copy never has the button."""
+    starts carries the plain address, so the client's copy never has the button. Same day: it opens the
+    copy-and-paste email page (client_email.py), or a plain draft on a home without one."""
     import json
+    import client_email
     import exec_summary as es
     a = es.contact_agent(p)
     who = p.get("seller_names")
     lines = [f"Hello {who}," if who else "Hello,", "", f"Here is your Seller Roadmap for {p['address']}:", "{URL}", "",
              *[x for x in (a.get("display"), a.get("phone")) if x]]
-    d = json.dumps({"s": f"Your Seller Roadmap: {p['address']}", "b": "\n".join(lines)}).replace("<", "\\u003c")
+    d = json.dumps({"s": f"Your Seller Roadmap: {p['address']}", "b": "\n".join(lines),
+                    "p": client_email.PAGE if client_email.data(p) else ""}).replace("<", "\\u003c")
     return ("<script data-agent>(function(){var K='cst-agent',q=new URLSearchParams(location.search),on=false;"
             "if(q.has('agent')){on=q.get('agent')!=='off';try{on?localStorage.setItem(K,'1'):localStorage.removeItem(K);}catch(e){}"
             "q.delete('agent');var z=q.toString();try{history.replaceState(null,'',location.pathname+(z?'?'+z:'')+location.hash);}catch(e){}}"
             "else{try{on=localStorage.getItem(K)==='1';}catch(e){}}if(!on||window.self!==window.top)return;"
             f"var D={d},a=document.createElement('a');a.id='es-agent';a.textContent='Email client';"
-            "a.href='mai'+'lto:?subject='+encodeURIComponent(D.s)+'&body='+encodeURIComponent(D.b.replace('{URL}',location.origin+'/').replace(/\\n/g,'\\r\\n'));"
+            "if(D.p){a.href=D.p;a.target='_blank';}else a.href='mai'+'lto:?subject='+encodeURIComponent(D.s)+'&body='+encodeURIComponent(D.b.replace('{URL}',location.origin+'/').replace(/\\n/g,'\\r\\n'));"
             "a.title='Only you see this button';"
             "a.style.cssText='position:fixed;right:16px;bottom:16px;z-index:6000;padding:13px 22px;border-radius:999px;background:#B59A50;color:#142736;border:2px solid #142736;font:700 16px/1.2 Georgia,serif;text-decoration:none;box-shadow:0 3px 12px rgba(0,0,0,.35)';"
             "var c=document.createElement('style');c.textContent='@media print{#es-agent{display:none!important}}';document.head.appendChild(c);"
@@ -169,12 +172,14 @@ td:first-child,th:first-child{{text-align:left}}th{{font-size:12px;letter-spacin
 
 def build(p, out):
     """Write the Track Record page into the Roadmap's folder."""
+    import client_email
+    mail = client_email.build(p, out)
     page = track_page(p)
     if not page:
         print(f"  !! {TRACK} not written: no sales in the range")
-        return []
+        return mail
     (Path(out) / TRACK).write_text(page, encoding="utf-8")
-    return [TRACK]
+    return [TRACK] + mail
 
 
 def check(r, p, h, out):
@@ -187,6 +192,12 @@ def check(r, p, h, out):
     r.check(names == want, f"LOCK: the top tabs are not {', '.join(want)}: {names}")
     r.check('class="es-bar es-subbar"' in h and h.count('data-es="1"') == 1, "LOCK: no Detailed Roadmap | Executive Summary switch under the Roadmap tab")
     r.check("<script data-agent>" in h and h.count(">Email client<") == 0, "LOCK: the Email client button is missing, or shows to the client")
+    import client_email
+    if client_email.data(p):
+        m = Path(out) / client_email.PAGE
+        r.check(m.exists() and m.read_text(encoding="utf-8") == client_email.page(p) and all((Path(out) / f).exists() for f in (client_email.PICTURE, client_email.EXEC)),
+                "LOCK: the client email page or one of its pictures is missing or not this home's current figures")
+        r.check(h.count(client_email.PAGE) == 1, "LOCK: the client email page is linked where a client could see it")
     r.check('id="pr-view"' in h, "LOCK: no frame for the tabs to open in")
     r.check(all(u for _, u, _ in tabs(p)), "LOCK: a tab has no page to open")
     rows, cs, _ = range_sales(p)

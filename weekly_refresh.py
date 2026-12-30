@@ -42,6 +42,7 @@ import urllib.request
 from pathlib import Path
 
 import agent_links
+import client_email
 import exec_summary as es
 import live_edit
 import market_freeze
@@ -266,6 +267,8 @@ def home(site, prop, edit, dry, exec_pdf=True):
     i, out, where = pull(site, p)
     before, changed = locks(p["prefix"]), {}
     for f, x in where.items():
+        if f == "/" + client_email.PAGE:
+            continue
         if not (f == "/index.html" or re.search(r"_(full_)?roadmap\.html$", f)):
             continue
         h = x.read_text(encoding="utf-8")
@@ -280,6 +283,11 @@ def home(site, prop, edit, dry, exec_pdf=True):
             changed[f] = n.encode()
     if not changed:
         return "no change"
+    for f, b in (("/" + client_email.PAGE, lambda: client_email.page(p).encode()), ("/" + client_email.PICTURE, client_email.picture),
+                 ("/" + client_email.EXEC, lambda: client_email.exec_picture(p, out))):
+        if f in where:              # the client email's figures and its two pictures
+            changed[f] = b()
+            where[f].write_bytes(changed[f])
     if exec_pdf:
         for f in [f for f in where if f.endswith("_executive_summary.pdf")]:
             had = pages(where[f])
@@ -357,6 +365,7 @@ def main(a):
                     held[s] = "its market page still shows the old week"
             subprocess.run([sys.executable, "refresh_cache_from_mss.py"], cwd=HERE, check=True, stdout=subprocess.DEVNULL)
     done, bad = {}, {}
+    client_email.picture(fresh=True)
     for s, f in homes.items():
         if slug[s] in held:
             bad[s] = held[slug[s]]

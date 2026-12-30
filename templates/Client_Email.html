@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Client email | {{ADDRESS}}</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap">
+<style>
+body{margin:0;padding:24px 16px;background:#f5f3ee;color:#142736;font-family:"Playfair Display",Georgia,serif;text-align:center}
+label{display:inline-block;margin:0 8px 14px;font-size:13px;font-weight:700;color:#94743c}
+input{display:block;font:inherit;font-size:16px;font-weight:400;color:#142736;margin-top:4px;padding:8px 12px;border:1px solid #142736;border-radius:20px;width:220px}
+button{font:inherit;font-weight:700;margin:6px;padding:10px 20px;border:0;border-radius:22px;background:#2a5d3a;color:#fff;cursor:pointer}
+button:disabled{opacity:.45;cursor:default}#download{background:#94743c}
+#done{box-sizing:border-box;max-width:620px;margin:18px auto 0;padding:14px 18px;border-radius:10px;background:#2a5d3a;color:#fff;font-size:18px;line-height:1.45}
+[hidden]{display:none!important}#done b,#done span{display:block}#done b{font-size:22px}#done i{font-style:normal;font-weight:700;user-select:all;-webkit-user-select:all}
+#chart{max-width:675px;width:100%;margin:22px auto 0;display:block}
+</style></head><body>
+<h1 style="font-size:26px;margin:4px 0 6px">Client email for {{ADDRESS}}</h1><p style="margin:0 0 20px;font-size:15px">Only you see this page. Add the client’s name, press the green button and paste into your email.</p>
+<label>Your name<input id="agent" value="{{AGENT}}"></label><label>Client name (optional)<input id="client" value="{{CLIENT}}"></label>
+<label class="rm">Property<input id="address" value="{{ADDRESS}}"></label><label class="rm">Link to their Roadmap<input id="link" value="{{ROADMAP}}"></label>
+<div><button id="roadmap" class="rm" disabled>Copy and Paste Roadmap Email</button><button id="welcome" disabled>Copy and Paste Welcome Email</button><button id="weekly" disabled>Copy and Paste Weekly Email</button><button id="download" disabled>Download Image</button></div>
+<div id="done" role="status" hidden></div>
+<p style="margin:26px 0 0;font-size:15px">The Weekly Email carries this chart:</p><img id="chart" alt="">
+<script>
+/* ===== 1. SETTINGS: what to swap for your own page ===== */
+// 'roadmap' = our own Seller Roadmap clients. 'samson' = exactly what SamsonSnapshot sends today.
+var DATA = {{DATA}};
+var MODE = 'roadmap';
+var CONFIG = {
+  roadmap: {
+    company: 'The Casey Samson Team',                 // waiting on Casey: the team name to sign with
+    pressUrl: 'https://cstmarketupdate.netlify.app/press-release',   // public version, with our name on it
+    banned: null                                      // our own clients: naming us and linking the Roadmap is fine
+  },
+  samson: {
+    company: 'Samson Properties',
+    pressUrl: 'https://cstmarketupdate.netlify.app/press-release?from=client',   // version with no names or links of ours
+    banned: /\bCST|roadmap|casey|snapshot|samson ?stats|a-lister/i   // SAMSON ONLY: words those clients must never see
+  }
+}[MODE];
+CONFIG.week = DATA.week;
+CONFIG.promise = 'Fortunately, our Pricing Strategy and home preparation protocols make selling in the first month, over list price with no inspection our Standard.';
+CONFIG.source = 'Source: Bright MLS Sponsored by Cardinal Title';
+CONFIG.press = {                                      // null leaves the whole press release section out
+  say: 'Here is the latest Press Release for our Team. It is a must read!',
+  headline: 'The latest Press Release from our Team',   // only used as the picture's description
+  url: CONFIG.pressUrl,
+  picture: '{{PICTURE}}'                // file beside this page; missing = the link alone
+};
+CONFIG.onCopied = function () {};
+
+/* ===== 2. NUMBERS: one record for the market, one for its state. null = no figure ===== */
+var MARKET = DATA.market, STATE = DATA.state;
+
+/* ===== 3. WORDING ===== */
+function pct(k, n) { return n ? Math.round(100 * k / n) : null; }
+function pct30(m) { var k = m.last30.underContract, n = m.last30.listed, x = 100 * k / n; return !n ? null : x % 1 === 0.5 ? 2 * Math.round(x / 2) : Math.round(x); }   // 12.5 is 12, as on our site
+function withdrewPct(m) { return m.missed.total && m.missed.withdrew != null ? pct(Math.min(m.missed.withdrew, m.missed.total), m.missed.total) : null; }
+function days(d) { return d < 1 ? 'less than a day' : d === 1 ? '1 day' : d + ' days'; }
+function few(k, n) {                                  // small numbers are said in words, never as a percent
+  return n === 1 ? (k ? 'The only home' : 'The one home') : k === n ? (n === 2 ? 'Both' : 'All ' + n) + ' homes'
+    : k ? k + ' of the ' + n + ' homes' : (n === 2 ? 'Neither' : 'None') + ' of the ' + n + ' homes';
+}
+// What the 30-day figure means. Under 5 new listings is never called a bidding war or a frenzy.
+function meaning(p, listed) {
+  return 'This indicates ' + (p < 20 ? 'buyers are in the market, but extremely picky.'
+    : p < 40 ? 'buyers are in the market, but cautious.'
+    : p < 50 ? 'buyers are very active in the market.'
+    : listed < 5 ? 'buyers are active in the market.'
+    : p < 60 ? 'buyer demand is strong and managing a bidding war is the key.'
+    : p < 70 ? 'buyer demand is very strong and managing a bidding war is the key.'
+    : 'there is a buyer feeding frenzy at this time. Managing a bidding war is the key.');
+}
+// The two windows, the same in both emails. Block types: p, head, list, note, link, blank, chart, press.
+function windows(m) {
+  var lux = m.segment === 'Luxury' ? 'Luxury ' : '', k = m.last30.underContract, n = m.last30.listed, p = pct30(m), L = [], W = [];
+  var at = ' listed in ' + m.place + ' over the last 30 days ';
+  function lx(t) { return t.replace(/homes?$/, lux + '$&'); }
+  if (p == null) L.push('No ' + lux + 'homes were' + at.trimEnd(), 'This indicates a new listing would stand out.');
+  else L.push(k === 0 ? lx(few(0, n)) + at + (n < 3 ? 'has' : 'have') + (n === 1 ? ' not' : '') + ' gone under contract yet'
+    : (n < 5 ? lx(few(k, n)) : p + '% (' + k + ' out of ' + n + ') of ' + lux + 'homes') + at + 'went UC', meaning(p, n));
+  if (!n || n < 3) L.length = 1;                      // fewer than 3 new listings: no "This indicates"
+  var a = m.last90 || {};
+  if (a.listed) L.push('Over the past 90 days, ' + (a.listed < 5 ? lx(few(a.underContract, a.listed)).replace(/^[A-Z]/, function (t) { return t.toLowerCase(); })
+    : pct(a.underContract, a.listed) + '% (' + a.underContract + ' out of ' + a.listed + ') of ' + lux + 'homes') + ' listed '
+    + (a.listed === 1 && !a.underContract ? 'did not go' : 'went') + ' UC in the first 30 days');
+  if (m.inWindow.dom != null) W.push('Sellers who sell in the window, sell in ' + days(m.inWindow.dom) + (m.inWindow.assessPct ? ' at ' + m.inWindow.assessPct + '% of assessment' : ''));
+  if (m.missed.dom != null) W.push('Sellers who miss the window, sell in ' + days(m.missed.dom) + (m.missed.assessPct ? ' at ' + m.missed.assessPct + '% of assessment' : ''));
+  if (withdrewPct(m) && m.missed.total >= 5) W.push(withdrewPct(m) + '% of the sellers who miss the window withdraw unsold');
+  var B = [{ head: 'Listing Window: % of homes listed in last 30 days that go under contract indicates buyer activity' }, { list: L }];
+  if (W.length) B.push({ head: 'Selling Window: First 30 days a home is listed' }, { list: W });
+  if (m.state === 'WV' && (m.inWindow.assessPct || m.missed.assessPct)) B.push({ note: 'West Virginia state law assesses homes at 60% of estimated value, which is why these assessment percentages run so high.' });
+  return B.concat({ chart: 1 });                      // the chart always follows the Selling Window
+}
+function email(kind, m, agent, client, home) {        // home: {address, url} of the Roadmap
+  var p = pct30(m), sign = (agent ? agent + '\n' : '') + CONFIG.company;
+  var pr = CONFIG.press && !(CONFIG.banned && CONFIG.banned.test(CONFIG.press.headline)) ? { press: CONFIG.press } : null, B;
+  if (kind !== 'weekly') B = [{ blank: 1 }, client && { p: 'Hi ' + client + ',' }, { p: '\ud83d\udc49 [Agent greeting]' }].concat(
+    // SUGGESTED WORDING, not yet approved by Casey: these two blocks are the only new words in the Roadmap Email.
+    kind === 'roadmap' ? [{ p: 'Your personalized Seller Roadmap\u2122 for ' + home.address + ' is ready. It outlines our pricing, preparation, marketing and negotiating strategies for your home.' },
+      { exec: home }] : [],
+    [{ p: 'There are Two Windows sellers need to know:' }], windows(m).filter(function (b) { return !(b.chart && kind === 'roadmap'); }), [   // the Executive Summary picture carries the market boxes
+    { p: 'I\u2019ll send you weekly updates so we can keep our finger on the pulse of the market and be ready '
+      + (p == null ? 'to list at the right time.' : p < 30 ? 'when the window opens.' : 'while the window is open.') },
+    pr, { p: 'I look forward to talking to you.' }, { p: sign }]);
+  else B = [{ p: 'Hi' + (client ? ' ' + client : '') + ',' },
+    { p: 'I hope all is well with the family. Here is your weekly update for the ' + m.title + ', ' + CONFIG.week.charAt(0).toLowerCase() + CONFIG.week.slice(1) + '. The chart has the details.' }]
+    .concat(windows(m), [
+    { p: (p >= 30 && m.last30.listed >= 3 ? 'The window is open for sellers and homes should be going under contract in the first week (our standard). ' : '')
+      + 'If you have any friends, family or neighbors struggling let us know.' },
+    pr, { p: 'Warmest regards,\n' + sign }]);
+  return B.filter(Boolean);
+}
+function subject(kind, m, home) { return kind === 'roadmap' ? 'Your Seller Roadmap for ' + home.address   // suggested
+    : kind === 'weekly' ? m.title + ' Weekly Update \u00b7 ' + CONFIG.week : 'Your Home and the ' + m.title; }
+
+/* ===== 4. THE FORMATTED EMAIL (and the plain copy that goes with it) ===== */
+var WIN = /Windows/.test(navigator.userAgent);
+var IOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+function esc(t) { return t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+function bold(t) { return esc(t).replace(/\$?\d[\d,]*(?:\.\d+)?(?:%|M\b)?(?: \(\d+ out of \d+\))?/g, '<b>$&</b>'); }
+function toHtml(B, m, chart, pressPic, execPic) {              // every style is inline: mail programs drop style sheets
+  // Mac and iPhone Mail count pixels, Windows programs count points. Both of these read as "24".
+  var st = "font-family:'Times New Roman',Times,serif;font-size:24" + (WIN ? 'pt' : 'px') + ';line-height:1.3;color:#000;';
+  function P(html, margin, align) { return '<p style="' + st + 'margin:' + margin + ';text-align:' + (align || 'left') + '"' + (align ? ' align="' + align + '"' : '') + '>' + html + '</p>'; }
+  return B.map(function (b) {
+    if (b.blank) return '<p style="' + st + 'margin:0"><br></p><p style="' + st + 'margin:0"><br></p>';
+    if (b.head) return P('<b>' + esc(b.head) + '</b>', '0 0 8px 0');
+    if (b.list) return '<ul style="' + st + 'margin:0 0 24px 0;padding-left:54px">' + b.list.map(function (t) { return '<li style="' + st + 'margin:0">' + bold(t) + '</li>'; }).join('') + '</ul>';
+    if (b.exec) { var x = '<a href="' + esc(b.exec.url) + '">';   // Casey, 30 Dec 2026: "a picture of the executive summary fading out with text under it"
+      return (execPic ? P(x + '<img src="' + execPic + '" width="600" style="width:600px;max-width:100%;height:auto;border:0" alt="Executive Summary, ' + esc(b.exec.address) + '"></a>', '0', 'center') : '')
+        + P('<b>' + x + 'View your Seller Roadmap</a></b>', '0 0 24px 0', 'center'); }
+    if (b.note) return P(bold(b.note), '0 0 24px 0');
+    if (b.chart) return P('<img src="' + chart + '" width="675" style="width:675px;max-width:100%;height:auto" alt="' + esc(m.title) + ' Market Update">', '0 0 24px 0', 'center');
+    if (b.press) { var a = '<a href="' + esc(b.press.url) + '">';
+      return P(esc(b.press.say), '0 0 24px 0') + (pressPic ? P(a + '<img src="' + pressPic + '" width="560" style="width:560px;max-width:100%;height:auto;border:0" alt="' + esc(b.press.headline) + '"></a>', '0', 'center') : '')
+        + P(a + 'View full Press release</a>', '0 0 24px 0', 'center'); }
+    return P(esc(b.p).replace(/\n/g, '<br>'), '0 0 24px 0');
+  }).join('');
+}
+function toText(B) {
+  return B.filter(function (b) { return !b.chart; }).map(function (b) {
+    return b.blank ? '\u00a0\n\u00a0' : b.list ? b.list.map(function (t) { return '\u00a0\u00a0\u00a0\u00a0\u2022 ' + t; }).join('\n')
+      : b.press ? b.press.say + '\nView full Press release:\n' + b.press.url : b.exec ? 'View your Seller Roadmap:\n' + b.exec.url : b.head || b.note || b.p; }).join('\n\n');
+}
+
+/* ===== 5. THE CHART, drawn as a picture ===== */
+function control(m) {                                 // under 40% buyers, 40 to 60 neutral, over 60 sellers
+  var i = m.inventory; if (!i || i.underContractPct == null || !i.total) return '';
+  return (i.total < 5 ? Math.round(i.underContractPct * i.total / 100) + ' of ' + i.total + (i.total === 1 ? ' Home' : ' Homes') : i.underContractPct + '%')
+    + ' Under Contract \u00b7 ' + (i.underContractPct < 40 ? 'Buyers Market' : i.underContractPct <= 60 ? 'Neutral Market' : 'Sellers Market');
+}
+function why(m) {                                     // a part that is not true in this market is left out
+  var df = m.inWindow.dom, ds = m.missed.dom, af = m.inWindow.assessPct, as = m.missed.assessPct, p = [];
+  var x = df > 0 && ds > 0 ? Math.round(ds / df * 10) / 10 : 0, more = af && as ? Math.round(100 * (af / as - 1)) : 0, wd = withdrewPct(m);
+  if (x > 1) p.push('selling ' + x + ' times faster');
+  if (more > 0 && more <= 30) p.push('making ' + more + '% more');   // over 30% is one or two odd sales
+  if (wd && m.missed.total >= 5) p.push('eliminating the risk of withdrawal that ' + wd + '% of sellers face');
+  var t = p.length ? (p.length > 1 ? p.slice(0, -1).join(', ') + ' and ' : '') + p[p.length - 1] + ' makes a strong case for selling in the first 30 days.' : 'It is critical to sell in the first 30 days.';
+  return t.charAt(0).toUpperCase() + t.slice(1) + ' ' + CONFIG.promise;
+}
+function drawChart(m, state, agent, client) {
+  var W = 1200, K = 1.125, F = '"Playfair Display",Georgia,serif', NAVY = '#142736', GOLD = '#94743c', LINE = '#B59A50';
+  var cv = document.createElement('canvas'), x = cv.getContext('2d'), ctl = control(m), wv = m.state === 'WV', lines = [], l = '';
+  var by = (client ? 'Prepared for ' + client : '') + (agent ? (client ? ' by ' : 'Prepared by ') + agent + ', ' + CONFIG.company : '');
+  x.font = '26px ' + F; why(m).split(' ').forEach(function (s) { var q = l ? l + ' ' + s : s; if (x.measureText(q).width > W - 140 && l) { lines.push(l); l = s; } else l = q; }); if (l) lines.push(l);
+  var H = 1095 + (ctl ? 52 : 0) + (by ? 48 : 0) + lines.length * 36 + (wv ? 34 : 0);
+  cv.width = Math.round(W * K); cv.height = Math.round(H * K); x.setTransform(K, 0, 0, K, 0, 0);
+  function text(t, font, color, cx, y) { x.font = font + ' ' + F; x.fillStyle = color; x.fillText(t, cx, y); }
+  function rule(y) { x.strokeStyle = LINE; x.lineWidth = 2; x.beginPath(); x.moveTo(70, y); x.lineTo(W - 70, y); x.stroke(); }
+  x.fillStyle = '#fff'; x.fillRect(0, 0, W, H); x.strokeStyle = NAVY; x.lineWidth = 6; x.strokeRect(3, 3, W - 6, H - 6); x.textAlign = 'center';
+  var y = 80; text(('MARKET UPDATE \u00b7 ' + CONFIG.week).toUpperCase().split('').join('\u200a'), '700 22px', GOLD, W / 2, y);
+  y += 74; text(m.title, '700 56px', NAVY, W / 2, y);
+  if (ctl) { y += 52; text(ctl, '700 32px', GOLD, W / 2, y); }
+  if (by) { y += 48; text(by, 'italic 26px', NAVY, W / 2, y); }
+  y += 46;
+  var boxes = state ? [state, m] : [m], bw = (W - 170) / 2;
+  function z(v, s) { return (v == null ? 0 : v) + (s || ''); }
+  function sold(b) { var t = b.missed.total || 0, w = Math.min(b.missed.withdrew || 0, t); return t ? [100 - pct(w, t) + '%', (t - w) + ' out of ' + t] : ['0%', '0 out of 0']; }
+  [['Contracts in First 30 Days', function (b) { return [b.last30.listed ? [pct30(b) + '%', 'Last 30', b.last30.underContract + ' out of ' + b.last30.listed] : ['\u2013', 'Last 30', 'none listed'], [z(b.inWindow.dom), 'Avg. DOM'], [z(b.inWindow.assessPct, '%'), '% of Assess']]; }],
+   ['Listings That Miss the Window', function (b) { var s = sold(b); return [[s[0], 'Success Rate', s[1]], [z(b.missed.dom), 'Avg. DOM'], [z(b.missed.assessPct, '%'), '% of Assess']]; }]].forEach(function (sec, si) {
+    text(sec[0], '700 34px', NAVY, W / 2, y + 34); y += 56;
+    boxes.forEach(function (b, i) {
+      var bx = boxes.length > 1 ? 70 + i * (bw + 30) : (W - bw) / 2, size = 30;
+      x.strokeStyle = b === state || b.wholeState ? NAVY : GOLD; x.lineWidth = 4; x.strokeRect(bx, y, bw, 250);
+      do { x.font = '700 ' + size + 'px ' + F; size--; } while (x.measureText(b.title).width > bw - 30 && size > 16);
+      x.fillStyle = NAVY; x.fillText(b.title, bx + bw / 2, y + 56);
+      sec[1](b).forEach(function (c, j) { var cx = bx + bw * (j * 2 + 1) / 6;
+        text(c[0], '700 58px', GOLD, cx, y + 140); text(c[1], '700 22px', NAVY, cx, y + 180); if (c[2]) text(c[2], 'italic 19px', '#555', cx, y + 212); });
+    });
+    y += 250; if (!si) { y += 30; rule(y); y += 30; } else y += 50;
+  });
+  y -= 20; rule(y); text('Don\u2019t Miss The Window', '700 34px', NAVY, W / 2, y + 50); y += 98;
+  lines.forEach(function (t) { text(t, '26px', NAVY, W / 2, y); y += 36; }); y += 16;
+  text('30 days DOM is calculated from homes sold in first 30 days over last 90 day period.', '20px', '#555', W / 2, y);
+  if (wv) { y += 34; text('West Virginia state law assesses homes at 60% of estimated value.', '20px', '#555', W / 2, y); }
+  text(CONFIG.source, '20px', '#555', W / 2, y + 34);
+  return cv;
+}
+// Marks the PNG as 144 dots per inch, so mail programs do not show it at double size.
+function toPng(cv) { return new Promise(function (ok) { cv.toBlob(function (bl) { bl.arrayBuffer().then(function (ab) {
+  var a = new Uint8Array(ab), t = [], n, k, c; for (n = 0; n < 256; n++) { c = n; for (k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; }
+  var d = new Uint8Array(21), v = new DataView(d.buffer), r = 0xFFFFFFFF; v.setUint32(0, 9); d.set([112, 72, 89, 115], 4); v.setUint32(8, 5669); v.setUint32(12, 5669); d[16] = 1;
+  for (n = 4; n < 17; n++) r = t[(r ^ d[n]) & 255] ^ (r >>> 8); v.setUint32(17, (r ^ 0xFFFFFFFF) >>> 0);
+  ok(new Blob([a.subarray(0, 33), d, a.subarray(33)], { type: 'image/png' })); }); }, 'image/png'); }); }
+function toDataUrl(blob) { return new Promise(function (ok, no) { var f = new FileReader(); f.onload = function () { ok(f.result); }; f.onerror = no; f.readAsDataURL(blob); }); }
+
+/* ===== 6. GET READY BEFORE THE CLICK, THEN COPY ===== */
+var $ = function (id) { return document.getElementById(id); }, READY = null, turn = 0;
+function load(f) { return fetch(f)
+  .then(function (r) { if (!r.ok) throw 0; return r.blob(); }).then(function (b) { return toDataUrl(b.slice(0, b.size, 'image/jpeg')); }).catch(function () { return ''; }); }
+var pressPic = load(CONFIG.press.picture), execPic = load('{{EXEC}}');
+var BUTTONS = ['roadmap', 'welcome', 'weekly', 'download'];
+document.querySelectorAll('.rm').forEach(function (e) { e.hidden = MODE !== 'roadmap'; }); $('welcome').hidden = MODE === 'roadmap';
+function who(id) { return $(id).value.trim(); }
+// Browsers only allow a copy right after the tap, so the pictures are made ahead of it.
+function prepare() {
+  var n = ++turn; READY = null; $('done').hidden = true; BUTTONS.forEach(function (b) { $(b).disabled = true; });
+  // Without the two load() calls the first chart can be drawn before the font arrives.
+  Promise.all([pressPic, execPic, document.fonts.load('700 30px "Playfair Display"'), document.fonts.load('italic 26px "Playfair Display"'), document.fonts.load('26px "Playfair Display"')].map(function (p) { return p.catch(function () { return ''; }); })).then(function (got) {
+    var png; if (n !== turn) return;
+    return toPng(drawChart(MARKET, STATE, who('agent'), who('client'))).then(function (b) { png = b; return toDataUrl(b); }).then(function (src) {
+      if (n !== turn) return; READY = { png: png, chart: src, press: got[0], exec: got[1] }; $('chart').src = src;
+      BUTTONS.forEach(function (b) { $(b).disabled = false; }); }); });
+}
+function copyOld(html) { return new Promise(function (ok, no) {   // for browsers that refuse the newer way
+  var d = document.createElement('div'), s = getSelection(), g = document.createRange(), y = false;
+  d.contentEditable = 'true'; d.style.cssText = 'position:fixed;left:-9999px;top:0;background:#fff'; d.innerHTML = html; document.body.appendChild(d);
+  g.selectNodeContents(d); s.removeAllRanges(); s.addRange(g); try { y = document.execCommand('copy'); } catch (e) {} s.removeAllRanges(); d.remove(); y ? ok() : no(); }); }
+function take(kind) {
+  if (!READY) return; var name = { roadmap: 'Roadmap Email', welcome: 'Welcome Email', weekly: 'Weekly Email' }[kind], home = { address: who('address'), url: who('link') };
+  if (kind === 'roadmap' && (!home.address || !/^https:\/\/\S+$/.test(home.url))) { $('done').innerHTML = '<b>Not copied</b><span>Add the property and the full https:// link to their Roadmap first.</span>'; $('done').hidden = false; return; }
+  var B = email(kind, MARKET, who('agent'), who('client'), home), html = toHtml(B, MARKET, READY.chart, READY.press, READY.exec), text = toText(B), go, box = $('done');
+  var bad = CONFIG.banned && CONFIG.banned.exec(subject(kind, MARKET, home) + '\n' + why(MARKET) + '\n' + (CONFIG.press ? text.split(CONFIG.press.url).join('') : text));
+  if (bad) { box.innerHTML = '<b>Not copied</b><span>The email holds a word clients must not see: <i></i></span>'; box.querySelector('i').textContent = bad[0]; box.hidden = false; return; }
+  try { go = navigator.clipboard.write([new ClipboardItem({ 'text/html': new Blob([html], { type: 'text/html' }), 'text/plain': new Blob([text], { type: 'text/plain' }) })]); } catch (e) { go = Promise.reject(e); }
+  return go.catch(function () { return copyOld(html); }).then(function () {
+    box.innerHTML = '<b>\u2713 ' + name + ' copied</b><span>Open a new email and ' + (IOS ? 'tap Paste' : 'hit ' + (WIN ? 'CTRL' : 'CMD') + ' V') + '.</span><span>Subject line: <i></i></span>';
+    box.querySelector('i').textContent = subject(kind, MARKET, home); box.hidden = false; CONFIG.onCopied(kind, { agent: who('agent'), client: who('client'), market: MARKET.title });
+  }, function () { box.innerHTML = '<b>The email was not copied</b><span>This browser blocked it. Please press the button again, or open this page in Safari or Chrome.</span>'; box.hidden = false; });
+}
+$('roadmap').onclick = function () { take('roadmap'); }; $('welcome').onclick = function () { take('welcome'); }; $('weekly').onclick = function () { take('weekly'); };
+$('download').onclick = function () { var a = document.createElement('a'); a.download = MARKET.title.replace(/[^A-Za-z0-9]+/g, '_') + '_Market_Update.png'; a.href = URL.createObjectURL(READY.png); document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000); };
+$('address').oninput = $('link').oninput = function () { $('done').hidden = true; };
+$('agent').oninput = $('client').oninput = prepare; prepare();
+</script></body></html>

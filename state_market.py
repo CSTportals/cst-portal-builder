@@ -94,7 +94,7 @@ def now(p):
         st = [_h.unescape(x).split("\u00b7")[-1].strip() for x in re.findall(r'class="hm-a">([^<]*)<', raw[i:j if j > 0 else None])] if i > 0 else []
         if len(st) == c["n"] and sum(x in ("Pending", "Contingent") for x in st) == c["under"]:
             pend, cont = st.count("Pending"), st.count("Contingent")
-    return {"week": c["week"], "uc": c["uc"], "active": c["n"] - c["under"], "contingent": cont, "pending": pend}
+    return {"week": c["week"], "n": c["n"], "uc": c["uc"], "active": c["n"] - c["under"], "contingent": cont, "pending": pend}
 
 
 def side(uc):

@@ -330,13 +330,19 @@ def ninety_pct(p):
     v = (p.get("story_figures") or {}).get("uc30_90")
     if v is not None:
         return v
+    n = ninety_counts(p)
+    return round(100 * n[0] / n[1]) if n else None
+
+
+def ninety_counts(p):
+    """The two counts behind ninety_pct: (went under contract inside 30 days, all of them), or None."""
     t = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", market_raw(p) or ""))
     kind = r"(?:new homes?|town ?homes?|homes?|condos?)"
     hit = re.findall(rf"(\d+) {kind}, inside 30 days", t)
     miss = re.findall(rf"(\d+) {kind} that missed the window", t)
     if len(hit) != 1 or len(miss) != 1 or not int(hit[0]) + int(miss[0]):
         return None
-    return round(100 * int(hit[0]) / (int(hit[0]) + int(miss[0])))
+    return int(hit[0]), int(hit[0]) + int(miss[0])
 
 
 def ninety_fact(p, who="homes"):

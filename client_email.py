@@ -1,0 +1,118 @@
+"""The "Email client" page of a Roadmap. Casey, 30 Dec 2026: "The email client should look just like the email
+sellers get from Samsonstats", with a handoff from the SamsonStats conversation (its page is
+templates/Client_Email.html, kept word for word; the Two Windows wording is Casey's approved form, do not reword).
+
+The button (top_tabs.email_client; only in a browser opened once with ?agent) opens client_email.html on the
+Roadmap's own site: the client's name, then "Copy and Paste Roadmap Email" copies the finished email with the
+top of the Executive Summary and of the press release as pictures, each fading out over its link (Casey, same day:
+"a picture of the executive summary fading out with text under it and Press release fading out with link"). The
+weekly email on the same page keeps the market chart. Figures are the Roadmap's own, same week, and
+weekly_refresh.py rewrites the page and the picture on Thursdays.
+
+Casey's own Roadmaps only: another agent's, and a market without the two windows (new homes), keep the plain
+email draft."""
+import html
+import json
+import re
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+PRESS = "https://cstmarketupdate.netlify.app/press-release"   # always the newest one; also in the template
+PAGE, PICTURE, EXEC = "client_email.html", "press_release_picture.jpg", "executive_summary_picture.jpg"
+FADE = """(fade)=>{const d=document,m=d.querySelector('main'),h=m.querySelector('h2');
+ d.querySelectorAll('.act,#done').forEach(e=>e.remove());d.body.style.background='#fff';d.querySelector('.top').style.paddingTop='6px';
+ const end=h?h.getBoundingClientRect().top:700,H=Math.round(Math.min(end,1000)+fade);
+ const add=c=>{const e=d.createElement('div');e.style.cssText='position:absolute;left:0;top:0;width:100%;box-sizing:border-box;height:'+H+'px;'+c;d.body.appendChild(e)};
+ add('border:1px solid #b9b3a4;border-bottom:0');
+ add('background:linear-gradient(to bottom,rgba(255,255,255,0) '+(H-fade-20)+'px,rgba(255,255,255,.75) '+(H-fade*.45)+'px,#fff '+(H-6)+'px)');return H}"""
+
+
+def data(p):
+    """The market's and Virginia's figures as the page wants them, or None."""
+    import agent_links
+    import exec_summary as es
+    import roadmap_story as rs
+    import state_market
+    if agent_links.wanted(p) or rs.is_new_homes(p):
+        return None
+    fig, info = rs.market_figures(p)
+    if not info or not info.get("date") or fig.get("dom_uc") is None:
+        return None
+    pair = lambda t: [int(x) for x in re.findall(r"\d+", t or "")] or [0, 0]
+    won, new = pair(es._market_counts(p)[0])
+    inside, of = rs.ninety_counts(p) or (None, None)
+    gone, missed = rs.missed_count(p) or (None, None)
+    now, kind, seg = state_market.now(p), info.get("kind", "Home"), info.get("seg") or ""
+    name = lambda who: " ".join(x for x in (who, seg, "" if kind == "Home" else kind, "Market") if x)
+    m = {"place": info["town"], "title": name(info["town"]), "segment": seg, "state": "VA",
+         "inventory": now and {"total": now["n"], "underContractPct": now["uc"]},
+         "last30": {"listed": new, "underContract": won},
+         "last90": {"listed": of, "underContract": inside},
+         "inWindow": {"dom": fig.get("dom_uc"), "assessPct": fig.get("oa_uc")},
+         "missed": {"dom": fig.get("dom_rest"), "assessPct": fig.get("oa_rest"), "withdrew": gone, "total": missed}}
+    v = state_market.figures(info)
+    s = v and {"title": name("Virginia"), "last30": {"listed": v["new"], "underContract": v["won"]},
+               "inWindow": {"dom": v["dom_uc"], "assessPct": v["oa_uc"]},
+               "missed": {"dom": v["dom_rest"], "assessPct": v["oa_rest"], "withdrew": v["withdrew"], "total": v["missed"]}}
+    return {"week": f"Week of {info['date']}", "market": m, "state": s or None}
+
+
+def page(p):
+    """The page's HTML, or "" where the home keeps the plain draft."""
+    import build_portal
+    import exec_summary as es
+    d = data(p)
+    if not d:
+        return ""
+    h = (HERE / "templates" / "Client_Email.html").read_text(encoding="utf-8")
+    for k, v in (("ADDRESS", p["address"]), ("AGENT", es.contact_agent(p).get("display") or "Casey Samson"),
+                 ("CLIENT", p.get("seller_names") or ""), ("ROADMAP", (build_portal.seller_host(p) or "").rstrip("/") + "/")):
+        h = h.replace("{{" + k + "}}", html.escape(v))
+    return h.replace("{{PICTURE}}", PICTURE).replace("{{EXEC}}", EXEC).replace("{{DATA}}", json.dumps(d).replace("<", "\\u003c"))
+
+
+def picture(fresh=False):
+    """The top of the public press release, fading out; saved in templates/ and made again when it is not there or fresh."""
+    f = HERE / "templates" / PICTURE
+    if f.exists() and not fresh:
+        return f.read_bytes()
+    from playwright.sync_api import sync_playwright
+    with sync_playwright() as w:
+        b = w.chromium.launch()
+        g = b.new_page(viewport={"width": 560, "height": 1400}, device_scale_factor=2.4)
+        g.goto(PRESS, wait_until="networkidle")
+        g.evaluate("document.fonts.ready")
+        t = g.evaluate(FADE, 210)
+        g.screenshot(path=str(f), type="jpeg", quality=82, clip={"x": 0, "y": 0, "width": 560, "height": t})
+        b.close()
+    return f.read_bytes()
+
+
+def exec_picture(p, out):
+    """The Executive Summary down to its first section, fading out as the prices begin, from the built Roadmap."""
+    from playwright.sync_api import sync_playwright
+    with sync_playwright() as w:
+        b = w.chromium.launch()
+        g = b.new_page(viewport={"width": 820, "height": 1600}, device_scale_factor=1.7)
+        g.goto((Path(out) / f"{p['prefix']}_Roadmap.html").resolve().as_uri() + "#executive-summary", wait_until="load")
+        g.evaluate("document.fonts.ready")
+        g.wait_for_timeout(800)
+        box = g.evaluate("""()=>{const d=document,p=d.querySelector('#es-view .es-page'),v=p.querySelector('.es-vals'),
+          r=p.getBoundingClientRect(),t=r.top+scrollY,H=Math.round(v.getBoundingClientRect().top-r.top+150),
+          e=d.createElement('div');d.querySelectorAll('.es-bar,#es-agent').forEach(x=>x.style.visibility='hidden');
+          p.style.position='relative';e.style.cssText='position:absolute;left:0;right:0;top:0;height:'+H+'px;z-index:9999;box-sizing:border-box;border:1px solid #b9b3a4;border-bottom:0;background:linear-gradient(to bottom,rgba(255,255,255,0) '+(H-210)+'px,rgba(255,255,255,.8) '+(H-85)+'px,#fff '+(H-6)+'px)';
+          p.appendChild(e);return {x:r.left+scrollX,y:t,width:r.width,height:H}}""")
+        shot = g.screenshot(type="jpeg", quality=84, clip=box, full_page=True)
+        b.close()
+    (Path(out) / EXEC).write_bytes(shot)
+    return shot
+
+
+def build(p, out):
+    h = page(p)
+    if not h:
+        return []
+    (Path(out) / PAGE).write_text(h, encoding="utf-8")
+    (Path(out) / PICTURE).write_bytes(picture())
+    exec_picture(p, out)
+    return [PAGE, PICTURE, EXEC]
