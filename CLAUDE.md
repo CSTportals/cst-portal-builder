@@ -73,3 +73,5 @@ source of truth for the CST portal builder.
   under contract: Open, lack of inventory. 20-30 very cautious, 31-40 selective, 41-60 buyers are out, 61-70 aggressive, 71 and up
   feeding frenzy. Default for new builds; weekly_refresh.py keeps each live page on the wording it has. The client email's own
   Two Windows wording is separate.
+- Gold boxes (Casey, 31 Dec 2026, "Yes, this is the look!"): that text sits in two gold-bordered boxes with gold headings. Default for new
+  builds; "window_gold": false keeps plain lines, and weekly_refresh.py keeps each live page on the look it has.
