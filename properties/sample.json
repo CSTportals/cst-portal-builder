@@ -19,6 +19,7 @@
   "story_white_windows": true,
   "window_sections": true,
   "market_frozen": "frozen_market/sample",
+  "window_words": true,
   "subject_title_address": true,
   "sold_under_values": {
     "listed": 2150000,
