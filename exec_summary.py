@@ -530,7 +530,8 @@ def pricing_html(p, h):
                  or [f"If you want {k(a)}, ask for {k(b)}.", f"If you want {k(b)}, ask {k(a)}."])
         s = re.sub(r'(<div class="want-ask"[^>]*>).*?(</div>)',
                    lambda m: m.group(1) + "<br>".join(lines) + m.group(2), s, count=1, flags=re.S)
-        # The proof under it is the property's own words (Sample: "This home
+        # The proof above it (Casey, 31 Dec 2026: "move Sold for 2.3 under
+        # pricing strategy and over if you want statements") is the property's own words (Sample: "This home
         # was listed at $2.15M and sold for $2.3M in the first weekend ..."),
         # "exec_summary": {"best_way_example": "..."}; none when unset.
         es = p.get("exec_summary") if isinstance(p.get("exec_summary"), dict) else {}
@@ -542,7 +543,7 @@ def pricing_html(p, h):
             s = re.sub(r'<div class="want-ask"[^>]*>.*?</div>', "", s, count=1, flags=re.S)
         if ex:
             s = re.sub(r'(<div class="want-ask"[^>]*>.*?</div>)',
-                       lambda m: m.group(1) + f'<p class="es-ex">{_e(ex)}</p>', s, count=1, flags=re.S)
+                       lambda m: f'<p class="es-ex">{_e(ex)}</p>' + m.group(1), s, count=1, flags=re.S)
     # Casey, 21 Dec 2026: "Pull this too" -- the "After a thoughtful review
     # ..." intro stays on the Detailed Roadmap only.
     s = re.sub(r'<p class="section-sub"[^>]*>\s*After a thoughtful review.*?</p>', "", s, count=1, flags=re.S)
@@ -832,7 +833,7 @@ body.es-on #es-view{display:block}
 #es-view .es-ps>div[style*="max-width:860px"]{margin:6px auto 14px!important;padding:12px 20px!important}
 #es-view .es-ps>div[style*="max-width:860px"]>div:nth-child(1){font-size:26px!important}
 #es-view .es-ps>div[style*="max-width:860px"]>div:nth-child(2){font-size:16px!important;margin-top:4px!important}
-.es-ex{text-align:center;font:italic 17px/1.45 Georgia,serif;color:#142736;max-width:760px;margin:8px auto 0}
+.es-ex{text-align:center;font:italic 17px/1.45 Georgia,serif;color:#142736;max-width:760px;margin:18px auto 0}
 .es-trk{margin-top:18px}
 .es-foot{margin-top:26px;background:#142736;color:#F2EDE2;text-align:center;padding:16px 12px;border-top:3px solid #B59A50}
 .es-fh{font:700 12px Georgia,serif;letter-spacing:.24em;text-transform:uppercase;color:#E9C77B;margin-bottom:6px}
