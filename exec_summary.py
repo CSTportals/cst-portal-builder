@@ -803,6 +803,9 @@ body.es-on #es-view{display:block}
 .es-f span{display:block;font:700 13.5px Georgia,serif;margin-top:3px;color:#142736}
 .es-f em{display:block;font:italic 12px Georgia,serif;color:#5b5446;margin-top:2px;min-height:15px}
 .es-mw{text-align:center;font:17px/1.45 Georgia,serif;margin:14px auto 4px;max-width:780px;color:#142736}
+.es-page .ww-gold[data-ww]{background:#fff;border:3px solid #7A5F2C;box-sizing:border-box;max-width:none;margin:20px 0 0;padding:16px 14px 18px;text-align:center;break-inside:avoid;font:700 16.5px/1.5 'Playfair Display',Georgia,serif;color:#142736}
+.es-page .ww-gold[data-ww] b{display:block;font-size:24px;line-height:1.25;color:#7A5F2C;margin:0 0 6px}.es-page .ww-gold[data-ww] i{display:block;font-style:normal;margin-top:4px}
+@media(max-width:700px){.es-page .ww-gold[data-ww]{font-size:15px}.es-page .ww-gold[data-ww] b{font-size:20px}}
 /* Casey, 21 Dec 2026: section headings carry the credits ("Market Stats
    from CSTSnapshot.com", "Pricing Authentication by CST Pricing LLC"), the
    market week flush right on section 1's line. */
@@ -898,6 +901,7 @@ body.es-on #es-view{display:block}
  .es-page:not(.es-p2) .es-f strong{font-size:34px}.es-page:not(.es-p2) .es-f span{font-size:13.5px}.es-page:not(.es-p2) .es-f em{font-size:12px}
  .es-page:not(.es-p2) .es-mw{font-size:16px}
  .es-page:not(.es-p2) .es-mw[data-ww]{font-size:13.6px;line-height:1.32;margin-top:5px}.es-page:has([data-ww]) .es-rt{margin:3px 0 3px!important}.es-page:has([data-ww]) .es-box{padding:4px 8px 3px!important}.es-page:has([data-ww]) .es-f strong{font-size:30px!important}
+ .es-page:not(.es-p2) .ww-gold[data-ww]{font-size:12.6px;line-height:1.3;margin-top:6px;padding:4px 8px 5px;border-width:2px}.es-page:not(.es-p2) .ww-gold[data-ww] b{font-size:16px;margin:0 0 1px}.es-page:not(.es-p2) .ww-gold[data-ww] i{margin-top:0}.es-page:has(.ww-gold) .es-head{min-height:100px!important;padding-top:8px!important;padding-bottom:8px!important}.es-page:has(.ww-gold) .es-sh{font-size:19px!important;margin-top:8px!important}.es-page:has(.ww-gold) .es-box h4{margin-bottom:1px!important;font-size:16.5px!important}.es-page:has(.ww-gold) .value-card{padding:7px 12px!important}.es-page:has(.ww-gold) .value-card ul{font-size:11.6px!important}.es-page:has(.ww-gold) .es-pos{margin-top:4px!important}.es-page:not(.es-p2):has(.ww-gold~.es-mw:not([data-ww])){zoom:.95}
  /* the market line (30 Dec 2026) takes its room from the boxes, so page 1 keeps its height */
  .es-ucm{font-size:17px!important;margin:4px 0 0!important}
  .es-page:not(.es-p2) .es-ucm~.es-rt{margin:6px 0 5px}

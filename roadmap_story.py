@@ -404,15 +404,49 @@ def window_verdict(pct, won, new):
     return opened, f" and there is a feeding frenzy with {n} going under contract {last}."
 
 
+def gold_verdict(pct, won, new):
+    """(gold heading, line under it) of the Listing Window box: window_verdict's rules, split as in Casey's picture of
+    31 Dec 2026, 8:15 AM ("Yes, this is the look!")."""
+    opened, last = "The Listing Window is Open", "going under contract in the last 30 days"
+    closed = "The Listing Window is Closed unless sellers really need to sell"
+    if new == 0:
+        return closed, "No homes were listed in the last 30 days"
+    if won == 0:
+        return closed, f"{'Only ' * (new < 4)}{new} listing{'s' * (new > 1)} in the last 30 days and 0 going under contract"
+    if new is not None and new < 3:
+        return opened, f"There is a lack of inventory with only {new} home{'s' * (new > 1)} listed in the last 30 days"
+    if pct is None:
+        return "", ""
+    n = f"{won} out of {new} listings" if new else f"{pct}% of listings"
+    if pct < 20:
+        return closed, f"Only {n} {last}"
+    if pct <= 30:
+        return opened, f"Buyers are very cautious with only {n} {last}"
+    if pct <= 40:
+        return opened, f"Buyers are selective with {n} {last}"
+    if pct <= 60:
+        return opened, f"Buyers are out with {n} {last}"
+    if pct <= 70:
+        return opened, f"Buyers are aggressive with {n} {last}"
+    return opened, f"There is a feeding frenzy with {n} {last}"
+
+
+def gold_on(p):
+    """The two gold boxes: every new build. "window_gold": false keeps the plain lines, which is what Casey left on the
+    homes from before that week (31 Dec 2026: "Just do Sample and this weeks roadmaps. Include tapawingo")."""
+    return bool(p.get("window_gold", True))
+
+
 def window_words(p, fig=None, cls="es-mw"):
-    """The text under the two pairs of boxes, the same on the Executive Summary and the Detailed Roadmap."""
+    """The text under the two pairs of boxes (in two gold boxes, gold_on), the same on the Executive Summary and the Detailed Roadmap."""
     if fig is None:
         fig, _ = market_figures(p)
     fig = fig or {}
     given = "contracts" in (p.get("story_figures") or {})
     m = None if given else re.match(r"\s*(\d+)\s+of\s+(\d+)", mw._card(market_raw(p) or "", "New Listings Under Contract")[1] or "")
     won, new = (int(m[1]), int(m[2])) if m else (0, 0) if not given and none_listed(p) else (None, None)
-    a, b = window_verdict(fig.get("contracts"), won, new)
+    gold = gold_on(p)
+    a, b = (gold_verdict if gold else window_verdict)(fig.get("contracts"), won, new)
     share, n = ninety_pct(p), missed_count(p)
     gone = (p.get("story_figures") or {}).get("miss_chance")
     gone = round(100 * n[0] / n[1]) if gone is None and n else gone
@@ -427,6 +461,13 @@ def window_words(p, fig=None, cls="es-mw"):
                     + (f", sold at an average of {fig['oa_rest']}% of assessment" if fig.get("oa_rest") is not None else ""))
     if gone is not None:
         rows.append(f"{gone}% of the listings that missed the window withdrew unsold")
+    if gold:   # Casey's picture: "sat for an average of", "sold at", capital A and U
+        rows = [x.replace("sat for ", "sat for an average of ").replace("sold at an average of ", "sold at ")
+                 .replace("assessment", "Assessment").replace("unsold", "Unsold") for x in rows]
+        box = lambda k, head, lines: (f'<div class="{cls} ww-gold" data-ww="{k}"><b>{_e(head)}</b>'
+                                      + "".join(f"<i>{_e(x)}</i>" for x in lines) + "</div>")
+        return ((box(1, a, [b]) if a else "")
+                + (box(2, "The 30 day Selling Window performance over last 90 days", [x + "." for x in rows]) if rows else ""))
     out = f'<p class="{cls}" data-ww="1"><b>{_e(a)}</b>{_e(b)}</p>' if a or b else ""
     if rows:
         out += (f'<p class="{cls}" data-ww="2"><b>The 30 day Selling Window performance over the last 90 days</b><br>'
@@ -816,6 +857,9 @@ SECTIONS_CSS = """
 .rst .es-f strong{display:block;font:700 36px/1.1 'Playfair Display',Georgia,serif;color:#957A3E}
 .rst .es-f span{display:block;font:700 13px/1.3 Georgia,serif;color:#142736;margin-top:3px}.rst .es-f em{display:block;font:italic 12px/1.3 Georgia,serif;color:#5b5b5b;min-height:15px}
 .rst .rst-mw[data-ww]{font-weight:400}.rst .rst-mw[data-ww] b{font-weight:700}
+.rst .ww-gold[data-ww]{background:#fff;border:3px solid #7A5F2C;box-sizing:border-box;max-width:none;margin:20px 0 0;padding:16px 14px 18px;text-align:center;break-inside:avoid;font:700 16.5px/1.5 'Playfair Display',Georgia,serif;color:#142736}
+.rst .ww-gold[data-ww] b{display:block;font-size:24px;line-height:1.25;color:#7A5F2C;margin:0 0 6px}.rst .ww-gold[data-ww] i{display:block;font-style:normal;margin-top:4px}
+@media(max-width:700px){.rst .ww-gold[data-ww]{font-size:15px}.rst .ww-gold[data-ww] b{font-size:20px}}
 @media(max-width:700px){.rst .es-pair{grid-template-columns:1fr}.rst .es-f strong{font-size:28px}}
 .rst .rst-two .rst-sec{margin:30px 0 0;text-align:center}
 .rst .rst-two .rst-sec h3{font:700 24px/1.2 Georgia,serif;margin:0 0 8px;color:var(--navy)}
