@@ -502,6 +502,11 @@
   "roadmap_lot_address": "502 MacArthur Ave NE",
   "engine_fold_full": true,
   "story_figures": {
+    "state_oa": [
+      111,
+      108
+    ],
+    "state_oa_note": "Casey, 31 Dec 2026: \"Lets just go with 11% for under 30 and 108 for over. That is about the standard\" (11 read as 111). Virginia Luxury % of assessment on the Sample only; not from the December 9 Snapshot.",
     "uc30_90": 25,
     "missed_90": [
       15,

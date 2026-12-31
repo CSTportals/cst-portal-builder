@@ -347,6 +347,8 @@ def windows_html(p, mark=False):
                                  f"{micro['sr_n']} out of {micro['sr_of']}" if micro["sr_of"] else None),
                             _fig(micro["miss_dom"], "", "Avg. DOM"), _fig(micro["miss_oa"], "%", "% of Assess")], gold=True)
     va = None if micro else state_market.figures(info)
+    if va and (p.get("story_figures") or {}).get("state_oa"):   # the Sample: Casey's typical figures, 31 Dec 2026
+        va = {**va, **dict(zip(("oa_uc", "oa_rest"), p["story_figures"]["state_oa"]))}
     if va:   # state first, then the home's market, as on the MSS front page
         vname = f"Virginia {seg} {kind + ' ' if kind != 'Home' else ''}Market"
         mi1 = mk1.replace('class="es-box"', 'class="es-box gold"', 1)

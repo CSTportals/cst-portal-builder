@@ -962,7 +962,8 @@ def block_html(p):
     date = f", week of {info['date']}" if info.get("date") else ""
     rec = f"CST: MLS Bright{f', {hit} of {tot} sales under contract within 30 days' if tot else ''}."
     if (p.get("story_figures") or {}).get("missed_90"):   # the Sample (Casey, 29 Dec 2026)
-        rec += " Missed the Window share is an example."
+        rec += (" Missed the Window share and Virginia % of Assessment are examples." if p["story_figures"].get("state_oa")
+                else " Missed the Window share is an example.")
     return f"""<!--RST--><style>{css}</style>
 <section class="rst" id="two-windows"><div class="rst-in{' wide' if white else ''}">
 <h2 class="rst-h">Two Windows for {_e(town)} Sellers</h2>
