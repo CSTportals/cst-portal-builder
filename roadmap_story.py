@@ -857,9 +857,9 @@ SECTIONS_CSS = """
 .rst .es-f strong{display:block;font:700 36px/1.1 'Playfair Display',Georgia,serif;color:#957A3E}
 .rst .es-f span{display:block;font:700 13px/1.3 Georgia,serif;color:#142736;margin-top:3px}.rst .es-f em{display:block;font:italic 12px/1.3 Georgia,serif;color:#5b5b5b;min-height:15px}
 .rst .rst-mw[data-ww]{font-weight:400}.rst .rst-mw[data-ww] b{font-weight:700}
-.rst .ww-gold[data-ww]{background:#fff;border:3px solid #7A5F2C;box-sizing:border-box;max-width:none;margin:20px 0 0;padding:16px 14px 18px;text-align:center;break-inside:avoid;font:700 16.5px/1.5 'Playfair Display',Georgia,serif;color:#142736}
+.rst .rst-mw.ww-gold[data-ww]{background:#fff;border:3px solid #7A5F2C;box-sizing:border-box;max-width:none;margin:20px 0 0;padding:16px 14px 18px;text-align:center;break-inside:avoid;font:700 16.5px/1.5 'Playfair Display',Georgia,serif;color:#142736}
 .rst .ww-gold[data-ww] b{display:block;font-size:24px;line-height:1.25;color:#7A5F2C;margin:0 0 6px}.rst .ww-gold[data-ww] i{display:block;font-style:normal;margin-top:4px}
-@media(max-width:700px){.rst .ww-gold[data-ww]{font-size:15px}.rst .ww-gold[data-ww] b{font-size:20px}}
+@media(max-width:700px){.rst .rst-mw.ww-gold[data-ww]{font-size:15px}.rst .ww-gold[data-ww] b{font-size:20px}}
 @media(max-width:700px){.rst .es-pair{grid-template-columns:1fr}.rst .es-f strong{font-size:28px}}
 .rst .rst-two .rst-sec{margin:30px 0 0;text-align:center}
 .rst .rst-two .rst-sec h3{font:700 24px/1.2 Georgia,serif;margin:0 0 8px;color:var(--navy)}
