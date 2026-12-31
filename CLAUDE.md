@@ -68,3 +68,8 @@ source of truth for the CST portal builder.
 - The pricing worksheet's Alerts line (Casey, 30 Dec 2026): put it on the property as "pm_alert", a sentence of the facts with no
   dollar effect, and copy the line into worksheet_note ("Alerts: ..."). It shows under Authenticated Values on the Roadmap and
   the Executive Summary, never on the Buyer Portal (LOCK). No line, nothing shows.
+- Two Windows (Casey, 31 Dec 2026): the Detailed Roadmap shows the Executive Summary's boxes, and both carry Casey's new wording
+  under them (roadmap_story.window_words, rules in window_verdict). None under contract, or 0-19%: Closed. 1 or 2 listings with one
+  under contract: Open, lack of inventory. 20-30 very cautious, 31-40 selective, 41-60 buyers are out, 61-70 aggressive, 71 and up
+  feeding frenzy. Default for new builds; weekly_refresh.py keeps each live page on the wording it has. The client email's own
+  Two Windows wording is separate.

@@ -368,6 +368,72 @@ def missed_line(p, info, fig=None):
             f'{_e(t)} times longer to sell{less_text(l)} and have {an(w)} {_e(w)}% chance of withdrawing.</p>')
 
 
+def words_on(p):
+    """Casey's 31 Dec 2026 wording and boxes: every new build; "window_words": false keeps the older ones. The frozen
+    Sample keeps its own until Casey asks."""
+    return bool(p.get("window_words", not p.get("market_frozen")))
+
+
+def window_verdict(pct, won, new):
+    """(verdict, rest) of the Listing Window sentence. Casey, 31 Dec 2026, "Listing window rules": under 3 listings, Open
+    with a lack of inventory; 20-30% very cautious; 31-40% selective; 41-50% buyers are out; none under contract,
+    Closed; then "If it's 0-19% The Window is Closed unless sellers really need to sell"; "0-3 Closed 0%" (none under
+    contract is Closed however few the listings); "Over 50 buyers are out. Over 60% buyers are aggressive, over
+    70%-Feeding frenzy"."""
+    opened, last = "The Listing Window is Open", "in the last 30 days"
+    closed, unless = "The Listing Window is Closed", " unless sellers really need to sell, with "
+    if new == 0:
+        return closed, f"{unless}no homes listed {last}."
+    if won == 0:
+        return closed, f"{unless}{'only ' * (new < 4)}{new} listing{'s' * (new > 1)} {last} and 0 going under contract."
+    if new is not None and new < 3:
+        return opened, f" with a lack of inventory, with only {new} home{'s' * (new > 1)} listed {last}."
+    if pct is None:
+        return "", ""
+    n = f"{won} out of {new} listings" if new else f"{pct}% of listings"
+    if pct < 20:
+        return closed, f"{unless}only {n} going under contract {last}."
+    if 20 <= pct <= 30:
+        return opened, f", but buyers are very cautious with only {n} going under contract {last}."
+    if 31 <= pct <= 40:
+        return opened, f", but buyers are selective with {n} going under contract {last}."
+    if pct <= 60:
+        return opened, f" and buyers are out with {n} going under contract {last}."
+    if pct <= 70:
+        return opened, f" and buyers are aggressive with {n} going under contract {last}."
+    return opened, f" and there is a feeding frenzy with {n} going under contract {last}."
+
+
+def window_words(p, fig=None, cls="es-mw"):
+    """The text under the two pairs of boxes, the same on the Executive Summary and the Detailed Roadmap."""
+    if fig is None:
+        fig, _ = market_figures(p)
+    fig = fig or {}
+    given = "contracts" in (p.get("story_figures") or {})
+    m = None if given else re.match(r"\s*(\d+)\s+of\s+(\d+)", mw._card(market_raw(p) or "", "New Listings Under Contract")[1] or "")
+    won, new = (int(m[1]), int(m[2])) if m else (0, 0) if not given and none_listed(p) else (None, None)
+    a, b = window_verdict(fig.get("contracts"), won, new)
+    share, n = ninety_pct(p), missed_count(p)
+    gone = (p.get("story_figures") or {}).get("miss_chance")
+    gone = round(100 * n[0] / n[1]) if gone is None and n else gone
+    days = lambda d: f"{d} day" + ("" if d == 1 else "s")
+    who = lambda k: "Listings that" if share is None else f"{k}% of the listings"
+    rows = []
+    if fig.get("dom_uc") is not None:
+        rows.append(f"{who(share)} contracted in the window in an average of {days(fig['dom_uc'])}"
+                    + (f" and sold at {fig['oa_uc']}% of assessment" if fig.get("oa_uc") is not None else ""))
+    if fig.get("dom_rest") is not None:
+        rows.append(f"{who(100 - (share or 0))} missed the window and sat for {days(fig['dom_rest'])}"
+                    + (f", sold at an average of {fig['oa_rest']}% of assessment" if fig.get("oa_rest") is not None else ""))
+    if gone is not None:
+        rows.append(f"{gone}% of the listings that missed the window withdrew unsold")
+    out = f'<p class="{cls}" data-ww="1"><b>{_e(a)}</b>{_e(b)}</p>' if a or b else ""
+    if rows:
+        out += (f'<p class="{cls}" data-ww="2"><b>The 30 day Selling Window performance over the last 90 days</b><br>'
+                + "<br>".join(_e(x) + "." for x in rows) + "</p>")
+    return out
+
+
 ON_MARKET = {"active": "active", "act": "active", "active under contract": "uc", "a/c": "uc", "pending": "uc",
              "pnd": "uc", "contract/show": "uc", "c/s": "soon", "coming soon": "soon"}
 OFF_MARKET = {"withdrawn", "wth", "expired", "exp", "cancelled", "canceled", "cnl", "temp off", "t/o"}
@@ -653,7 +719,14 @@ def window_sections(p, info, fig):
     counted over the last 90 days, so it sits in the second section. Pages
     from before that change (the Sample's December 9 page) count the homes on
     the market that day instead; they carry no 90 day share, and the second
-    section says On the Market."""
+    section says On the Market.
+
+    Casey, 31 Dec 2026: "change roadmap windows to the same as exec summary with these terms under it" -- the
+    Executive Summary's boxes and window_words take the place of both sections (words_on); the CST box stays."""
+    if words_on(p):
+        import exec_summary
+        return (f'<div class="rst-two">{exec_summary.boxes_html(p)}{window_words(p, fig, "rst-mw")}{competition_summary(p)}'
+                f'<div class="rst-sec">{_box_row("CST Track Record in 2026", _record(p))}</div></div>')
     raw = market_raw(p) or ""
     town, kind = info["town"], info.get("kind", "Home").lower() + "s"
     seg = (info.get("seg") or "").lower()
@@ -714,14 +787,18 @@ def window_sections(p, info, fig):
         out.append(f'<div class="rst-sec"><h3>{_e(heads[i])}</h3><p class="rst-sub">{subs[i]}</p>'
                    + _box_row(labels[i], stats)
                    + (f'<div class="rst-legend">Listing window: {legend}</div>' if i == 0 else competition_summary(p)) + "</div>")
+    out.append(f'<div class="rst-sec">{_box_row("CST Track Record in 2026", _record(p))}</div>')
+    return f'<div class="rst-two">{"".join(out)}</div>'
+
+
+def _record(p):
     f30 = cst_first30()[0]   # no Contingent here (Casey, 28 Dec 2026)
     rec = [("First 30 Days", f30, "%", "under contract in 30 days", None),
            ("Days on Market", CST_DOM, "", "average", None),
            ("Sold Over List", CST_OVER_LIST, "%", "of our sales", None)]
     if p.get("story_white_windows"):   # the Sample leads with its volume
         rec.insert(0, (CST_VOLUME_LABEL, CST_VOLUME, "", "sold", None))
-    out.append(f'<div class="rst-sec">{_box_row("CST Track Record in 2026", rec)}</div>')
-    return f'<div class="rst-two">{"".join(out)}</div>'
+    return rec
 
 
 def _box_row(label, stats):
@@ -731,6 +808,15 @@ def _box_row(label, stats):
 
 
 SECTIONS_CSS = """
+.rst .es-rt{text-align:center;font:700 22px 'Playfair Display',Georgia,serif;margin:20px 0 10px;color:var(--navy);letter-spacing:0;text-transform:none}
+.rst .es-pair{display:grid;grid-template-columns:1fr 1fr;gap:18px}.rst .es-pair.one{grid-template-columns:1fr;max-width:470px;margin:0 auto}
+.rst .es-box{background:#fff;border:3px solid #142736;padding:14px 10px 10px;text-align:center;break-inside:avoid}.rst .es-box.gold{border-color:#957A3E}
+.rst .es-box h4{font:700 18px 'Playfair Display',Georgia,serif;margin:0 0 8px;color:#142736;letter-spacing:0;text-transform:none}
+.rst .es-figs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.rst .es-f strong{display:block;font:700 36px/1.1 'Playfair Display',Georgia,serif;color:#957A3E}
+.rst .es-f span{display:block;font:700 13px/1.3 Georgia,serif;color:#142736;margin-top:3px}.rst .es-f em{display:block;font:italic 12px/1.3 Georgia,serif;color:#5b5b5b;min-height:15px}
+.rst .rst-mw[data-ww]{font-weight:400}.rst .rst-mw[data-ww] b{font-weight:700}
+@media(max-width:700px){.rst .es-pair{grid-template-columns:1fr}.rst .es-f strong{font-size:28px}}
 .rst .rst-two .rst-sec{margin:30px 0 0;text-align:center}
 .rst .rst-two .rst-sec h3{font:700 24px/1.2 Georgia,serif;margin:0 0 8px;color:var(--navy)}
 .rst .rst-two .rst-sub{margin:0 auto 14px;max-width:760px;font-size:16.5px}

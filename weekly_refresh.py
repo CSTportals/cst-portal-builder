@@ -144,6 +144,7 @@ def made(p, live, folder, missed, sections=None):
     the window (else on the whole market)."""
     q = copy.deepcopy(p)
     q["window_sections"] = 'class="rst-two"' in live if sections is None else sections
+    q["window_words"] = 'data-ww="' in live       # Casey's 31 Dec 2026 wording, or the one before it
     q["es_market_line"] = "<!--UCM-->" in live   # only where the live page has the line
     market_freeze.FOLDER = folder
     rs.missed_count = missed_count if missed else lambda p: None

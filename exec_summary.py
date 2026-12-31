@@ -293,7 +293,12 @@ def _box(title, figs, gold=False):
             f'<div class="es-figs"{_two}>{"".join(figs)}</div></div>')
 
 
-def windows_html(p):
+def boxes_html(p):
+    """The market line and the two pairs of boxes on their own, for the Detailed Roadmap."""
+    return re.search(r'(?:<!--UCM-->|<h3 class="es-rt">).*</div>(?=\n<!--WW-->)', windows_html(p, True), re.S)[0]
+
+
+def windows_html(p, mark=False):
     fig, info = rs.market_figures(p)
     if not info:
         return ""
@@ -355,6 +360,8 @@ def windows_html(p):
         mk2 = _box(vname, [_fig(vsr, "%", "Success Rate", vn), _fig(va["dom_rest"], "", "Avg. DOM"),
                            _fig(va["oa_rest"], "%", "% of Assess")])
     line = missed_line(p, info, fig, micro)
+    if rs.words_on(p):   # Casey, 31 Dec 2026
+        line = rs.window_words(p, fig)
     if line:   # Casey, 27 Dec 2026: the Competition Summary sits under this line
         line += rs.competition_summary(p, "es-mw")
     date = f'<em class="es-wk">week of {_e(info["date"])}</em>' if info.get("date") else ""
@@ -365,7 +372,7 @@ def windows_html(p):
 <div class="es-pair{one}">{mk1}{mi1}</div>
 <h3 class="es-rt">Consequences of Missing the Window</h3>
 <div class="es-pair{one}">{mk2}{mi2}</div>
-{line}
+{"<!--WW-->" if mark else ""}{line}
 </section>"""
 
 
@@ -890,6 +897,7 @@ body.es-on #es-view{display:block}
  .es-page:not(.es-p2) .es-box{padding:12px 8px 9px}.es-page:not(.es-p2) .es-box h4{font-size:18px;margin-bottom:6px}
  .es-page:not(.es-p2) .es-f strong{font-size:34px}.es-page:not(.es-p2) .es-f span{font-size:13.5px}.es-page:not(.es-p2) .es-f em{font-size:12px}
  .es-page:not(.es-p2) .es-mw{font-size:16px}
+ .es-page:not(.es-p2) .es-mw[data-ww]{font-size:13.6px;line-height:1.32;margin-top:5px}.es-page:has([data-ww]) .es-rt{margin:3px 0 3px!important}.es-page:has([data-ww]) .es-box{padding:4px 8px 3px!important}.es-page:has([data-ww]) .es-f strong{font-size:30px!important}
  /* the market line (30 Dec 2026) takes its room from the boxes, so page 1 keeps its height */
  .es-ucm{font-size:17px!important;margin:4px 0 0!important}
  .es-page:not(.es-p2) .es-ucm~.es-rt{margin:6px 0 5px}

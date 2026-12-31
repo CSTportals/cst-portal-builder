@@ -618,6 +618,11 @@ def lock_new_listing(r, p, h, secs):
     r.check(bp > 0, "LOCK: no Buyer Portal section")
     r.check(bp < 0 or h.find("Show the Negotiating Strategy") < bp < h.find('class="ol-sec"'),
             "LOCK: Buyer Portal must sit after the Negotiating Strategy and before the track record")
+    # Casey, 31 Dec 2026: the same boxes and wording under them on both views
+    import roadmap_story as _rs
+    if _rs.words_on(p) and 'data-ww="' in h and 'id="es-view"' in h:
+        r.check(all(h.count(f'data-ww="{k}"') in (0, 2) for k in (1, 2)) and not re.search(r"miss the 30 day selling window take", h),
+                "LOCK: the window wording is not the same on the Detailed Roadmap and the Executive Summary")
     # Track record with the price range highlighted
     t = sec_html("List Price Rarely Means Sales Price")
     r.check("#F6EBCB" in t, "LOCK: track record has no highlighted price range")
