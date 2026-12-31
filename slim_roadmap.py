@@ -159,7 +159,9 @@ def _recovery_trim(h, p):  # the plan lineup, recovery and new listing alike
                             _d = _su if isinstance(_su, dict) else {"sold": _su}
                             _mm = lambda x: (f"${x / 1e6:.3f}".rstrip("0").rstrip(".") + "M") if isinstance(x, (int, float)) else str(x)
                             _sm = "font:500 15px/1.4 Arial,Helvetica,sans-serif;letter-spacing:.02em;color:#2F6B3A;"
-                            p["_values_html"] += (
+                            # Casey, 31 Dec 2026: the box goes under the three Pricing Strategy
+                            # boxes, above "The best way to get" (_plan_section puts it there).
+                            p["_sold_html"] = (
                                 '<div class="sold-under" style="text-align:center;margin:26px auto 6px;">'
                                 '<div style="display:inline-block;border:2px solid #2F6B3A;color:#2F6B3A;'
                                 'border-radius:8px;padding:10px 28px;background:#f3f8f2;">'
@@ -473,7 +475,7 @@ def _plan_section(h, p):
         + step + '<p class="section-sub">Then the buyers decide the next step.</p>'
         + ('<div class="values-grid three">' if cards.count('class="value-card') != 2 else
            '<div class="values-grid three two" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr));max-width:680px;margin-left:auto;margin-right:auto;">')
-        + cards + '</div>'
+        + cards + '</div>' + p.get("_sold_html", "") +
         '<div class="want-ask" style="max-width:820px;margin:28px auto 6px;text-align:center;'
         'font:italic 700 24px/1.45 \'Playfair Display\',Georgia,serif;color:#1F2A44;">'
         # Casey, 8 Dec 2026: "The best way to get $950, or more, is ask $850.

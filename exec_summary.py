@@ -502,6 +502,8 @@ def pricing_html(p, h):
     # Casey, 21 Dec 2026: no "See how our homes listed near ... actually
     # sold" link here (it went over two pages).
     s = re.sub(r'<p class="tr-jump".*?</p>', "", s, count=1, flags=re.S)
+    # The SOLD box over the best-way lines stays on the Detailed Roadmap; the summary has its own line.
+    s = re.sub(r'<div class="sold-under".*?</div></div></div>', "", s, count=1, flags=re.S)
     # Casey, 21 Dec 2026: "Pull out Step 1" -- the STEP ONE eyebrow over
     # the Preview box.
     # A recovery keeps it: Step One is the plan's first move (Drop the price).

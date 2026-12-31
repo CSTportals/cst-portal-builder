@@ -463,7 +463,6 @@
  },
  "Prince_William_County_Market_Snapshot": {
   "stats": {
-   "under_contract": "22%",
    "uc_30": "43%",
    "avg_dom": "60",
    "success_rate": "54%",
