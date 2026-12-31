@@ -450,6 +450,9 @@ def window_words(p, fig=None, cls="es-mw"):
     share, n = ninety_pct(p), missed_count(p)
     gone = (p.get("story_figures") or {}).get("miss_chance")
     gone = round(100 * n[0] / n[1]) if gone is None and n else gone
+    if gone is None and not n and not p.get("market_frozen"):   # a county page gives the share in words, with no count
+        w = re.search(r"(\d+)% of the listings that missed the window withdrew", market_raw(p) or "")
+        gone = int(w[1]) if w else None
     days = lambda d: f"{d} day" + ("" if d == 1 else "s")
     who = lambda k: "Listings that" if share is None else f"{k}% of the listings"
     rows = []
