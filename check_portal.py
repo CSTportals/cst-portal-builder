@@ -39,6 +39,7 @@ def _load(path):
     """
     import overrides as ov
     p = json.loads(Path(path).read_text(encoding="utf-8"))
+    __import__("market_freeze").activate(p)   # the Sample is checked against its own week
     import private_label as _plr; _plr.resolve(p)
     ov.apply(p, note=lambda _m: None)
     return p
