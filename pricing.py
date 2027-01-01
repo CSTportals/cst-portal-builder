@@ -224,6 +224,9 @@ class Strategy:
 
 
 def money(v):
+    """A missing figure (new homes often have no assessment on file) is a dash."""
+    if v is None:
+        return "&mdash;"
     return f"${v:,.0f}"
 
 

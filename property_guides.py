@@ -291,7 +291,8 @@ def _shots(page_url, wanted, viewport=(1280, 900), before=None, max_h=1500, hide
     with sync_playwright() as p:
         b = p.chromium.launch()
         pg = b.new_page(viewport={"width": viewport[0], "height": viewport[1]}, device_scale_factor=1.25)
-        pg.goto(page_url)
+        # A buyer portal opens on its Buyer Summary; the sections are on the detail view.
+        pg.goto(page_url + ("#buyer-portal-detail" if "_Buyer/" in page_url else ""))
         pg.wait_for_timeout(1500)
         if before:
             pg.evaluate(before)
@@ -328,12 +329,12 @@ def _shots(page_url, wanted, viewport=(1280, 900), before=None, max_h=1500, hide
         el = pg.query_selector("section.pitch")
         if el:
             out["_headlines"] = el.screenshot()
-        el = pg.query_selector(".values-grid")
+        el = pg.query_selector(".values-grid:visible")
         if el:
             box = el.bounding_box()
-            lab = pg.query_selector(".values-label")
+            lab = pg.query_selector(".values-label:visible")
             y0 = lab.bounding_box()["y"] - 10 if lab else box["y"] - 10
-            risk = pg.query_selector(".money-at-risk")
+            risk = pg.query_selector(".money-at-risk:visible")
             y1 = (risk.bounding_box()["y"] + risk.bounding_box()["height"]) if risk else box["y"] + box["height"]
             out["_values"] = pg.screenshot(full_page=True, clip={
                 "x": max(box["x"] - 30, 0), "y": max(y0, 0),
@@ -402,8 +403,9 @@ def roadmap_guide(p, s_dir):
           "different price range.",
           "<b>Detriment (10)</b> is an adjustment for issues with the lot or functionality.",
           f"Your values: <b>Dated {money(v['dated'])}</b>, <b>Customary {money(v['customary'])}</b>, "
-          f"<b>Premium {money(v['premium'])}</b>. CST listings are listed at the first threshold under "
-          "Customary Value, and historically sell between Customary and Premium Values (sometimes more) "
+          f"<b>Premium {money(v['premium'])}</b>. CST listings "
+          + ("are listed at the first threshold under Customary Value, and " if cs <= v["customary"] else "")
+          + "historically sell between Customary and Premium Values (sometimes more) "
           "within 6 days."],
          # Casey, 27 Nov 2026: the cylinder explanations for this home, moved
          # here from the Roadmap.
@@ -457,8 +459,13 @@ def roadmap_guide(p, s_dir):
           "launch.</b>"] + ([notes["uc30"]] if notes.get("uc30") else [])),
         (sh.get(names[4]), "CST Pricing Strategy", "Where the price goes, and why",
          [f"The strategy places the home at the first buyer threshold under its Customary Value of "
-          f"{money(v['customary'])}, so it shows up for every buyer searching that range."]
-         + _ask_paras(v)),
+          f"{money(v['customary'])}, so it shows up for every buyer searching that range."
+          if cs <= v["customary"] else
+          f"The strategy brings the home out Coming Soon at {money(cs)}, against a Customary Value of "
+          f"{money(v['customary'])}."]
+         + ([" ".join(p.get("if_you_want_lines") or p["best_way_lines"])] + _ask_paras(v)[1:]
+            if p.get("if_you_want_lines") or p.get("best_way_lines") else
+            _ask_paras(v)[1:] if p.get("hide_if_you_want") else _ask_paras(v))),
         (sh.get(names[5]), "Preview", "The home goes public before it goes live",
          ["Within two days of a signed Listing Agreement the home is posted on Preview with photographs and "
           "property information on Zillow, Homes.com, Samson Properties and more."]),
@@ -574,7 +581,7 @@ def _lot_png(page):
         with sync_playwright() as pw:
             b = pw.chromium.launch()
             pg = b.new_page(viewport={"width": 1280, "height": 900})
-            pg.goto(page.as_uri(), wait_until="load")
+            pg.goto(page.as_uri() + "#buyer-portal-detail", wait_until="load")
             el = pg.query_selector("section.lotsec")
             if not el:
                 b.close()
@@ -901,7 +908,7 @@ def _portal_top(page, out):
     with sync_playwright() as pw:
         b = pw.chromium.launch()
         pg = b.new_page(viewport={"width": 1280, "height": 900})
-        pg.goto(page.as_uri(), wait_until="load")
+        pg.goto(page.as_uri() + "#buyer-portal-detail", wait_until="load")
         pg.wait_for_timeout(900)
         bottom = pg.evaluate("""() => { const e = document.querySelector('section.pitch');
             return e ? e.getBoundingClientRect().bottom + scrollY + 20 : 1500; }""")
@@ -1073,6 +1080,13 @@ def build(p, which=("roadmap", "mss", "moveup", "buyer")):
     # show it and link from it (Strategy Track Record, 25 Nov 2026).
     if "roadmap" in which:
         track_record_to_roadmap(s_dir / "index.html", rm)
+        # Casey, 15 Dec 2026: the Two Windows story (market row over the CST
+        # row) opens the Roadmap -- Sample preview until approved.
+        try:
+            import roadmap_story
+            roadmap_story.to_roadmap(p, rm)
+        except Exception as e:  # never stop a build over the story block
+            print("  Two Windows story skipped:", e)
     if "roadmap" in which and (h := roadmap_guide(p, s_dir)):
         (s_dir / f"{pre}_Roadmap_Guide.html").write_text(h.replace("__BACK__", rm.name), encoding="utf-8")
         made.append("roadmap")

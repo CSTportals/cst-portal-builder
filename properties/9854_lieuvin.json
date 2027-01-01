@@ -251,7 +251,7 @@
      118.6,
      [
       "Reagan National",
-      "DCA \u00b7 33 min"
+      "DCA · 33 min"
      ]
     ],
     [
@@ -265,7 +265,7 @@
      269.3,
      [
       "Dulles Intl",
-      "IAD \u00b7 21 min"
+      "IAD · 21 min"
      ]
     ]
    ]
@@ -500,5 +500,7 @@
     "lng": -77.2708064
    }
   ]
- }
+ },
+ "exec_summary": true,
+ "story_windows": true
 }

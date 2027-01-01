@@ -1,0 +1,784 @@
+{
+ "address": "43630 Obrien Sq",
+ "city": "Chantilly",
+ "state": "Virginia",
+ "state_abbr": "VA",
+ "zip": "20152",
+ "county": "Loudoun County",
+ "congestion_fees": false,
+ "report_date": "Tuesday, December 29, 2026",
+ "prefix": "43630_Obrien",
+ "listing_url": "43630Obrien.com",
+ "portal_url": "https://43630obrien.netlify.app",
+ "include_tracker": true,
+ "listing_status": "new",
+ "property_type": "townhome",
+ "asset_dir": "assets/43630_Obrien",
+ "hero_photo": "43630_Obrien_front.jpg",
+ "photos": [
+  "43630_Obrien_front.jpg"
+ ],
+ "seller_names": "Benjamin and Emily",
+ "subject": {
+  "built": 2000,
+  "sf": 2068,
+  "lot": 1742,
+  "assessment": 594000
+ },
+ "values": {
+  "dated": 539468,
+  "customary": 599408,
+  "customary_list": null,
+  "premium": 647361,
+  "upgrades": 0,
+  "preview_override": 650000,
+  "coming_soon_override": 600000,
+  "fallback_override": 550000,
+  "deep_override": 525000,
+  "worksheet_note": "CST worksheet dated Tuesday, December 29, 2026 (43630 Obrien Sq, Chantilly). Values and the New Listing line are the worksheet's, unchanged. COMPS: on 43028 Golf View, 43210 Center and 43521 Kiplington the Sales Price and Customary columns hold other figures ($599,845 / $5,055; $584,579 / $30,421; $557,475 / $22,425; the second is the gap from list). Their closed prices here are the MSS's: $595,000 (Dec 9 page), $570,000 and $565,900 (Dec 23 page); customary left blank. On 42795 Shaler, 25474 Brickell, 42771 Locklear and 25091 Gunnery the worksheet's sale price is $5,000 to $14,296 under the MSS closed price ($682,000, $642,000, $640,000, $614,500); the worksheet's figures are used. 25252 Lyon Ter: the $371,700 assessment (182%) is far out of line with the size of the home and is left blank. % under contract and success rate show #REF!, so the gauges read the MSS (Chantilly Family Town Homes, December 23, 2026)."
+ },
+ "comps": {
+  "rows": [
+   [
+    "42795 Shaler St",
+    2001,
+    2480,
+    1742,
+    646850,
+    672000
+   ],
+   [
+    "25474 Brickell Dr",
+    1999,
+    2234,
+    2178,
+    606790,
+    627704
+   ],
+   [
+    "42771 Locklear Ter",
+    2004,
+    2400,
+    2178,
+    644950,
+    630000
+   ],
+   [
+    "26129 Nimbleton Sq",
+    2000,
+    2184,
+    2178,
+    598490,
+    615000
+   ],
+   [
+    "25091 Gunnery Sq",
+    2009,
+    2056,
+    2614,
+    581860,
+    609500
+   ],
+   [
+    "43028 Golf View Dr",
+    1998,
+    2234,
+    1742,
+    596250,
+    595000
+   ],
+   [
+    "43210 Center St",
+    1995,
+    2108,
+    2178,
+    598150,
+    570000
+   ],
+   [
+    "43521 Kiplington Sq",
+    2000,
+    1827,
+    1742,
+    555310,
+    565900
+   ]
+  ],
+  "customary": {
+   "42795 Shaler St": 645961,
+   "25474 Brickell Dr": 608335,
+   "42771 Locklear Ter": 651495,
+   "26129 Nimbleton Sq": 604462,
+   "25091 Gunnery Sq": 615122
+  },
+  "dom": {
+   "42795 Shaler St": 60,
+   "25474 Brickell Dr": 127,
+   "42771 Locklear Ter": 41,
+   "26129 Nimbleton Sq": 36,
+   "25091 Gunnery Sq": 14,
+   "43028 Golf View Dr": 32,
+   "43210 Center St": 13,
+   "43521 Kiplington Sq": 24
+  },
+  "list": {
+   "42795 Shaler St": 699000,
+   "25474 Brickell Dr": 649900,
+   "42771 Locklear Ter": 640000,
+   "26129 Nimbleton Sq": 635000,
+   "25091 Gunnery Sq": 614500,
+   "43028 Golf View Dr": 604900,
+   "43210 Center St": 615000,
+   "43521 Kiplington Sq": 579900
+  },
+  "summary": [
+   [
+    "Age &amp; Size &mdash; 4 sales",
+    2003,
+    2219,
+    2287,
+    608023,
+    620551
+   ],
+   [
+    "Price Range &mdash; 4 sales",
+    2003,
+    2219,
+    2287,
+    608023,
+    620551
+   ]
+  ],
+  "summary_ppsf": {
+   "Age &amp; Size &mdash; 4 sales": {
+    "ppsf": 290
+   },
+   "Price Range &mdash; 4 sales": {
+    "ppsf": 290
+   }
+  },
+  "summary_customary": {
+   "Age &amp; Size &mdash; 4 sales": 599408,
+   "Price Range &mdash; 4 sales": 599408
+  },
+  "subject_value": 599408
+ },
+ "market": {
+  "name": "Chantilly Family Town Home Market",
+  "slug": "TH_Chantilly_Family_Market_Snapshot",
+  "stats": null,
+  "absorption": null
+ },
+ "competition": [
+  {
+   "status": "Coming Soon",
+   "address": "43009 Center St",
+   "dom": 0,
+   "built": 1999,
+   "sf": 2246,
+   "lot": 2614,
+   "assessment": 610510,
+   "list": 690000
+  },
+  {
+   "status": "Active",
+   "address": "43030 Demerrit St",
+   "dom": 77,
+   "built": 1999,
+   "sf": 1749,
+   "lot": 1307,
+   "assessment": 532030,
+   "list": 565000,
+   "cst_value": 536142,
+   "cst_gap": 28858
+  },
+  {
+   "status": "Active",
+   "address": "42741 Stadler Ln",
+   "dom": 28,
+   "built": 2002,
+   "sf": 2184,
+   "lot": 3920,
+   "assessment": 621890,
+   "list": 699000,
+   "cst_value": 622569,
+   "cst_gap": 76431
+  },
+  {
+   "status": "Active Under Contract",
+   "address": "42840 Golf View Dr",
+   "dom": 120,
+   "built": 1997,
+   "sf": 1840,
+   "lot": 2614,
+   "assessment": 584330,
+   "list": 589900
+  },
+  {
+   "status": "Active Under Contract",
+   "address": "43515 Jubilee St",
+   "dom": 7,
+   "built": 1999,
+   "sf": 1940,
+   "lot": 2178,
+   "assessment": 588810,
+   "list": 645000
+  },
+  {
+   "status": "Active Under Contract",
+   "address": "25370 Herring Creek Dr",
+   "dom": 9,
+   "built": 1995,
+   "sf": 2275,
+   "lot": 1742,
+   "assessment": 592880,
+   "list": 599999
+  },
+  {
+   "status": "Pending",
+   "address": "25123 Gunnery Sq",
+   "dom": 7,
+   "built": 2006,
+   "sf": 1650,
+   "lot": 1742,
+   "assessment": 548080,
+   "list": 535000
+  },
+  {
+   "status": "Cancelled",
+   "address": "25252 Lyon Ter",
+   "dom": 135,
+   "built": 2004,
+   "sf": 2496,
+   "lot": 2178,
+   "assessment": null,
+   "list": 675000
+  }
+ ],
+ "notes": [],
+ "zillow_compare": true,
+ "market_map": {
+  "subject": [
+   38.89367003,
+   -77.49374054
+  ],
+  "subject_dir": "bottom",
+  "subject_dir_solds": "bottom",
+  "solds": [
+   {
+    "address": "42795 Shaler St",
+    "sale": 672000,
+    "list": 699000,
+    "orig_list": 699000,
+    "dom": 60,
+    "status": "Sold",
+    "lat": 38.91013436,
+    "lng": -77.52249088
+   },
+   {
+    "address": "25474 Brickell Dr",
+    "sale": 627704,
+    "list": 649900,
+    "orig_list": 649900,
+    "dom": 127,
+    "status": "Sold",
+    "lat": 38.91267479,
+    "lng": -77.51556375
+   },
+   {
+    "address": "42771 Locklear Ter",
+    "sale": 630000,
+    "list": 640000,
+    "orig_list": 640000,
+    "dom": 41,
+    "status": "Sold",
+    "lat": 38.91819486,
+    "lng": -77.52345788
+   },
+   {
+    "address": "26129 Nimbleton Sq",
+    "sale": 615000,
+    "list": 635000,
+    "orig_list": 635000,
+    "dom": 36,
+    "status": "Sold",
+    "lat": 38.89377391,
+    "lng": -77.49521285
+   },
+   {
+    "address": "25091 Gunnery Sq",
+    "sale": 609500,
+    "list": 614500,
+    "orig_list": 614500,
+    "dom": 14,
+    "status": "Sold",
+    "lat": 38.9233435,
+    "lng": -77.52791709
+   },
+   {
+    "address": "43028 Golf View Dr",
+    "sale": 595000,
+    "list": 604900,
+    "orig_list": 604900,
+    "dom": 32,
+    "status": "Sold",
+    "lat": 38.91156365,
+    "lng": -77.51472953
+   },
+   {
+    "address": "43210 Center St",
+    "sale": 570000,
+    "list": 615000,
+    "orig_list": 615000,
+    "dom": 13,
+    "status": "Sold",
+    "lat": 38.91327632,
+    "lng": -77.50791861
+   },
+   {
+    "address": "43521 Kiplington Sq",
+    "sale": 565900,
+    "list": 579900,
+    "orig_list": 579900,
+    "dom": 24,
+    "status": "Sold",
+    "lat": 38.89515992,
+    "lng": -77.49754666
+   }
+  ],
+  "listings": [
+   {
+    "address": "43009 Center St",
+    "status": "Coming Soon",
+    "list": 690000,
+    "dom": 0,
+    "lat": 38.9137361,
+    "lng": -77.51498682
+   },
+   {
+    "address": "43030 Demerrit St",
+    "status": "Active",
+    "list": 565000,
+    "dom": 77,
+    "lat": 38.91306527,
+    "lng": -77.51462142
+   },
+   {
+    "address": "42741 Stadler Ln",
+    "status": "Active",
+    "list": 699000,
+    "dom": 28,
+    "lat": 38.91153219,
+    "lng": -77.52467783
+   },
+   {
+    "address": "42840 Golf View Dr",
+    "status": "Active Under Contract",
+    "list": 589900,
+    "dom": 120,
+    "lat": 38.91668053,
+    "lng": -77.51552536
+   },
+   {
+    "address": "43515 Jubilee St",
+    "status": "Active Under Contract",
+    "list": 645000,
+    "dom": 7,
+    "lat": 38.89542635,
+    "lng": -77.49756296
+   },
+   {
+    "address": "25370 Herring Creek Dr",
+    "status": "Active Under Contract",
+    "list": 599999,
+    "dom": 9,
+    "lat": 38.91499068,
+    "lng": -77.50968836
+   },
+   {
+    "address": "25123 Gunnery Sq",
+    "status": "Pending",
+    "list": 535000,
+    "dom": 7,
+    "lat": 38.92260548,
+    "lng": -77.52742981
+   }
+  ]
+ },
+ "roadmap_title": "Gold Standard Seller Roadmap",
+ "roadmap_sales_record": true,
+ "story_windows": true,
+ "agent": {
+  "lookup": "Casey Samson",
+  "display": "Casey Samson",
+  "phone": "703-508-2535",
+  "email": "casey@caseysamson.com"
+ },
+ "buyer_portal": {
+  "live": true,
+  "display_address": "43630 Obrien Square",
+  "asset_dir": "assets/43630_Obrien/buyer",
+  "hero_photo": "43630_Obrien_front.jpg",
+  "pricing_pdf": "43630_Obrien_Buyer_Report.pdf",
+  "facts": [
+   [
+    "3",
+    "Bedrooms"
+   ],
+   [
+    "2 full, 2 half",
+    "Baths"
+   ],
+   [
+    "2,068",
+    "Above grade SF"
+   ],
+   [
+    "1",
+    "Car garage"
+   ],
+   [
+    "2000",
+    "Year built"
+   ]
+  ],
+  "url": "https://buyobrien.netlify.app",
+  "deploy_to": "https://buyobrien.netlify.app",
+  "list_price": 600000,
+  "status_line": "Coming Soon",
+  "contacts": {
+   "names": "Casey Samson",
+   "team": "The Casey Samson Team &middot; Samson Properties",
+   "lines": [
+    [
+     "Casey Samson",
+     "703-508-2535",
+     "Casey@caseysamson.com"
+    ]
+   ],
+   "office": "Samson Properties &middot; Northern Virginia"
+  },
+  "headline": "A 2000 three-level town home in South Riding with 3 bedrooms, 2 full and 2 half baths, a one-car garage, a deck and a fenced yard.",
+  "highlights": [
+   "Built 2000",
+   "2,068 SF above grade",
+   "3 bedrooms, 2 full and 2 half baths",
+   "One-car attached garage",
+   "Deck, patio and fenced yard"
+  ],
+  "feature_headlines": [
+   {
+    "head": "Three Finished Levels",
+    "sub": [
+     "2,068 square feet above grade",
+     "Entry-level family room with fireplace",
+     "Half bath on each of the first two levels"
+    ]
+   },
+   {
+    "head": "Three Bedrooms Upstairs",
+    "sub": [
+     "Primary bedroom with vaulted ceiling and its own bath",
+     "Two more bedrooms and a hall bath",
+     "Pull-down stairs to the attic"
+    ]
+   },
+   {
+    "head": "Deck, Patio and Fenced Yard",
+    "sub": [
+     "Deck off the kitchen level, built in 2020",
+     "Patio off the family room",
+     "Fenced rear yard"
+    ]
+   },
+   {
+    "head": "South Riding",
+    "sub": [
+     "Community pools, courts, paths and playgrounds",
+     "Little River Elementary about half a mile away",
+     "Little River, Lunsford and Freedom schools"
+    ]
+   }
+  ],
+  "features": {
+   "Top Features": [
+    "3 bedrooms, 2 full baths and 2 half baths",
+    "2,068 square feet above grade",
+    "Two gas fireplaces with built-ins",
+    "Hardwood floors on the main level",
+    "Granite counters and stainless appliances",
+    "Plantation shutters",
+    "Primary bath updated in 2021"
+   ],
+   "The Property and the Neighborhood": [
+    "Interior town home, stone and siding front",
+    "One-car attached garage and driveway",
+    "Deck (2020), patio and fenced yard",
+    "South Riding HOA with community pools",
+    "Public water and sewer, central air",
+    "Natural gas heat and hot water",
+    "Little River, Lunsford and Freedom schools"
+   ]
+  },
+  "schools": [
+   "Little River Elementary School",
+   "J. Michael Lunsford Middle School",
+   "Freedom High School"
+  ],
+  "lot": {
+   "pin": "099353236000",
+   "area_sf": 1742,
+   "source": "Loudoun County GIS parcels (MCPI 099353236000, lot 27, section 36, South Riding; 29 Dec 2026); area from the tax record",
+   "polygon": [
+    [
+     38.89378499882892,
+     -77.49369889536166
+    ],
+    [
+     38.89356576315686,
+     -77.4937139755852
+    ],
+    [
+     38.89356838095792,
+     -77.49378343318716
+    ],
+    [
+     38.89378768979206,
+     -77.49376887919975
+    ],
+    [
+     38.89378499882892,
+     -77.49369889536166
+    ]
+   ]
+  },
+  "amenities_lede": "Little River Elementary and Highland Hills Park are close by, Eastgate has the nearest grocery and restaurants, and Dulles is about five miles northeast.",
+  "amenities": [
+   {
+    "title": "Getting Around",
+    "items": [
+     [
+      "Dulles International",
+      "IAD",
+      4.59
+     ],
+     [
+      "Innovation Center Metro",
+      "Silver Line",
+      6.25
+     ],
+     [
+      "Loudoun Gateway Metro",
+      "Silver Line",
+      7.03
+     ]
+    ]
+   },
+   {
+    "title": "Dining",
+    "items": [
+     [
+      "Silver Diner",
+      "Eastgate",
+      1.53
+     ],
+     [
+      "Social House Kitchen &amp; Tap",
+      "Tall Cedars Parkway",
+      1.55
+     ],
+     [
+      "South Riding Inn",
+      "Peacock Market Plaza",
+      1.8
+     ],
+     [
+      "Foster's Grille",
+      "South Riding Market Square",
+      2.71
+     ]
+    ]
+   },
+   {
+    "title": "Shopping and Every Day",
+    "items": [
+     [
+      "Harris Teeter",
+      "Eastgate",
+      1.5
+     ],
+     [
+      "Giant",
+      "South Riding Market Square",
+      2.57
+     ],
+     [
+      "Wegmans",
+      "Newbrook Drive, Chantilly",
+      2.9
+     ],
+     [
+      "Gum Spring Library",
+      "Loudoun County Public Library",
+      4.14
+     ]
+    ]
+   },
+   {
+    "title": "Schools and Parks",
+    "items": [
+     [
+      "Highland Hills Park",
+      "South Riding park",
+      0.27
+     ],
+     [
+      "Little River Elementary School",
+      "Loudoun County Public Schools",
+      0.44
+     ],
+     [
+      "South Riding Golf Club",
+      "Golf View Drive",
+      1.16
+     ],
+     [
+      "J. Michael Lunsford Middle School",
+      "Loudoun County Public Schools",
+      1.59
+     ],
+     [
+      "Dulles South Recreation Center",
+      "Pools, gym and fitness",
+      2.57
+     ],
+     [
+      "Freedom High School",
+      "Loudoun County Public Schools",
+      2.66
+     ]
+    ]
+   }
+  ],
+  "locator_map": {
+   "title": "The Neighborhood",
+   "lede": "Little River Elementary and Highland Hills Park are just north, with Eastgate and the South Riding shops beyond. The arrows point to everything past the edge of the map.",
+   "center": {
+    "lat": 38.89367003,
+    "lng": -77.49374054,
+    "label": "43630 Obrien Sq"
+   },
+   "pins": [
+    {
+     "name": "Little River Elementary School",
+     "sub": "Loudoun County Public Schools",
+     "lat": 38.898311,
+     "lng": -77.499313
+    },
+    {
+     "name": "J. Michael Lunsford Middle School",
+     "sub": "Loudoun County Public Schools",
+     "lat": 38.896633,
+     "lng": -77.523074
+    },
+    {
+     "name": "Highland Hills Park",
+     "sub": "South Riding park",
+     "lat": 38.897526,
+     "lng": -77.494228
+    },
+    {
+     "name": "South Riding Golf Club",
+     "sub": "Golf View Drive",
+     "lat": 38.905951,
+     "lng": -77.508493
+    },
+    {
+     "name": "Harris Teeter",
+     "sub": "Eastgate",
+     "lat": 38.915125,
+     "lng": -77.489377
+    },
+    {
+     "name": "Social House Kitchen &amp; Tap",
+     "sub": "Tall Cedars Parkway",
+     "lat": 38.915522,
+     "lng": -77.487354
+    },
+    {
+     "name": "South Riding Inn",
+     "sub": "Peacock Market Plaza",
+     "lat": 38.915157,
+     "lng": -77.512729
+    },
+    {
+     "name": "Silver Diner",
+     "sub": "Eastgate",
+     "lat": 38.91228,
+     "lng": -77.478432
+    }
+   ],
+   "arrows": [
+    [
+     28.1,
+     [
+      "Dulles International",
+      "IAD &middot; 4.6 mi"
+     ]
+    ],
+    [
+     41.9,
+     [
+      "Innovation Center Metro",
+      "Silver Line &middot; 6.2 mi"
+     ]
+    ],
+    [
+     302.6,
+     [
+      "Freedom High School",
+      "Loudoun County Public Schools &middot; 2.7 mi"
+     ]
+    ],
+    [
+     318.3,
+     [
+      "Dulles South Recreation Center",
+      "Pools, gym and fitness &middot; 2.6 mi"
+     ]
+    ],
+    [
+     112.6,
+     [
+      "Wegmans",
+      "Newbrook Drive, Chantilly &middot; 2.9 mi"
+     ]
+    ]
+   ]
+  }
+ },
+ "local_snapshot": {
+  "skip": true
+ },
+ "competition_source": "CST worksheet, December 29, 2026",
+ "summary_header": true,
+ "standard_pct": 3,
+ "bookmark_pill": true,
+ "no_standard_band": true,
+ "top_tabs": true,
+ "window_sections": true,
+ "exec_summary": true,
+ "buyer_summary": true,
+ "schools": {
+  "elementary": "Little River Elementary School",
+  "middle": "J. Michael Lunsford Middle School",
+  "high": "Freedom High School"
+ },
+ "school_ratings": {
+  "Little River Elementary School": 9,
+  "J. Michael Lunsford Middle School": 9,
+  "Freedom High School": 9
+ },
+ "school_ratings_year": 2026,
+ "school_ratings_source": "greatschools.org ratings shown on Homes.com, checked 29 Dec 2026"
+}

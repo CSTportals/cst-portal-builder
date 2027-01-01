@@ -1,0 +1,801 @@
+{
+ "realtor_email": true,
+ "address": "200 Tapawingo Rd SE",
+ "city": "Vienna",
+ "state": "Virginia",
+ "state_abbr": "VA",
+ "zip": "22180",
+ "county": "Fairfax County",
+ "congestion_fees": false,
+ "report_date": "Sunday, December 27, 2026",
+ "prefix": "200_Tapawingo",
+ "listing_url": "200Tapawingo.com",
+ "portal_url": "https://200tapawingo.netlify.app",
+ "include_tracker": true,
+ "listing_status": "new",
+ "property_type": "single family",
+ "asset_dir": "assets/200_Tapawingo",
+ "hero_photo": "200_Tapawingo_front.jpg",
+ "photos": [
+  "200_Tapawingo_front.jpg"
+ ],
+ "seller_names": "Blane and Christopher",
+ "subject": {
+  "built": 1997,
+  "sf": 2500,
+  "lot": 13800,
+  "assessment": 1285000
+ },
+ "values": {
+  "dated": 1180342,
+  "customary": 1400000,
+  "customary_list": null,
+  "premium": 1585000,
+  "upgrades": 0,
+  "preview_override": 1600000,
+  "coming_soon_override": 1500000,
+  "fallback_override": 1450000,
+  "deep_override": 1399000,
+  "worksheet_note": "VALUES: Casey, 29 Dec 2026: Customary $1,400,000, Premium $1,585,000 (Dated not given: still the worksheet's $1,180,342). PRICES: Casey, 29 Dec 2026: preview $1,600,000, Coming Soon $1,500,000, Fall Back $1,450,000, no showings $1,399,000; they replace the worksheet's line below. CST worksheet dated Sunday, December 27, 2026 (200 Tapawingo, Vienna). Values: Functional Issues $0, Dated $1,180,342, Customary $1,311,491, Premium $1,416,410, Extraordinary Upgrades $0. New listing line: Preview $1,350,000, Coming Soon $1,299,000, Fall Back $1,249,000; 0 Showings blank, so it is the builder's standard $50K step below Fall Back, $1,199,000. Recovery line has labels only and the Agent 360 shows no listing since the 1998 sale, so built as a new listing. COMPS: on 1813 Brentridge and 8038 Kidwell Town Ct the worksheet's Sales Price and Customary columns hold other figures ($1,048,323 / $13,323; $1,018,296 / $18,296; the second is the gap from list). Their closed prices here are Fairfax County's recorded sales: $1,045,000 (2 Nov 2026) and $960,000 (29 Sep 2026); customary left blank on both. Both are town homes. The Age and Size row (3 sales) is the worksheet's and does not match any three of the listed sales. The Subdivision row is empty and left out; % under contract and success rate show #REF!, so the gauges read the MSS (December 23, 2026). COMPETITION: the two expired 9830 Faust rows (it later sold and is a comp) and the expired 1816 Brentridge row (now active) are earlier listings of homes already shown, and are left out."
+ },
+ "comps": {
+  "rows": [
+   [
+    "9828 Fox Rest Ln",
+    1994,
+    2529,
+    6797,
+    1153470,
+    1320000
+   ],
+   [
+    "8422 Amanda Pl",
+    2003,
+    2627,
+    5504,
+    1206850,
+    1242000
+   ],
+   [
+    "1944 Lord Fairfax Rd",
+    1994,
+    2824,
+    8280,
+    1311220,
+    1225000
+   ],
+   [
+    "9830 Faust Dr",
+    1985,
+    2840,
+    43301,
+    1239440,
+    1200000
+   ],
+   [
+    "2051 Madrillon Rd",
+    2000,
+    2902,
+    6067,
+    1319070,
+    1189500
+   ],
+   [
+    "1813 Brentridge St",
+    1995,
+    2004,
+    2040,
+    1003170,
+    1045000
+   ],
+   [
+    "8038 Kidwell Town Ct",
+    1997,
+    2012,
+    1992,
+    920360,
+    960000
+   ]
+  ],
+  "customary": {
+   "9828 Fox Rest Ln": 1191230,
+   "8422 Amanda Pl": 1284068,
+   "1944 Lord Fairfax Rd": 1299379,
+   "9830 Faust Dr": 1207061,
+   "2051 Madrillon Rd": 1347668
+  },
+  "dom": {
+   "9828 Fox Rest Ln": 5,
+   "8422 Amanda Pl": 5,
+   "1944 Lord Fairfax Rd": 7,
+   "9830 Faust Dr": 94,
+   "2051 Madrillon Rd": 36,
+   "1813 Brentridge St": 69,
+   "8038 Kidwell Town Ct": 15
+  },
+  "list": {
+   "9828 Fox Rest Ln": 1300000,
+   "8422 Amanda Pl": 1250000,
+   "1944 Lord Fairfax Rd": 1250000,
+   "9830 Faust Dr": 1245000,
+   "2051 Madrillon Rd": 1230000,
+   "1813 Brentridge St": 1035000,
+   "8038 Kidwell Town Ct": 1000000
+  },
+  "summary": [
+   [
+    "Age &amp; Size &mdash; 3 sales",
+    1999,
+    2259,
+    2865,
+    1057257,
+    1085667
+   ],
+   [
+    "Price Range &mdash; 4 sales",
+    1994,
+    2705,
+    15971,
+    1227745,
+    1246750
+   ]
+  ],
+  "summary_ppsf": {
+   "Age &amp; Size &mdash; 3 sales": {
+    "ppsf": 523
+   },
+   "Price Range &mdash; 4 sales": {
+    "ppsf": 526
+   }
+  },
+  "summary_customary": {
+   "Age &amp; Size &mdash; 3 sales": 1307157,
+   "Price Range &mdash; 4 sales": 1315825
+  },
+  "subject_value": 1400000
+ },
+ "market": {
+  "name": "Vienna Family Market",
+  "slug": "Vienna_Family_Market_Snapshot",
+  "stats": null,
+  "absorption": null
+ },
+ "competition": [
+  {
+   "status": "Active Under Contract",
+   "address": "9957 Leamoore Ln",
+   "dom": 69,
+   "built": 1995,
+   "sf": 2908,
+   "lot": 5096,
+   "assessment": 1336990,
+   "list": 1400000
+  },
+  {
+   "status": "Active",
+   "address": "1921 Aubrey Place Ct",
+   "dom": 39,
+   "built": 1985,
+   "sf": 2026,
+   "lot": 10052,
+   "assessment": 1015880,
+   "list": 1249999,
+   "cst_value": 1004670,
+   "cst_gap": 245329
+  },
+  {
+   "status": "Active",
+   "address": "1795 Brentridge St",
+   "dom": 53,
+   "built": 1996,
+   "sf": 2544,
+   "lot": 2933,
+   "assessment": 1064190,
+   "list": 1130000,
+   "cst_value": 1159685,
+   "cst_gap": 29685
+  },
+  {
+   "status": "Active",
+   "address": "1816 Brentridge St",
+   "dom": 181,
+   "built": 1995,
+   "sf": 2528,
+   "lot": 2877,
+   "assessment": 1034370,
+   "list": 1150000,
+   "cst_value": 1136703,
+   "cst_gap": 13297
+  },
+  {
+   "status": "Temp Off",
+   "address": "8145 Quinn Ter",
+   "dom": 130,
+   "built": 1998,
+   "sf": 2189,
+   "lot": 1560,
+   "assessment": 876740,
+   "list": 1049800
+  },
+  {
+   "status": "Withdrawn",
+   "address": "8201 Bell Ln",
+   "dom": 0,
+   "built": 1986,
+   "sf": 2541,
+   "lot": 8131,
+   "assessment": 938550,
+   "list": 1190000
+  },
+  {
+   "status": "Expired",
+   "address": "9546 Lagersfield Cir",
+   "dom": 41,
+   "built": 1997,
+   "sf": 2228,
+   "lot": 3685,
+   "assessment": 994120,
+   "list": 1050000
+  },
+  {
+   "status": "Expired",
+   "address": "10223 Cedar Pond Dr",
+   "dom": 60,
+   "built": 1985,
+   "sf": 2924,
+   "lot": 40542,
+   "assessment": 1466250,
+   "list": 1449900
+  },
+  {
+   "status": "Expired",
+   "address": "8026 Kidwell Town Ct",
+   "dom": 90,
+   "built": 1997,
+   "sf": 2532,
+   "lot": 1992,
+   "assessment": 923980,
+   "list": 1099995
+  }
+ ],
+ "notes": [],
+ "zillow_compare": true,
+ "market_map": {
+  "subject": [
+   38.895957,
+   -77.252931
+  ],
+  "subject_dir": "bottom",
+  "subject_dir_solds": "bottom",
+  "solds": [
+   {
+    "address": "9828 Fox Rest Ln",
+    "sale": 1320000,
+    "list": 1300000,
+    "orig_list": 1300000,
+    "dom": 5,
+    "status": "Sold",
+    "lat": 38.885256,
+    "lng": -77.28538
+   },
+   {
+    "address": "8422 Amanda Pl",
+    "sale": 1242000,
+    "list": 1250000,
+    "orig_list": 1250000,
+    "dom": 5,
+    "status": "Sold",
+    "lat": 38.886056,
+    "lng": -77.237994
+   },
+   {
+    "address": "1944 Lord Fairfax Rd",
+    "sale": 1225000,
+    "list": 1250000,
+    "orig_list": 1250000,
+    "dom": 7,
+    "status": "Sold",
+    "lat": 38.911355,
+    "lng": -77.230544
+   },
+   {
+    "address": "9830 Faust Dr",
+    "sale": 1200000,
+    "list": 1245000,
+    "orig_list": 1245000,
+    "dom": 94,
+    "status": "Sold",
+    "lat": 38.947972,
+    "lng": -77.287709
+   },
+   {
+    "address": "2051 Madrillon Rd",
+    "sale": 1189500,
+    "list": 1230000,
+    "orig_list": 1230000,
+    "dom": 36,
+    "status": "Sold",
+    "lat": 38.906559,
+    "lng": -77.227864
+   },
+   {
+    "address": "1813 Brentridge St",
+    "sale": 1045000,
+    "list": 1035000,
+    "orig_list": 1035000,
+    "dom": 69,
+    "status": "Sold",
+    "lat": 38.918859,
+    "lng": -77.240237
+   },
+   {
+    "address": "8038 Kidwell Town Ct",
+    "sale": 960000,
+    "list": 1000000,
+    "orig_list": 1000000,
+    "dom": 15,
+    "status": "Sold",
+    "lat": 38.909623,
+    "lng": -77.22192
+   }
+  ],
+  "listings": [
+   {
+    "address": "9957 Leamoore Ln",
+    "status": "Active Under Contract",
+    "list": 1400000,
+    "dom": 69,
+    "lat": 38.879173,
+    "lng": -77.289367
+   },
+   {
+    "address": "1921 Aubrey Place Ct",
+    "status": "Active",
+    "list": 1249999,
+    "dom": 39,
+    "lat": 38.920641,
+    "lng": -77.284099
+   },
+   {
+    "address": "1795 Brentridge St",
+    "status": "Active",
+    "list": 1130000,
+    "dom": 53,
+    "lat": 38.919085,
+    "lng": -77.240369
+   },
+   {
+    "address": "1816 Brentridge St",
+    "status": "Active",
+    "list": 1150000,
+    "dom": 181,
+    "lat": 38.918787,
+    "lng": -77.240358
+   },
+   {
+    "address": "8145 Quinn Ter",
+    "status": "Temp Off",
+    "list": 1049800,
+    "dom": 130,
+    "lat": 38.877427,
+    "lng": -77.226954
+   }
+  ]
+ },
+ "roadmap_title": "Gold Standard Seller Roadmap",
+ "roadmap_sales_record": true,
+ "story_windows": true,
+ "agent": {
+  "lookup": "Casey Samson",
+  "display": "Casey Samson",
+  "phone": "703-508-2535",
+  "email": "casey@caseysamson.com"
+ },
+ "buyer_portal": {
+  "live": true,
+  "display_address": "200 Tapawingo Road SE",
+  "asset_dir": "assets/200_Tapawingo/buyer",
+  "hero_photo": "200_Tapawingo_front.jpg",
+  "pricing_pdf": "200_Tapawingo_Buyer_Report.pdf",
+  "facts": [
+   [
+    "4",
+    "Bedrooms"
+   ],
+   [
+    "3 full, 1 half",
+    "Baths"
+   ],
+   [
+    "2,508",
+    "Above grade SF"
+   ],
+   [
+    "0.32",
+    "Acres"
+   ],
+   [
+    "1997",
+    "Year built"
+   ]
+  ],
+  "url": "https://buytapawingo.netlify.app",
+  "deploy_to": "https://buytapawingo.netlify.app",
+  "list_price": 1500000,
+  "status_line": "Coming Soon",
+  "contacts": {
+   "names": "Casey Samson",
+   "team": "The Casey Samson Team &middot; Samson Properties",
+   "lines": [
+    [
+     "Casey Samson",
+     "703-508-2535",
+     "Casey@caseysamson.com"
+    ]
+   ],
+   "office": "Samson Properties &middot; Northern Virginia"
+  },
+  "headline": "A 1997 stone-front colonial in the Town of Vienna with 4 bedrooms, 3 full baths and 1 half bath, a finished lower level and a two-car garage on 0.32 acre, a third of a mile from Cunningham Park Elementary.",
+  "highlights": [
+   "4 bedrooms, 3.5 baths",
+   "2,508 SF above grade",
+   "New kitchen 2020",
+   "Roof 2024, HVAC 2017",
+   "Finished lower level",
+   "0.32 acre lot"
+  ],
+  "feature_headlines": [
+   {
+    "head": "Stone-Front Colonial",
+    "sub": [
+     "2,508 square feet above grade on two levels",
+     "New kitchen in 2020",
+     "Stone fireplace surround and hearth in 2020"
+    ]
+   },
+   {
+    "head": "Four Bedrooms Upstairs",
+    "sub": [
+     "19 x 15 primary bedroom",
+     "New primary bathroom in 2019",
+     "Three more bedrooms and a second full bath"
+    ]
+   },
+   {
+    "head": "Finished Lower Level",
+    "sub": [
+     "750 square foot recreation room",
+     "Full bath, cabinetry and granite counters in 2015",
+     "French doors to the outside"
+    ]
+   },
+   {
+    "head": "Major Systems Replaced",
+    "sub": [
+     "Roof 2024, gutters 2025",
+     "Complete heating and cooling system 2017",
+     "Driveway and French drains 2018"
+    ]
+   }
+  ],
+  "features": {
+   "Top Features": [
+    "4 bedrooms, 3 full baths and 1 half bath",
+    "2,508 square feet above grade",
+    "Finished lower level with 750 square foot recreation room, full bath and French doors to the outside",
+    "Family room with gas fireplace",
+    "Kitchen with island and breakfast area",
+    "Cathedral ceilings",
+    "19 x 15 primary bedroom",
+    "One owner since new; no smoking in the home"
+   ],
+   "Updates &amp; Improvements": [
+    "Maintenance free gutters (2025)",
+    "Hot tub, conveys (2025)",
+    "Roof (2024)",
+    "New kitchen (2020); new dishwasher (2026)",
+    "Family room stone fireplace surround and hearth (2020); carpet (2022)",
+    "Top down/bottom up shades in the front bedrooms (2020)",
+    "Battery backup sump pump (2020); new battery (2026)",
+    "85&rdquo; TV and surround sound in the family room, convey (2020)",
+    "New primary bathroom (2019)",
+    "Garage door springs and openers with battery backup (2019)",
+    "Driveway, French drains, gutter drains and stone wall (2018)",
+    "Complete HVAC system: heat, cooling and humidifier (2017)",
+    "Sliding doors to the deck (2016)",
+    "Lower-level bathroom, flooring, cabinetry and granite counters (2015)",
+    "Lower-level bar appliances, convey: dishwasher, commercial ice maker, 2-tap keg fridge, drinks fridge and disposal (2015)",
+    "Lower-level spray foam insulation and stone wall (2014)",
+    "Lower-level French doors, subpanel, wiring and ductwork (2013)",
+    "Tankless water heater (2010)",
+    "Cat 6 in-wall ethernet wiring (2007)",
+    "Dining room Schonbek chandelier (2006)",
+    "Front door (2004)",
+    "Slate entry walkway (2002)",
+    "Primary bedroom molding and lighting (2001)",
+    "Plantation shutters in two bedrooms (2000)",
+    "Trex deck (1999)"
+   ],
+   "The Property and the Neighborhood": [
+    "13,846 square foot lot (0.32 acre)",
+    "Stone and siding exterior",
+    "Attached two-car garage",
+    "Covered front porch",
+    "Town of Vienna",
+    "Public water and sewer, central air",
+    "Cunningham Park, Thoreau and Madison schools"
+   ]
+  },
+  "schools": [
+   "Cunningham Park Elementary School",
+   "Thoreau Middle School",
+   "Madison High School"
+  ],
+  "lot": {
+   "pin": "0384 02 0258C",
+   "area_sf": 13846,
+   "source": "Fairfax County GIS parcels (27 Dec 2026); area from the tax record",
+   "polygon": [
+    [
+     38.8961893103356,
+     -77.2526439836857
+    ],
+    [
+     38.8960425787783,
+     -77.2528193202734
+    ],
+    [
+     38.8960441525672,
+     -77.2529618691709
+    ],
+    [
+     38.8962699619983,
+     -77.2532486877963
+    ],
+    [
+     38.8964466886108,
+     -77.2530249847109
+    ],
+    [
+     38.8964609138608,
+     -77.2530069781109
+    ],
+    [
+     38.8961893103356,
+     -77.2526439836857
+    ]
+   ]
+  },
+  "amenities_lede": "Cunningham Park Elementary is around the corner, with Maple Avenue, the Town Green and the Community Center less than a mile away and two Orange Line stations close by.",
+  "amenities": [
+   {
+    "title": "Getting Around",
+    "items": [
+     [
+      "Dunn Loring Metro",
+      "Orange Line",
+      1.59
+     ],
+     [
+      "Vienna Metro",
+      "Orange Line",
+      1.64
+     ],
+     [
+      "Dulles International",
+      "IAD",
+      11.46
+     ],
+     [
+      "Reagan National",
+      "DCA",
+      11.88
+     ]
+    ]
+   },
+   {
+    "title": "Dining",
+    "items": [
+     [
+      "Cafe Renaissance",
+      "French, Glyndon Street SE",
+      0.69
+     ],
+     [
+      "Vienna Inn",
+      "120 Maple Avenue East",
+      0.77
+     ],
+     [
+      "Carnegie Diner &amp; Cafe",
+      "Maple Avenue West",
+      1.16
+     ],
+     [
+      "Mosaic District",
+      "Dining, shops and cinema",
+      2.03
+     ]
+    ]
+   },
+   {
+    "title": "Shopping and Every Day",
+    "items": [
+     [
+      "Whole Foods Market",
+      "143 Maple Avenue East",
+      0.69
+     ],
+     [
+      "Giant Food",
+      "359 Maple Avenue East",
+      0.72
+     ],
+     [
+      "Tysons Corner Center",
+      "Regional mall",
+      2.16
+     ],
+     [
+      "Inova Fairfax Hospital",
+      "Gallows Road",
+      2.97
+     ]
+    ]
+   },
+   {
+    "title": "Schools and Parks",
+    "items": [
+     [
+      "Cunningham Park Elementary",
+      "Fairfax County Public Schools",
+      0.3
+     ],
+     [
+      "Vienna Community Center",
+      "Courts, classes and town events",
+      0.51
+     ],
+     [
+      "Vienna Town Green",
+      "Concerts and markets",
+      0.8
+     ],
+     [
+      "Thoreau Middle School",
+      "Fairfax County Public Schools",
+      0.83
+     ],
+     [
+      "Southside Park",
+      "Town of Vienna park",
+      0.93
+     ],
+     [
+      "Madison High School",
+      "Fairfax County Public Schools",
+      1.42
+     ]
+    ]
+   }
+  ],
+  "locator_map": {
+   "title": "The Neighborhood",
+   "lede": "Cunningham Park Elementary is just south, with the Community Center, the Town Green and Maple Avenue to the northwest. The arrows point to everything past the edge of the map.",
+   "center": {
+    "lat": 38.895957,
+    "lng": -77.252931,
+    "label": "200 Tapawingo Rd SE"
+   },
+   "pins": [
+    {
+     "name": "Cunningham Park Elementary",
+     "sub": "Fairfax County Public Schools",
+     "lat": 38.892297,
+     "lng": -77.250082
+    },
+    {
+     "name": "Thoreau Middle School",
+     "sub": "Fairfax County Public Schools",
+     "lat": 38.888739,
+     "lng": -77.240547
+    },
+    {
+     "name": "Southside Park",
+     "sub": "Town of Vienna park",
+     "lat": 38.882429,
+     "lng": -77.252722
+    },
+    {
+     "name": "Vienna Community Center",
+     "sub": "Courts, classes and town events",
+     "lat": 38.900718,
+     "lng": -77.260132
+    },
+    {
+     "name": "Vienna Town Green",
+     "sub": "Concerts and markets",
+     "lat": 38.903219,
+     "lng": -77.264568
+    },
+    {
+     "name": "Whole Foods Market",
+     "sub": "143 Maple Ave E",
+     "lat": 38.902349,
+     "lng": -77.26289
+    },
+    {
+     "name": "Giant Food",
+     "sub": "359 Maple Ave E",
+     "lat": 38.905473,
+     "lng": -77.258192
+    },
+    {
+     "name": "Cafe Renaissance",
+     "sub": "French, Glyndon St SE",
+     "lat": 38.904121,
+     "lng": -77.260452
+    }
+   ],
+   "arrows": [
+    [
+     123,
+     [
+      "Dunn Loring Metro",
+      "Orange Line &middot; 1.6 mi"
+     ]
+    ],
+    [
+     219,
+     [
+      "Vienna Metro",
+      "Orange Line &middot; 1.6 mi"
+     ]
+    ],
+    [
+     48,
+     [
+      "Tysons Corner Center",
+      "Shopping &middot; 2.2 mi"
+     ]
+    ],
+    [
+     290,
+     [
+      "Dulles International",
+      "IAD &middot; 11.5 mi"
+     ]
+    ],
+    [
+     105,
+     [
+      "Reagan National",
+      "DCA &middot; 11.9 mi"
+     ]
+    ]
+   ]
+  },
+  "description": "Stone-front colonial on 0.32 acre in the Town of Vienna, with one owner since new. The main level has living, dining and family rooms, a kitchen with an island and breakfast area, and a half bath. The kitchen was replaced in 2020, when the family room received a new stone fireplace surround and hearth. Upstairs are four bedrooms and two full baths; the primary bathroom was replaced in 2019. The lower level was finished between 2011 and 2015 with a recreation room, a full bath, cabinetry with granite counters, and French doors to the outside. The roof is from 2024, the gutters from 2025, and the heating, cooling and humidifier system from 2017.",
+  "features_source": "Sellers' details sheet, 29 Dec 2026 (updates by year). Casey, 29 Dec 2026: 4 BR, 3 and 1/2 baths, third full bath in the lower level; built 1997; hot tub, TV, surround sound and bar appliances all stay."
+ },
+ "local_snapshot": {
+  "skip": true
+ },
+ "competition_source": "CST worksheet, December 27, 2026",
+ "summary_header": true,
+ "standard_pct": 9,
+ "if_you_want_lines": [
+  "If you want $1.6M, ask for $1.5M.",
+  "If you want $1.5M, ask $1.45M."
+ ],
+ "competition_summary": {
+  "on_market": 4,
+  "active": 3,
+  "dom": 87,
+  "withdrawn": 8
+ },
+ "bookmark_pill": true,
+ "no_standard_band": true,
+ "top_tabs": true,
+ "window_sections": true
+}

@@ -21,6 +21,7 @@ apply_dir(folder, pl) rewrites every page in an output folder; the builders
 call it before the PDFs are printed and again at the end.
 """
 import re
+import market_freeze
 from pathlib import Path
 
 TAG = "Powered by CST Pricing"
@@ -129,11 +130,13 @@ def apply(html, pl, fname=""):
         html = html.replace("Contact Casey ", f'Contact {pl["name"].split()[0]} ')
         html = re.sub(r"Casey Samson(?! Team)", pl["name"], html)
     for old, key in (("703-508-2535", "phone"), ("703.508.2535", "phone"),
-                     ("Casey@caseysamson.com", "email"), ("casey@caseysamson.com", "email")):
+                     ("Casey@caseysamson.com", "email"), ("casey@caseysamson.com", "email"),
+                     ("referrals@caseysamson.com", "email")):
         if pl.get(key):
             html = html.replace(old, pl[key])
+    # Never inside an email address: that made up referrals@<agent's website>.
     if pl.get("website") and pl["website"] != "caseysamson.com":
-        html = re.sub(r"(?<![/\w.])caseysamson\.com(?![/\w])", pl["website"], html)
+        html = re.sub(r"(?<![/\w.@])caseysamson\.com(?![/\w])", pl["website"], html)
 
     for k, v in kept.items():
         html = html.replace(k, v)
@@ -177,7 +180,8 @@ def letterhead(pl):
     lines = [pl.get("team_name") or "", pl.get("title") or "REALTOR&reg;",
              pl.get("office") or "Samson Properties", pl.get("address") or ""]
     contact = " &middot; ".join(x for x in (
-        f'Cell: {pl["phone"]}' if pl.get("phone") else "",
+        (f'Cell: <a href="tel:{re.sub(r"[^0-9+]", "", pl["phone"])}" style="color:inherit;text-decoration:none;">'
+         f'{pl["phone"]}</a>') if pl.get("phone") else "",
         f'Office: {pl["office_phone"]}' if pl.get("office_phone") else "") if x)
     web = " &middot; ".join(x for x in (
         f'<a href="mailto:{pl["email"]}">{pl["email"]}</a>' if pl.get("email") else "",
@@ -202,13 +206,54 @@ def letterhead(pl):
             '</div>')
 
 
+# Casey, 26 Dec 2026: "for PL other than John and Ferris remove Virginia's #1
+# section. Just highlight PL agent. Ferris and [Johnny G] are in picture so its
+# ok for theirs." The team section (photo, Home To, 2025 numbers) comes off
+# every private-label Roadmap, and nothing replaces it: the agent's letterhead
+# at the foot is the highlight ("all you have to do is take out Virginia's #1").
+# Agents who are in the team picture carry "in_team_photo": true in
+# pl_agents.json and keep the section. check_portal LOCKs this.
+_TEAM_SECTION = re.compile(
+    r'<section[^>]*>\s*<div class="wrap team-section">(?:(?!</section>).)*</section>', re.S)
+# Ends at the tag line: an agent's accolades nest a </div></div> of their own,
+# which used to leave the second half of the letterhead behind on a rerun.
+_LETTERHEAD = re.compile(r'<div id="pl-letterhead".*?' + TAG + r'</div></div>', re.S)
+TEAM_CLAIMS = (
+    ("the Virginia's #1 team section", re.compile(r"Virginia(?:'|\u2019|&rsquo;|&#8217;|&#39;)s\s+#1")),
+    ("the CST team photo", re.compile(r"CST_Team\.jpg", re.I)),
+    ("the CST team rankings", re.compile(r"4 of the Top 7 Listing Agents")),
+)
+
+
+def keeps_team_section(pl):
+    """CST homes, and the agents who are in the team picture."""
+    return not pl or bool(isinstance(pl, dict) and pl.get("in_team_photo"))
+
+
+def drop_team_section(html, pl):
+    """Take the team section out. The agent's letterhead stays at the foot."""
+    return html if keeps_team_section(pl) else _TEAM_SECTION.sub("", html, count=1)
+
+
+def team_claims(text):
+    """What is left of the team section in a page, email or PDF's text."""
+    return [what for what, rx in TEAM_CLAIMS if rx.search(text)]
+
+
 def add_letterhead(folder, pl):
     n = 0
+    if not keeps_team_section(pl):
+        for f in Path(folder).glob("*.html"):
+            t = f.read_text(encoding="utf-8")
+            t2 = drop_team_section(t, pl)
+            if t2 != t:
+                f.write_text(t2, encoding="utf-8")
+        (Path(folder) / "CST_Team.jpg").unlink(missing_ok=True)
     for f in Path(folder).glob("*.html"):
         if not (f.name == "index.html" or f.name.endswith("_Roadmap.html")):
             continue
         t = f.read_text(encoding="utf-8")
-        t = re.sub(r'<div id="pl-letterhead".*?</div></div>', "", t, flags=re.S)
+        t = _LETTERHEAD.sub("", t)
         i = t.rfind("</body>")
         if i > 0:
             f.write_text(t[:i] + letterhead(pl) + "\n" + t[i:], encoding="utf-8")
@@ -232,17 +277,50 @@ def mss_copy(folder, p):
         return None
     here = Path(__file__).resolve().parent
     name = slug[3:] if slug.startswith("TH_") else slug
-    for src in (here / "mss_pages" / f"{slug}.html", here / "mss_pages_townhome" / f"{name}.html",
+    for src in (market_freeze.src(f"mss_pages/{slug}.html"), here / "mss_pages_townhome" / f"{name}.html",
                 here / "mss_pages" / f"{name}.html"):
         if src.exists():
             dst = Path(folder) / f"{slug}.html"
             shutil.copy(src, dst)
-            dst.write_text(roadmap_cta(dst.read_text(encoding="utf-8"), p), encoding="utf-8")
+            import roadmap_story
+            h = roadmap_cta(roadmap_story.official_volume(dst.read_text(encoding="utf-8")), p)
+            # The Two Windows link (market_windows.py) points at a page on the
+            # MSS site, not in this seller site, so the copy leaves it out.
+            h = re.sub(r'<!-- cst-windows -->.*?<!-- /cst-windows -->', '', h, flags=re.S)
+            # Casey, 17 Dec 2026 (1926 Hull, "terrible"): the Dec 9 package
+            # moved the page's CSS, Leaflet and map script into /shared/ on the
+            # MSS site. A seller site has no /shared/, so the copy came out
+            # unstyled. Point those root-relative files at the MSS site.
+            h = re.sub(r'((?:href|src)=")/(shared/[^"]+")', r'\1https://cstmarketupdate.netlify.app/\2', h)
+            dst.write_text(h, encoding="utf-8")
             return dst.name
     return None
 
 
 SAMPLE_ROADMAP = "https://samplesellerportal.netlify.app"
+
+
+RM_BLOCK = (
+    '<style>.cstf-rm{position:relative;overflow:hidden;text-align:center;margin:16px 0 4px;padding:22px 26px 26px;'
+    'border:1px solid rgba(165,129,59,.55);border-radius:4px;background:#FCF8F0}'
+    '.cstf-rm-top{display:flex;align-items:center;justify-content:center;gap:14px;margin:0 auto 10px;max-width:760px}'
+    '.cstf-rm-top i{flex:1 1 auto;height:1px;background:rgba(165,129,59,.65);max-width:300px}'
+    'svg.cstf-rm-roof{flex:none;width:58px;height:24px;display:block}'
+    ".cstf-rm-k{font-family:'Playfair Display',Georgia,serif;font-size:clamp(16px,2vw,22px);font-weight:700;color:#1A1713;margin:0 0 6px}"
+    ".cstf-rm-lede{font-family:'Lora',Georgia,serif;font-size:clamp(14px,1.5vw,16.5px);line-height:1.6;max-width:680px;margin:0 auto 6px;color:#5C5244}"
+    ".cstf-rm a.cstf-one{display:inline-block;margin:16px 6px 0;padding:14px 42px;border-radius:9px;text-decoration:none;"
+    "font-family:'Playfair Display',Georgia,serif;font-weight:700;color:#FFFDF7;font-size:clamp(16px,2.1vw,22px);"
+    'background:linear-gradient(180deg,#C9A24A 0%,#A5813B 52%,#8A6A2E 100%);box-shadow:0 3px 10px rgba(124,94,38,.34)}'
+    '</style>'
+    '<div class="cstf-rm"><div class="cstf-rm-top"><i></i><svg class="cstf-rm-roof" viewBox="0 0 64 26" aria-hidden="true">'
+    '<path d="M4 24 L32 3 L60 24" fill="none" stroke="#A5813B" stroke-width="2.2" stroke-linejoin="round"/>'
+    '<rect x="27.4" y="15.4" width="3.6" height="3.6" fill="#A5813B"/><rect x="33" y="15.4" width="3.6" height="3.6" fill="#A5813B"/>'
+    '<rect x="27.4" y="20.4" width="3.6" height="3.6" fill="#A5813B"/><rect x="33" y="20.4" width="3.6" height="3.6" fill="#A5813B"/>'
+    '</svg><i></i></div><p class="cstf-rm-k">Markets Change. Winning Strategies Don&rsquo;t.</p>'
+    '<p class="cstf-rm-lede">Our Seller Roadmaps have helped hundreds of sellers successfully navigate changing markets '
+    'and maximize the return on their homes.</p>'
+    '<a class="cstf-one" href="https://samplesellerportal.netlify.app" target="_blank" rel="noopener">'
+    'Explore the Gold Standard Seller Roadmap <span aria-hidden="true">&rarr;</span></a></div>')
 
 
 def roadmap_cta(html, p):
@@ -254,6 +332,11 @@ def roadmap_cta(html, p):
     import urllib.parse
     # Casey, 9 Dec 2026: "All request for Roadmap go to Pricing@caseysamson.com".
     to = "Pricing@caseysamson.com"
+    # Casey, 17 Dec 2026 (143 Ramoth Church): the Dec 9 MSS pages dropped the
+    # Seller Roadmap block, so the seller site's market page had no link to a
+    # Seller Roadmap. Put the block back where the package used to carry it.
+    if "cstf-rm" not in html and '<!--CSTF--><div class="cstf">' in html:
+        html = html.replace('<!--CSTF--><div class="cstf">', '<!--CSTF--><div class="cstf">' + RM_BLOCK, 1)
     subj = urllib.parse.quote("Request a Roadmap for My Home")
     body = urllib.parse.quote("Please prepare a Seller Roadmap for my home.\n\nAddress:\nName:\nPhone:\n")
     html = html.replace(
@@ -283,12 +366,17 @@ def flier_copy(folder, p):
     src = here / f"{name}.html"
     if not slug or not src.exists():
         return None
-    html = src.read_text(encoding="utf-8")
+    import roadmap_story
+    html = roadmap_story.official_volume(src.read_text(encoding="utf-8"))
     # QR codes: the market update, seller roadmap and buyer roadmap codes
     # point at this home's own sites instead of CST's.
     root = (p.get("portal_url") or "").rstrip("/")
     buyer = ((p.get("buyer_portal") or {}).get("url") or "").rstrip("/")
-    targets = {"market update": f"{root}/{slug}.html" if root else None,
+    # Casey, 17 Dec 2026: the market update lives on cstmarketupdate, not on
+    # the home's site, unless the property keeps a local copy ("mss_local").
+    _mu = (f"{root}/{slug}.html" if root else None) if p.get("mss_local") else \
+        f"https://cstmarketupdate.netlify.app/{slug.lower()}"
+    targets = {"market update": _mu,
                "seller roadmap": f"{root}/" if root else None,
                "buyer roadmap": f"{buyer}/" if buyer else None}
     try:
@@ -337,6 +425,8 @@ def mss_relink(folder, local, root=None, files=None, flier=None):
     def _target(base):
         def f(m):
             to = flier if (flier and m.group(0).lower().rstrip("/").split("?")[0].removesuffix(".html").endswith("_flier")) else local
+            if not to:      # no local market page: MSS links stay on the MSS site
+                return m.group(0)
             return f"{base}{to}"
         return f
     for f in (files or Path(folder).glob("*.html")):

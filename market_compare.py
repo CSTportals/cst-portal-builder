@@ -19,7 +19,8 @@ PAGES = HERE / "mss_pages"
 
 def read_row(slug):
     import townhome_mss as _th
-    f = _th.mss_page(slug)
+    import market_freeze
+    f = market_freeze.src(f"mss_pages/{slug}.html") if market_freeze.FOLDER else _th.mss_page(slug)   # the Sample's own week
     if not f or not f.exists():
         return None
     s = f.read_text(encoding="utf-8", errors="ignore")
@@ -45,6 +46,8 @@ def build(p, note=print):
     import townhome_mss as _th
     if _th.is_th_slug(slug) and "town home" not in row["label"].lower():
         row["label"] = re.sub(r"\s*Market$", "", row["label"]) + " Town Home Market"
+    if slug.upper().startswith("CO_") and "condo" not in row["label"].lower():
+        row["label"] = re.sub(r"\s*Market$", "", row["label"]) + " Condo Market"
     row["_mss"] = True   # live_mss refreshes this row from the live MSS
     p["market_local"] = row
     note(f"Track record market row: {row['label']} -- "

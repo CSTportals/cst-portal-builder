@@ -45,7 +45,7 @@ ROWS = [
 ]
 
 # The Track Record band as Casey sent it (9 Dec 2026 screenshot).
-TEAM = [("$296.9M", "CST 1 Year Production"), ("97%", "Success Rate"), ("6", "Avg Days on Market"),
+TEAM = [("$284M", "CST 1 Year Production"), ("97%", "Success Rate"), ("6", "Avg Days on Market"),
         ("102.4%", "Of Original List Price"), ("80%", "Sold in the First 10 Days"), ("74%", "Sold Above List Price")]
 AREA_LABEL = "Area&rsquo;s Top Team<br>Over $1M<br>Last 90 Days"
 # Casey, 9 Dec 2026: the area's top team row recounted from MLS Bright (VA
@@ -101,9 +101,44 @@ table.sl td.z{color:#999}
 """
 
 
-def _sales(p):
+TRACK_PCT = 20   # percent of the Coming Soon price, each way
+
+
+def track_span(cs):
+    """How far from the Coming Soon price a sale's list price may be. Casey, 30 Dec 2026: "when pulling sales for
+    track record go 20% higher then coming soon price and 20% higher", read as 20% below to 20% above. Replaces the
+    29 Dec rule (all homes within $300K)."""
+    return round(int(cs or 0) * TRACK_PCT / 100)
+
+
+def range_words(cs):
+    s = track_span(cs)
+    return f"from ${cs - s:,} to ${cs + s:,}, within {TRACK_PCT}% of the ${cs:,} Coming Soon price"
+
+
+def range_sales(p, cs):
+    """(period, every CST sale, the ones in the home's range, track_span).
+    Casey, 29 Dec 2026: "You have the entire track record" --
+    both records, under and over $1.5M, by list price, highest first."""
+    seen, rows, periods = set(), [], []
+    for lux in (True, False):
+        _, per, part = _sales(p, lux)
+        periods.append(("$1.5M and above, " if lux else "under $1.5M, ")
+                       + re.split(r"&mdash;|—", per)[-1].strip().rstrip("."))
+        for r in part:
+            r["lp"] = int(re.sub(r"[^\d]", "", r["orig"]) or 0)
+            k = (r["addr"].lower(), r["sale"])
+            if k not in seen:
+                seen.add(k)
+                rows.append(r)
+    rows.sort(key=lambda r: -r["lp"])
+    period = "CST sales: " + "; ".join(reversed(periods))
+    return period, rows, [r for r in rows if abs(r["lp"] - int(cs or 0)) <= track_span(cs)]
+
+
+def _sales(p, lux=None):
     import build_portal as bp
-    lux = bp.show_luxury(p)
+    lux = bp.show_luxury(p) if lux is None else lux
     src = TPL / ("Luxury_Experience.html" if lux else "Portfolio_Under_1_5M.html")
     raw = src.read_text(encoding="utf-8")
     sub = re.search(r'<p class="subtitle">(.*?)</p>', raw, re.S)

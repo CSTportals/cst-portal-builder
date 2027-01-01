@@ -1,428 +1,603 @@
 {
-  "address": "2078 Hunters Crest Way",
-  "city": "Vienna",
-  "state": "Virginia",
-  "state_abbr": "VA",
-  "zip": "",
-  "county": "Fairfax County",
-  "congestion_fees": true,
-  "report_date": "Saturday, September 12, 2026",
-  "prefix": "2078_Hunters_Crest",
-  "listing_url": "2078HuntersCrest.com",
-  "include_tracker": true,
-  "agent": {
-    "lookup": "Casey C Samson",
-    "display": "Casey Samson",
-    "phone": "703-508-2535",
-    "email": "Casey@caseysamson.com"
-  },
-  "subject": {
-    "built": 1990,
-    "sf": 5216,
-    "lot": 76000,
-    "assessment": 1988000
-  },
-  "values": {
-    "dated": 2251990,
-    "customary": 2502212,
-    "customary_list": null,
-    "premium": 2702388
-  },
-  "comps": {
-    "rows": [
-      [
-        "1712 Abbey Oak Dr",
-        2015,
-        3777,
-        30492,
-        1649780,
-        2370000
-      ],
-      [
-        "2207 Aryness Dr",
-        1996,
-        5674,
-        75000,
-        1852280,
-        2160000
-      ],
-      [
-        "10101 Windy Knoll Ln",
-        1977,
-        3240,
-        217800,
-        1662910,
-        1965000
-      ]
-    ],
-    "summary": [
-      [
-        "Age &amp; Size Average",
-        1996,
-        4590,
-        38384,
-        1631073,
-        1847100
-      ],
-      [
-        "Price Range Average",
-        1996,
-        4602,
-        99916,
-        1750310,
-        2173750
-      ]
-    ]
-  },
-  "market": {
-    "name": "Vienna Luxury Market",
-    "slug": "Vienna_Luxury_Market_Snapshot",
-    "subhead": "Nothing is currently under contract in this segment and the success rate stands at 29% &mdash; a market where correctly priced, well-presented homes sell and the rest withdraw.",
-    "stats": null,
-    "absorption": null
-  },
-  "competition": [
-    {
-      "status": "Pending",
-      "address": "10301 Forest Maple Rd",
-      "dom": 8,
-      "built": 1997,
-      "sf": 5716,
-      "lot": 76370,
-      "list": 2200000
-    },
-    {
-      "status": "Pending",
-      "address": "1950 Limb Tree Ln",
-      "dom": 12,
-      "built": 1982,
-      "sf": 3801,
-      "lot": 48234,
-      "list": 2000000
-    }
+ "address": "2078 Hunters Crest Way",
+ "city": "Vienna",
+ "state": "Virginia",
+ "state_abbr": "VA",
+ "zip": "22181",
+ "county": "Fairfax County",
+ "congestion_fees": true,
+ "report_date": "Wednesday, December 30, 2026",
+ "prefix": "2078_Hunters_Crest",
+ "listing_url": "2078HuntersCrest.com",
+ "include_tracker": true,
+ "agent": {
+  "lookup": "Casey C Samson",
+  "display": "Casey Samson",
+  "phone": "703-508-2535",
+  "email": "Casey@caseysamson.com"
+ },
+ "subject": {
+  "built": 1990,
+  "sf": 5216,
+  "lot": 76000,
+  "assessment": 1988000
+ },
+ "values": {
+  "dated": 2279788,
+  "customary": 2533098,
+  "customary_list": null,
+  "premium": 2735000,
+  "preview_override": 2650000,
+  "coming_soon_override": 2500000,
+  "fallback_override": 2399000,
+  "deep_override": 2250000,
+  "worksheet_note": "CST worksheet, revised, Wednesday, December 30, 2026, then Casey, 8:33 AM ET: \"Start 2650000, coming soon is $2.5 fall back is $2.399 this is an old PM. Authenticated value is 2.533 and premium is $2.735\". Dated $2,279,788 is the sheet's (90% of Customary); Casey did not mention it. 0 Showings: \"$2.25\" (Casey, 8:34 AM ET). $1,500,000 Extraordinary Upgrades is not on the pages. 8316 Westchester: $1 assessment left blank. The Age and Size row's 4 sales are not listed on the sheet."
+ },
+ "comps": {
+  "rows": [
+   [
+    "11102 Prince Edward Ct",
+    1991,
+    7312,
+    76756,
+    1934230,
+    2243000
+   ],
+   [
+    "1217 Ross Dr SW",
+    2013,
+    4290,
+    19516,
+    1951480,
+    2185000
+   ]
   ],
-  "notes": [],
-  "photos": [
-    "2078_Hunters_Crest_front.jpg"
-  ],
-  "premium_rating": null,
-  "asset_dir": "assets/2078_Hunters_Crest",
-  "hero_photo": "2078_Hunters_Crest_front.jpg",
-  "portal_url": "https://2078hunterscrest.netlify.app",
-  "buyer_portal": {
-    "live": true,
-    "display_address": "2078 Hunters Crest Way",
-    "asset_dir": "assets/2078_Hunters_Crest/buyer",
-    "hero_photo": "2078_Hunters_Crest_front.jpg",
-    "pricing_pdf": "2078_Hunters_Crest_Buyer_Report.pdf",
-    "facts": [
-      [
-        "1990",
-        "Year built"
-      ],
-      [
-        "5,216",
-        "Finished SF"
-      ],
-      [
-        "76,000",
-        "SF lot"
-      ],
-      [
-        "Vienna",
-        "Fairfax County"
-      ]
-    ],
-    "url": "https://buyhunterscrest.netlify.app",
-    "deploy_to": "https://buyhunterscrest.netlify.app",
-    "snapshot": {
-      "title": "Market Snapshot",
-      "lede": "Every home 2078 Hunters Crest Way is competing with, and what each one is asking.",
-      "rows": [
-        [
-          "PND",
-          "10301 Forest Maple Rd",
-          8,
-          1997,
-          5716,
-          "",
-          "",
-          2200000
-        ],
-        [
-          "PND",
-          "1950 Limb Tree Ln",
-          12,
-          1982,
-          3801,
-          "",
-          "",
-          2000000
-        ]
-      ]
-    },
-    "contacts": {
-      "names": "Casey Samson",
-      "team": "The Casey Samson Team &middot; Samson Properties",
-      "lines": [
-        [
-          "Casey Samson",
-          "703-508-2535",
-          "Casey@caseysamson.com"
-        ]
-      ],
-      "office": "Samson Properties"
-    },
-    "locator_map": {
-      "title": "The Neighborhood",
-      "lede": "Between Vienna and Reston, near Wolf Trap and Lake Fairfax Park, with the Silver Line at Wiehle-Reston East. The arrows point to everything past the edge of the map.",
-      "center": {
-        "lat": 38.9311428,
-        "lng": -77.3111485,
-        "label": "2078 Hunters Crest Way"
-      },
-      "pins": [
-        {
-          "name": "Wolf Trap",
-          "sub": "Performing arts and parkland",
-          "lat": 38.9383676,
-          "lng": -77.264695
-        },
-        {
-          "name": "Lake Fairfax Park",
-          "sub": "Trails, lake, water park",
-          "lat": 38.9616703,
-          "lng": -77.318032
-        },
-        {
-          "name": "Wiehle-Reston East Metro",
-          "sub": "Silver Line",
-          "lat": 38.947762,
-          "lng": -77.3401002
-        }
-      ],
-      "arrows": [
-        [
-          305.4,
-          [
-            "Reston Town Center",
-            "Shopping and dining &middot; 3.3 mi"
-          ]
-        ],
-        [
-          101.6,
-          [
-            "Tysons Corner Center",
-            "Shopping and dining &middot; 4.8 mi"
-          ]
-        ],
-        [
-          280.5,
-          [
-            "Dulles International",
-            "IAD &middot; 8.0 mi"
-          ]
-        ],
-        [
-          110.9,
-          [
-            "Reagan National",
-            "DCA &middot; 15.7 mi"
-          ]
-        ],
-        [
-          149.9,
-          [
-            "Vienna Metro",
-            "Orange Line &middot; 4.2 mi"
-          ]
-        ]
-      ]
-    },
-    "amenities_lede": "Wolf Trap and Lake Fairfax Park close by, the Silver Line at Wiehle-Reston East, and Reston Town Center and Tysons for shopping and dining.",
-    "amenities": [
-      {
-        "title": "Getting Around",
-        "items": [
-          [
-            "Wiehle-Reston East Metro",
-            "Silver Line",
-            1.93
-          ],
-          [
-            "Vienna/Fairfax-GMU Metro",
-            "Orange Line",
-            4.22
-          ],
-          [
-            "Dulles International",
-            "IAD",
-            8.02
-          ],
-          [
-            "Reagan National",
-            "DCA",
-            15.66
-          ]
-        ]
-      },
-      {
-        "title": "Shopping",
-        "items": [
-          [
-            "Reston Town Center",
-            "Shopping and dining",
-            3.32
-          ],
-          [
-            "Tysons Corner Center",
-            "Shopping and dining",
-            4.85
-          ],
-          [
-            "Wegmans",
-            "Tysons",
-            5.44
-          ]
-        ]
-      },
-      {
-        "title": "Parks and Recreation",
-        "items": [
-          [
-            "Wolf Trap",
-            "Performing arts and parkland",
-            2.55
-          ],
-          [
-            "Lake Fairfax Park",
-            "Trails, lake, water park",
-            2.14
-          ],
-          [
-            "Spring Hill Rec Center",
-            "Pool, fitness, classes",
-            4.51
-          ]
-        ]
-      }
-    ],
-    "lot": {
-      "pin": "0272 10 0018A",
-      "area_sf": 81370,
-      "source": "Fairfax County GIS parcels (23 Nov 2026)",
-      "polygon": [
-        [
-          38.9307814676604,
-          -77.3104298210339
-        ],
-        [
-          38.9309988833729,
-          -77.3112470626881
-        ],
-        [
-          38.9309183290785,
-          -77.3114526284329
-        ],
-        [
-          38.9309238528213,
-          -77.3116743801163
-        ],
-        [
-          38.9310692082421,
-          -77.3116064371492
-        ],
-        [
-          38.9309533848475,
-          -77.3118353891594
-        ],
-        [
-          38.9310621208665,
-          -77.3119372336231
-        ],
-        [
-          38.9311300170733,
-          -77.3120008269823
-        ],
-        [
-          38.9311561570343,
-          -77.3119439230342
-        ],
-        [
-          38.9312462560285,
-          -77.3119522913554
-        ],
-        [
-          38.9313366326679,
-          -77.3119606902531
-        ],
-        [
-          38.9315697285525,
-          -77.3119823442402
-        ],
-        [
-          38.9317128732589,
-          -77.3119727654417
-        ],
-        [
-          38.931721533514,
-          -77.3115683089077
-        ],
-        [
-          38.931749976958,
-          -77.3113832290383
-        ]
-      ]
-    }
+  "customary": {
+   "11102 Prince Edward Ct": 2149859,
+   "1217 Ross Dr SW": 2162640
   },
-  "market_map": {
-    "subject": [
-      38.9311428,
-      -77.3111485
-    ],
-    "subject_dir": "left",
-    "subject_dir_solds": "right",
-    "solds": [
-      {
-        "address": "1712 Abbey Oak Dr",
-        "sale": 2370000,
-        "status": "Sold",
-        "lat": 38.9371481,
-        "lng": -77.2913478
-      },
-      {
-        "address": "2207 Aryness Dr",
-        "sale": 2160000,
-        "status": "Sold",
-        "lat": 38.9190164,
-        "lng": -77.3081315
-      },
-      {
-        "address": "10101 Windy Knoll Ln",
-        "sale": 1965000,
-        "status": "Sold",
-        "lat": 38.9537662,
-        "lng": -77.2930573
-      }
-    ],
-    "listings": [
-      {
-        "address": "10301 Forest Maple Rd",
-        "status": "Pending",
-        "list": 2200000,
-        "dom": 8,
-        "lat": 38.9494337,
-        "lng": -77.3012093
-      },
-      {
-        "address": "1950 Limb Tree Ln",
-        "status": "Pending",
-        "list": 2000000,
-        "dom": 12,
-        "lat": 38.9280595,
-        "lng": -77.3000592
-      }
-    ],
-    "note": "24 Nov 2026: geocoded; comp DOM/list not on file (plain Sold pins)."
+  "dom": {
+   "11102 Prince Edward Ct": 148,
+   "1217 Ross Dr SW": 31
+  },
+  "list": {
+   "11102 Prince Edward Ct": 2275000,
+   "1217 Ross Dr SW": 2295000
+  },
+  "summary": [
+   [
+    "Age &amp; Size &mdash; 4 sales",
+    2012,
+    5920,
+    53200,
+    2487423,
+    2707250
+   ],
+   [
+    "Price Range &mdash; 2 sales",
+    2002,
+    5801,
+    48136,
+    1942855,
+    2214000
+   ]
+  ],
+  "summary_ppsf": {
+   "Age &amp; Size &mdash; 4 sales": {
+    "ppsf": 457
+   },
+   "Price Range &mdash; 2 sales": {
+    "ppsf": 382
+   }
+  },
+  "summary_customary": {
+   "Age &amp; Size &mdash; 4 sales": 1989787,
+   "Price Range &mdash; 2 sales": 2086409
+  },
+  "subject_value": 2533098
+ },
+ "market": {
+  "name": "Vienna Luxury Market",
+  "slug": "Vienna_Luxury_Market_Snapshot",
+  "subhead": "Nothing is currently under contract in this segment and the success rate stands at 29% &mdash; a market where correctly priced, well-presented homes sell and the rest withdraw.",
+  "stats": null,
+  "absorption": null
+ },
+ "competition": [
+  {
+   "status": "Coming Soon",
+   "address": "911 Myers Cir SW",
+   "dom": 0,
+   "built": 2024,
+   "sf": 3562,
+   "lot": 10248,
+   "assessment": 2126700,
+   "list": 2300000
+  },
+  {
+   "status": "Active",
+   "address": "516 Druid Hill Rd NE",
+   "dom": 55,
+   "built": 2007,
+   "sf": 3982,
+   "lot": 22256,
+   "assessment": 1985960,
+   "list": 2499000,
+   "cst_value": 2079549,
+   "cst_gap": 419451
+  },
+  {
+   "status": "Active",
+   "address": "1405 Wolftrap Run Rd",
+   "dom": 106,
+   "built": 1975,
+   "sf": 4296,
+   "lot": 20779,
+   "assessment": 1439180,
+   "list": 2690000,
+   "cst_value": 1511629,
+   "cst_gap": 1178371
+  },
+  {
+   "status": "Active",
+   "address": "2713 Silkwood Ct",
+   "dom": 71,
+   "built": 1988,
+   "sf": 5055,
+   "lot": 36088,
+   "assessment": 1582490,
+   "list": 2449999,
+   "cst_value": 1795273,
+   "cst_gap": 654726
+  },
+  {
+   "status": "Active",
+   "address": "8419 Overlook St",
+   "dom": 90,
+   "built": 2015,
+   "sf": 4968,
+   "lot": 34628,
+   "assessment": 2266590,
+   "list": 2700000,
+   "cst_value": 2455041,
+   "cst_gap": 244959
+  },
+  {
+   "status": "Temp Off",
+   "address": "9700 Meadowmere Dr",
+   "dom": 0,
+   "built": 1996,
+   "sf": 5291,
+   "lot": 56192,
+   "assessment": 2013580,
+   "list": 2650000
+  },
+  {
+   "status": "Withdrawn",
+   "address": "1531 Windstone Dr",
+   "dom": 90,
+   "built": 1978,
+   "sf": 4214,
+   "lot": 217800,
+   "assessment": 2258030,
+   "list": 2495000
+  },
+  {
+   "status": "Withdrawn",
+   "address": "513 John Marshall Dr NE",
+   "dom": 138,
+   "built": 2007,
+   "sf": 4445,
+   "lot": 15776,
+   "assessment": 2014680,
+   "list": 2250000
+  },
+  {
+   "status": "Expired",
+   "address": "2354 Cedar Ln",
+   "dom": 29,
+   "built": 2022,
+   "sf": 6050,
+   "lot": 17000,
+   "assessment": 2146470,
+   "list": 2299000
+  },
+  {
+   "status": "Cancelled",
+   "address": "8316 Westchester Dr",
+   "dom": 106,
+   "built": 2027,
+   "sf": 3851,
+   "lot": 29006,
+   "assessment": null,
+   "list": 2499000
+  },
+  {
+   "status": "Cancelled",
+   "address": "1339 Beulah Rd",
+   "dom": 133,
+   "built": 2024,
+   "sf": 6712,
+   "lot": 43563,
+   "assessment": 3006260,
+   "list": 2699000
+  },
+  {
+   "status": "Cancelled",
+   "address": "2583 Vintage Crest Ln",
+   "dom": 25,
+   "built": 2005,
+   "sf": 6872,
+   "lot": 75000,
+   "assessment": 2228630,
+   "list": 2499000
   }
+ ],
+ "notes": [],
+ "photos": [
+  "2078_Hunters_Crest_front.jpg"
+ ],
+ "premium_rating": null,
+ "asset_dir": "assets/2078_Hunters_Crest",
+ "hero_photo": "2078_Hunters_Crest_front.jpg",
+ "portal_url": "https://2078hunterscrest.netlify.app",
+ "buyer_portal": {
+  "live": true,
+  "display_address": "2078 Hunters Crest Way",
+  "asset_dir": "assets/2078_Hunters_Crest/buyer",
+  "hero_photo": "2078_Hunters_Crest_front.jpg",
+  "pricing_pdf": "2078_Hunters_Crest_Buyer_Report.pdf",
+  "facts": [
+   [
+    "1990",
+    "Year built"
+   ],
+   [
+    "5,216",
+    "Finished SF"
+   ],
+   [
+    "76,000",
+    "SF lot"
+   ],
+   [
+    "Vienna",
+    "Fairfax County"
+   ]
+  ],
+  "url": "https://buyhunterscrest.netlify.app",
+  "deploy_to": "https://buyhunterscrest.netlify.app",
+  "contacts": {
+   "names": "Casey Samson",
+   "team": "The Casey Samson Team &middot; Samson Properties",
+   "lines": [
+    [
+     "Casey Samson",
+     "703-508-2535",
+     "Casey@caseysamson.com"
+    ]
+   ],
+   "office": "Samson Properties"
+  },
+  "locator_map": {
+   "title": "The Neighborhood",
+   "lede": "Between Vienna and Reston, near Wolf Trap and Lake Fairfax Park, with the Silver Line at Wiehle-Reston East. The arrows point to everything past the edge of the map.",
+   "center": {
+    "lat": 38.9311428,
+    "lng": -77.3111485,
+    "label": "2078 Hunters Crest Way"
+   },
+   "pins": [
+    {
+     "name": "Wolf Trap",
+     "sub": "Performing arts and parkland",
+     "lat": 38.9383676,
+     "lng": -77.264695
+    },
+    {
+     "name": "Lake Fairfax Park",
+     "sub": "Trails, lake, water park",
+     "lat": 38.9616703,
+     "lng": -77.318032
+    },
+    {
+     "name": "Wiehle-Reston East Metro",
+     "sub": "Silver Line",
+     "lat": 38.947762,
+     "lng": -77.3401002
+    }
+   ],
+   "arrows": [
+    [
+     305.4,
+     [
+      "Reston Town Center",
+      "Shopping and dining &middot; 3.3 mi"
+     ]
+    ],
+    [
+     101.6,
+     [
+      "Tysons Corner Center",
+      "Shopping and dining &middot; 4.8 mi"
+     ]
+    ],
+    [
+     280.5,
+     [
+      "Dulles International",
+      "IAD &middot; 8.0 mi"
+     ]
+    ],
+    [
+     110.9,
+     [
+      "Reagan National",
+      "DCA &middot; 15.7 mi"
+     ]
+    ],
+    [
+     149.9,
+     [
+      "Vienna Metro",
+      "Orange Line &middot; 4.2 mi"
+     ]
+    ]
+   ]
+  },
+  "amenities_lede": "Wolf Trap and Lake Fairfax Park close by, the Silver Line at Wiehle-Reston East, and Reston Town Center and Tysons for shopping and dining.",
+  "amenities": [
+   {
+    "title": "Getting Around",
+    "items": [
+     [
+      "Wiehle-Reston East Metro",
+      "Silver Line",
+      1.93
+     ],
+     [
+      "Vienna/Fairfax-GMU Metro",
+      "Orange Line",
+      4.22
+     ],
+     [
+      "Dulles International",
+      "IAD",
+      8.02
+     ],
+     [
+      "Reagan National",
+      "DCA",
+      15.66
+     ]
+    ]
+   },
+   {
+    "title": "Shopping",
+    "items": [
+     [
+      "Reston Town Center",
+      "Shopping and dining",
+      3.32
+     ],
+     [
+      "Tysons Corner Center",
+      "Shopping and dining",
+      4.85
+     ],
+     [
+      "Wegmans",
+      "Tysons",
+      5.44
+     ]
+    ]
+   },
+   {
+    "title": "Parks and Recreation",
+    "items": [
+     [
+      "Wolf Trap",
+      "Performing arts and parkland",
+      2.55
+     ],
+     [
+      "Lake Fairfax Park",
+      "Trails, lake, water park",
+      2.14
+     ],
+     [
+      "Spring Hill Rec Center",
+      "Pool, fitness, classes",
+      4.51
+     ]
+    ]
+   }
+  ],
+  "lot": {
+   "pin": "0272 10 0018A",
+   "area_sf": 81370,
+   "source": "Fairfax County GIS parcels (23 Nov 2026)",
+   "polygon": [
+    [
+     38.9307814676604,
+     -77.3104298210339
+    ],
+    [
+     38.9309988833729,
+     -77.3112470626881
+    ],
+    [
+     38.9309183290785,
+     -77.3114526284329
+    ],
+    [
+     38.9309238528213,
+     -77.3116743801163
+    ],
+    [
+     38.9310692082421,
+     -77.3116064371492
+    ],
+    [
+     38.9309533848475,
+     -77.3118353891594
+    ],
+    [
+     38.9310621208665,
+     -77.3119372336231
+    ],
+    [
+     38.9311300170733,
+     -77.3120008269823
+    ],
+    [
+     38.9311561570343,
+     -77.3119439230342
+    ],
+    [
+     38.9312462560285,
+     -77.3119522913554
+    ],
+    [
+     38.9313366326679,
+     -77.3119606902531
+    ],
+    [
+     38.9315697285525,
+     -77.3119823442402
+    ],
+    [
+     38.9317128732589,
+     -77.3119727654417
+    ],
+    [
+     38.931721533514,
+     -77.3115683089077
+    ],
+    [
+     38.931749976958,
+     -77.3113832290383
+    ]
+   ]
+  }
+ },
+ "market_map": {
+  "subject": [
+   38.9311428,
+   -77.3111485
+  ],
+  "subject_dir": "left",
+  "subject_dir_solds": "right",
+  "solds": [
+   {
+    "address": "11102 Prince Edward Ct",
+    "sale": 2243000,
+    "list": 2275000,
+    "orig_list": 2275000,
+    "dom": 148,
+    "status": "Sold",
+    "lat": 38.905005,
+    "lng": -77.329339
+   },
+   {
+    "address": "1217 Ross Dr SW",
+    "sale": 2185000,
+    "list": 2295000,
+    "orig_list": 2295000,
+    "dom": 31,
+    "status": "Sold",
+    "lat": 38.884567,
+    "lng": -77.252632
+   }
+  ],
+  "listings": [
+   {
+    "address": "911 Myers Cir SW",
+    "status": "Coming Soon",
+    "list": 2300000,
+    "dom": 0,
+    "lat": 38.88531,
+    "lng": -77.268011
+   },
+   {
+    "address": "516 Druid Hill Rd NE",
+    "status": "Active",
+    "list": 2499000,
+    "dom": 55,
+    "lat": 38.914356,
+    "lng": -77.262138
+   },
+   {
+    "address": "1405 Wolftrap Run Rd",
+    "status": "Active",
+    "list": 2690000,
+    "dom": 106,
+    "lat": 38.943694,
+    "lng": -77.259193
+   },
+   {
+    "address": "2713 Silkwood Ct",
+    "status": "Active",
+    "list": 2449999,
+    "dom": 71,
+    "lat": 38.899104,
+    "lng": -77.332947
+   },
+   {
+    "address": "8419 Overlook St",
+    "status": "Active",
+    "list": 2700000,
+    "dom": 90,
+    "lat": 38.89745,
+    "lng": -77.236817
+   },
+   {
+    "address": "9700 Meadowmere Dr",
+    "status": "Temp Off",
+    "list": 2650000,
+    "dom": 0,
+    "lat": 38.932944,
+    "lng": -77.279799
+   }
+  ],
+  "note": "24 Nov 2026: geocoded; comp DOM/list not on file (plain Sold pins)."
+ },
+ "exec_summary": true,
+ "story_windows": true,
+ "listing_status": "new",
+ "property_type": "single family",
+ "zillow_compare": true,
+ "roadmap_title": "Gold Standard Seller Roadmap",
+ "roadmap_sales_record": true,
+ "local_snapshot": {
+  "skip": true
+ },
+ "bookmark_pill": true,
+ "no_standard_band": true,
+ "top_tabs": true,
+ "window_sections": true,
+ "buyer_summary": true,
+ "if_you_want_lines": [
+  "If you want $2.65M, ask for $2.5M.",
+  "If you want $2.5M, ask $2.4M."
+ ],
+ "competition_source": "CST worksheet, December 30, 2026",
+ "competition_summary": false,
+ "summary_header": true,
+ "market_path_only": true,
+ "window_last90": true,
+ "client_email": {
+  "note": "Casey, 30 Dec 2026, 9:15 AM ET: the whole email for this home, for the 10 AM Zoom that day. This home only.",
+  "subject": "Your Seller Roadmap for 2078 Hunters Crest Way",
+  "client": "Steve and Maia",
+  "top": [
+   "Steve and Maia:",
+   "Here is the updated Roadmap for 2078 Hunters Crest Way. It outlines our Pricing Strategy*, preparation, marketing, buyer portals and negotiating strategies for your home. More importantly, it outlines market conditions at this time and the Two Windows we need to hit.",
+   "* As far as pricing goes, these are preliminary estimates based on age, size and lot of recent comps within the projected price range in the direct market area. Final pricing is determined by final condition, upgrades and market conditions when we get closer to launching the listing."
+  ],
+  "link": "View your Seller Roadmap",
+  "next": "I’ll discuss current market conditions at 10 when we have our Zoom.",
+  "close": "I look forward to seeing you at 10.",
+  "sign": "Casey Samson"
+ }
 }

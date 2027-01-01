@@ -70,7 +70,7 @@ Every new-listing Roadmap (`<street>.netlify.app`) runs this lineup, locked 11�
 7. **Marketing** — "Show the Marketing Strategy" link.
 8. **Negotiation** — "Show the Negotiating Strategy" link.
 9. **Buyer Portal** card ("What the Buyers See").
-10. **List Price Rarely Means Sales Price** — the CST sales record: sales over or under $1.5M (by the home's price), sorted by list price, with homes listed within $150K of the Coming Soon price highlighted and a line such as "10 of our sales were listed within $150K of the $899,000 Coming Soon price. 9 of them sold over list, by an average of +$64,214."
+10. **List Price Rarely Means Sales Price** — the CST sales record: sales over or under $1.5M (by the home's price), sorted by list price, with homes listed from 20% below to 20% above the Coming Soon price highlighted (Casey, 30 Dec 2026) and a line such as "10 of our sales were listed from $719,200 to $1,078,800, within 20% of the $899,000 Coming Soon price. 9 of them sold over list, by an average of +$64,214."
 11. Team section and footer.
 
 ## Recovery Roadmap and the standard Recovery Email
@@ -89,12 +89,13 @@ A recovery is a listing past 30 days or withdrawn (`listing_status: "recovery"`)
 
 1. Hero Reality Check: "Homes on the market over 30 days\<br>have a 4 times greater chance of being withdrawn"; "Success is a Strategy, not a Price" moves under the track record.
 2. Comps, map and list, then Success Rate / % Under Contract / DOM gauges.
+2a. **Authenticated Values** (Dated / Customary / Premium from the worksheet, Seller Net Proceeds pull-down), as on new listings (Casey, 17 Dec 2026).
 3. **CST Recovery Plan:** intro "After a thoughtful review of current market conditions, the condition of the home, buyer comments and the lot premium/discount, a Recovery Strategy is developed like this:"; Step One "Drop the price to $X and go Temp Off within 24 hours. It dangles the home in front of a new buyer pool and immediately takes it away."; then "Then the buyers decide the next step." and three boxes: **Offers Come In** (Let them bid. / The market will decide the true value.), **A Few Interested Parties** (We are close, but not on the number. / Relaunch at $X.), **No One Calls** (We are not close. / Pull the rip cord and relaunch at $X. / This should bring in the maximum buyer pool and the highest price.); then "The best way to get $temp off, or more, is to ask $no calls. The best way to get $no calls is to ask $temp off."
 4. Market Filter, Condition Filter, Lot Filter.
 5. Buyer card (photo hero card, "What Buyers And Their Agents NEED to See").
 6. "List Price Rarely Means Sales Price / 74% of CST Priced Listings Sell Over List Price" with the CST Track Record table (top 30 over list).
 
-The Price Authenticated section is not shown on a recovery.
+The rest of the Price Authenticated section is not shown on a recovery; only its values grid moves up under the comps (17 Dec 2026).
 
 **Standard Recovery Email (locked 8 Dec 2026)** — built by `recovery_withdraw_email_html`; reference copy `properties/emails/RECOVERY_EMAIL_STANDARD_2026-12-08_143_Ramoth_Church.html`. Do not reword.
 
@@ -157,8 +158,10 @@ P = sales price (starts at the Customary card; a contract or sale price replaces
 1. Unzip the package into its own folder. Unprefixed `*_Market_Snapshot.html` → `mss_pages/`; `TH_*` → `mss_pages_townhome/` without the prefix; `*_Flier.html` + `flier-fonts.css` → `mss_fliers/`.
 2. `map_embed.html` → `templates/MSS_Map.html`, `TH_map_embed.html` → `templates/MSS_Map_Townhome.html`, keeping the `?seg=` / resize snippet after the last `show('Luxury');`. Skip CO, MD and WV pages.
 3. Back up `market_cache.json`, run `python3 refresh_cache_from_mss.py`, spot-check a few markets.
-4. Run `python3 mss_cta.py <package folder>` on the CST pages before Casey uploads them.
+4. Run `python3 mss_cta.py <package folder>` on the CST pages before Casey uploads them. It also writes each resale market's `<Town>_<Seg>_Market_Windows.html` into the package and links it from the snapshot page.
 5. Commit, rebuild the Sample, send zips and a push notification.
+
+**Two Windows for <Town> Sellers** (`market_windows.py`, Casey 15 Dec 2026) — one page per resale market (Family, Luxury and single-segment detached pages; not New Homes, town homes or county overviews that lack the figures): navy hero with the market's SNAPSHOT.COM domain and date, The Listing Window / The Selling Window, Contracts % · Contingencies % · DOM Contracts · DOM Rest from the Momentum gauges, the Under 20% Weak / 20–30% Moderate / 31–39% Active / 40%+ Open legend (the market's band circled), CST footer. A market missing any figure gets no page and no link. Snapshot pages get a "Two Windows for <Town> Sellers" link above the Momentum gauges (each tab of the combined town page too). `refresh_cache_from_mss.py` rebuilds mss_windows/; `mss_cta.py` writes them into the package; `--png` renders 1240 px images to output/market_windows/. Seller-site snapshot copies drop the link (private_label.mss_copy).
 
 **Seller Roadmap block on market pages** — "If you are thinking of selling, our Seller Roadmaps have helped hundreds of sellers successfully navigate changing markets and maximize the return on their homes." + "See a Sample Seller Roadmap →" (samplesellerportal.netlify.app) + "Request a Roadmap for My Home →" (mailto Pricing@caseysamson.com). Automatic on PL market copies (`private_label.mss_copy`); `mss_cta.py` for the CST package.
 

@@ -8,6 +8,7 @@ keep the guide, but [take] this out of the Roadmap display":
 The whole page is kept as <prefix>_Full_Roadmap.html, linked from the slim one.
 Runs last, after the guides are built from the full page."""
 import re
+import market_freeze
 from pathlib import Path
 
 
@@ -136,7 +137,9 @@ def _recovery_trim(h, p):  # the plan lineup, recovery and new listing alike
             # Casey, 11 Dec 2026: "Before CST Launch Strategy there has to be
             # Dated, Customary and Premium Values" -- a new listing keeps the
             # values grid and carries it into the Launch Plan.
-            if p.get("listing_status") != "recovery":
+            # Casey, 17 Dec 2026: "make the Recovery road maps mirror the new
+            # road maps with authenticated values below the appraisal comps".
+            if True:
                 g = h.find('<div class="values-grid', a, c)
                 if g > 0:
                     depth, e = 0, -1
@@ -147,6 +150,26 @@ def _recovery_trim(h, p):  # the plan lineup, recovery and new listing alike
                     lab = h.rfind('<p class="values-label"', a, g)
                     if e > 0:
                         p["_values_html"] = (h[lab:h.find("</p>", lab) + 4] if lab > 0 else "") + h[g:e]
+                        # Casey, 19 Dec 2026 (Sample): "Put a SOLD $2.305M under
+                        # these boxes" -- property "sold_under_values".
+                        # Casey, 19 Dec 2026: "Listed for $2.15M, Sold $2.305M No
+                        # Contingencies" -- a number, or {"sold", "listed", "note"}.
+                        _su = p.get("sold_under_values")
+                        if _su:
+                            _d = _su if isinstance(_su, dict) else {"sold": _su}
+                            _mm = lambda x: (f"${x / 1e6:.3f}".rstrip("0").rstrip(".") + "M") if isinstance(x, (int, float)) else str(x)
+                            _sm = "font:500 15px/1.4 Arial,Helvetica,sans-serif;letter-spacing:.02em;color:#2F6B3A;"
+                            # Casey, 31 Dec 2026: the box goes under the three Pricing Strategy
+                            # boxes, above "The best way to get" (_plan_section puts it there).
+                            p["_sold_html"] = (
+                                '<div class="sold-under" style="text-align:center;margin:26px auto 6px;">'
+                                '<div style="display:inline-block;border:2px solid #2F6B3A;color:#2F6B3A;'
+                                'border-radius:8px;padding:10px 28px;background:#f3f8f2;">'
+                                + (f'<div style="{_sm}">Listed for {_mm(_d["listed"])}</div>' if _d.get("listed") else "")
+                                + "<div style=\"font:600 24px/1.25 'Playfair Display',Georgia,serif;letter-spacing:.06em;\">"
+                                f'SOLD {_mm(_d["sold"])}</div>'
+                                + (f'<div style="{_sm}">{_d["note"]}</div>' if _d.get("note") else "")
+                                + '</div></div>')
                         # Casey, 12 Dec 2026: the Seller Net pull-down rides under the values.
                         n0 = h.find('<details class="net-proceeds', a, c)
                         if n0 > 0:
@@ -210,10 +233,18 @@ def _recovery_trim(h, p):  # the plan lineup, recovery and new listing alike
         if pi > 0:
             pe = h.find("</section>", pi) + len("</section>")
             plan_s = h[pi:pe]; h = h[:pi] + h[pe:]
-        gauges = "".join(x for x in (sr, uc, dm) if x)
+        # Casey, 18 Dec 2026: "the first set of gauges should be % under
+        # contract with header Buyer's, Neutral or Seller's market in first
+        # box, DOM of all market, success rate last".
+        uc, dm, sr = _comps_gauges(p, uc, dm, sr)
+        order = [x for x in (uc, dm, sr) if x]
+        gauges = "".join(order)
         if gauges:
-            gauges = ('<div class="cmi-wrap cmi-three" style="margin-top:28px;"><div class="cmi-group">'
-                      f'<div class="cmi-row n{len([x for x in (sr, uc, dm) if x])}">{gauges}</div></div></div>')
+            gauges = ('<style>.cmi-mkt{font:700 13px Georgia,serif;letter-spacing:.06em;text-transform:uppercase;'
+                      'height:20px;margin:-2px 0 4px;}.cmi-mkt.red{color:#B3261E}.cmi-mkt.yel{color:#9A7A0C}'
+                      '.cmi-mkt.grn{color:#16823E}</style>'
+                      '<div class="cmi-wrap cmi-three" style="margin-top:28px;"><div class="cmi-group">'
+                      f'<div class="cmi-row n{len(order)}">{gauges}</div></div></div>')
         ai = h.find(">Appraisal-Quality Comparable Analysis</h2>")
         ci = h.find(">Condition Filter</h2>")
         if ai > 0 and ci > ai:
@@ -221,10 +252,123 @@ def _recovery_trim(h, p):  # the plan lineup, recovery and new listing alike
             # gauges at the foot of the comps section, after the homes and map
             close = h.rfind("</div>", ai, ae)
             h = h[:close] + gauges + h[close:]
+            # Casey, 18 Dec 2026: "move maps and stats under authenticated
+            # values and Pricing strategy" -- the Comparable Sales map, its
+            # list, the Full Market Snapshot link and the three gauges leave
+            # the comps (the table stays) and follow the plan. Sample first;
+            # Casey approved it for every home (18 Dec); "comps_after_plan": false opts out.
+            moved = ""
+            if p.get("comps_after_plan", True):
+                ae = h.find("</section>", ai)
+                m0 = h.find("<!--RMMs-->", ai, ae)
+                m1 = h.find("<!--/RMMs-->", ai, ae)
+                if 0 < m0 < m1:
+                    m1 += len("<!--/RMMs-->")
+                    g0 = h.find(gauges, m1, ae) if gauges else -1
+                    moved = h[m0:m1] + (gauges if g0 >= 0 else "")
+                    if g0 >= 0:
+                        h = h[:g0] + h[g0 + len(gauges):]
+                    h = h[:m0] + h[m1:]
+                    moved = ('<section class="rm-comps-after" style="padding:8px 0 40px;"><div class="wrap">'
+                             + moved + "</div></section>\n")
             ci = h.find(">Condition Filter</h2>")
             cs = _sec_start(h, ci)
-            h = h[:cs] + plan_s + "\n" + sec + "\n" + h[cs:]
+            h = h[:cs] + plan_s + "\n" + moved + sec + "\n" + h[cs:]
+    if p.get("needle_after_values"):
+        h = _needle_up(h, p)
     return h
+
+
+NEEDLE_SUB = "Preparing the home can return 7 to 10 times the investment."
+
+
+def _needle_up(h, p):
+    """Casey, 18 Dec 2026: "Take moving the needle called 'Moving The
+    Needle', subheadline 'Preparing the home can return 7 to 10 times the
+    investment', and put it between authenticated value and Pricing
+    strategy." The Condition Filter section (the needle up / down frame)
+    becomes Moving The Needle and moves inside the plan, after the values.
+    Sample only for now ("needle_after_values": true)."""
+    i = h.find('id="s-condition-filter"')
+    t = h.find('<h2 class="section-title" id="s-cst-pricing-strategy">')
+    if i < 0 or t < 0:
+        return h
+    s = _sec_start(h, i)
+    e = h.find("</section>", i) + len("</section>")
+    sec = h[s:e]
+    w0 = sec.find('<div class="wrap">') + len('<div class="wrap">')
+    w1 = sec.rfind("</div>")
+    body = sec[w0:w1]
+    body = body.replace('id="s-condition-filter">Condition Filter</h2>',
+                        'id="s-moving-the-needle">Moving The Needle</h2>', 1)
+    body = re.sub(r'<p class="needle-lede">.*?</p>',
+                  f'<p class="needle-lede">{NEEDLE_SUB}</p>', body, count=1, flags=re.S)
+    h = h[:s] + h[e:]
+    t = h.find('<h2 class="section-title" id="s-cst-pricing-strategy">')
+    return h[:t] + body + '<div style="height:44px"></div>' + h[t:]
+
+
+def _comps_gauges(p, uc, dm, sr):
+    """The three gauges under the comps (Casey, 18 Dec 2026):
+    1. % of Homes Under Contract, headed Buyer's / Neutral / Seller's Market
+       (the gauge's own bands: under 40% Buyer's, 40-60% Neutral, over 60%
+       Seller's);
+    2. Average Days on Market for the whole market (the MSS figure for the
+       home's market), falling back to the local Active & Pending card;
+    3. Success Rate.
+    The other two cards get an empty header row so the bars stay level."""
+    def head(card, text="&nbsp;", cls=""):
+        i = card.find('<div class="cmi-head"')
+        return card if i < 0 else card[:i] + f'<div class="cmi-mkt {cls}">{text}</div>' + card[i:]
+    if uc:
+        m = re.search(r'<div class="cmi-n">\s*([\d.]+)%', uc)
+        if m:
+            v = float(m.group(1))
+            text, cls = (("Buyer&rsquo;s Market", "red") if v < 40 else
+                         ("Neutral Market", "yel") if v <= 60 else ("Seller&rsquo;s Market", "grn"))
+            uc = head(uc, text, cls)
+    mk = p.get("market") or {}
+    try:
+        import json
+        cache = json.loads((market_freeze.src("market_cache.json")).read_text())
+        avg = ((cache.get(mk.get("slug") or "") or {}).get("stats") or {}).get("avg_dom")
+        avg = int(float(str(avg).strip())) if avg not in (None, "") else None
+    except (ValueError, OSError):
+        avg, cache = None, {}
+    if avg is not None:
+        import build_portal as _bp
+        card = _bp.cmi_card("dom", avg, shared=True)
+        card = card.replace("Average Days on Market (Active &amp; Pending)", "Average Days on Market (All Homes)")
+        name = mk.get("name") or "this market"
+        card = re.sub(r'<div class="cmi-d">.*?</div>', '<div class="cmi-d">All homes in this market</div>', card, count=1)
+        if "cmi-head" in card:
+            dm = card
+    if dm:
+        dm = head(dm)
+    if not sr:
+        # A market page with no 90-day block (New Homes; first 410 John
+        # Marshall, 22 Dec 2026): Success Rate from the MSS cache.
+        rate = str(((cache.get(mk.get("slug") or "") or {}).get("stats") or {}).get("success_rate") or "").strip()
+        if re.fullmatch(r"\d+%", rate):
+            import build_portal as _bp
+            sr = _bp.cmi_card("success_rate", rate, shared=True)
+    if sr:
+        sr = head(sr)
+    return uc, dm, sr
+
+
+# Casey, 17 Dec 2026: the three recovery outcomes, word for word in spirit --
+# shared by the Roadmap, the Pricing Strategy Summary and the Recovery Email.
+RECOVERY_BOX_LINES = {
+    "offers": ["The lower price may bring in offers before the home goes back on the market.",
+               "Highest and best offers with no contingencies are preferred.",
+               "Offers should be above list price to be considered.",
+               "Listen to your Realtor&rsquo;s advice."],
+    "few": ["A few people call, but no offers.",
+            "Bring the home back on the market after 7&ndash;10 days at the reduced price."],
+    "none": ["The reduction is not enough to generate contracts.",
+             "Relaunch $50,000 under the reduced price."],
+}
 
 
 def _plan_section(h, p):
@@ -234,12 +378,21 @@ def _plan_section(h, p):
     rec = p.get("recovery") or {}
     v = p.get("values") or {}
     m = lambda x: f"${int(x):,}"
-    k = lambda x: (f"${int(x) / 1e6:.3g}M" if x >= 1e6 else f"${round(int(x) / 1000):,}K")
+    from roadmap_story import short_money as k
     def card(label, lines, x, star):
         # Same border width on every box so the prices line up (Casey, 10 Dec 2026).
         return ('<div class="value-card" style="border:2px solid ' + ("#C9A24A" if star else "#E3DCCB") + ';">'
                 f'<h3>{label}</h3><div class="value-num">{m(x)}</div>'
                 "<ul>" + "".join(f"<li>{l}</li>" for l in lines) + "</ul></div>")
+    def card_b(label, lines, x, star):
+        # Price at the foot of the box; the grid stretches the boxes to one
+        # height, so the three prices line up (Casey, 17 Dec 2026).
+        return ('<div class="value-card" style="display:flex;flex-direction:column;border:2px solid '
+                + ("#C9A24A" if star else "#E3DCCB") + ';">'
+                f'<h3>{label}</h3>'
+                "<ul>" + "".join(f"<li>{l}</li>" for l in lines) + "</ul>"
+                + (f'<div class="value-num" style="margin-top:auto;padding-top:14px;">{m(x)}</div>' if x else "")
+                + "</div>")
     def box(big, small):
         return ('<div style="max-width:860px;margin:10px auto 30px;padding:26px 28px;text-align:center;'
                 'background:#1F2A44;border:2px solid #C9A24A;border-radius:10px;">'
@@ -261,11 +414,18 @@ def _plan_section(h, p):
         # Casey, 8 Dec 2026 -- Step One, the three outcomes and their bullets.
         step = box(f"Drop the price to {m(top)}<br>and go Temp Off within 24 hours.",
                    "It dangles the home in front of a new buyer pool and immediately takes it away.")
-        cards = (card("Offers Come In", ["Let them bid.", "The market will decide the true value."], top, True)
-                 + card("A Few Interested Parties", ["We are close, but not on the number.", f"Relaunch at {m(soft)}."], soft, False)
-                 + card("No One Calls", ["We are not close.", f"Pull the rip cord and relaunch at {m(hard)}.",
-                                         "This should bring in the maximum buyer pool and the highest price."], hard, False))
+        # Casey, 17 Dec 2026 (1926 Hull): new wording for the three outcomes,
+        # and the prices sit at the bottom of each box, aligned across them.
+        # Casey, 17 Dec 2026: "First box no value".
+        cards = (card_b("Offers Come In", RECOVERY_BOX_LINES["offers"], None, True)
+                 + card_b("A Few Interested Parties", RECOVERY_BOX_LINES["few"], soft, False)
+                 + card_b("No One Calls", RECOVERY_BOX_LINES["none"], hard, False))
         hi, lo = top, hard
+        # Casey, 17 Dec 2026 (1926 Hull): "the best way to get $1.6 is ask
+        # $1.5" -- a property can set the best-way pair by hand.
+        _bw = (p.get("recovery") or {}).get("best_way") or {}
+        if _bw.get("get") and _bw.get("ask"):
+            hi, lo = int(_bw["get"]), int(_bw["ask"])
     else:
         # Casey, 8 Dec 2026: "Change portal lineup like Recovery" -- every new
         # listing gets the same lineup, with the worksheet's new-listing line
@@ -296,6 +456,12 @@ def _plan_section(h, p):
                  + card("Less Than 5 Showings", ["Fewer than 5 showings during Coming Soon.", f"Go live at {m(fb)}."], fb, False)
                  + card("No Showings", ["No showings during Coming Soon.", f"Go live at {m(dp)}.",
                                         "This should bring in the maximum buyer pool and the highest price."], dp, False))
+        # Casey, 21 Dec 2026 (13639 Orchard): "250 is floor" -- the Fall Back is
+        # the floor, so the No Showings box goes and nothing sits below it.
+        if v.get("price_floor") and dp <= fb == int(v["price_floor"]):
+            cards = (card("Coming Soon", [f"Go Coming Soon at {m(cs)}.", "Build the buyer pool before the home goes Active."], cs, True)
+                     + card("Less Than 5 Showings", ["Fewer than 5 showings, or none, during Coming Soon.", f"Go live at {m(fb)}.",
+                                                     "This is the floor. There is no further reduction."], fb, False))
         # Casey, 11 Dec 2026: "the best way to get (Preview) is ask (Fall Back)".
         hi, lo = pv, fb
     s = _sec_start(h, s)
@@ -303,16 +469,21 @@ def _plan_section(h, p):
         f'<section class="rv-plan" style="padding:56px 0 40px;"><div class="wrap">'
         + (('<h2 class="section-title" id="s-authenticated-values">Authenticated Values</h2>'
             + p.get("_values_html", "") + '<div style="height:44px"></div>')
-           if kind == "Launch" and p.get("_values_html") else "")
+           if p.get("_values_html") else "")
         + f'<h2 class="section-title" id="s-cst-pricing-strategy">{title}</h2>'
         f'<p class="section-sub" style="font-size:19px;">{intro}</p>'
         + step + '<p class="section-sub">Then the buyers decide the next step.</p>'
-        '<div class="values-grid three">' + cards + '</div>'
+        + ('<div class="values-grid three">' if cards.count('class="value-card') != 2 else
+           '<div class="values-grid three two" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr));max-width:680px;margin-left:auto;margin-right:auto;">')
+        + cards + '</div>' + p.get("_sold_html", "") +
         '<div class="want-ask" style="max-width:820px;margin:28px auto 6px;text-align:center;'
         'font:italic 700 24px/1.45 \'Playfair Display\',Georgia,serif;color:#1F2A44;">'
         # Casey, 8 Dec 2026: "The best way to get $950, or more, is ask $850.
         # The best way to get 850 is ask 950."
-        + (f'The best way to get {k(hi)}, or more, is to ask {k(lo)}.<br>The best way to get {k(lo)} is to ask {k(hi)}.'
+        # "best_way_lines" on the property: Casey's own two lines (24938 Dahlia
+        # Manor, 26 Dec 2026), used wherever this or "If you want" appears.
+        + ("<br>".join(p["best_way_lines"]) if p.get("best_way_lines") else
+           f'The best way to get {k(hi)}, or more, is to ask {k(lo)}.<br>The best way to get {k(lo)} is to ask {k(hi)}.'
            if hi != lo else "") + '</div>'
         # Casey, 12 Dec 2026: "Add a link under [the best-way line] that takes
         # them to price range of our track record at bottom of the page."
@@ -320,7 +491,7 @@ def _plan_section(h, p):
             f'<a href="#track-record-range" onclick="var t=document.getElementById(\'track-record-range\');'
             f'if(t){{t.scrollIntoView({{behavior:\'smooth\'}});return false;}}" '
             f'style="font:italic 18px/1.4 Georgia,serif;color:#8A6A2E;text-decoration:underline;'
-            f'text-underline-offset:3px;">See how our homes listed near {k(cs)} actually sold &rarr;</a></p>')
+            f'text-underline-offset:3px;">{'See how our sales closest to ' + k(cs) + ' actually sold' if 'data-near="1"' in h else 'See how our homes listed near ' + k(cs) + ' actually sold'} &rarr;</a></p>')
            if kind == "Launch" and 'id="track-record-range"' in h else "")
         + '</div></section>\n')
     return h[:s] + plan + h[e:]
@@ -352,7 +523,9 @@ def slim(h, full_name, p=None):
     # headlines gauges, maps and listings."
     h = _fold(h, r'<h2 class="section-title" id="s-market-filter">.*?</h2>', "Current Market Conditions", open_=True)
     # Casey, 2 Dec 2026: the heading stays "Lot Filter" (not "The Lot").
-    h = _fold(h, r'<h2 class="section-title">Lot Filter</h2>', "Show the Lot Filter", open_=rec)
+    # Casey, 18 Dec 2026 (Sample): "you can show the lot window open" ("lot_open": true).
+    h = _fold(h, r'<h2 class="section-title">Lot Filter</h2>', "Show the Lot Filter",
+              open_=rec or bool((p or {}).get("lot_open")))
     h = _fold(h, r'<h2 class="section-title">Marketing</h2>', "Show the Marketing Strategy")
     h = _fold(h, r'<h2 class="section-title">Negotiation</h2>', "Show the Negotiating Strategy")
     if "mf-fold" in h:

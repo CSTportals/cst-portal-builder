@@ -1,0 +1,922 @@
+{
+ "fairfax_station_family_market_snapshot": {
+  "week": "December 23, 2026",
+  "n": 5,
+  "uc": 60,
+  "under": 3,
+  "pending": 1,
+  "contingent": 2
+ },
+ "great_falls_family_market_snapshot": {
+  "week": "December 23, 2026",
+  "n": 15,
+  "uc": 47,
+  "under": 7,
+  "pending": 2,
+  "contingent": 5
+ },
+ "fairfax_city_family_market_snapshot": {
+  "week": "December 23, 2026",
+  "n": 41,
+  "uc": 46,
+  "under": 19,
+  "pending": 9,
+  "contingent": 10
+ },
+ "aldie_family_market_snapshot": {
+  "week": "December 23, 2026",
+  "n": 11,
+  "uc": 45,
+  "under": 5,
+  "pending": 2,
+  "contingent": 3
+ },
+ "centreville_family_market_snapshot": {
+  "week": "December 23, 2026",
+  "n": 16,
+  "uc": 44,
+  "under": 7,
+  "pending": 2,
+  "contingent": 5
+ },
+ "annandale_family_market_snapshot": {
+  "week": "December 23, 2026",
+  "n": 37,
+  "uc": 43,
+  "under": 16,
+  "pending": 5,
+  "contingent": 11
+ },
+ "herndon_family_market_snapshot": {
+  "week": "December 23, 2026",
+  "n": 35,
+  "uc": 43,
+  "under": 15,
+  "pending": 3,
+  "contingent": 12
+ },
+ "sterling_family_market_snapshot": {
+  "week": "December 23, 2026",
+  "n": 51,
+  "uc": 41,
+  "under": 21,
+  "pending": 7,
+  "contingent": 14
+ },
+ "haymarket_family_market_snapshot": {
+  "week": "December 23, 2026",
+  "n": 28,
+  "uc": 39,
+  "under": 11,
+  "pending": 2,
+  "contingent": 9
+ },
+ "reston_family_market_snapshot": {
+  "week": "December 23, 2026",
+  "n": 30,
+  "uc": 37,
+  "under": 11,
+  "pending": 1,
+  "contingent": 10
+ },
+ "alexandria_family_market_snapshot": {
+  "week": "December 23, 2026",
+  "n": 152,
+  "uc": 36,
+  "under": 54,
+  "pending": 17,
+  "contingent": 37
+ },
+ "falls_church_family_market_snapshot": {
+  "week": "December 23, 2026",
+  "n": 54,
+  "uc": 35,
+  "under": 19,
+  "pending": 2,
+  "contingent": 17
+ },
+ "vienna_family_market_snapshot": {
+  "week": "December 23, 2026",
+  "n": 34,
+  "uc": 35,
+  "under": 12,
+  "pending": 8,
+  "contingent": 4
+ },
+ "arlington_family_market_snapshot": {
+  "week": "December 23, 2026",
+  "n": 92,
+  "uc": 32,
+  "under": 29,
+  "pending": 12,
+  "contingent": 17
+ },
+ "leesburg_family_market_snapshot": {
+  "week": "December 23, 2026",
+  "n": 53,
+  "uc": 32,
+  "under": 17,
+  "pending": 4,
+  "contingent": 13
+ },
+ "springfield_family_market_snapshot": {
+  "week": "December 23, 2026",
+  "n": 59,
+  "uc": 32,
+  "under": 19,
+  "pending": 7,
+  "contingent": 12
+ },
+ "western_loudoun_family_market_snapshot": {
+  "week": "December 23, 2026",
+  "n": 99,
+  "uc": 31,
+  "under": 31,
+  "pending": 9,
+  "contingent": 22
+ },
+ "purcellville_round_hill_family_market_snapshot": {
+  "week": "December 23, 2026",
+  "n": 46,
+  "uc": 30,
+  "under": 14,
+  "pending": 5,
+  "contingent": 9
+ },
+ "stafford_family_market_snapshot": {
+  "week": "December 23, 2026",
+  "n": 162,
+  "uc": 30,
+  "under": 49,
+  "pending": 23,
+  "contingent": 26
+ },
+ "chantilly_family_market_snapshot": {
+  "week": "December 23, 2026",
+  "n": 17,
+  "uc": 29,
+  "under": 5,
+  "pending": 2,
+  "contingent": 3
+ },
+ "mclean_family_market_snapshot": {
+  "week": "December 23, 2026",
+  "n": 24,
+  "uc": 29,
+  "under": 7,
+  "pending": 1,
+  "contingent": 6
+ },
+ "ashburn_family_market_snapshot": {
+  "week": "December 23, 2026",
+  "n": 25,
+  "uc": 28,
+  "under": 7,
+  "pending": 4,
+  "contingent": 3
+ },
+ "fredericksburg_family_market_snapshot": {
+  "week": "December 23, 2026",
+  "n": 385,
+  "uc": 27,
+  "under": 104,
+  "pending": 48,
+  "contingent": 56
+ },
+ "oakton_family_market_snapshot": {
+  "week": "December 23, 2026",
+  "n": 5,
+  "uc": 20,
+  "under": 1,
+  "pending": null,
+  "contingent": null
+ },
+ "annandale_luxury_market_snapshot": {
+  "week": "December 23, 2026",
+  "n": 3,
+  "uc": 67,
+  "under": 2,
+  "pending": null,
+  "contingent": null
+ },
+ "fairfax_city_luxury_market_snapshot": {
+  "week": "December 23, 2026",
+  "n": 12,
+  "uc": 50,
+  "under": 6,
+  "pending": 2,
+  "contingent": 4
+ },
+ "herndon_luxury_market_snapshot": {
+  "week": "December 23, 2026",
+  "n": 2,
+  "uc": 50,
+  "under": 1,
+  "pending": 1,
+  "contingent": 0
+ },
+ "reston_luxury_market_snapshot": {
+  "week": "December 23, 2026",
+  "n": 2,
+  "uc": 50,
+  "under": 1,
+  "pending": null,
+  "contingent": null
+ },
+ "centreville_luxury_market_snapshot": {
+  "week": "December 23, 2026",
+  "n": 5,
+  "uc": 40,
+  "under": 2,
+  "pending": null,
+  "contingent": null
+ },
+ "ashburn_luxury_market_snapshot": {
+  "week": "December 23, 2026",
+  "n": 8,
+  "uc": 38,
+  "under": 3,
+  "pending": null,
+  "contingent": null
+ },
+ "aldie_luxury_market_snapshot": {
+  "week": "December 23, 2026",
+  "n": 6,
+  "uc": 33,
+  "under": 2,
+  "pending": 1,
+  "contingent": 1
+ },
+ "arlington_luxury_market_snapshot": {
+  "week": "December 23, 2026",
+  "n": 19,
+  "uc": 32,
+  "under": 6,
+  "pending": 3,
+  "contingent": 3
+ },
+ "purcellville_round_hill_luxury_market_snapshot": {
+  "week": "December 23, 2026",
+  "n": 7,
+  "uc": 29,
+  "under": 2,
+  "pending": 1,
+  "contingent": 1
+ },
+ "vienna_luxury_market_snapshot": {
+  "week": "December 23, 2026",
+  "n": 17,
+  "uc": 29,
+  "under": 5,
+  "pending": null,
+  "contingent": null
+ },
+ "leesburg_luxury_market_snapshot": {
+  "week": "December 23, 2026",
+  "n": 35,
+  "uc": 26,
+  "under": 9,
+  "pending": 2,
+  "contingent": 7
+ },
+ "western_loudoun_luxury_market_snapshot": {
+  "week": "December 23, 2026",
+  "n": 42,
+  "uc": 26,
+  "under": 11,
+  "pending": 3,
+  "contingent": 8
+ },
+ "haymarket_luxury_market_snapshot": {
+  "week": "December 23, 2026",
+  "n": 14,
+  "uc": 21,
+  "under": 3,
+  "pending": 1,
+  "contingent": 2
+ },
+ "chantilly_luxury_market_snapshot": {
+  "week": "December 23, 2026",
+  "n": 5,
+  "uc": 20,
+  "under": 1,
+  "pending": 0,
+  "contingent": 1
+ },
+ "oakton_luxury_market_snapshot": {
+  "week": "December 23, 2026",
+  "n": 5,
+  "uc": 20,
+  "under": 1,
+  "pending": null,
+  "contingent": null
+ },
+ "alexandria_luxury_market_snapshot": {
+  "week": "December 23, 2026",
+  "n": 16,
+  "uc": 19,
+  "under": 3,
+  "pending": 1,
+  "contingent": 2
+ },
+ "great_falls_luxury_market_snapshot": {
+  "week": "December 23, 2026",
+  "n": 28,
+  "uc": 18,
+  "under": 5,
+  "pending": 1,
+  "contingent": 4
+ },
+ "falls_church_luxury_market_snapshot": {
+  "week": "December 23, 2026",
+  "n": 12,
+  "uc": 17,
+  "under": 2,
+  "pending": 0,
+  "contingent": 2
+ },
+ "mclean_luxury_market_snapshot": {
+  "week": "December 23, 2026",
+  "n": 36,
+  "uc": 17,
+  "under": 6,
+  "pending": 4,
+  "contingent": 2
+ },
+ "springfield_luxury_market_snapshot": {
+  "week": "December 23, 2026",
+  "n": 6,
+  "uc": 17,
+  "under": 1,
+  "pending": 0,
+  "contingent": 1
+ },
+ "fredericksburg_luxury_market_snapshot": {
+  "week": "December 23, 2026",
+  "n": 28,
+  "uc": 14,
+  "under": 4,
+  "pending": 2,
+  "contingent": 2
+ },
+ "stafford_luxury_market_snapshot": {
+  "week": "December 23, 2026",
+  "n": 29,
+  "uc": 10,
+  "under": 3,
+  "pending": null,
+  "contingent": null
+ },
+ "fairfax_station_luxury_market_snapshot": {
+  "week": "December 23, 2026",
+  "n": 3,
+  "uc": 0,
+  "under": 0,
+  "pending": 0,
+  "contingent": 0
+ },
+ "th_reston_family_market_snapshot": {
+  "week": "December 23, 2026",
+  "n": 48,
+  "uc": 46,
+  "under": 22,
+  "pending": 7,
+  "contingent": 15
+ },
+ "th_leesburg_family_market_snapshot": {
+  "week": "December 23, 2026",
+  "n": 35,
+  "uc": 43,
+  "under": 15,
+  "pending": 4,
+  "contingent": 11
+ },
+ "th_haymarket_family_market_snapshot": {
+  "week": "December 23, 2026",
+  "n": 16,
+  "uc": 38,
+  "under": 6,
+  "pending": 1,
+  "contingent": 5
+ },
+ "th_springfield_family_market_snapshot": {
+  "week": "December 23, 2026",
+  "n": 52,
+  "uc": 38,
+  "under": 20,
+  "pending": 5,
+  "contingent": 15
+ },
+ "th_aldie_family_market_snapshot": {
+  "week": "December 23, 2026",
+  "n": 14,
+  "uc": 36,
+  "under": 5,
+  "pending": 0,
+  "contingent": 5
+ },
+ "th_arlington_family_market_snapshot": {
+  "week": "December 23, 2026",
+  "n": 44,
+  "uc": 36,
+  "under": 16,
+  "pending": 4,
+  "contingent": 12
+ },
+ "th_ashburn_family_market_snapshot": {
+  "week": "December 23, 2026",
+  "n": 61,
+  "uc": 31,
+  "under": 19,
+  "pending": 8,
+  "contingent": 11
+ },
+ "th_alexandria_family_market_snapshot": {
+  "week": "December 23, 2026",
+  "n": 206,
+  "uc": 30,
+  "under": 61,
+  "pending": 12,
+  "contingent": 49
+ },
+ "th_fairfax_city_family_market_snapshot": {
+  "week": "December 23, 2026",
+  "n": 67,
+  "uc": 30,
+  "under": 20,
+  "pending": 5,
+  "contingent": 15
+ },
+ "th_centreville_family_market_snapshot": {
+  "week": "December 23, 2026",
+  "n": 48,
+  "uc": 25,
+  "under": 12,
+  "pending": 4,
+  "contingent": 8
+ },
+ "th_falls_church_family_market_snapshot": {
+  "week": "December 23, 2026",
+  "n": 32,
+  "uc": 25,
+  "under": 8,
+  "pending": 3,
+  "contingent": 5
+ },
+ "th_annandale_family_market_snapshot": {
+  "week": "December 23, 2026",
+  "n": 15,
+  "uc": 20,
+  "under": 3,
+  "pending": 1,
+  "contingent": 2
+ },
+ "th_sterling_family_market_snapshot": {
+  "week": "December 23, 2026",
+  "n": 61,
+  "uc": 18,
+  "under": 11,
+  "pending": 2,
+  "contingent": 9
+ },
+ "th_vienna_family_market_snapshot": {
+  "week": "December 23, 2026",
+  "n": 15,
+  "uc": 13,
+  "under": 2,
+  "pending": 1,
+  "contingent": 1
+ },
+ "th_chantilly_family_market_snapshot": {
+  "week": "December 23, 2026",
+  "n": 37,
+  "uc": 11,
+  "under": 4,
+  "pending": 2,
+  "contingent": 2
+ },
+ "th_mclean_family_market_snapshot": {
+  "week": "December 23, 2026",
+  "n": 10,
+  "uc": 0,
+  "under": 0,
+  "pending": 0,
+  "contingent": 0
+ },
+ "th_oakton_family_market_snapshot": {
+  "week": "December 23, 2026",
+  "n": 2,
+  "uc": 0,
+  "under": 0,
+  "pending": 0,
+  "contingent": 0
+ },
+ "th_purcellville_round_hill_family_market_snapshot": {
+  "week": "December 23, 2026",
+  "n": 4,
+  "uc": 0,
+  "under": 0,
+  "pending": 0,
+  "contingent": 0
+ },
+ "th_centreville_luxury_market_snapshot": {
+  "week": "December 23, 2026",
+  "n": 1,
+  "uc": 100,
+  "under": 1,
+  "pending": 0,
+  "contingent": 1
+ },
+ "th_reston_luxury_market_snapshot": {
+  "week": "December 23, 2026",
+  "n": 2,
+  "uc": 50,
+  "under": 1,
+  "pending": null,
+  "contingent": null
+ },
+ "th_aldie_luxury_market_snapshot": {
+  "week": "December 23, 2026",
+  "n": 9,
+  "uc": 44,
+  "under": 4,
+  "pending": 0,
+  "contingent": 4
+ },
+ "th_arlington_luxury_market_snapshot": {
+  "week": "December 23, 2026",
+  "n": 5,
+  "uc": 40,
+  "under": 2,
+  "pending": 0,
+  "contingent": 2
+ },
+ "th_alexandria_luxury_market_snapshot": {
+  "week": "December 23, 2026",
+  "n": 19,
+  "uc": 37,
+  "under": 7,
+  "pending": 3,
+  "contingent": 4
+ },
+ "th_ashburn_luxury_market_snapshot": {
+  "week": "December 23, 2026",
+  "n": 35,
+  "uc": 37,
+  "under": 13,
+  "pending": 3,
+  "contingent": 10
+ },
+ "th_chantilly_luxury_market_snapshot": {
+  "week": "December 23, 2026",
+  "n": 3,
+  "uc": 33,
+  "under": 1,
+  "pending": null,
+  "contingent": null
+ },
+ "th_sterling_luxury_market_snapshot": {
+  "week": "December 23, 2026",
+  "n": 7,
+  "uc": 29,
+  "under": 2,
+  "pending": null,
+  "contingent": null
+ },
+ "th_leesburg_luxury_market_snapshot": {
+  "week": "December 23, 2026",
+  "n": 31,
+  "uc": 26,
+  "under": 8,
+  "pending": 0,
+  "contingent": 8
+ },
+ "th_fairfax_city_luxury_market_snapshot": {
+  "week": "December 23, 2026",
+  "n": 12,
+  "uc": 25,
+  "under": 3,
+  "pending": 1,
+  "contingent": 2
+ },
+ "th_vienna_luxury_market_snapshot": {
+  "week": "December 23, 2026",
+  "n": 5,
+  "uc": 20,
+  "under": 1,
+  "pending": 1,
+  "contingent": 0
+ },
+ "th_mclean_luxury_market_snapshot": {
+  "week": "December 23, 2026",
+  "n": 7,
+  "uc": 14,
+  "under": 1,
+  "pending": 1,
+  "contingent": 0
+ },
+ "th_falls_church_luxury_market_snapshot": {
+  "week": "December 23, 2026",
+  "n": 1,
+  "uc": 0,
+  "under": 0,
+  "pending": 0,
+  "contingent": 0
+ },
+ "th_haymarket_luxury_market_snapshot": {
+  "week": "December 23, 2026",
+  "n": 3,
+  "uc": 0,
+  "under": 0,
+  "pending": 0,
+  "contingent": 0
+ },
+ "th_purcellville_round_hill_luxury_market_snapshot": {
+  "week": "December 23, 2026",
+  "n": 2,
+  "uc": 0,
+  "under": 0,
+  "pending": 0,
+  "contingent": 0
+ },
+ "th_springfield_luxury_market_snapshot": {
+  "week": "December 23, 2026",
+  "n": 1,
+  "uc": 0,
+  "under": 0,
+  "pending": 0,
+  "contingent": 0
+ },
+ "co_ashburn_family_market_snapshot": {
+  "week": "December 23, 2026",
+  "n": 12,
+  "uc": 50,
+  "under": 6,
+  "pending": 0,
+  "contingent": 6
+ },
+ "co_warrenton_family_market_snapshot": {
+  "week": "December 23, 2026",
+  "n": 3,
+  "uc": 33,
+  "under": 1,
+  "pending": 0,
+  "contingent": 1
+ },
+ "co_arlington_family_market_snapshot": {
+  "week": "December 23, 2026",
+  "n": 199,
+  "uc": 21,
+  "under": 41,
+  "pending": 10,
+  "contingent": 31
+ },
+ "co_reston_family_market_snapshot": {
+  "week": "December 23, 2026",
+  "n": 48,
+  "uc": 21,
+  "under": 10,
+  "pending": 4,
+  "contingent": 6
+ },
+ "co_springfield_family_market_snapshot": {
+  "week": "December 23, 2026",
+  "n": 14,
+  "uc": 21,
+  "under": 3,
+  "pending": 0,
+  "contingent": 3
+ },
+ "co_chantilly_family_market_snapshot": {
+  "week": "December 23, 2026",
+  "n": 5,
+  "uc": 20,
+  "under": 1,
+  "pending": 0,
+  "contingent": 1
+ },
+ "co_alexandria_family_market_snapshot": {
+  "week": "December 23, 2026",
+  "n": 288,
+  "uc": 19,
+  "under": 55,
+  "pending": 23,
+  "contingent": 32
+ },
+ "co_annandale_family_market_snapshot": {
+  "week": "December 23, 2026",
+  "n": 39,
+  "uc": 18,
+  "under": 7,
+  "pending": 1,
+  "contingent": 6
+ },
+ "co_centreville_family_market_snapshot": {
+  "week": "December 23, 2026",
+  "n": 12,
+  "uc": 17,
+  "under": 2,
+  "pending": 1,
+  "contingent": 1
+ },
+ "co_leesburg_family_market_snapshot": {
+  "week": "December 23, 2026",
+  "n": 18,
+  "uc": 17,
+  "under": 3,
+  "pending": 1,
+  "contingent": 2
+ },
+ "co_fairfax_city_family_market_snapshot": {
+  "week": "December 23, 2026",
+  "n": 58,
+  "uc": 16,
+  "under": 9,
+  "pending": 2,
+  "contingent": 7
+ },
+ "co_falls_church_family_market_snapshot": {
+  "week": "December 23, 2026",
+  "n": 94,
+  "uc": 16,
+  "under": 15,
+  "pending": 5,
+  "contingent": 10
+ },
+ "co_oakton_family_market_snapshot": {
+  "week": "December 23, 2026",
+  "n": 7,
+  "uc": 14,
+  "under": 1,
+  "pending": 0,
+  "contingent": 1
+ },
+ "co_mclean_family_market_snapshot": {
+  "week": "December 23, 2026",
+  "n": 61,
+  "uc": 10,
+  "under": 6,
+  "pending": 4,
+  "contingent": 2
+ },
+ "co_sterling_family_market_snapshot": {
+  "week": "December 23, 2026",
+  "n": 23,
+  "uc": 9,
+  "under": 2,
+  "pending": 1,
+  "contingent": 1
+ },
+ "co_vienna_family_market_snapshot": {
+  "week": "December 23, 2026",
+  "n": 4,
+  "uc": 0,
+  "under": 0,
+  "pending": 0,
+  "contingent": 0
+ },
+ "co_winchester_family_market_snapshot": {
+  "week": "December 23, 2026",
+  "n": 1,
+  "uc": 0,
+  "under": 0,
+  "pending": 0,
+  "contingent": 0
+ },
+ "co_winchester_luxury_market_snapshot": {
+  "week": "December 23, 2026",
+  "n": 3,
+  "uc": 67,
+  "under": 2,
+  "pending": null,
+  "contingent": null
+ },
+ "co_warrenton_luxury_market_snapshot": {
+  "week": "December 23, 2026",
+  "n": 2,
+  "uc": 50,
+  "under": 1,
+  "pending": null,
+  "contingent": null
+ },
+ "co_leesburg_luxury_market_snapshot": {
+  "week": "December 23, 2026",
+  "n": 29,
+  "uc": 34,
+  "under": 10,
+  "pending": 0,
+  "contingent": 10
+ },
+ "co_haymarket_luxury_market_snapshot": {
+  "week": "December 23, 2026",
+  "n": 9,
+  "uc": 33,
+  "under": 3,
+  "pending": 1,
+  "contingent": 2
+ },
+ "co_reston_luxury_market_snapshot": {
+  "week": "December 23, 2026",
+  "n": 25,
+  "uc": 32,
+  "under": 8,
+  "pending": 4,
+  "contingent": 4
+ },
+ "co_falls_church_luxury_market_snapshot": {
+  "week": "December 23, 2026",
+  "n": 7,
+  "uc": 29,
+  "under": 2,
+  "pending": 1,
+  "contingent": 1
+ },
+ "co_ashburn_luxury_market_snapshot": {
+  "week": "December 23, 2026",
+  "n": 63,
+  "uc": 25,
+  "under": 16,
+  "pending": 5,
+  "contingent": 11
+ },
+ "co_alexandria_luxury_market_snapshot": {
+  "week": "December 23, 2026",
+  "n": 72,
+  "uc": 22,
+  "under": 16,
+  "pending": 2,
+  "contingent": 14
+ },
+ "co_aldie_luxury_market_snapshot": {
+  "week": "December 23, 2026",
+  "n": 14,
+  "uc": 21,
+  "under": 3,
+  "pending": 0,
+  "contingent": 3
+ },
+ "co_sterling_luxury_market_snapshot": {
+  "week": "December 23, 2026",
+  "n": 14,
+  "uc": 21,
+  "under": 3,
+  "pending": 2,
+  "contingent": 1
+ },
+ "co_vienna_luxury_market_snapshot": {
+  "week": "December 23, 2026",
+  "n": 15,
+  "uc": 20,
+  "under": 3,
+  "pending": 0,
+  "contingent": 3
+ },
+ "co_fairfax_city_luxury_market_snapshot": {
+  "week": "December 23, 2026",
+  "n": 28,
+  "uc": 18,
+  "under": 5,
+  "pending": 2,
+  "contingent": 3
+ },
+ "co_centreville_luxury_market_snapshot": {
+  "week": "December 23, 2026",
+  "n": 9,
+  "uc": 11,
+  "under": 1,
+  "pending": 0,
+  "contingent": 1
+ },
+ "co_chantilly_luxury_market_snapshot": {
+  "week": "December 23, 2026",
+  "n": 28,
+  "uc": 7,
+  "under": 2,
+  "pending": 1,
+  "contingent": 1
+ },
+ "co_arlington_luxury_market_snapshot": {
+  "week": "December 23, 2026",
+  "n": 68,
+  "uc": 4,
+  "under": 3,
+  "pending": 1,
+  "contingent": 2
+ },
+ "co_mclean_luxury_market_snapshot": {
+  "week": "December 23, 2026",
+  "n": 27,
+  "uc": 4,
+  "under": 1,
+  "pending": 1,
+  "contingent": 0
+ },
+ "co_springfield_luxury_market_snapshot": {
+  "week": "December 23, 2026",
+  "n": 2,
+  "uc": 0,
+  "under": 0,
+  "pending": 0,
+  "contingent": 0
+ }
+}

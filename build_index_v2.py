@@ -17,6 +17,7 @@ two can be compared before either is adopted.
 """
 
 import json
+import market_freeze
 import re
 import sys
 from pathlib import Path
@@ -80,7 +81,7 @@ TEAM_STATS_FALLBACK = [
 PRODUCTION_SINCE_2025 = [
     # Casey, Nov 2026: "$296.9M" labeled "CST 1 year production"; 97% success
     # rate replaces "128 total sales"; DOM is 6.
-    ("$296.9M", "CST 1 year production"),
+    ("$284M", "CST 1 year production"),
     ("97%", "Success rate"),
     ("6", "Avg days on market"),
     ("102.4%", "Of original list price"),
@@ -404,7 +405,7 @@ def build_index_v2(p, s, out, filename="index.html"):
                   "</div></div>")
 
     # ---- navy band: strategy in three numbers --------------------------
-    cache = HERE / "market_cache.json"
+    cache = market_freeze.src("market_cache.json")
     st, absorb = {}, {}
     if cache.exists() and p["market"].get("slug"):
         c = json.loads(cache.read_text()).get(p["market"]["slug"], {}) or {}

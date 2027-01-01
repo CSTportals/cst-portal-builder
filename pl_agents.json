@@ -1,5 +1,5 @@
 {
-  "_about": "Private-label agent tags (Casey, 20 Nov 2026: save tags for PLs, anticipating multiple agents). A property file uses \"private_label\": \"<tag>\", or {\"tag\": \"<tag>\", ...fields to override for that property}.",
+  "_about": "Private-label agent tags (Casey, 20 Nov 2026: save tags for PLs, anticipating multiple agents). A property file uses \"private_label\": \"<tag>\", or {\"tag\": \"<tag>\", ...fields to override for that property}. in_team_photo: true = the agent is in the CST team picture, so their Roadmaps keep the Virginia's #1 team section; it is left out for everyone else (Casey, 26 Dec 2026).",
   "vivian_li_verdino": {
     "name": "Vivian Li-Verdino",
     "title": "REALTOR&reg; &middot; Licensed in VA",
@@ -12,12 +12,14 @@
     "extra": "WeChat (&#24494;&#20449;): Vivian-Realtor"
   },
   "ferris_eways": {
+    "in_team_photo": true,
     "name": "Ferris Eways",
     "team_name": "The Eways Team",
     "title": "Real Estate Consultant",
     "office": "Samson Properties",
     "phone": "(410) 245-6167",
     "email": "feways01@yahoo.com",
+    "logo": "assets/brands/ferris_eways/Eways_logo.png",
     "website": "www.ewaysteam.com",
     "review_url": "https://g.page/r/CRH0dzJzY0MzEBM/review",
     "accolades": [
@@ -52,6 +54,7 @@
     "email": "cathykane1@gmail.com"
   },
   "john_grzejka_gteam": {
+    "in_team_photo": true,
     "name": "John Grzejka",
     "team": "G-TEAM Realty Group",
     "title": "Founder &middot; REALTOR&reg;",
@@ -134,5 +137,34 @@
     "address": "1440 Central Park Blvd, Suite 210, Fredericksburg, VA 22401",
     "phone": "540-538-3433",
     "email": "christieshawsellshomes@gmail.com"
+  },
+  "matt_naha": {
+    "name": "Matt Naha",
+    "title": "REALTOR&reg;",
+    "office": "Samson Properties",
+    "address": "9801 Washingtonian Blvd, Suite 600, Gaithersburg, MD 20878",
+    "phone": "202-670-7029",
+    "email": "mattnaha@mattnaha.com"
+  },
+  "billy_samson": {
+    "name": "Billy Samson",
+    "title": "REALTOR&reg;",
+    "office": "Samson Properties",
+    "phone": "703-380-0255",
+    "accolades": [
+      "Sekas Homes",
+      "#1 Agent By Volume 2025"
+    ]
+  },
+  "elizabeth_kline": {
+    "name": "Elizabeth Kline",
+    "title": "REALTOR&reg;",
+    "office": "Samson Properties",
+    "phone": "(202) 215-8325",
+    "email": "elizabeth@listwithelizabeth.com",
+    "office_phone": "(703) 378-8810",
+    "address": "6363 Walker Ln Ste 130, Alexandria, VA 22310",
+    "website": "listwithelizabeth.com",
+    "logo": "assets/brands/elizabeth_kline/Elizabeth_logo.png"
   }
 }

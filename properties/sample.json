@@ -1,4 +1,9 @@
 {
+  "top_tabs": true,
+  "no_standard_band": true,
+  "bookmark_pill": true,
+  "summary_header": true,
+  "track_price": 2149999,
   "address": "Sample",
   "hero_address": "502 MacArthur Ave",
   "city": "Vienna",
@@ -7,8 +12,33 @@
   "zip": "22180",
   "county": "Town of Vienna, Fairfax County",
   "congestion_fees": true,
+  "under_folders": true,
   "report_date": "Thursday, August 27, 2026",
   "prefix": "Sample",
+  "cst_row_label": "Track record of CST Roadmaps",
+  "story_white_windows": true,
+  "window_sections": true,
+  "market_frozen": "frozen_market/sample",
+  "window_words": true,
+  "pricing_third": true,
+  "track_record_over": true,
+  "subject_title_address": true,
+  "sold_under_values": {
+    "listed": 2150000,
+    "sold": 2305000,
+    "note": "No Contingencies"
+  },
+  "market_pull": "market_pulls/502_MacArthur.txt",
+  "exec_summary": {
+    "prepared_for": "John and Mary",
+    "micro_override": {
+      "win_dom": 4,
+      "miss_dom": 96,
+      "win_oa": 118
+    },
+    "best_way_example": "This home was listed at $2.15M and sold for $2.3M in the first weekend."
+  },
+  "lot_open": true,
   "listing_url": "SampleListing.com",
   "include_tracker": true,
   "asset_dir": "assets/Sample",
@@ -440,6 +470,7 @@
   "strategy_track_record": true,
   "roadmap_title": "Gold Standard Seller Roadmap",
   "roadmap_lot": {
+    "zoom": 18.75,
     "pin": "0382 03 0003",
     "area_sf": 13470,
     "plat_lot": "Lot 3, Ayr Hill Heights",
@@ -471,5 +502,18 @@
     ]
   },
   "roadmap_lot_address": "502 MacArthur Ave NE",
-  "engine_fold_full": true
+  "engine_fold_full": true,
+  "story_figures": {
+    "state_oa": [
+      111,
+      108
+    ],
+    "state_oa_note": "Casey, 31 Dec 2026: \"Lets just go with 11% for under 30 and 108 for over. That is about the standard\" (11 read as 111). Virginia Luxury % of assessment on the Sample only; not from the December 9 Snapshot.",
+    "uc30_90": 25,
+    "missed_90": [
+      15,
+      20
+    ],
+    "note": "Casey, 29 Dec 2026, from memory, not from the Snapshot: \"Remebering back 5 out of 20hit the 30 day window. Let go with 75% did not hit the window and the second section has to say Last 90 days\". The December 9 page has no 90 day count."
+  }
 }

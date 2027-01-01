@@ -606,5 +606,7 @@
     ]
    ]
   }
- }
+ },
+ "exec_summary": true,
+ "story_windows": true
 }

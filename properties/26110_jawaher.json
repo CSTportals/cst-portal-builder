@@ -1,0 +1,593 @@
+{
+ "bookmark_pill": true,
+  "window_sections": true,
+ "address": "26110 Jawaher Pl",
+ "city": "Aldie",
+ "state": "Virginia",
+ "state_abbr": "VA",
+ "zip": "20105",
+ "county": "Loudoun County",
+ "congestion_fees": false,
+ "report_date": "Monday, December 28, 2026",
+ "prefix": "26110_Jawaher",
+ "listing_url": "26110Jawaher.com",
+ "portal_url": "https://26110jawaher.netlify.app",
+ "include_tracker": true,
+ "listing_status": "new",
+ "property_type": "single family",
+ "asset_dir": "assets/26110_Jawaher",
+ "hero_photo": "26110_Jawaher_front.jpg",
+ "photos": [
+  "26110_Jawaher_front.jpg"
+ ],
+ "seller_names": "Dianne and Brian",
+ "subject": {
+  "built": 2017,
+  "sf": 3460,
+  "lot": 46000,
+  "assessment": 1395000
+ },
+ "values": {
+  "dated": 1335678,
+  "customary": 1484087,
+  "customary_list": null,
+  "premium": 1602814,
+  "upgrades": 0,
+  "preview_override": 1600000,
+  "coming_soon_override": 1500000,
+  "fallback_override": 1450000,
+  "deep_override": 1375000,
+  "worksheet_note": "CST worksheet dated Monday, December 28, 2026 (26110 Jawaher, Aldie). Values and the New Listing line are the worksheet's, unchanged. The Subdivision row is empty (#DIV/0!) and left out; % under contract and success rate show #REF!, so the gauges read the MSS (Aldie Family, December 23, 2026; the MSS splits Family and Luxury at 3,500 SF). 24696 Crested Butte Ct is EXPIRED: its Sales Price $1,404,980 and Customary $180,020 are shifted columns (list minus sales price), not figures, and are not used. 41116 Hickory Hedge is under contract, so its $0 sale is blank. 40982 White Clover: worksheet sale $1,348,000 used; the MSS shows $1,350,000. Lot 46,000 is the worksheet's; the tax record says 46,609. Casey: 'They paid a 5% premium for a 46000 sf lot.'"
+ },
+ "comps": {
+  "rows": [
+   [
+    "25916 Cullen Run Pl",
+    2018,
+    3400,
+    14810,
+    1354120,
+    1525000
+   ],
+   [
+    "41213 Blue Oat Ct",
+    2016,
+    3171,
+    11326,
+    1409940,
+    1452000
+   ],
+   [
+    "25707 House Martin Ln",
+    2018,
+    3708,
+    9583,
+    1396330,
+    1435000
+   ],
+   [
+    "40982 White Clover Ln",
+    2019,
+    3940,
+    9583,
+    1401300,
+    1348000
+   ]
+  ],
+  "customary": {
+   "25916 Cullen Run Pl": 1409612,
+   "41213 Blue Oat Ct": 1402014,
+   "25707 House Martin Ln": 1456501,
+   "40982 White Clover Ln": 1481098
+  },
+  "dom": {
+   "25916 Cullen Run Pl": 0,
+   "41213 Blue Oat Ct": 0,
+   "25707 House Martin Ln": 93,
+   "40982 White Clover Ln": 60
+  },
+  "list": {
+   "25916 Cullen Run Pl": 1499999,
+   "41213 Blue Oat Ct": 1399980,
+   "25707 House Martin Ln": 1449990,
+   "40982 White Clover Ln": 1375000
+  },
+  "summary": [
+   [
+    "Age &amp; Size &mdash; 4 sales",
+    2018,
+    3555,
+    11326,
+    1390423,
+    1440000
+   ],
+   [
+    "Price Range &mdash; 4 sales",
+    2018,
+    3555,
+    11326,
+    1390423,
+    1440000
+   ]
+  ],
+  "summary_ppsf": {
+   "Age &amp; Size &mdash; 4 sales": {
+    "ppsf": 416
+   },
+   "Price Range &mdash; 4 sales": {
+    "ppsf": 416
+   }
+  },
+  "summary_customary": {
+   "Age &amp; Size &mdash; 4 sales": 1440861,
+   "Price Range &mdash; 4 sales": 1440861
+  },
+  "subject_value": 1484087
+ },
+ "market": {
+  "name": "Aldie Family Market",
+  "slug": "Aldie_Family_Market_Snapshot",
+  "stats": null,
+  "absorption": null
+ },
+ "competition": [
+  {
+   "status": "Active Under Contract",
+   "address": "41116 Hickory Hedge Pl",
+   "dom": 65,
+   "built": 2018,
+   "sf": 3367,
+   "lot": 14375,
+   "assessment": 1328390,
+   "list": 1425000
+  },
+  {
+   "status": "Expired",
+   "address": "24696 Crested Butte Ct",
+   "dom": 75,
+   "built": 2019,
+   "sf": 4010,
+   "lot": 27007,
+   "assessment": 1247150,
+   "list": 1585000
+  }
+ ],
+ "competition_source": "CST worksheet, December 28, 2026",
+ "notes": [],
+ "zillow_compare": true,
+ "standard_pct": 9,
+ "market_map": {
+  "subject": [
+   38.892993,
+   -77.574737
+  ],
+  "subject_dir": "right",
+  "subject_dir_solds": "right",
+  "solds": [
+   {
+    "address": "25916 Cullen Run Pl",
+    "sale": 1525000,
+    "list": 1499999,
+    "orig_list": 1499999,
+    "dom": 0,
+    "status": "Sold",
+    "lat": 38.90264,
+    "lng": -77.58576
+   },
+   {
+    "address": "41213 Blue Oat Ct",
+    "sale": 1452000,
+    "list": 1399980,
+    "orig_list": 1399980,
+    "dom": 0,
+    "status": "Sold",
+    "lat": 38.907895,
+    "lng": -77.578895
+   },
+   {
+    "address": "25707 House Martin Ln",
+    "sale": 1435000,
+    "list": 1449990,
+    "orig_list": 1449990,
+    "dom": 93,
+    "status": "Sold",
+    "lat": 38.906587,
+    "lng": -77.582269
+   },
+   {
+    "address": "40982 White Clover Ln",
+    "sale": 1348000,
+    "list": 1375000,
+    "orig_list": 1375000,
+    "dom": 60,
+    "status": "Sold",
+    "lat": 38.908721,
+    "lng": -77.586457
+   }
+  ],
+  "listings": [
+   {
+    "address": "41116 Hickory Hedge Pl",
+    "status": "Active Under Contract",
+    "list": 1425000,
+    "dom": 65,
+    "lat": 38.911127,
+    "lng": -77.581485
+   }
+  ]
+ },
+ "roadmap_title": "Gold Standard Seller Roadmap",
+ "roadmap_sales_record": true,
+ "story_windows": true,
+ "summary_header": true,
+ "roadmap_lot_setting": "The sellers paid a 5% premium for this 46,000 square foot lot. The four comparable sales average 11,326 square feet.",
+ "private_label": "ferris_eways",
+ "listing_agent_name": "Ferris",
+ "listing_agent_email": "feways01@yahoo.com",
+ "agent": {
+  "lookup": "Ferris Eways",
+  "display": "Ferris Eways",
+  "title": "Real Estate Consultant",
+  "phone": "(410) 245-6167",
+  "email": "feways01@yahoo.com"
+ },
+ "local_snapshot": {
+  "skip": true
+ },
+ "schools": {
+  "elementary": "Hovatter Elementary School",
+  "middle": "Willard Intermediate School",
+  "high": "Lightridge High School"
+ },
+ "school_ratings": {
+  "Hovatter Elementary School": 9,
+  "Willard Intermediate School": 9,
+  "Lightridge High School": 9
+ },
+ "school_ratings_year": 2026,
+ "school_ratings_source": "greatschools.org ratings shown on Zillow and Redfin, checked 26 Dec 2026",
+ "buyer_portal": {
+  "live": true,
+  "display_address": "26110 Jawaher Pl",
+  "asset_dir": "assets/26110_Jawaher/buyer",
+  "hero_photo": "26110_Jawaher_front.jpg",
+  "pricing_pdf": "26110_Jawaher_Buyer_Report.pdf",
+  "url": "https://buyjawaher.netlify.app",
+  "deploy_to": "https://buyjawaher.netlify.app",
+  "list_price": 1500000,
+  "status_line": "Coming Soon",
+  "contacts": {
+   "names": "Ferris Eways",
+   "team": "The Eways Team &middot; Samson Properties",
+   "lines": [
+    [
+     "Ferris Eways",
+     "(410) 245-6167",
+     "feways01@yahoo.com"
+    ]
+   ],
+   "office": "Samson Properties"
+  },
+  "headline": "A 2017 colonial on 1.07 acres in the Greens at Willowsford, with 4 bedrooms, 2.5 baths and a finished lower level.",
+  "facts": [
+   [
+    "4",
+    "Bedrooms"
+   ],
+   [
+    "2.5",
+    "Baths"
+   ],
+   [
+    "3,460",
+    "Above grade SF"
+   ],
+   [
+    "1,489",
+    "Finished lower level SF"
+   ],
+   [
+    "1.07",
+    "Acres"
+   ],
+   [
+    "2017",
+    "Year built"
+   ]
+  ],
+  "highlights": [
+   "Built 2017",
+   "4 bedrooms, 2.5 baths",
+   "4,949 total finished SF",
+   "Finished lower level",
+   "1.07 acre lot"
+  ],
+  "feature_headlines": [
+   {
+    "head": "More Than an Acre",
+    "sub": [
+     "46,609 square foot lot (1.07 acres)",
+     "Wooded at the rear",
+     "The Greens at Willowsford"
+    ]
+   },
+   {
+    "head": "4,949 Finished Square Feet",
+    "sub": [
+     "3,460 square feet above grade",
+     "1,489 square feet finished on the lower level",
+     "Built in 2017"
+    ]
+   },
+   {
+    "head": "Four Bedrooms",
+    "sub": [
+     "2 full baths and 1 half bath",
+     "Two-story colonial, Corsica model",
+     "Fireplace"
+    ]
+   },
+   {
+    "head": "Covered Front Porch",
+    "sub": [
+     "Set well back from the street",
+     "Deep front lawn",
+     "Public water and sewer"
+    ]
+   }
+  ],
+  "features": {
+   "Top Features": [
+    "4 bedrooms, 2 full baths and 1 half bath",
+    "4,949 total finished square feet",
+    "3,460 square feet above grade",
+    "1,489 square foot finished lower level",
+    "Corsica model colonial, built 2017",
+    "Fireplace",
+    "Covered front porch"
+   ],
+   "The Property and the Neighborhood": [
+    "46,609 square foot (1.07 acre) lot",
+    "Wooded at the rear",
+    "Garage",
+    "The Greens at Willowsford",
+    "Public water and sewer",
+    "Hovatter, Willard and Lightridge schools"
+   ]
+  },
+  "schools": [
+   "Hovatter Elementary School",
+   "Willard Intermediate School",
+   "Lightridge High School"
+  ],
+  "lot": {
+   "pin": "251263255000",
+   "area_sf": 46609,
+   "source": "Loudoun County GIS parcels (MCPI 251263255000, lot 16, section 11, The Greens at Willowsford; 28 Dec 2026)",
+   "polygon": [
+    [
+     38.892954391762416,
+     -77.57402798029112
+    ],
+    [
+     38.89266804357976,
+     -77.57398475230421
+    ],
+    [
+     38.89253008573842,
+     -77.57421928472448
+    ],
+    [
+     38.89293752356705,
+     -77.57513547474818
+    ],
+    [
+     38.89308861572277,
+     -77.57501525831026
+    ],
+    [
+     38.89314769085854,
+     -77.57497120250945
+    ],
+    [
+     38.89320956876999,
+     -77.57493117864996
+    ],
+    [
+     38.89327397472584,
+     -77.57489536443346
+    ],
+    [
+     38.892954391762416,
+     -77.57402798029112
+    ]
+   ]
+  },
+  "amenities_lede": "All three schools are a short drive north, Stone Ridge has the groceries and the library, and Dulles is closer than the Beltway.",
+  "amenities": [
+   {
+    "title": "Getting Around",
+    "items": [
+     [
+      "Dulles South Park &amp; Ride",
+      "Commuter bus to DC and Tysons",
+      4.44
+     ],
+     [
+      "Dulles International",
+      "IAD",
+      10.01
+     ],
+     [
+      "Ashburn Metro",
+      "Silver Line",
+      11.63
+     ]
+    ]
+   },
+   {
+    "title": "Dining",
+    "items": [
+     [
+      "Ciro Ristorante",
+      "Stone Ridge Village Center",
+      4.55
+     ],
+     [
+      "Smile Thai Cuisine",
+      "Southpoint Drive",
+      4.57
+     ],
+     [
+      "Glory Days Grill",
+      "Stone Ridge Village Center",
+      4.6
+     ],
+     [
+      "Quattro Goombas Winery",
+      "James Monroe Highway",
+      8.87
+     ]
+    ]
+   },
+   {
+    "title": "Shopping and Every Day",
+    "items": [
+     [
+      "Gum Spring Library",
+      "Loudoun County Public Library",
+      4.5
+     ],
+     [
+      "Harris Teeter",
+      "Stone Ridge Village Center",
+      4.53
+     ],
+     [
+      "Giant",
+      "South Riding Market Square",
+      4.72
+     ],
+     [
+      "Dulles Landing",
+      "Shopping center",
+      5.21
+     ]
+    ]
+   },
+   {
+    "title": "Schools and Parks",
+    "items": [
+     [
+      "Hovatter Elementary School",
+      "Loudoun County Public Schools",
+      2.65
+     ],
+     [
+      "Lightridge High School",
+      "Loudoun County Public Schools",
+      2.66
+     ],
+     [
+      "Willard Intermediate School",
+      "Loudoun County Public Schools",
+      3.24
+     ],
+     [
+      "Manassas National Battlefield Park",
+      "National Park Service",
+      7.06
+     ],
+     [
+      "Hal and Berni Hanson Regional Park",
+      "Loudoun County park",
+      7.38
+     ],
+     [
+      "Aldie Mill Historic Park",
+      "Little River Turnpike",
+      8.72
+     ]
+    ]
+   }
+  ],
+  "locator_map": {
+   "title": "The Neighborhood",
+   "lede": "The Greens at Willowsford, with the three schools to the north and Stone Ridge to the northeast. The arrows point to everything past the edge of the map.",
+   "center": {
+    "lat": 38.892993,
+    "lng": -77.574737,
+    "label": "26110 Jawaher Pl"
+   },
+   "pins": [
+    {
+     "name": "Hovatter Elementary School",
+     "sub": "Loudoun County Public Schools",
+     "lat": 38.922151,
+     "lng": -77.58041
+    },
+    {
+     "name": "Lightridge High School",
+     "sub": "Loudoun County Public Schools",
+     "lat": 38.921223,
+     "lng": -77.586114
+    },
+    {
+     "name": "Willard Intermediate School",
+     "sub": "Loudoun County Public Schools",
+     "lat": 38.927219,
+     "lng": -77.58944
+    },
+    {
+     "name": "Gum Spring Library",
+     "sub": "Loudoun County Public Library",
+     "lat": 38.937744,
+     "lng": -77.545799
+    },
+    {
+     "name": "Harris Teeter",
+     "sub": "Stone Ridge Village Center",
+     "lat": 38.939311,
+     "lng": -77.549091
+    },
+    {
+     "name": "Dulles South Park &amp; Ride",
+     "sub": "Commuter bus to DC and Tysons",
+     "lat": 38.938516,
+     "lng": -77.549954
+    }
+   ],
+   "arrows": [
+    [
+     57.8,
+     [
+      "Dulles International",
+      "IAD &middot; 10.0 mi"
+     ]
+    ],
+    [
+     30.1,
+     [
+      "Ashburn Metro",
+      "Silver Line &middot; 11.6 mi"
+     ]
+    ],
+    [
+     44.8,
+     [
+      "Dulles Landing",
+      "Shopping center &middot; 5.2 mi"
+     ]
+    ],
+    [
+     154.1,
+     [
+      "Manassas National Battlefield Park",
+      "National Park Service &middot; 7.1 mi"
+     ]
+    ]
+   ]
+  }
+ },
+ "evaluator_notes": "Authenticated Values reflect the home was purchased at a 5% premium in 2017."
+}

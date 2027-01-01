@@ -398,8 +398,8 @@
         "Fairfax County"
       ]
     ],
-    "url": "https://buy6522spring.netlify.app",
-    "deploy_to": "https://buy6522spring.netlify.app",
+    "url": "https://buyspring.netlify.app",
+    "deploy_to": "https://buyspring.netlify.app",
     "list_price": 1100000,
     "status_line": "Coming Soon",
     "contacts": {
@@ -568,5 +568,7 @@
       ]
     }
   },
-  "roadmap_sales_record": true
+  "roadmap_sales_record": true,
+  "exec_summary": true,
+  "story_windows": true
 }

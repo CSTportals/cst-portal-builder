@@ -62,6 +62,8 @@ def comp_grade(p, addr):
     olp = ((c.get("orig_list") or {}).get(addr) or (c.get("list") or {}).get(addr)
            or pin.get("orig_list") or pin.get("list"))
     sale = next((r[5] for r in c.get("rows", []) if r[0] == addr), None) or pin.get("sale")
+    if dom is None and pin.get("closed_in"):
+        dom = 0                             # days to contract not on file: the price alone grades it
     if dom is None or not olp or not sale:
         return None
     return sold_grade(dom, sale, olp)
@@ -102,6 +104,20 @@ def list_grade(status, dom):
     return 1
 
 
+def sheet_value(c):
+    """Our customary value of a home still for sale, from the pricing worksheet, or None.
+    Casey, 29 Dec 2026: "I have what we consider customary value of listings sitting on the market. On the
+    active homes map list the list price/our customary value"; "just roadmap"; "and update builder".
+    On every worksheet row that is not one of the main comps the Sales Price column holds that value and
+    the Customary column its gap from the list price. Both go on the competition row ("cst_value",
+    "cst_gap"); when they do not add up to the list price the sheet is laid out some other way and the
+    list price stands alone. Actives only, and never on the Buyer Portal."""
+    v, g, lp = c.get("cst_value"), c.get("cst_gap"), c.get("list")
+    if c.get("status") != "Active" or not (v and lp) or g is None:
+        return None
+    return v if abs(abs(lp - v) - abs(g)) <= 1 else None
+
+
 def _k(x):
     k = int(abs(x) / 1000 + 0.5)
     return ("+" if x > 0 else "&minus;" if x < 0 else "") + f"${k:,}K"
@@ -139,7 +155,14 @@ def _map(p, mid, title, items, kind):
         # home to this one's value is the reading Casey corrected. Without its
         # own Customary the pin shows the price alone.
         own = a.get("customary")
-        if not own and kind != "sold":
+        ours = None
+        if kind != "sold":
+            ours = sheet_value(next((c for c in p.get("competition") or [] if c.get("address") == a["address"]
+                                     and c.get("list") == price), {}))
+        if ours:
+            own = None
+            a["_ours"] = True
+        if not own and not ours and kind != "sold":
             # Casey, 7 Nov 2026: every active / under-contract home priced with
             # the CST Pricing Model (pricing_model.py run). Thin sets (<3 comps)
             # stay off the map.
@@ -170,7 +193,12 @@ def _map(p, mid, title, items, kind):
                     if c.get("address") == a["address"] and c.get("dom") is not None:
                         a["dom"] = c["dom"]
             if a.get("dom") is not None:
-                vs = f'<br>{a["dom"]} day{"s" if a["dom"] != 1 else ""} on market' + vs
+                # Casey, 17 Dec 2026 (1926 Hull): "Add % of assessment to dom"
+                # -- list price over the home's assessment, beside its DOM.
+                _asm = a.get("assessment") or next((c.get("assessment") for c in p.get("competition") or []
+                                                    if c.get("address") == a["address"] and c.get("assessment")), None)
+                _oa = f' &middot; {price / _asm * 100:.0f}% of assessment' if (_asm and price) else ""
+                vs = f'<br>{a["dom"]} day{"s" if a["dom"] != 1 else ""} on market{_oa}' + vs
                 g = list_grade(st, a["dom"])
                 a["_grade"] = g
                 col = SOLD_GRADE[g][1]
@@ -185,6 +213,13 @@ def _map(p, mid, title, items, kind):
             _w = "original list" if a.get("orig_list") else "list"
             vs = (f'<br>{a["dom"]} day{"s" if a["dom"] != 1 else ""} &middot; '
                   f'{price / _base * 100:.1f}% of {_w} ${_base:,}') + vs
+        elif kind == "sold" and a.get("closed_in") and _base:
+            # days to contract not on file: listing-to-closing days, said as such, and the color the price alone gives
+            g = sold_grade(0, price, _base)
+            a["_grade"] = g
+            col = SOLD_GRADE[g][1]
+            vs = (f'<br>Closed {a["closed_in"]} days after listing &middot; '
+                  f'{price / _base * 100:.1f}% of {"original list" if a.get("orig_list") else "list"} ${_base:,}') + vs
         # Casey, 27 Nov 2026: size and age on each listed home.
         if kind != "sold":
             _c = next((c for c in p.get("competition") or [] if c.get("address") == a["address"]), {})
@@ -196,7 +231,7 @@ def _map(p, mid, title, items, kind):
         else:
             _xk = ""
         pins.append({"lat": a["lat"], "lng": a["lng"], "n": i + 1, "c": col, "x": _xk,
-                     "t": f'<b>{a["address"]}</b><br>{(LIST_WORD if kind != "sold" else SHORT).get(st, st)} &middot; ${price:,}{vs}',
+                     "t": f'<b>{a["address"]}</b><br>{(LIST_WORD if kind != "sold" else SHORT).get(st, st)} &middot; ${price:,}{f" / ${ours:,}" if ours else ""}{vs}',
                      "dir": a.get("dir", ["right", "left", "top", "bottom"][i % 4]),
                      "off": a.get("off")})
     seen = []
@@ -220,11 +255,13 @@ def _map(p, mid, title, items, kind):
     _slug = (p.get("market") or {}).get("slug")
     _mss_foot = (f'<p class="rmm-mss"><a href="https://cstmarketupdate.netlify.app/{_slug}.html" '
                  'target="_blank" rel="noopener">Full Market Snapshot &rarr;</a></p>') if _slug else ""
+    import state_market
+    _now = state_market.now_lines(p) if kind != "sold" else ""
     data = {"s": [lat, lng], "sl": p["address"], "sv": f"Customary Value ${cv:,}", "pins": pins,
             "sdir": mm.get("subject_dir_solds" if kind == "sold" else "subject_dir", "left")}
-    return f"""<div class="rmm"><div class="rmm-h">{title}</div>
+    return f"""<div class="rmm"><div class="rmm-h">{title}</div>{_now}
 <div style="position:relative;"><div class="rmm-map" id="{mid}"></div>{_compass.html(p.get("facing"), 62)}</div>
-<div class="rmm-leg"><span><i style="background:#221C14"></i>Subject</span>{legend}<span class="rmm-note">{"Sale price" if kind == "sold" else "List price"}{" &middot; over or under each home&rsquo;s own Customary Value" if any(a.get("customary") for a in items) else ""}</span></div>
+<div class="rmm-leg"><span><i style="background:#221C14"></i>Subject</span>{legend}<span class="rmm-note">{"Sale price" if kind == "sold" else "List price / CST customary value" if any(a.get("_ours") for a in items) else "List price"}{" &middot; over or under each home&rsquo;s own Customary Value" if any(a.get("customary") for a in items) else ""}</span></div>
 <ol class="rmm-key">{key}</ol>{_mss_foot}</div>
 <script>window.addEventListener('load',function(){{var D={json.dumps(data)};
 if(!window.L||!document.getElementById('{mid}'))return;

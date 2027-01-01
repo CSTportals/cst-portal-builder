@@ -17,6 +17,7 @@ reported at the end, the same discipline the seller pipeline uses.
 """
 
 import json
+import market_freeze
 import re
 import shutil
 import sys
@@ -129,9 +130,11 @@ img{max-width:100%;}
 .hero{position:relative; min-height:520px; display:flex; align-items:flex-end; overflow:hidden;}
 .hero.noshot{min-height:0;}  /* Casey, 20 Nov 2026: compact hero with no photo */
 .hero.noshot .hero-inner{padding:44px 0 34px;}
+.hero.noshot,.hero.noshot .hero-shade{background:#142736;}
 .hero > img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover;}
 .hero-shade{position:absolute; inset:0;
   background:linear-gradient(to bottom, rgba(12,10,6,.45) 0%, rgba(12,10,6,.10) 38%, rgba(12,10,6,.80) 100%);}
+.hero.noshot .hero-shade{background:#142736;}
 .hero-inner{position:relative; z-index:2; width:100%; padding:40px 0 34px; text-align:center;}
 .hero-inner img.seal{width:66px; display:block; margin:0 auto 12px;
   filter:drop-shadow(0 2px 8px rgba(0,0,0,.6));}
@@ -1146,6 +1149,10 @@ def lot_map_pending(b, addr, p=None):
     note = ((f"Lot size {int(round(float(lot_sf))):,} square feet on file. " if lot_sf else "")
             + "Lot lines will be drawn in once the parcel outline is on file; "
               "the recorded plat is the official boundary.")
+    # A condo has no lot of its own, so no lot lines are promised (13639
+    # Orchard, 21 Dec 2026).
+    if "condo" in str((p or {}).get("property_type", "")).lower():
+        note = "A condominium: the building and its grounds are shared common property."
     D = _j.dumps({"c": [lat, lng], "label": addr})
     return (
         '<section class="lotsec"><div class="wrap"><h2 class="st">The Lot</h2>'
@@ -1244,6 +1251,8 @@ def lot_map(b, addr):
         '<section class="lotsec"><div class="wrap">'
         '<h2 class="st">The Lot</h2>'
         '<p class="ss">The property from above, with the lot lines drawn in gold.</p>'
+        # Casey, 22 Dec 2026 (410 John Marshall): the lot's own facts under it.
+        + (f'<p class="lot-set">{lot["setting"]}</p>' if lot.get("setting") else "") +
         '<div class="lot-tabs" role="tablist">'
         + "".join(f'<button type="button" role="tab" data-v="{k}"{" class=on" if i == 0 else ""}>{t}</button>'
                   for i, (k, t) in enumerate(tabs)) +
@@ -1259,6 +1268,7 @@ def lot_map(b, addr):
         'border:1px solid #D9CBA6;box-shadow:0 10px 28px rgba(31,42,68,.12)}'
         '.lotsec .lot-map{height:520px;display:none}.lotsec .lot-map.on{display:block}'
         '.lotsec .lot-note{text-align:center;font-size:13.5px;color:#71695A;font-style:italic;margin:12px auto 0;max-width:760px}'
+        '.lotsec .lot-set{text-align:center;font-size:16px;line-height:1.6;margin:0 auto 18px;max-width:760px}'
         '.lotsec .lot-lbl{background:#1F2A44;color:#E8C77A;border:0;font:700 13px Georgia,serif;padding:4px 9px;border-radius:4px;box-shadow:none}'
         '.lotsec .lot-dim{background:#fff;color:#1F2A44;border:1px solid #8A6A2E;font:700 13px Georgia,serif;padding:2px 7px;border-radius:4px;box-shadow:none}'
         '.lotsec .lot-lbl:before,.lotsec .lot-dim:before{display:none}'
@@ -1275,7 +1285,10 @@ def lot_map(b, addr):
         'REF="https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}",'
         'ATT="Imagery &copy; Esri, Maxar, Earthstar Geographics";\n'
         'function t(u,a){return L.tileLayer(u,{maxZoom:21,maxNativeZoom:19,attribution:a||""});}\n'
-        'var V={a:{layers:function(){return[t(IMG,ATT)]},fit:true},'
+        # Casey, 18 Dec 2026 (Sample): "use this zoom" -- a lot can set the
+        # satellite view's zoom ("zoom" on the lot) instead of fitting the lines.
+        'var Z=' + (str(float(lot["zoom"])) if lot.get("zoom") else "0") + ';\n'
+        'var V={a:{layers:function(){return[t(IMG,ATT)]},fit:!Z,zoom:Z||undefined},'
         'b:{layers:function(){return[t(IMG,ATT),t(ROADS),t(REF)]},zoom:18},'
         'c:{layers:function(){return[t(IMG,ATT),t(ROADS)]},zoom:17},'
         'd:{layers:function(){return[L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:21,maxNativeZoom:19,'
@@ -1288,8 +1301,13 @@ def lot_map(b, addr):
         ' if(dim)D.sides.forEach(function(s){L.tooltip({permanent:true,direction:"center",className:"lot-dim"})'
         '.setLatLng([s[0],s[1]]).setContent(s[2]+" ft").addTo(m);});\n'
         ' L.control.scale({imperial:true,metric:false}).addTo(m);\n'
-        ' if(v.fit)m.fitBounds(D.lot,{padding:[60,60]});else m.setView(L.polygon(D.lot).getBounds().getCenter(),v.zoom);\n'
-        ' made[k]=m;}\n'
+        ' function home(){if(v.fit)m.fitBounds(D.lot,{padding:[60,60]});else m.setView(L.polygon(D.lot).getBounds().getCenter(),v.zoom);}\n'
+        ' home();m._home=home;made[k]=m;}\n'
+        # A fixed zoom set while the Lot Filter is folded shut is set on an
+        # empty box; re-center once the fold opens.
+        'if(Z)document.querySelectorAll("details").forEach(function(d){if(!d.querySelector(".lot-tabs"))return;'
+        'd.addEventListener("toggle",function(){if(!d.open)return;Object.keys(made).forEach(function(k){'
+        'made[k].invalidateSize();made[k]._home();});});});\n'
         'var bt=document.querySelectorAll(".lot-tabs button");\n'
         'bt.forEach(function(b){b.addEventListener("click",function(){var k=b.dataset.v;\n'
         ' bt.forEach(function(x){x.classList.toggle("on",x===b)});\n'
@@ -1659,7 +1677,7 @@ def market_update_section(p, b, out):
         # built but hands nothing back, because the city report is the better
         # read. The dashboard then comes from that report's cached figures.
         slug = (p.get("market") or {}).get("slug")
-        cf = HERE / "market_cache.json"
+        cf = market_freeze.src("market_cache.json")
         if slug and cf.exists():
             c = (json.loads(cf.read_text()).get(slug, {}) or {}).get(
                 "conditions") or {}
@@ -1900,6 +1918,8 @@ def values_section(p, b):
             _claim = f"above the authenticated Premium Value of {premium_display}"
         foot = (f'<p class="value-foot">Offered at {money(_lp)} '
                 f'&mdash; {_claim}.</p>')
+        if b.get("price_only"):   # the price with no comparison to the values
+            foot = f'<p class="value-foot">Offered at {money(_lp)}.</p>'
 
     lede = ("Every valuation is developed by the CST Pricing Team from qualified "
             "comparable sales &mdash; not generated by an online estimate." if table else
@@ -2265,7 +2285,7 @@ def build(p, out):
         if not (_bpr(p) or b.get("finished")) and _own.rstrip("/") != _ex.rstrip("/"):
             wip_bar = ('<div style="background:#1F2A44;color:#F3EBD8;text-align:center;padding:12px 16px;'
                        'font:15px/1.45 Georgia,serif;border-bottom:3px solid #B8902F">'
-                       f'This {_wip_name} is under construction waiting for photos and features. '   # Casey, 26 Nov 2026
+                       f'This {_wip_name} is under construction waiting for photos{"" if any("Updates" in h for h in (b.get("features") if isinstance(b.get("features"), dict) else {})) else " and features"}. '   # Casey, 26 Nov 2026
                        f'<a href="{_ex}" target="_blank" rel="noopener" style="color:#E8C77A;font-weight:700;'
                        'text-decoration:underline;text-underline-offset:3px;white-space:nowrap">'
                        f'{_wip_link} &rarr;</a></div>')
@@ -2515,7 +2535,9 @@ def build(p, out):
     # "Maps under the comps".
     locmap_top, locmap_low = (locmap, "") if mktmap else ("", locmap)
     lotmap = lot_map(b, b.get("display_address") or p["address"])
-    if not lotmap:
+    # "lot": {"omit": "<why>"}: a sample home has no parcel, so no lot section
+    # (never a picture of a real lot under a made-up address).
+    if not lotmap and not (b.get("lot") or {}).get("omit"):
         lotmap = lot_map_pending(b, b.get("display_address") or p["address"], p)
         if lotmap:
             note("The Lot: no parcel outline on file -- showing the aerial and lot size; add buyer_portal.lot.polygon.")
@@ -2670,7 +2692,9 @@ def build(p, out):
         # copy in the seller site, not the CST MSS site.
         _slug = (p.get("market") or {}).get("slug")
         _root = (p.get("portal_url") or "").rstrip("/")
-        if _slug and _root:
+        # Casey, 17 Dec 2026: only when the property keeps a local copy
+        # ("mss_local"); otherwise the links stay on cstmarketupdate.
+        if _slug and _root and p.get("mss_local"):
             html = _pl._MSS_LINK.sub(f"{_root}/{_slug}.html", html)
         _pl.copy_assets(out, p["private_label"])
         for _l in _pl.leftovers(html)[:3]:
@@ -2699,6 +2723,7 @@ def main():
     _cm = p.get("comps") or {}
     _cm["summary"] = [r for r in (_cm.get("summary") or [])
                       if not re.match(r"(Pending|Active|Withdrawn|Expired|Coming Soon)\b", str(r[0]))]
+    market_freeze.activate(p)
     import private_label as _plr; _plr.resolve(p)
     # The same hand-set values the seller portal reads, so the two portals
     # can never disagree about a price or a link.
@@ -2861,6 +2886,44 @@ if __name__ == "__main__":
                 print(f"  Town home MSS: links pointed at {_th.TH_SITE} in {len(set(_fx))} file(s)")
     except Exception as _e:
         print("  Town home MSS: skipped --", _e)
+
+    # Casey, 21 Dec 2026: "Buyer Portal | Buyer Summary" switch, the summary
+    # printed over the Buyer Report PDF (buyer_summary.py).
+    try:
+        import json as _j, buyer_summary as _bs
+        _a = [x for x in sys.argv[1:] if x.endswith(".json")]
+        if _a:
+            _pp = _j.loads(Path(_a[0]).read_text())
+            _d = _bs.apply(_pp, HERE / "output" / f"{_pp['prefix']}_Buyer")
+            if _d:
+                print(f"  Buyer Summary: {', '.join(_d)}")
+    except Exception as _e:
+        print("  !! Buyer Summary skipped --", _e)
+
+    # Pages and the report copied from the Roadmap site carry its CC and
+    # "Email from Roadmap" subject; the Buyer Portal keeps plain links.
+    try:
+        import json as _j, roadmap_email as _re
+        _a = [x for x in sys.argv[1:] if x.endswith(".json")]
+        if _a:
+            _pp = _j.loads(Path(_a[0]).read_text())
+            _n = _re.apply_dir(HERE / "output" / f"{_pp['prefix']}_Buyer", undo=True)
+            print(f"  Buyer Portal email links: {_n} link(s) set")
+            import agent_links as _al
+            _n = _al.apply_buyer(_pp, HERE / "output" / f"{_pp['prefix']}_Buyer")
+            if _n:
+                print(f"  CST links taken out of {len(_n)} Buyer Portal file(s)")
+            # The Buyer Summary step above reprints the Roadmap site's copy of
+            # the Buyer Report, so that folder is set again.
+            _sd = HERE / "output" / _pp["prefix"]
+            if _sd.exists():
+                _re.apply_dir(_sd)
+                # It also puts the Buyer Portal preview back on the Roadmap,
+                # with its link to the Sample, so another agent's is cleaned again.
+                import agent_links as _al
+                _al.apply(_pp, _sd)
+    except Exception as _e:
+        print("  !! Buyer Portal email links skipped --", _e)
 
     # Casey, 26 Nov 2026: every home is saved to GitHub after each build.
     try:

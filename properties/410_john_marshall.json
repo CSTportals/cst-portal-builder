@@ -1,0 +1,821 @@
+{
+ "address": "410 John Marshall Dr NE",
+ "city": "Vienna",
+ "state": "Virginia",
+ "state_abbr": "VA",
+ "zip": "22180",
+ "county": "Town of Vienna, Fairfax County",
+ "congestion_fees": true,
+ "prefix": "410_John_Marshall",
+ "listing_url": "410JohnMarshall.com",
+ "portal_url": "https://410johnmarshall.netlify.app",
+ "include_tracker": true,
+ "listing_status": "new",
+ "new_construction": true,
+ "property_type": "single family",
+ "asset_dir": "assets/410_John_Marshall",
+ "hero_photo": "410_John_Marshall_front.jpg",
+ "photos": [
+  "410_John_Marshall_front.jpg",
+  "410_John_Marshall_kitchen.jpg",
+  "410_John_Marshall_family.jpg",
+  "410_John_Marshall_living.jpg",
+  "410_John_Marshall_dining.jpg",
+  "410_John_Marshall_recreation.jpg"
+ ],
+ "subject": {
+  "built": 2024,
+  "sf": 4526,
+  "lot": 12948,
+  "assessment": 2236080,
+  "assessment_year": 2024
+ },
+ "prior_sale": {
+  "list": 2499000,
+  "sold": 2450000,
+  "contract": "2025-01-18",
+  "closed": "2025-02-28",
+  "dom": 66,
+  "builder": "Monarch Homes"
+ },
+ "schools": {
+  "elementary": "Wolftrap Elementary School",
+  "middle": "Kilmer Middle School",
+  "high": "Madison High School"
+ },
+ "schools_source": "MLS sheet VAFX2210390",
+ "local_snapshot": {
+  "skip": true
+ },
+ "story_windows": true,
+ "roadmap_sales_record": true,
+ "roadmap_title": "Gold Standard Seller Roadmap",
+ "exec_summary": {
+  "micro": false,
+  "best_way_example": "Priced in December 2024. This home was listed at $2.499M and sold for $2.45M."
+ },
+ "market_map": {
+  "subject": [
+   38.913955,
+   -77.268888
+  ],
+  "solds": [
+   {
+    "address": "408 Upham Pl NW",
+    "sale": 2469000,
+    "status": "Sold",
+    "lat": 38.903962,
+    "lng": -77.277014
+   },
+   {
+    "address": "424 Yeonas Dr SW",
+    "sale": 2349723,
+    "status": "Sold",
+    "lat": 38.884084,
+    "lng": -77.256938
+   },
+   {
+    "address": "10231 Leesburg Pike",
+    "sale": 2049900,
+    "status": "Sold",
+    "lat": 38.971187,
+    "lng": -77.299341
+   },
+   {
+    "address": "2326 Trott Ave",
+    "sale": 2399900,
+    "status": "Sold",
+    "lat": 38.905555,
+    "lng": -77.29478
+   },
+   {
+    "address": "132 Kingsley Rd SW",
+    "sale": 2250000,
+    "status": "Sold",
+    "lat": 38.889157,
+    "lng": -77.253764
+   },
+   {
+    "address": "903 Ware St SW",
+    "sale": 2149900,
+    "status": "Sold",
+    "lat": 38.888159,
+    "lng": -77.264843
+   },
+   {
+    "address": "2533 Flint Hill Rd",
+    "sale": 2229000,
+    "status": "Sold",
+    "lat": 38.893173,
+    "lng": -77.281073
+   },
+   {
+    "address": "1110 Drake St SW",
+    "sale": 2099000,
+    "status": "Sold",
+    "lat": 38.88314,
+    "lng": -77.256689
+   }
+  ],
+  "listings": [
+   {
+    "address": "9928 Woodrow St",
+    "status": "Pending",
+    "list": 2799900,
+    "dom": 21,
+    "lat": 38.905967,
+    "lng": -77.28875
+   },
+   {
+    "address": "1908 Baton Dr",
+    "status": "Active",
+    "list": 2352350,
+    "dom": 13,
+    "lat": 38.918844,
+    "lng": -77.275958
+   },
+   {
+    "address": "604 Tazewell Rd NW",
+    "status": "Active",
+    "list": 1954500,
+    "dom": 35,
+    "lat": 38.904849,
+    "lng": -77.275509
+   },
+   {
+    "address": "604 Tapawingo Rd SW",
+    "status": "Active",
+    "list": 2250000,
+    "dom": 49,
+    "lat": 38.888338,
+    "lng": -77.265208
+   },
+   {
+    "address": "703 Cottage St SW",
+    "status": "Active",
+    "list": 2795000,
+    "dom": 65,
+    "lat": 38.89484,
+    "lng": -77.260191
+   },
+   {
+    "address": "8615 Acorn Cir",
+    "status": "Active",
+    "list": 2369000,
+    "dom": 74,
+    "lat": 38.884817,
+    "lng": -77.242843
+   },
+   {
+    "address": "2005 Cantata Ct",
+    "status": "Active",
+    "list": 2999888,
+    "dom": 86,
+    "lat": 38.916334,
+    "lng": -77.279021
+   },
+   {
+    "address": "318 Center St N",
+    "status": "Active",
+    "list": 2694900,
+    "dom": 91,
+    "lat": 38.904144,
+    "lng": -77.268652
+   },
+   {
+    "address": "9435 Old Courthouse Rd",
+    "status": "Active",
+    "list": 2449900,
+    "dom": 126,
+    "lat": 38.928468,
+    "lng": -77.270096
+   },
+   {
+    "address": "1022 Hillcrest Dr SW",
+    "status": "Active",
+    "list": 2199000,
+    "dom": 142,
+    "lat": 38.886842,
+    "lng": -77.256612
+   },
+   {
+    "address": "1002 Avery Ct SW",
+    "status": "Active",
+    "list": 2500000,
+    "dom": 195,
+    "lat": 38.885631,
+    "lng": -77.259119
+   },
+   {
+    "address": "1103 Desale St SW",
+    "status": "Active",
+    "list": 1910500,
+    "dom": 211,
+    "lat": 38.887925,
+    "lng": -77.251368
+   }
+  ]
+ },
+ "agent": {
+  "lookup": "Casey Samson",
+  "display": "Casey Samson",
+  "phone": "703-508-2535",
+  "email": "casey@caseysamson.com"
+ },
+ "buyer_portal": {
+  "display_address": "410 John Marshall Dr NE",
+  "facts": [
+   [
+    "2024",
+    "Year built"
+   ],
+   [
+    "6,634",
+    "Finished square feet"
+   ],
+   [
+    "7 / 8",
+    "Bedrooms / baths (6 full, 2 half)"
+   ],
+   [
+    "0.30",
+    "Acres"
+   ]
+  ],
+  "headline": "A Monarch Homes custom home in Ayr Hill Heights, within walking distance of downtown Vienna.",
+  "schools": [
+   "Wolftrap Elementary School",
+   "Kilmer Middle School",
+   "Madison High School"
+  ],
+  "features": {
+   "The Home": [
+    "Custom home by Monarch Homes, built 2024, 6,634 finished square feet on three levels",
+    "7 bedrooms, 6 full and 2 half baths, including a main-level suite with a private deck",
+    "Kitchen with a large island, quartz countertops, GE Monogram appliances and a six-burner gas range with griddle",
+    "Owner&rsquo;s suite with walk-in closets, glass-enclosed shower, freestanding tub and dual vanities",
+    "Upper-level sitting area and laundry room",
+    "Walk-out lower level with 10-foot ceilings, linear gas fireplace and custom wet bar"
+   ],
+   "The Property and the Neighborhood": [
+    "0.30 acre lot in Ayr Hill Heights",
+    "Multi-level Trex Transcend deck and covered front porch",
+    "Two-car front-entry garage",
+    "Wolftrap, Kilmer and Madison schools"
+   ]
+  },
+  "site": "410JohnMarshall.com",
+  "live": true,
+  "status_line": "Sold",
+  "sold_for": 2450000,
+  "list_price": 2499000,
+  "contacts": {
+   "names": "Casey Samson",
+   "team": "The Casey Samson Team &middot; Samson Properties",
+   "lines": [
+    [
+     "Casey Samson",
+     "703-508-2535",
+     "Casey@caseysamson.com"
+    ]
+   ],
+   "office": "Samson Properties &middot; Northern Virginia"
+  },
+  "pricing_pdf": "410_John_Marshall_Buyer_Report.pdf",
+  "highlights": [
+   "Built 2024 by Monarch Homes",
+   "7 BR / 6 full, 2 half BA on 0.30 acre",
+   "6,634 finished sq ft"
+  ],
+  "feature_headlines": [
+   {
+    "head": "Custom Home by Monarch Homes",
+    "sub": [
+     "Built 2024, 6,634 finished square feet on three levels",
+     "Hardwood floors and 9-foot ceilings on the main level"
+    ]
+   },
+   {
+    "head": "The Kitchen",
+    "sub": [
+     "Large island with bar seating and quartz countertops",
+     "GE Monogram appliances, six-burner gas range with griddle"
+    ]
+   },
+   {
+    "head": "Seven Bedrooms, a Suite on Every Level",
+    "sub": [
+     "Owner&rsquo;s suite with freestanding tub and glass-enclosed shower",
+     "Main-level suite with a private deck"
+    ]
+   },
+   {
+    "head": "Walk-Out Lower Level and Deck",
+    "sub": [
+     "10-foot ceilings, linear gas fireplace, custom wet bar",
+     "Multi-level Trex Transcend deck and landscaped yard"
+    ]
+   }
+  ],
+  "deploy_to": "https://buy410johnmarshall.netlify.app",
+  "url": "https://buy410johnmarshall.netlify.app",
+  "amenities": [
+   {
+    "title": "Getting Around",
+    "items": [
+     [
+      "Vienna Metro",
+      "Orange Line terminus",
+      3.27
+     ]
+    ]
+   },
+   {
+    "title": "Every Day",
+    "items": [
+     [
+      "W&amp;OD Trail",
+      "Trail access at Mill St NE",
+      "12 min walk"
+     ],
+     [
+      "Vienna Town Green",
+      "Concerts, markets, Viva Vienna",
+      1.04
+     ],
+     [
+      "Giant Food",
+      "359 Maple Ave E",
+      1.08
+     ],
+     [
+      "Vienna Community Center",
+      "Courts, classes, town events",
+      1.33
+     ]
+    ]
+   },
+   {
+    "title": "Schools and Parks",
+    "items": [
+     [
+      "Wolftrap Elementary School",
+      "Fairfax County Public Schools",
+      "7 min walk"
+     ],
+     [
+      "Glyndon Park",
+      "Ballfields, tennis and playground",
+      "11 min walk"
+     ],
+     [
+      "James Madison High School",
+      "Fairfax County Public Schools",
+      1.75
+     ],
+     [
+      "Kilmer Middle School",
+      "Fairfax County Public Schools",
+      3.18
+     ]
+    ]
+   }
+  ],
+  "amenities_lede": "The schools are close, the trail is closer, and downtown Vienna is a walk rather than a drive.",
+  "locator_map": {
+   "title": "The Neighborhood",
+   "lede": "Wolftrap Elementary is a few streets away and the W&amp;OD Trail is a short walk south; downtown Vienna, the Town Green and Maple Avenue sit just beyond it. The arrows point to everything past the edge of the map.",
+   "center": {
+    "lat": 38.913955,
+    "lng": -77.268888,
+    "label": "410 John Marshall Dr NE"
+   },
+   "pins": [
+    {
+     "name": "Wolftrap Elementary School",
+     "sub": "Fairfax County Public Schools",
+     "lat": 38.9175151,
+     "lng": -77.2663853
+    },
+    {
+     "name": "Glyndon Park",
+     "sub": "Ballfields, tennis and playground",
+     "lat": 38.90885,
+     "lng": -77.2635884
+    },
+    {
+     "name": "Kilmer Middle School",
+     "sub": "Fairfax County Public Schools",
+     "lat": 38.9041263,
+     "lng": -77.225247
+    },
+    {
+     "name": "James Madison High School",
+     "sub": "Fairfax County Public Schools",
+     "lat": 38.8961219,
+     "lng": -77.2788162
+    },
+    {
+     "name": "W&amp;OD Trail",
+     "sub": "Trail access at Mill St NE",
+     "lat": 38.9076431,
+     "lng": -77.270593
+    },
+    {
+     "name": "Vienna Town Green",
+     "sub": "Concerts, markets, Viva Vienna",
+     "lat": 38.902941,
+     "lng": -77.2641239
+    },
+    {
+     "name": "Giant Food",
+     "sub": "359 Maple Ave E",
+     "lat": 38.9053633,
+     "lng": -77.2580414
+    },
+    {
+     "name": "Vienna Community Center",
+     "sub": "Courts, classes, town events",
+     "lat": 38.9008267,
+     "lng": -77.2603307
+    },
+    {
+     "name": "Vienna Metro",
+     "sub": "Orange Line terminus",
+     "lat": 38.877579,
+     "lng": -77.272461
+    }
+   ],
+   "arrows": [
+    [
+     132.6,
+     [
+      "Dunn Loring Metro",
+      "Orange Line &middot; 9 min"
+     ]
+    ],
+    [
+     191.3,
+     [
+      "Nottoway Park",
+      "Fairfax County park &middot; 6 min"
+     ]
+    ]
+   ]
+  },
+  "gallery": [
+   [
+    "410_John_Marshall_kitchen.jpg",
+    "The kitchen, with a large island and quartz countertops"
+   ],
+   [
+    "410_John_Marshall_family.jpg",
+    "The family room and its fireplace"
+   ],
+   [
+    "410_John_Marshall_living.jpg",
+    "The living room, off the front porch"
+   ],
+   [
+    "410_John_Marshall_dining.jpg",
+    "The dining room"
+   ],
+   [
+    "410_John_Marshall_recreation.jpg",
+    "The walk-out lower level, with fireplace and custom wet bar"
+   ]
+  ],
+  "lot": {
+   "pin": "0382 03 0011A",
+   "area_sf": 12948,
+   "zoom": 18.75,
+   "source": "Fairfax County GIS parcels (22 Dec 2026); size per the assessor on MLS VAFX2210390",
+   "polygon": [
+    [
+     38.9138988,
+     -77.2686011
+    ],
+    [
+     38.9138817,
+     -77.2686264
+    ],
+    [
+     38.9138643,
+     -77.2686513
+    ],
+    [
+     38.9138467,
+     -77.268676
+    ],
+    [
+     38.9138288,
+     -77.2687003
+    ],
+    [
+     38.9138106,
+     -77.2687243
+    ],
+    [
+     38.9137922,
+     -77.268748
+    ],
+    [
+     38.9137735,
+     -77.2687713
+    ],
+    [
+     38.9137546,
+     -77.2687943
+    ],
+    [
+     38.9137354,
+     -77.2688169
+    ],
+    [
+     38.9137326,
+     -77.2688201
+    ],
+    [
+     38.913998,
+     -77.2691864
+    ],
+    [
+     38.9140026,
+     -77.2691807
+    ],
+    [
+     38.9141562,
+     -77.2689873
+    ],
+    [
+     38.9141914,
+     -77.2689429
+    ]
+   ],
+   "setting": "0.30 acre in Ayr Hill Heights, within walking distance of downtown Vienna. Mature evergreens frame the covered front porch for privacy, and the landscaped backyard has a multi-level Trex Transcend deck. The driveway holds four cars, with two more in the garage."
+  }
+ },
+ "report_date": "Pricing as of December 1, 2024",
+ "values": {
+  "dated": 2065550,
+  "customary": 2295056,
+  "customary_list": null,
+  "premium": 2455710,
+  "upgrades": 0,
+  "preview_override": 2650000,
+  "coming_soon_override": 2500000,
+  "fallback_override": 2399000,
+  "deep_override": 2399000,
+  "worksheet_note": "Customary and Premium from Casey's New Home Market Snapshot, Vienna, 4,526 SF, December 1, 2024 (Value Based on Sales). Dated is not on it: standard 90% of Customary. Ladder from Casey, 22 Dec 2026: Preview $2.65M, Coming Soon $2.5M, Fall Back $2.399M; no 0 Showings price given, so Fall Back is the floor.",
+  "price_floor": 2399000
+ },
+ "comps": {
+  "rows": [
+   [
+    "408 Upham Pl NW",
+    "New",
+    4500,
+    15039,
+    null,
+    2469000
+   ],
+   [
+    "424 Yeonas Dr SW",
+    "New",
+    4646,
+    11744,
+    null,
+    2349723
+   ],
+   [
+    "10231 Leesburg Pike",
+    "New",
+    4823,
+    109680,
+    null,
+    2049900
+   ],
+   [
+    "2326 Trott Ave",
+    "New",
+    4565,
+    21780,
+    null,
+    2399900
+   ],
+   [
+    "132 Kingsley Rd SW",
+    "New",
+    4020,
+    10066,
+    null,
+    2250000
+   ],
+   [
+    "903 Ware St SW",
+    "New",
+    4005,
+    10330,
+    null,
+    2149900
+   ],
+   [
+    "2533 Flint Hill Rd",
+    "New",
+    4310,
+    22635,
+    null,
+    2229000
+   ],
+   [
+    "1110 Drake St SW",
+    "New",
+    4016,
+    11945,
+    null,
+    2099000
+   ]
+  ],
+  "summary": [
+   [
+    "New Homes Sold Average",
+    "New",
+    4361,
+    26652,
+    null,
+    2249553
+   ]
+  ],
+  "dom": {
+   "408 Upham Pl NW": 2,
+   "424 Yeonas Dr SW": 43,
+   "10231 Leesburg Pike": 3,
+   "2326 Trott Ave": 197,
+   "132 Kingsley Rd SW": 6,
+   "903 Ware St SW": 71,
+   "2533 Flint Hill Rd": 15,
+   "1110 Drake St SW": 62
+  },
+  "customary": {
+   "408 Upham Pl NW": 2289664,
+   "424 Yeonas Dr SW": 2319942,
+   "10231 Leesburg Pike": 2356648,
+   "2326 Trott Ave": 2303144,
+   "132 Kingsley Rd SW": 2190122,
+   "903 Ware St SW": 2187011,
+   "2533 Flint Hill Rd": 2250262,
+   "1110 Drake St SW": 2189293
+  },
+  "subject_value": 2295056,
+  "list": {}
+ },
+ "competition": [
+  {
+   "status": "Pending",
+   "address": "9928 Woodrow St",
+   "dom": 21,
+   "built": null,
+   "sf": 5324,
+   "lot": null,
+   "assessment": null,
+   "list": 2799900,
+   "from": "mss"
+  },
+  {
+   "status": "Active",
+   "address": "1908 Baton Dr",
+   "dom": 13,
+   "built": null,
+   "sf": 4937,
+   "lot": null,
+   "assessment": null,
+   "list": 2352350,
+   "from": "mss"
+  },
+  {
+   "status": "Active",
+   "address": "604 Tazewell Rd NW",
+   "dom": 35,
+   "built": null,
+   "sf": 3339,
+   "lot": null,
+   "assessment": null,
+   "list": 1954500,
+   "from": "mss"
+  },
+  {
+   "status": "Active",
+   "address": "604 Tapawingo Rd SW",
+   "dom": 49,
+   "built": null,
+   "sf": 3651,
+   "lot": null,
+   "assessment": null,
+   "list": 2250000,
+   "from": "mss"
+  },
+  {
+   "status": "Active",
+   "address": "703 Cottage St SW",
+   "dom": 65,
+   "built": null,
+   "sf": 6347,
+   "lot": null,
+   "assessment": null,
+   "list": 2795000,
+   "from": "mss"
+  },
+  {
+   "status": "Active",
+   "address": "8615 Acorn Cir",
+   "dom": 74,
+   "built": null,
+   "sf": 4942,
+   "lot": null,
+   "assessment": null,
+   "list": 2369000,
+   "from": "mss"
+  },
+  {
+   "status": "Active",
+   "address": "2005 Cantata Ct",
+   "dom": 86,
+   "built": null,
+   "sf": 5649,
+   "lot": null,
+   "assessment": null,
+   "list": 2999888,
+   "from": "mss"
+  },
+  {
+   "status": "Active",
+   "address": "318 Center St N",
+   "dom": 91,
+   "built": null,
+   "sf": 5222,
+   "lot": null,
+   "assessment": null,
+   "list": 2694900,
+   "from": "mss"
+  },
+  {
+   "status": "Active",
+   "address": "9435 Old Courthouse Rd",
+   "dom": 126,
+   "built": null,
+   "sf": 4248,
+   "lot": null,
+   "assessment": null,
+   "list": 2449900,
+   "from": "mss"
+  },
+  {
+   "status": "Active",
+   "address": "1022 Hillcrest Dr SW",
+   "dom": 142,
+   "built": null,
+   "sf": 4043,
+   "lot": null,
+   "assessment": null,
+   "list": 2199000,
+   "from": "mss"
+  },
+  {
+   "status": "Active",
+   "address": "1002 Avery Ct SW",
+   "dom": 195,
+   "built": null,
+   "sf": 4020,
+   "lot": null,
+   "assessment": null,
+   "list": 2500000,
+   "from": "mss"
+  },
+  {
+   "status": "Active",
+   "address": "1103 Desale St SW",
+   "dom": 211,
+   "built": null,
+   "sf": 3391,
+   "lot": null,
+   "assessment": null,
+   "list": 1910500,
+   "from": "mss"
+  }
+ ],
+ "notes": [],
+ "market": {
+  "name": "Vienna New Homes Market",
+  "slug": "Vienna_New_Homes_Market_Snapshot",
+  "stats": null,
+  "absorption": null
+ },
+ "sold_under_values": {
+  "listed": 2499000,
+  "sold": 2450000,
+  "note": "Values from the December 1, 2024 pricing"
+ },
+ "buyer_host_url": "https://buy410johnmarshall.netlify.app",
+ "competition_source": "Vienna New Homes Market Snapshot, week of December 16, 2026: the 12 active and pending homes priced closest to $2,500,000",
+ "lot_open": true
+}

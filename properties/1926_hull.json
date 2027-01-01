@@ -1,0 +1,647 @@
+{
+  "address": "1926 Hull Rd",
+  "city": "Vienna",
+  "state": "Virginia",
+  "state_abbr": "VA",
+  "zip": "22182",
+  "county": "Fairfax County",
+  "congestion_fees": false,
+  "report_date": "Thursday, December 17, 2026",
+  "prefix": "1926_Hull",
+  "listing_url": "1926Hull.com",
+  "portal_url": "https://1926hull.netlify.app",
+  "include_tracker": true,
+  "listing_status": "recovery",
+  "story_windows": true,
+  "property_type": "single family",
+  "private_label": "matt_naha",
+  "asset_dir": "assets/1926_Hull",
+  "hero_photo": "1926_Hull_front.jpg",
+  "photos": [
+    "1926_Hull_front.jpg"
+  ],
+  "subject": {
+    "built": 1969,
+    "sf": 3000,
+    "lot": 11797,
+    "assessment": 1300000
+  },
+  "values": {
+    "dated": 1405180,
+    "customary": 1561311,
+    "customary_list": null,
+    "premium": 1686216,
+    "upgrades": 0,
+    "preview_override": 1590371,
+    "coming_soon_override": 1590371,
+    "fallback_override": 1431334,
+    "deep_override": 1381334,
+    "worksheet_note": "CST worksheet dated Thursday, December 17, 2026 (1926 Hull Rd, Vienna), third revision (12:07 PM). Values: Dated $1,405,180, Customary $1,561,311, Premium $1,686,216; subject 3,000 SF, lot 11,797, assessment $1,300,000. New listing line: Preview $1,590,371, Coming Soon $1,590,371, Fall Back $1,431,334, 0 Showings $1,381,334 (no Recovery row). Worksheet % Under contract 50%, Success rate 57% (Roadmap gauges read the Vienna Family MSS). Comp groups: Age & Size (3), Price Range (4), Pending (2), Active (2), Withdrawn (3). Market Snapshot customary for non-closed rows is the Sales Price column (the Customary column there holds the difference). 8205 Westwood Mews Ct lot 0 left blank. 8302 Wolftrap Rd appears twice (Active $1,574,888 and its earlier Cancelled listing $1,599,888). RECOVERY: listed at $1,600,000 (35 DOM, MLS VAFX2346504). Recovery prices kept from Casey's 17 Dec rule: Temp Off $1,500,000, A Few Calls $1,500,000 (the reduced price), No Calls $1,450,000; best-way line get $1.6M, ask $1.5M. The listing says 3,254 above grade (4,135 finished, estimated) after a 2026 addition; tax record 2,115."
+  },
+  "comps": {
+    "rows": [
+      [
+        "1964 Horse Shoe Dr",
+        1994,
+        3234,
+        8991,
+        1358140,
+        1500000
+      ],
+      [
+        "103 Saratoga Way NE",
+        1974,
+        2604,
+        14375,
+        1131120,
+        1326250
+      ],
+      [
+        "8205 Westwood Mews Ct",
+        1996,
+        3482,
+        null,
+        1377000,
+        1307000
+      ],
+      [
+        "8518 Rehoboth Ct",
+        1985,
+        2145,
+        11425,
+        1058270,
+        1226000
+      ]
+    ],
+    "customary": {
+      "1964 Horse Shoe Dr": 1525693,
+      "103 Saratoga Way NE": 1207350,
+      "8205 Westwood Mews Ct": 1562728,
+      "8518 Rehoboth Ct": 1172548
+    },
+    "dom": {
+      "1964 Horse Shoe Dr": 5,
+      "103 Saratoga Way NE": 13,
+      "8205 Westwood Mews Ct": 0,
+      "8518 Rehoboth Ct": 10
+    },
+    "list": {
+      "1964 Horse Shoe Dr": 1500000,
+      "103 Saratoga Way NE": 1399000,
+      "8205 Westwood Mews Ct": 1300000,
+      "8518 Rehoboth Ct": 1260000
+    },
+    "summary": [
+      [
+        "Age &amp; Size &mdash; 3 sales",
+        1979,
+        2356,
+        12836,
+        1077750,
+        1255750
+      ],
+      [
+        "Price Range &mdash; 4 sales",
+        1987,
+        2866,
+        8698,
+        1231133,
+        1339813
+      ],
+      [
+        "Pending &mdash; 2 listings, avg list $1,344,444",
+        1976,
+        3218,
+        13152,
+        1231750,
+        null
+      ],
+      [
+        "Active &mdash; 2 listings, avg list $1,412,444",
+        1986,
+        3373,
+        10617,
+        1294975,
+        null
+      ],
+      [
+        "Withdrawn &mdash; 3 listings, avg list $1,366,629",
+        1987,
+        2456,
+        11209,
+        1091133,
+        null
+      ]
+    ],
+    "summary_ppsf": {
+      "Age &amp; Size &mdash; 3 sales": {
+        "ppsf": 533
+      },
+      "Price Range &mdash; 4 sales": {
+        "ppsf": 467
+      },
+      "Pending &mdash; 2 listings, avg list $1,344,444": {
+        "ppsf": 418
+      },
+      "Active &mdash; 2 listings, avg list $1,412,444": {
+        "ppsf": 419
+      },
+      "Withdrawn &mdash; 3 listings, avg list $1,366,629": {
+        "ppsf": 556
+      }
+    },
+    "subject_value": 1561311,
+    "summary_customary": {
+      "Age &amp; Size &mdash; 3 sales": 1489784,
+      "Price Range &mdash; 4 sales": 1632838,
+      "Pending &mdash; 2 listings, avg list $1,344,444": 1293505,
+      "Active &mdash; 2 listings, avg list $1,412,444": 1436996,
+      "Withdrawn &mdash; 3 listings, avg list $1,366,629": 1433884
+    }
+  },
+  "market": {
+    "name": "Vienna Family Market",
+    "slug": "Vienna_Family_Market_Snapshot",
+    "stats": null,
+    "absorption": null
+  },
+  "competition": [
+    {
+      "status": "Active",
+      "address": "105 Saratoga Way NE",
+      "dom": 15,
+      "built": 1974,
+      "sf": 2946,
+      "lot": 13050,
+      "assessment": 1160890,
+      "list": 1250000
+    },
+    {
+      "status": "Active",
+      "address": "8302 Wolftrap Rd",
+      "dom": 57,
+      "built": 1997,
+      "sf": 3800,
+      "lot": 8184,
+      "assessment": 1429060,
+      "list": 1574888
+    },
+    {
+      "status": "Active Under Contract",
+      "address": "244 Old Courthouse Rd NE",
+      "dom": 72,
+      "built": 1960,
+      "sf": 2535,
+      "lot": 18900,
+      "assessment": 1116470,
+      "list": 1250000
+    },
+    {
+      "status": "Pending",
+      "address": "2206 Central Ave",
+      "dom": 43,
+      "built": 1992,
+      "sf": 3900,
+      "lot": 7403,
+      "assessment": 1347030,
+      "list": 1438888
+    },
+    {
+      "status": "Expired",
+      "address": "7956 Parsons Grove Ct",
+      "dom": 0,
+      "built": 1982,
+      "sf": 2416,
+      "lot": 7874,
+      "assessment": 1044190,
+      "list": 1250000
+    },
+    {
+      "status": "Expired",
+      "address": "2003 Woodford Rd",
+      "dom": 67,
+      "built": 1982,
+      "sf": 1152,
+      "lot": 17570,
+      "assessment": 800150,
+      "list": 1250000
+    },
+    {
+      "status": "Cancelled",
+      "address": "8302 Wolftrap Rd",
+      "dom": 57,
+      "built": 1997,
+      "sf": 3800,
+      "lot": 8184,
+      "assessment": 1429060,
+      "list": 1599888
+    }
+  ],
+  "notes": [],
+  "zillow_compare": true,
+  "agent": {
+    "lookup": "Matt Naha",
+    "display": "Matt Naha",
+    "phone": "202-670-7029",
+    "email": "mattnaha@mattnaha.com"
+  },
+  "market_map": {
+    "subject": [
+      38.911988,
+      -77.233564
+    ],
+    "subject_dir": "bottom",
+    "subject_dir_solds": "bottom",
+    "solds": [
+      {
+        "address": "1964 Horse Shoe Dr",
+        "sale": 1500000,
+        "list": 1500000,
+        "orig_list": 1500000,
+        "dom": 5,
+        "status": "Sold",
+        "lat": 38.911941,
+        "lng": -77.241186
+      },
+      {
+        "address": "103 Saratoga Way NE",
+        "sale": 1326250,
+        "list": 1399000,
+        "orig_list": 1399000,
+        "dom": 13,
+        "status": "Sold",
+        "lat": 38.914758,
+        "lng": -77.241968
+      },
+      {
+        "address": "8205 Westwood Mews Ct",
+        "sale": 1307000,
+        "list": 1300000,
+        "orig_list": 1300000,
+        "dom": 0,
+        "status": "Sold",
+        "lat": 38.905471,
+        "lng": -77.230712
+      },
+      {
+        "address": "8518 Rehoboth Ct",
+        "sale": 1226000,
+        "list": 1260000,
+        "orig_list": 1260000,
+        "dom": 10,
+        "status": "Sold",
+        "lat": 38.906919,
+        "lng": -77.239607
+      }
+    ],
+    "listings": [
+      {
+        "address": "105 Saratoga Way NE",
+        "status": "Active",
+        "list": 1250000,
+        "dom": 15,
+        "customary": 1254853,
+        "lat": 38.914778,
+        "lng": -77.241925
+      },
+      {
+        "address": "8302 Wolftrap Rd",
+        "status": "Active",
+        "list": 1574888,
+        "dom": 57,
+        "customary": 1605921,
+        "lat": 38.905309,
+        "lng": -77.232129
+      },
+      {
+        "address": "244 Old Courthouse Rd NE",
+        "status": "Active Under Contract",
+        "list": 1250000,
+        "dom": 72,
+        "customary": 1102892,
+        "lat": 38.916589,
+        "lng": -77.243441
+      },
+      {
+        "address": "2206 Central Ave",
+        "status": "Pending",
+        "list": 1438888,
+        "dom": 43,
+        "customary": 1522736,
+        "lat": 38.901421,
+        "lng": -77.230744
+      }
+    ]
+  },
+  "buyer_portal": {
+    "live": true,
+    "display_address": "1926 Hull Road",
+    "asset_dir": "assets/1926_Hull/buyer",
+    "hero_photo": "1926_Hull_front.jpg",
+    "pricing_pdf": "1926_Hull_Buyer_Report.pdf",
+    "facts": [
+      [
+        "5",
+        "Bedrooms"
+      ],
+      [
+        "4 / 1",
+        "Full / half baths"
+      ],
+      [
+        "3,000",
+        "Square feet"
+      ],
+      [
+        "1969",
+        "Year built"
+      ],
+      [
+        "2",
+        "Car garage"
+      ],
+      [
+        "0.27",
+        "Acres"
+      ]
+    ],
+    "list_price": 1600000,
+    "status_line": "For Sale",
+    "contacts": {
+      "names": "Matt Naha",
+      "lines": [
+        [
+          "Matt Naha",
+          "202-670-7029",
+          "mattnaha@mattnaha.com"
+        ]
+      ],
+      "office": "Samson Properties",
+      "team": "Samson Properties"
+    },
+    "headline": "A renovated and expanded colonial in Villa Loring &mdash; five bedrooms, a 2026 addition, a private lower-level suite and the Greensboro Silver Line a mile away.",
+    "description": "Renovated and expanded with an addition completed in 2026, this move-in-ready home offers finished living space on three levels, one mile from the Greensboro Silver Line Metro station and minutes from Tysons&rsquo; offices, shopping and dining. The open main level has a family room, dining room and half bath. Upstairs are four bedrooms and three full baths, including two primary suites, plus a bonus play area and a second laundry room. The fully finished lower level has its own rear walk-up entrance, a bedroom, a full bath, a kitchenette and its own laundry. The new two-car garage includes an EV charging station, and the enlarged driveway brings off-street parking to six cars. Set on a 0.27-acre lot in Villa Loring with no HOA.",
+    "feature_headlines": [
+      {
+        "head": "Renovated and Expanded, 2026",
+        "sub": [
+          "Addition completed in 2026",
+          "Move-in ready on three levels",
+          "Open main level with family and dining rooms",
+          "Architectural roof 2022, HVAC 2023"
+        ]
+      },
+      {
+        "head": "Two Primary Suites Upstairs",
+        "sub": [
+          "Four bedrooms and three full baths",
+          "Bonus play area or den",
+          "Second laundry room upstairs"
+        ]
+      },
+      {
+        "head": "Private Lower-Level Suite",
+        "sub": [
+          "Rear walk-up entrance",
+          "Bedroom, full bath and kitchenette",
+          "Its own laundry &mdash; guests, extended stays or an office"
+        ]
+      },
+      {
+        "head": "Villa Loring, a Mile to the Silver Line",
+        "sub": [
+          "0.27-acre lot, no HOA",
+          "Greensboro Metro about a mile away",
+          "Freedom Hill ES, Kilmer MS, Marshall HS",
+          "Minutes to I-495, I-66, the Toll Road and Route 7"
+        ]
+      }
+    ],
+    "features": {
+      "Top Features": [
+        "5 bedrooms, 4 full and 1 half baths",
+        "Two primary suites upstairs",
+        "Open main level with family room",
+        "Separate dining room",
+        "Bonus play area or den upstairs",
+        "Lower-level suite with walk-up entrance",
+        "Lower-level kitchenette and laundry",
+        "Three laundry areas in all",
+        "Front and rear balconies, extended patio",
+        "0.27-acre lot in Villa Loring, no HOA"
+      ],
+      "Updates &amp; Improvements": [
+        "Addition and renovation (2026)",
+        "New two-car garage with EV charger (2026)",
+        "Enlarged driveway, parking for six (2026)",
+        "Luxury vinyl plank flooring (2026)",
+        "Electric water heater (2024)",
+        "High-efficiency furnace (2023)",
+        "16 SEER central AC (2023)",
+        "Architectural shingle roof (2022)",
+        "Double-pane windows",
+        "Crown moldings and built-ins"
+      ]
+    },
+    "schools": [
+      "Freedom Hill Elementary School",
+      "Kilmer Middle School",
+      "Marshall High School"
+    ],
+    "url": "https://buyhull.netlify.app",
+    "deploy_to": "https://buyhull.netlify.app",
+    "locator_map": {
+      "title": "The Neighborhood",
+      "lede": "Villa Loring, between Tysons and the Town of Vienna, with the Greensboro Silver Line station and Tysons Corner a short drive. The arrows point to everything past the edge of the map.",
+      "center": {
+        "lat": 38.911988,
+        "lng": -77.233564,
+        "label": "1926 Hull Rd"
+      },
+      "pins": [
+        {
+          "name": "Greensboro Metro",
+          "sub": "Silver Line",
+          "lat": 38.9211119,
+          "lng": -77.2340047
+        },
+        {
+          "name": "Tysons Corner Center",
+          "sub": "Shopping and dining",
+          "lat": 38.919898,
+          "lng": -77.224453
+        },
+        {
+          "name": "Tysons Galleria",
+          "sub": "Shopping and dining",
+          "lat": 38.924494,
+          "lng": -77.227281
+        },
+        {
+          "name": "Freedom Hill Park",
+          "sub": "Trails and fields",
+          "lat": 38.9162056,
+          "lng": -77.2422257
+        },
+        {
+          "name": "Kilmer Middle School",
+          "sub": "Fairfax County Public Schools",
+          "lat": 38.902662,
+          "lng": -77.225017
+        },
+        {
+          "name": "Marshall High School",
+          "sub": "Fairfax County Public Schools",
+          "lat": 38.907765,
+          "lng": -77.212674
+        }
+      ],
+      "arrows": [
+        [
+          316.2,
+          [
+            "Wolf Trap",
+            "Filene Center &middot; 2.44 mi"
+          ]
+        ],
+        [
+          295.9,
+          [
+            "Reston Town Center",
+            "Shops, dining and events &middot; 7.37 mi"
+          ]
+        ],
+        [
+          283.4,
+          [
+            "Dulles International",
+            "IAD &middot; 12.31 mi"
+          ]
+        ],
+        [
+          111.9,
+          [
+            "Reagan National",
+            "DCA &middot; 11.22 mi"
+          ]
+        ],
+        [
+          95.3,
+          [
+            "Washington, DC",
+            "Downtown &middot; 10.64 mi"
+          ]
+        ]
+      ]
+    },
+    "amenities_lede": "Tysons a few minutes north, the Greensboro Silver Line station about a mile away, and the Town of Vienna just west.",
+    "amenities": [
+      {
+        "title": "Getting Around",
+        "items": [
+          [
+            "Greensboro Metro",
+            "Silver Line",
+            0.63
+          ],
+          [
+            "Dulles International",
+            "IAD",
+            12.31
+          ],
+          [
+            "Reagan National",
+            "DCA",
+            11.22
+          ],
+          [
+            "Washington, DC",
+            "Downtown",
+            10.64
+          ]
+        ]
+      },
+      {
+        "title": "Shopping and Dining",
+        "items": [
+          [
+            "Tysons Corner Center",
+            "Shopping and dining",
+            0.73
+          ],
+          [
+            "Tysons Galleria",
+            "Shopping and dining",
+            0.93
+          ],
+          [
+            "Vienna Town Green",
+            "Concerts, markets, Viva Vienna",
+            1.76
+          ],
+          [
+            "Mosaic District",
+            "Dining, cinema and shops",
+            2.83
+          ]
+        ]
+      },
+      {
+        "title": "Schools and Parks",
+        "items": [
+          [
+            "Freedom Hill Elementary",
+            "Fairfax County Public Schools",
+            0.19
+          ],
+          [
+            "Kilmer Middle School",
+            "Fairfax County Public Schools",
+            0.79
+          ],
+          [
+            "Marshall High School",
+            "Fairfax County Public Schools",
+            1.16
+          ],
+          [
+            "Freedom Hill Park",
+            "Trails and fields",
+            0.55
+          ],
+          [
+            "Wolf Trap",
+            "Filene Center",
+            2.44
+          ]
+        ]
+      }
+    ],
+    "gallery": [
+      [
+        "1926_Hull_front.jpg",
+        "Front of the home at dusk with the new two-car garage"
+      ]
+    ],
+    "lot": {
+      "pin": "0391 10010018B",
+      "area_sf": 11797,
+      "source": "Fairfax County tax record (Tax ID 0391 10010018B, Villa Loring Lot 18-B, Block 1; 0.2708 acres). Parcel outline not yet on file."
+    }
+  },
+  "roadmap_title": "Gold Standard Seller Roadmap",
+  "current_list": 1600000,
+  "days_on_market": 35,
+  "recovery": {
+    "exact": true,
+    "soft_override": 1500000,
+    "hard_override": 1450000,
+    "temp_off_price": 1500000,
+    "best_way": {
+      "get": 1600000,
+      "ask": 1500000
+    }
+  },
+  "listing_agent_name": "Matt",
+  "exec_summary": true
+}

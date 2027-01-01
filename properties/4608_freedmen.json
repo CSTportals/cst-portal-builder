@@ -305,8 +305,8 @@
   "display_address": "4608 Freedmen Ln",
   "asset_dir": "assets/4608_Freedmen/buyer",
   "hero_photo": "4608_Freedmen_front.jpg",
-  "deploy_to": "https://buyfreedmen.netlify.app",
-  "url": "https://buyfreedmen.netlify.app",
+  "deploy_to": "https://buyfreedman.netlify.app",
+  "url": "https://buyfreedman.netlify.app",
   "live": true,
   "status_line": "Coming Soon",
   "headline": "A 2016 Toll Brothers home in Dominion Valley Country Club.",
@@ -537,5 +537,7 @@
    }
   ]
  },
- "meeting": "Saturday at 11"
+ "meeting": "Saturday at 11",
+ "exec_summary": true,
+ "story_windows": true
 }

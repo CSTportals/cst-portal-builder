@@ -470,5 +470,7 @@
   ],
   "utilities_source": "Confirm providers with the seller."
  },
- "roadmap_title": "Gold Standard Seller Roadmap"
+ "roadmap_title": "Gold Standard Seller Roadmap",
+ "exec_summary": true,
+ "story_windows": true
 }

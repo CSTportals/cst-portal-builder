@@ -26,6 +26,7 @@ Design notes:
 """
 
 import argparse
+import market_freeze
 import os
 import json
 import re
@@ -334,7 +335,7 @@ def market_snapshot_url(p):
     slug = (p.get("market") or {}).get("slug")
     # Casey, 1 Dec 2026: private label -- the market page is a branded copy
     # in the agent's seller site (private_label.mss_copy).
-    if slug and p.get("private_label") and (seller_host(p) or p.get("portal_url")):
+    if slug and p.get("private_label") and p.get("mss_local") and (seller_host(p) or p.get("portal_url")):
         return f'{(seller_host(p) or p.get("portal_url")).rstrip("/")}/{slug}.html'
     if not slug:
         note('Market Snapshot card: no "slug" on the market block, so there '
@@ -1720,7 +1721,12 @@ CMI_SCALE = (
 ROADMAP_GAUGES = ("uc_total", "dom", "uc_30")
 
 
-def cmi_dashboard(stats, cond=None, wide=False, shared=True, three=False):
+# Casey, 22 Dec 2026: new homes are "different than normal markets" -- % under
+# contract, DOM and Success Rate, no 30-day read.
+NEW_HOME_GAUGES = ("uc_total", "dom", "success_rate")
+
+
+def cmi_dashboard(stats, cond=None, wide=False, shared=True, three=False, keys=ROADMAP_GAUGES):
     """The whole dashboard: the cards, under their two group headings.
 
     three=True (Roadmap Current Competition): Casey, 22 Nov 2026 -- "only
@@ -1733,8 +1739,8 @@ def cmi_dashboard(stats, cond=None, wide=False, shared=True, three=False):
     """
     seen = [(gauge_key(l), n, l) for n, l in stats]
     if three:
-        pick = {k: (k, n, l) for k, n, l in seen if k in ROADMAP_GAUGES}
-        mine = [pick[k] for k in ROADMAP_GAUGES if k in pick]
+        pick = {k: (k, n, l) for k, n, l in seen if k in keys}
+        mine = [pick[k] for k in keys if k in pick]
         if not mine:
             return ""
         cards = "".join(cmi_card(k, n, l, wide=wide, shared=shared) for k, n, l in mine)
@@ -2097,6 +2103,12 @@ def market_conditions(market, three=False):
     # without a headline, which is the wrong trade: one missing line of prose
     # should not take down a property's whole Roadmap.
     head = c.get("headline") or ""
+    import roadmap_story as _rst
+    _nh = _rst.new_home_market({"market": market})
+    if _nh and _nh["uc"] is not None:
+        # The MSS headline and flag read the 30-day window; new homes don't.
+        flags = ""
+        head = f"{_rst.market_figures({'market': market})[1]['town']} New Homes: {_nh['uc']}% of Homes on the Market Are Under Contract"
     # Casey, 3 Dec 2026: Kingstream reads as "Herndon Family Market" while its
     # figures come from the nearest weekly segment page ("segment_source").
     _src = market.get("segment_source")
@@ -2116,9 +2128,18 @@ def market_conditions(market, three=False):
                             f'<span class="mc-fig">{c["headline_figure"]}</span>', 1)
     # Casey, 15 Oct 2026: the four statistics are now the CST Market
     # Intelligence(TM) dashboard -- "not four ordinary statistic boxes".
-    stats = cmi_dashboard(canonical_stats(market, c), c, three=three)
+    stats = cmi_dashboard(canonical_stats(market, c), c, three=three,
+                          keys=NEW_HOME_GAUGES if _nh else ROADMAP_GAUGES)
     if three:
         stats = stats.replace(CMI_SCALE, "")
+    if _nh:
+        # One gauge per row on a phone: three across run into each other.
+        stats = ('<style>@media screen and (max-width:600px){.nh-gauges .cmi-row'
+                 '{grid-template-columns:1fr !important;}}</style>'
+                 f'<div class="nh-gauges">{stats}</div>')
+    if _nh and _nh["ppsf"]:
+        stats += (f'<p class="mc-ppsf" style="text-align:center;margin:14px 0 0;">Average list price per square foot: '
+                  f'<b>${_nh["ppsf"]:,}</b> ({_nh["ppsf_n"]} active and pending homes)</p>')
     sub = f'<p class="mc-sub">{c["sub"]}</p>' if c.get("sub") else ""
     upd = (f'<div class="mc-update"><b>Market Update:</b> {c["update"]}</div>'
            if c.get("update") else "")
@@ -2183,7 +2204,7 @@ def market_block(market, compact=False):
         return ""
     # Fall back to the cached MSS figures for the Roadmap's market table,
     # conditions block and absorption strip, same source the emails use.
-    cache_file = HERE / "market_cache.json"
+    cache_file = market_freeze.src("market_cache.json")
     cached = {}
     if cache_file.exists() and market.get("slug"):
         cached = json.loads(cache_file.read_text()).get(market["slug"], {}) or {}
@@ -2831,7 +2852,7 @@ def market_is_unfavorable(p):
     """Is the market currently working against this home? Same test the Red
     Flag box uses, so the two can never say different things. Returns
     (True/False/None, sentence) -- None when no figures are cached."""
-    cache = HERE / "market_cache.json"
+    cache = market_freeze.src("market_cache.json")
     slug = (p.get("market") or {}).get("slug")
     if not (cache.exists() and slug):
         return None, ""
@@ -3365,7 +3386,7 @@ def market_posture(p):
     # for Current Market Conditions to come from the local snapshot.
     stats = m.get("stats") or {}
     if not stats and m.get("slug"):
-        cf = HERE / "market_cache.json"
+        cf = market_freeze.src("market_cache.json")
         if cf.exists():
             stats = (json.loads(cf.read_text()).get(m["slug"]) or {}).get("stats") or {}
     control = (stats.get("control") or "").strip()
@@ -3417,11 +3438,16 @@ def market_posture(p):
     return {"posture": posture, "control": control, "name": m.get("name"), "team_set": team_set,
             "gated": gated and not team_set,
             "under_contract": stats.get("under_contract"),
-            "uc_30": stats.get("uc_30"), "uc_14": stats.get("uc_14"),
+            "uc_30": None if _new_homes(m) else stats.get("uc_30"), "uc_14": stats.get("uc_14"),
             # Casey, 18 Oct 2026: Success Rate opens the Summary's four.
             "success_rate": stats.get("success_rate"),
             "avg_dom": f"{int(dom)}" if dom else None,
             "advice": stats.get("advice")}
+
+
+def _new_homes(market):
+    import roadmap_story as _rst
+    return _rst.is_new_homes({"market": market})
 
 
 def summary_market_tiles(mk):
@@ -3483,7 +3509,7 @@ def live_slug(p):
     import townhome_mss as _th
     if _th.is_th_slug(slug):
         return None
-    cf = HERE / "market_cache.json"
+    cf = market_freeze.src("market_cache.json")
     if not cf.exists():
         return None
     cached = (json.loads(cf.read_text()).get(slug) or {}).get("stats") or {}
@@ -4013,7 +4039,12 @@ def build_strategy_summary(p, s, out):
     # no explanation." One sentence: the posture, the market it comes from,
     # and what the 30-day figure says about it. Nothing about thresholds --
     # the price rows below say that themselves.
-    if mk.get("posture") == "aggressive":
+    if mk.get("posture") == "aggressive" and "seller" not in _ctrl:
+        # Coming Soon set at or over Customary Value by hand while the market
+        # favors buyers or is neutral (13639 Orchard, 21 Dec 2026).
+        _read = ("<b>Pricing Strategy: Aggressive</b>, with Coming Soon set above Customary Value in a "
+                 + ("buyer&rsquo;s market" if "buyer" in _ctrl else "neutral market"))
+    elif mk.get("posture") == "aggressive":
         _read = ("<b>Pricing Strategy: Aggressive</b>, based on current "
                  "seller&rsquo;s market")
     elif "buyer" in _ctrl:
@@ -4091,12 +4122,20 @@ def build_strategy_summary(p, s, out):
             _lead = ('<b>Being worth more than the buyer pool will pay is not '
                      'the same as selling</b>, and days on market do not '
                      'close that distance.')
+        # Casey, 17 Dec 2026 (1926 Hull): "The flier needs to reflect the
+        # Pricing strategy on Roadmap." When the worksheet's recovery line is
+        # set (Temp Off, A Few Calls, No Calls), the sheet carries the
+        # Roadmap's CST Recovery Plan -- Step One and the three outcomes --
+        # and drops the computed buyer pool, which the Roadmap never shows.
+        _rv_ = p.get("recovery") or {}
+        _plan = bool(_rv_.get("temp_off_price") and _rv_.get("soft_override")
+                     and _rv_.get("hard_override"))
         rec_problem = f"""  <div class="ps-sec">
     <h2 class="ps-head">Reconciling Value and Price</h2>
     <p class="ps-body">{_lead}</p>
     <table class="ps-rows ps-rec"><tbody>
 {price_row("Current List Price", money(rec["current_list"]), _dom, mute=True)}\
-{price_row("Anticipated Buyer Pool", _pool_txt,
+{"" if _plan else price_row("Anticipated Buyer Pool", _pool_txt,
            "The pool for this age and size", mute=True)}    </tbody></table>
   </div>
 
@@ -4115,7 +4154,28 @@ def build_strategy_summary(p, s, out):
             _pool_warn = (f'    <p class="ps-body"><b>Warning:</b> the Customary '
                           f'Buyer Pool is at {abbrev(_pw_pool)}. Both relaunch '
                           f'prices sit above it.</p>\n')
-        rec_relaunch = f"""  <div class="ps-sec">
+        if _plan:
+            _t_ = int(_rv_["temp_off_price"])
+            _bw_ = _rv_.get("best_way") or {}
+            _bw_hi, _bw_lo = ((int(_bw_["get"]), int(_bw_["ask"])) if _bw_.get("get") and _bw_.get("ask")
+                              else (_t_, int(rec["hard"])))
+            rec_relaunch = f"""  <div class="ps-sec">
+    <h2 class="ps-head">CST Recovery Plan</h2>
+    <p class="ps-body"><b>Step One: drop the price to {money(_t_)} and go Temp
+    Off within 24 hours.</b> It dangles the home in front of a new buyer pool
+    and immediately takes it away. Then the buyers decide the next step.</p>
+    <table class="ps-rows ps-rec"><tbody>
+{price_row("Offers come in", "", "Highest and best, no contingencies, above list price; listen to your Realtor")}\
+{price_row("A few interested parties", money(rec["soft"]), "No offers &mdash; back on the market in 7&ndash;10 days")}\
+{price_row("No one calls", money(rec["hard"]), "Not enough to generate contracts &mdash; $50,000 lower")}\
+    </tbody></table>
+    <p class="ps-body" style="text-align:center;font-style:italic;"><b>The best way to get {abbrev(_bw_hi)}, or more, is to ask {abbrev(_bw_lo)}.<br>
+    The best way to get {abbrev(_bw_lo)} is to ask {abbrev(_bw_hi)}.</b></p>
+{_pool_warn}  </div>
+
+"""
+        else:
+          rec_relaunch = f"""  <div class="ps-sec">
     <h2 class="ps-head">The Relaunch</h2>
     <p class="ps-body"><b>Ten to fourteen days Temporarily Off Market.</b>
     During that period: inspect condition and make the necessary changes;
@@ -4861,7 +4921,8 @@ GUIDE_NOTES = {}
 def sales_record_section(p, cs):
     """CST sales over or under $1.5M (templates/Luxury_Experience.html or
     Portfolio_Under_1_5M.html, by show_luxury), sorted by list price, with
-    the homes listed within $150K of the Coming Soon price highlighted."""
+    the homes listed within 20% of the Coming Soon price highlighted, taken
+    from both records (Casey, 29 and 30 Dec 2026; gimmicks_pdf.track_span)."""
     import gimmicks_pdf as _g
     title, period, rows = _g._sales(p)
     if not rows or not cs:
@@ -4870,7 +4931,21 @@ def sales_record_section(p, cs):
     for r in rows:
         r["lp"] = num(r["orig"])
     rows.sort(key=lambda r: -r["lp"])
-    band = [r for r in rows if abs(r["lp"] - cs) <= 150_000]
+    span = _g.track_span(cs)
+    have = {r["addr"] for r in rows}   # homes in the range from the other record join the list
+    extra = [r for r in _g.range_sales(p, cs)[2] if r["addr"] not in have]
+    if extra:
+        rows = sorted(rows + extra, key=lambda r: -r["lp"])
+        title, period = "CST Homes Sold", _g.range_sales(p, cs)[0]
+    band = [r for r in rows if abs(r["lp"] - cs) <= span]
+    # A price the record has no sale near (13639 Orchard, a $250K condo, 21 Dec
+    # 2026): highlight the closest list prices and say so, never "within 20%".
+    near = not band
+    if near:
+        gap = min(abs(r["lp"] - cs) for r in rows)
+        base = next(r["lp"] for r in rows if abs(r["lp"] - cs) == gap)
+        band = [r for r in rows if abs(r["lp"] - base) <= span]
+    marked = {id(r) for r in band}
     over = [r for r in band if r["over"] > 0]
     avg = round(sum(r["over"] for r in over) / len(over)) if over else 0
     def m(v):
@@ -4878,7 +4953,7 @@ def sales_record_section(p, cs):
     td = "padding:7px 10px;border-bottom:1px solid #e6dfcf;"
     body, first = "", True
     for r in rows:
-        hi = abs(r["lp"] - cs) <= 150_000
+        hi = id(r) in marked
         bg = "background:#F6EBCB;font-weight:700;" if hi else ""
         # Casey, 12 Dec 2026: the CST Pricing Strategy's best-way line links
         # here -- the first highlighted row is the jump target.
@@ -4886,23 +4961,28 @@ def sales_record_section(p, cs):
         if hi and first:
             bg += "scroll-margin-top:120px;"
             first = False
-        body += (f'<tr{rid} style="{bg}"><td style="{td}text-align:left;">{r["addr"]}, {r["city"]}</td>'
+        body += (f'<tr{rid}{' data-near="1"' if hi and near else ''} style="{bg}"><td style="{td}text-align:left;">{r["addr"]}, {r["city"]}</td>'
                  f'<td style="{td}text-align:right;">{r["orig"]}</td><td style="{td}text-align:right;">{r["sale"]}</td>'
                  f'<td style="{td}text-align:right;color:{"#7a5c22" if r["over"] > 0 else "#888"};">{m(r["over"])}</td>'
                  f'<td style="{td}text-align:right;">{r["dom"]}</td></tr>')
     th = "padding:8px 10px;border-bottom:2px solid #A5813B;font:700 12px Georgia,serif;letter-spacing:.1em;text-transform:uppercase;color:#8A6A2E;"
-    lead = (f'{len(band)} of our sales were listed within $150K of the {money(cs)} Coming Soon price. '
-            f'{len(over)} of them sold over list, by an average of +${avg:,}.') if band else ""
+    lead = (f'{len(band)} of our sales were listed {_g.range_words(cs)}. '
+            f'{len(over)} of them sold over list, by an average of +${avg:,}.') if not near else (
+            f'The highlighted sales are the closest on our record to the {money(cs)} Coming Soon price. '
+            f'{len(over)} of {len(band)} sold over list, by an average of +${avg:,}.' if over else "")
     return ('<section class="ol-sec" style="padding:56px 0 40px;"><div class="wrap" style="max-width:960px;">'
             '<h2 class="section-title" style="margin-bottom:6px;">List Price Rarely Means Sales Price</h2>'
             f'<p style="text-align:center;font:700 13px Georgia,serif;letter-spacing:.18em;text-transform:uppercase;color:#1F2A44;margin:0 0 8px;">{title}</p>'
             + (f'<p style="text-align:center;font:italic 19px/1.45 Georgia,serif;color:#1F2A44;margin:0 auto 18px;max-width:760px;">{lead} '
                'The highlighted homes show what happens when a home is priced for the buyer pool.</p>' if lead else "")
-            + '<table style="border-collapse:collapse;width:100%;font-size:15px;">'
+            # Phones: the five columns ran off the screen (1108 Themis, 25 Dec 2026).
+            + '<style>@media screen and (max-width:600px){.ol-t{font-size:12px!important;min-width:0!important}'
+              '.ol-t td,.ol-t th{padding:7px 3px!important}.ol-t th{font-size:10px!important;letter-spacing:.02em!important}}</style>'
+              '<table class="ol-t" style="border-collapse:collapse;width:100%;font-size:15px;">'
             f'<tr><th style="{th}text-align:left;">Home</th><th style="{th}text-align:right;">List Price</th>'
             f'<th style="{th}text-align:right;">Sale Price</th><th style="{th}text-align:right;">Over List</th>'
             f'<th style="{th}text-align:right;">DOM</th></tr>{body}</table>'
-            f'<p style="font-size:13px;color:#666;margin-top:8px;">{period.rstrip(".")}. Sorted by list price. Highlighted: listed within $150K of {money(cs)}. Source: MLS Bright.</p>'
+            f'<p style="font-size:13px;color:#666;margin-top:8px;">{period.rstrip(".")}. Sorted by list price. Highlighted: {"the closest list prices to" if near else f"listed within {_g.TRACK_PCT}% of"} {money(cs)}. Source: MLS Bright.</p>'
             '</div></section>')
 
 
@@ -5075,11 +5155,13 @@ def build_roadmap(p, s, out):
             _tempoff = int(_rc_["temp_off_price"])
             _hi = _tempoff
             _lo = int(_rc_.get("hard_override") or p["values"].get("deep_override") or _lo)
-        if _hi and _lo and _hi > _lo:
+        if _hi and _lo and _hi > _lo and not p.get("hide_if_you_want"):   # Casey, 26 Dec 2026, per home
             _want_ask = ('<div class="want-ask" style="max-width:820px;margin:26px auto 6px;text-align:center;'
                          'font:italic 700 24px/1.45 \'Playfair Display\',Georgia,serif;color:#1F2A44;">'
-                         f'If you want {abbrev(_lo)}, list at {abbrev(_hi)}.<br>'
-                         f'If you want to try for {abbrev(_hi)}, ask {abbrev(_lo)}.</div>\n')
+                         + ("<br>".join(p.get("if_you_want_lines") or p["best_way_lines"])
+                            if p.get("if_you_want_lines") or p.get("best_way_lines") else
+                            f'If you want {abbrev(_lo)}, list at {abbrev(_hi)}.<br>'
+                            f'If you want to try for {abbrev(_hi)}, ask {abbrev(_lo)}.') + '</div>\n')
             if _tempoff:
                 _want_ask += ('<div class="temp-off-call" style="max-width:860px;margin:22px auto 8px;padding:24px 28px;'
                               'text-align:center;background:#1F2A44;border:2px solid #C9A24A;border-radius:10px;">'
@@ -5144,6 +5226,9 @@ def build_roadmap(p, s, out):
         # Casey, 16 Nov 2026 (4322 Thomas Brigade): a recovery is priced by
         # its relaunch plan; the Coming Soon threshold alert does not apply.
         note("Roadmap: Major Buyer Threshold alert dropped -- recovery listing.")
+        s.alert = None
+    if p.get("no_threshold_alert"):   # Casey set the price by hand (24938 Dahlia Manor)
+        note("Roadmap: Major Buyer Threshold alert left off for this home (no_threshold_alert).")
         s.alert = None
     if s.alert and _sf.get("safe_haven"):
         note("Roadmap: Major Buyer Threshold alert dropped \u2014 the price "
@@ -5341,6 +5426,11 @@ def build_roadmap(p, s, out):
     else:
         _paths = [("Conservative", _ladder(_glb2(_cv2, _inc2(_cv2)) - 1), False),
                   ("Aggressive", _mine, True)]
+    # 6032 Erinblair, 26 Dec 2026: Casey's hand-set steps are the only ones
+    # shown -- "market_path_only": true drops the other market's column here
+    # and on Coming Soon, which would carry prices nobody set.
+    if p.get("market_path_only"):
+        _paths = [x for x in _paths if x[2]]
     def _move_under(fb0, dp0):
         mj = dp0 + 1
         return (f"Go under {abbrev(mj)}" if mj in _MTH
@@ -5768,7 +5858,7 @@ def build_roadmap(p, s, out):
     # The navy band and the facts card that used to sit on the Seller Portal
     # nav page. Same figures, same labels — the whole header moved here.
     _st, _ab = {}, {}
-    _cache = HERE / "market_cache.json"
+    _cache = market_freeze.src("market_cache.json")
     if _cache.exists() and p["market"].get("slug"):
         _c = json.loads(_cache.read_text()).get(p["market"]["slug"], {}) or {}
         _st, _ab = _c.get("stats") or {}, _c.get("absorption") or {}
@@ -5871,6 +5961,10 @@ def build_roadmap(p, s, out):
     if (_bpl.get("lot") or {}).get("polygon"):
         try:
             import build_buyer_portal as _bbp
+            # "roadmap_lot_setting": a line for the seller only; the Buyer
+            # Portal keeps the lot's own "setting" (26110 Jawaher, 28 Dec 2026).
+            if p.get("roadmap_lot_setting"):
+                _bpl = {**_bpl, "lot": {**_bpl["lot"], "setting": p["roadmap_lot_setting"]}}
             rm_lot = _bbp.lot_map(_bpl, _bpl.get("display_address") or p["address"])
             # Roadmap headings: same title style as Moving the Needle.
             # Casey, 27 Nov 2026: "The Lot Filter".
@@ -5901,6 +5995,9 @@ def build_roadmap(p, s, out):
         # Inspections), then the share of current listings that meet it.
         _steps = ("Sell in<br>First Week", "Sell Over<br>List", "No<br>Inspections")
         _where = _cst_std_where(p).replace(" homes currently listed in ", " home listings in ")
+        # Town home markets read "Town Home home listings" otherwise (5990 Norham, 17 Dec 2026).
+        _where = (_where.replace("Town Home home listings", "town home listings")
+                  .replace("Condo home listings", "condo listings"))
         _pct = _cst_std_pct(p)
         # Casey, 5 Dec 2026: on a Recovery Roadmap the Standard band is the
         # "Recovery Strategy: Remove, Review, Relaunch".
@@ -5924,6 +6021,8 @@ def build_roadmap(p, s, out):
                     ".rm-std-f{text-align:center;color:#F3EBDC;font:italic 18px Georgia,serif;margin:20px auto 0;max-width:760px}"
                     ".rm-std-f b{color:#E9C77B;font-style:normal;font-size:22px}"
                     "@media(max-width:600px){.rm-std-h .t{font-size:12px;letter-spacing:.18em}.rm-std-f{font-size:15px}}</style>")
+        if __import__("top_tabs").no_band(p):
+            rm_facts = ""   # Casey, 29 Dec 2026 (200 Tapawingo): "remove from header so everything looks uniform"
         _subj4 = _facts[:4]
         # Casey, 27 Nov 2026: "Add 5th index bring up Money at Risk" -- the
         # Subject card ends with it; the box under Net Proceeds is gone.
@@ -5935,12 +6034,17 @@ def build_roadmap(p, s, out):
         if not _sch.schools_of(p):
             note("Schools: none on file -- add buyer_portal.schools "
                  "[elementary, middle, high] so they show on the Roadmap and Buyer Portal.")
+        # Casey, 19 Dec 2026 (Sample): "Instead of subject, bring in Property
+        # address" -- property "subject_title_address": true.
+        import html as _h
+        _subj_title = (_h.escape(p.get("hero_address") or p.get("address") or "Subject")
+                       if p.get("subject_title_address") else "Subject")
         if _subj4:
             rm_subject = ('<section class="rm-subj"><div class="wrap"><div class="rm-subj-card">'
-                          '<div class="rm-subj-t">Subject</div><div class="rm-subj-row">'
+                          f'<div class="rm-subj-t">{_subj_title}</div><div class="rm-subj-row">'
                           + "".join(f'<div class="rm-subj-f"><span class="n">{n}</span>'
                                     f'<span class="l">{l}</span></div>' for n, l in _subj4)
-                          + "</div>" + _sch.row_html(p) + "</div></div></section>\n")
+                          + "</div>" + _sch.row_html(p) + _flier_link_html(p) + "</div></div></section>\n")
         _facts = []
     if _facts:
         # Casey, 23 Nov 2026: "Give it the same look" as the Seller Portal --
@@ -6024,7 +6128,11 @@ def build_roadmap(p, s, out):
             f"The {s.anchor_basis_label} of <b>{money(s.anchor_basis)}</b> is the basis "
             "for positioning, so the strategy begins at the first buyer threshold below "
             f"it &mdash; the <b>{abbrev(s.closest_buyer_threshold)} mark</b>.")
-        if _sf.get("safe_haven"):
+        if (p["values"].get("coming_soon_override") or 0) > p["values"]["customary"]:   # set above it for this home
+            strategy_para = (
+                f"The {s.anchor_basis_label} is <b>{money(s.anchor_basis)}</b>. Coming Soon is set at "
+                f'<b>{money(p["values"]["coming_soon_override"])}</b> for this home.')
+        elif _sf.get("safe_haven"):
             # The paragraph named the grid line the price no longer uses.
             strategy_para = (
                 f"The {s.anchor_basis_label} of <b>{money(s.anchor_basis)}</b> "
@@ -6095,9 +6203,12 @@ def build_roadmap(p, s, out):
         _ps_read = (f"The {_mname} leans toward sellers, but only <b>{_mk.get('under_contract') or '&mdash;'}</b> of its homes are "
                     f"under contract and <b>{_mk.get('uc_30') or '&mdash;'}</b> of the last 30 days&rsquo; listings went under contract. "
                     f"An aggressive position needs both in the green (60% and 40%), so the strategy stays <b>conservative</b>.")
+        if not _mk.get("under_contract"):      # the market's page gives no share of all homes (Prince William County)
+            _ps_read = (f"The {_mname} leans toward sellers: <b>{_mk.get('uc_30') or '&mdash;'}</b> of the last 30 days&rsquo; listings "
+                        f"went under contract. The share of all homes under contract is not available, so the strategy stays <b>conservative</b>.")
     elif _mk.get("team_set"):
         _ps_read = (f"{'Sellers hold the advantage in' if 'seller' in (_mk.get('control') or '').lower() else 'Buyers control'} the {_mname}, "
-                    f"and the CST Pricing Team has set a <b>{_post}</b> position for this home, "
+                    f"and the CST Pricing Team has set {'an' if _post[:1] in 'aeiou' else 'a'} <b>{_post}</b> position for this home, "
                     f"pricing at the first threshold <b>{'under' if _post == 'conservative' else 'above'}</b> the authenticated values.")
     elif _post == "aggressive":
         _ps_read = (f"Sellers hold the advantage in the {_mname}. Positive "
@@ -6285,13 +6396,18 @@ def build_roadmap(p, s, out):
                     f'<div class="rec-price">{money(price)}</div>'
                     f'<div class="rec-expected">{rule}</div>'
                     + ('<div class="cs-pick">This market</div>' if on else "") + '</div>')
+        if p.get("market_path_only"):
+            _cs_tags = _tag("Conservative" if _cons else "Aggressive", _cs, _cs_basis, True)
+        else:
+            _cs_tags = (_tag("Conservative", _cons_p, f"First threshold under the Customary Value of {abbrev(_cv)}", _cons)
+                        + "\n      "
+                        + _tag("Aggressive", _agg_p, f"First threshold over the Customary Value of {abbrev(_cv)}", not _cons))
         coming_soon_section = f"""<section class="cs-sec">
   <div class="wrap">
     <h2 class="section-title">Coming Soon</h2>
     <p class="price-para"><b>Market dictates strategy.</b></p>
     <div class="cs-cards two">
-      {_tag("Conservative", _cons_p, f"First threshold under the Customary Value of {abbrev(_cv)}", _cons)}
-      {_tag("Aggressive", _agg_p, f"First threshold over the Customary Value of {abbrev(_cv)}", not _cons)}
+      {_cs_tags}
     </div>
   </div>
 </section>
@@ -6325,7 +6441,7 @@ def build_roadmap(p, s, out):
     # filter never quotes a different figure than the top of the page.
     _mp = {}
     try:
-        _mp = (json.loads((HERE / "market_cache.json").read_text())
+        _mp = (json.loads((market_freeze.src("market_cache.json")).read_text())
                .get((p.get("market") or {}).get("slug") or "", {}) or {}).get("stats") or {}
     except Exception:
         pass
@@ -6485,7 +6601,7 @@ def build_roadmap(p, s, out):
             <div class="needle-col">
               <h4>Presentation Improvements</h4>
               <ul>
-                <li><b>Fresh designer paint and detailed touch-ups</b></li>
+                <li><b>Current paint colors and detailed touch-ups</b></li>
                 <li><b>Updated lighting, hardware, and fixtures</b></li>
                 <li><b>Flooring and finish refinishing</b></li>
                 <li><b>Landscaping and curb-appeal enhancements</b></li>
@@ -6667,7 +6783,7 @@ def footer(p, produced="Produced by The Casey Samson Team", buyer_facing=False):
         a = p["agent"]
         bits = [a.get("display") or a["lookup"]]
         if a.get("phone"):
-            bits.append(f'<span class="sep">|</span>{a["phone"]}')
+            bits.append(f'<span class="sep">|</span><a href="tel:{re.sub(r"[^0-9+]", "", a["phone"])}">{a["phone"]}</a>')
         if a.get("email"):
             bits.append(f'<span class="sep">|</span><a href="mailto:{a["email"]}">{a["email"]}</a>')
         lines.append(f'<div class="contact-line">{"".join(bits)}</div>')
@@ -7706,7 +7822,7 @@ def build_index_dynamic(p, s, out):
     a = p["agent"]; name = a.get("display") or a["lookup"]
     listing = listing_page_url(p)
     m = dict(p["market"])
-    cache_file = HERE / "market_cache.json"
+    cache_file = market_freeze.src("market_cache.json")
     if cache_file.exists() and m.get("slug"):
         cached = json.loads(cache_file.read_text()).get(m["slug"], {})
         m.setdefault("keystats", cached.get("keystats"))
@@ -8013,7 +8129,7 @@ def market_summary(p, market_url):
 
     # Fall back to the cache written by fetch_market.py, so the emails carry
     # whatever the live report said at the last MSS pull.
-    cache_file = HERE / "market_cache.json"
+    cache_file = market_freeze.src("market_cache.json")
     if cache_file.exists() and not any(
             m.get(k) for k in ("headline", "subheadline", "keystats")):
         cached = json.loads(cache_file.read_text()).get(m.get("slug"))
@@ -8044,7 +8160,7 @@ def market_control_paragraph(p):
     m = p.get("market") or {}
     if not m.get("slug"):
         return ""
-    cache_file = HERE / "market_cache.json"
+    cache_file = market_freeze.src("market_cache.json")
     stats = {}
     if cache_file.exists():
         stats = (json.loads(cache_file.read_text()).get(m["slug"], {}) or {}).get("stats") or {}
@@ -8162,7 +8278,7 @@ def build_email(p, s, out):
     control_para = market_control_paragraph(p)
 
     st = {}
-    _cache = HERE / "market_cache.json"
+    _cache = market_freeze.src("market_cache.json")
     if _cache.exists() and p["market"].get("slug"):
         st = (json.loads(_cache.read_text()).get(p["market"]["slug"], {}) or {}).get("stats") or {}
     _bits = []
@@ -9471,6 +9587,10 @@ def _cst_std_pct(p):
     Standard -- under contract (Pending or Active Contingent) in the first
     week -- out of every home in the Current Market list."""
     import market_map as _mm
+    # "standard_pct": the market page's own count, for a home whose list is only
+    # a few worksheet rows (200 Tapawingo: MSS says 3 of 34, the rows said 0%).
+    if p.get("standard_pct") is not None:
+        return int(p["standard_pct"])
     rows = p.get("competition") or []
     if not rows:
         return "&mdash;"
@@ -9609,13 +9729,21 @@ def recovery_withdraw_email_html(p):
     _rv = p.get("recovery") or {}
     if _rv.get("temp_off_price") and _rv.get("soft_override") and _rv.get("hard_override"):
         _t, _s, _h = int(_rv["temp_off_price"]), int(_rv["soft_override"]), int(_rv["hard_override"])
+        _bw = _rv.get("best_way") or {}
+        _bhi, _blo = ((int(_bw["get"]), int(_bw["ask"])) if _bw.get("get") and _bw.get("ask") else (_t, _h))
         _k = lambda v: (f"${v / 1e6:.3g}M" if v >= 1e6 else f"${round(v / 1000):,}K")
+        from slim_roadmap import RECOVERY_BOX_LINES as _RBL
+        # Casey, 17 Dec 2026: wording from RECOVERY_BOX_LINES; the prices sit
+        # in their own row at the foot of the boxes so they line up.
         def _box(lab, v, lines, gold):
-            return (f'<td valign="top" style="width:33%;padding:12px 10px;border:{"2px solid #C9A24A" if gold else "1px solid #ddd"};'
-                    'background:#fff;text-align:center;">'
-                    f'<div style="font-size:0.7em;letter-spacing:.08em;text-transform:uppercase;color:#555;">{lab}</div>'
-                    f'<div style="font-size:1.25em;font-weight:bold;color:#8A6A2E;margin:4px 0 6px;">{money(v)}</div>'
+            return (f'<td valign="top" style="width:33%;padding:12px 10px 4px;border:{"2px solid #C9A24A" if gold else "1px solid #ddd"};'
+                    'border-bottom:none;background:#fff;text-align:center;">'
+                    f'<div style="font-size:0.7em;letter-spacing:.08em;text-transform:uppercase;color:#555;margin-bottom:6px;">{lab}</div>'
                     + "".join(f'<div style="font-size:0.75em;color:#444;margin:3px 0;">{x}</div>' for x in lines) + "</td>")
+        def _price(v, gold):
+            return (f'<td valign="bottom" style="width:33%;padding:6px 10px 12px;border:{"2px solid #C9A24A" if gold else "1px solid #ddd"};'
+                    'border-top:none;background:#fff;text-align:center;">'
+                    + (f'<div style="font-size:1.25em;font-weight:bold;color:#8A6A2E;">{money(v)}</div>' if v else "&nbsp;") + "</td>")
         _plan_html = (
             '<div style="text-align:center;">'
             f"<p {T}>Here is a sample Recovery Strategy:</p>\n"
@@ -9626,14 +9754,14 @@ def recovery_withdraw_email_html(p):
             '<div style="font-style:italic;font-size:0.85em;">It dangles the home in front of a new buyer pool and immediately takes it away.</div>'
             '</td></tr></table>\n'
             f'<p {T}>Then the buyers decide the next step.</p>\n'
-            '<table cellpadding="0" cellspacing="8" style="width:100%;max-width:620px;border-collapse:separate;margin:0 auto 6px;"><tr>'
-            + _box("Offers Come In", _t, ["Let them bid.", "The market will decide the true value."], True)
-            + _box("A Few Interested Parties", _s, ["We are close, but not on the number.", f"Relaunch at {money(_s)}."], False)
-            + _box("No One Calls", _h, ["We are not close.", f"Pull the rip cord and relaunch at {money(_h)}.",
-                                        "This should bring in the maximum buyer pool and the highest price."], False)
+            '<table cellpadding="0" cellspacing="0" style="width:100%;max-width:620px;border-collapse:separate;border-spacing:8px 0;margin:0 auto 6px;"><tr>'
+            + _box("Offers Come In", _t, _RBL["offers"], True)
+            + _box("A Few Interested Parties", _s, _RBL["few"], False)
+            + _box("No One Calls", _h, _RBL["none"], False)
+            + "</tr><tr>" + _price(None, True) + _price(_s, False) + _price(_h, False)
             + "</tr></table>\n"
-            f'<p {T[:-1]};font-style:italic;font-weight:bold;">The best way to get {_k(_t)}, or more, is to ask {_k(_h)}.<br>'
-            f"The best way to get {_k(_h)} is to ask {_k(_t)}.</p>\n"
+            f'<p {T[:-1]};font-style:italic;font-weight:bold;">The best way to get {_k(_bhi)}, or more, is to ask {_k(_blo)}.<br>'
+            f"The best way to get {_k(_blo)} is to ask {_k(_bhi)}.</p>\n"
             "</div>\n")
     # Casey, 7 Dec 2026 (4400 6th St S) -- the agent note, word for word.
     _street = re.sub(r"\s+(N|S|E|W|NE|NW|SE|SW)$", "", p["address"].strip())
@@ -9770,6 +9898,13 @@ def inquiry_email_html(p):
     if not vienna:
         note("Potential seller email: the home is not in Vienna, so the "
              "\"over $150M per year in Vienna\" sentence is left out.")
+    # Casey, 26 Dec 2026: no "Virginia's #1" on a private-label home, unless
+    # the agent is in the team picture.
+    import private_label as _pl
+    team_line = "" if not _pl.keeps_team_section(p.get("private_label")) else (
+        "<p>The Casey Samson Team, Virginia&rsquo;s #1 Luxury Team, is based out of Vienna."
+        + (" We do over $150M per year in Vienna, mostly over $1.5M." if vienna else "")
+        + "</p>\n\n")
     issue = (cfg.get("issue") or (p.get("seller_email") or {}).get("issue") or "").strip()
     # Casey, 25 Nov 2026 -- the email as he wrote it for Zunera and Allen:
     # Buyer Portal and Sample Portal as bullets, no Market Snapshot line, and
@@ -9787,9 +9922,7 @@ def inquiry_email_html(p):
 
 <p>Thanks for reaching out.</p>
 
-<p>The Casey Samson Team, Virginia&rsquo;s #1 Luxury Team, is based out of Vienna.{" We do over $150M per year in Vienna, mostly over $1.5M." if vienna else ""}</p>
-
-<p>The Standard for the Casey Samson Team is to sell in an average of 6 days, at highest and best
+{team_line}<p>The Standard for the Casey Samson Team is to sell in an average of 6 days, at highest and best
 offers with no contingencies. The Pricing and Selling Strategy, outlined in our {a(roadmap, "Seller Roadmap&trade;")} make that happen regardless of market conditions. You can review before we meet.</p>
 
 <p><b>Note:</b> Pricing in the Roadmap is based on appraisal quality comps of similar size, age,
@@ -9827,7 +9960,7 @@ def build_withdrawn_email(p, s, out):
     pre = p["prefix"]
     link = lambda f: f"{base}/{f}" if base else f
     m = dict(p["market"])
-    cache_file = HERE / "market_cache.json"
+    cache_file = market_freeze.src("market_cache.json")
     if cache_file.exists() and m.get("slug"):
         m.setdefault("keystats", json.loads(cache_file.read_text()).get(m["slug"], {}).get("keystats"))
     market_url = (f'https://cstmarketupdate.netlify.app/{m["slug"]}.html' if m.get("slug") else None)
@@ -10088,6 +10221,27 @@ def render_pdfs(out, prefix):
 
 
 
+def _flier_link_html(p):
+    """Casey, 17 Dec 2026: "It should be right under the home stats ... not
+    that flier, Pricing summary flier" -- a link from the Subject card to the
+    home's one-page Pricing Strategy Summary (PDF)."""
+    pre = p.get("prefix")
+    if not pre:
+        return ""
+    # Casey, 21 Dec 2026: "See the Pricing Strategy Summary -> See Executive
+    # Summary with link" on homes with the Executive Summary. On the Roadmap
+    # it opens the summary view (exec_summary.py's script); elsewhere, its PDF.
+    import exec_summary as _es
+    if _es.wanted(p):
+        href, label, extra = f"{pre}_Executive_Summary.pdf", "See Executive Summary", " data-es-open"
+    else:
+        href, label, extra = f"{pre}_Pricing_Strategy_Summary.pdf", "See the Pricing Strategy Summary", ""
+    return (f'<p class="rm-flier" style="text-align:center;margin:10px 0 2px;">'
+            f'<a href="{href}"{extra} target="_blank" rel="noopener" style="font:italic 700 17px/1.4 Georgia,serif;'
+            f'color:#8A6A2E;text-decoration:underline;text-underline-offset:3px;">'
+            f'{label} &rarr;</a></p>')
+
+
 def net_proceeds_html(p, tiers):
     """Casey, 21 Nov 2026: estimated Seller Net Proceeds under the Authenticated
     Values, using the Seller Tracker net sheet costs: commission (listing % +
@@ -10102,7 +10256,9 @@ def net_proceeds_html(p, tiers):
     # Authenticated Value ... make it a part of the roadmap build" -- on by
     # default for every listing that isn't sold or a recovery; a property can
     # still turn it off with "net_proceeds": false.
-    if cfg is None and p.get("listing_status") not in ("sold", "recovery"):
+    # Casey, 17 Dec 2026: recoveries mirror the new-listing Roadmap, so they
+    # carry it too.
+    if cfg is None and p.get("listing_status") not in ("sold",):
         cfg = True
     if not cfg:
         return ""
@@ -10178,6 +10334,7 @@ def main():
     _cm = p.get("comps") or {}
     _cm["summary"] = [r for r in (_cm.get("summary") or [])
                       if not re.match(r"(Pending|Active|Withdrawn|Expired|Coming Soon)\b", str(r[0]))]
+    market_freeze.activate(p)
     import private_label as _plr; _plr.resolve(p)
     import newhome as _nh0
     _nh0.ON = bool(p.get("new_construction"))
@@ -10387,11 +10544,18 @@ def main():
     # Casey, 9 Nov 2026: private label -- another agent, powered by CST Pricing.
     if p.get("private_label"):
         import private_label as _pl
-        _mss_local = _pl.mss_copy(out, p)
+        # Casey, 17 Dec 2026 (1926 Hull): "shouldn't the root be
+        # cstmarketupdate? not hull st" -- the market snapshot is linked on the
+        # MSS site, not copied into the seller site. "mss_local": true keeps
+        # the old branded copy for a property that needs it.
+        _mss_local = _pl.mss_copy(out, p) if p.get("mss_local") else None
         _flier = _pl.flier_copy(out, p)
-        if _mss_local:
+        if _mss_local or _flier:
             _pl.mss_relink(out, _mss_local, seller_host(p) or p.get("portal_url"), flier=_flier)
         _pl.apply_dir(out, p["private_label"])
+        # The logo goes in before the PDFs print, or the letterhead on the
+        # Roadmap PDF shows a broken picture.
+        _pl.copy_assets(out, p["private_label"])
         _pl.add_letterhead(out, p["private_label"])
         if _flier and not args.no_pdf:
             try:
@@ -10399,6 +10563,10 @@ def main():
             except Exception as _e:
                 print(f"\n  !! flier PDF not printed: {_e}")
     if not args.no_pdf:
+        import exec_summary as _esn             # the worksheet's Alert prints in the Roadmap PDF too
+        _rmf = out / f'{p["prefix"]}_Roadmap.html'
+        if _esn.evaluator_note(p):
+            _rmf.write_text(_esn.add_evaluator_note(p, _rmf.read_text()))
         render_pdfs(out, p["prefix"])
         # Casey, 9 Dec 2026: Gimmicks vs. Successful Strategies for every listing.
         try:
@@ -10469,7 +10637,7 @@ def main():
     _nh1.apply_dir(out)
     # Casey, 14 Nov 2026: "Save to my phone" / "Text me this link" bar on the
     # seller index and the Roadmap. On by default; off on the Sample.
-    if p.get("save_bar", not p.get("sample")) and "samplesellerportal" not in (p.get("portal_url") or ""):
+    if p.get("bookmark_pill", __import__("top_tabs").on(p)) or p.get("save_bar", not p.get("sample")) and "samplesellerportal" not in (p.get("portal_url") or ""):
         try:
             import bookmark as _bm
             _bm.apply(out, p, seller_host(p) or p.get("portal_url"), note=note)
@@ -10535,6 +10703,57 @@ if __name__ == "__main__":
                 print(f"  Full Roadmap: {_f}")
     except Exception as _e:
         print("  !! Slim Roadmap skipped --", _e)
+
+    # Casey, 21 Dec 2026: a Detailed Roadmap | Executive Summary toggle at
+    # the top of the Roadmap (exec_summary.py). After the slim step, so the
+    # summary lifts its values and Pricing Strategy from the finished page.
+    try:
+        import json as _j, exec_summary as _es
+        _a = [x for x in sys.argv[1:] if x.endswith(".json")]
+        if _a:
+            _pp = _j.loads(Path(_a[0]).read_text())
+            _d = _es.apply(_pp, HERE / "output" / _pp["prefix"])
+            if _d:
+                print(f"  Executive Summary: {', '.join(_d)}")
+    except Exception as _e:
+        print("  !! Executive Summary skipped --", _e)
+
+    # Casey, 26 Dec 2026: email links CC Casey, subject "Email from Roadmap".
+    # After every page and PDF is written.
+    try:
+        import json as _j, roadmap_email as _re
+        _a = [x for x in sys.argv[1:] if x.endswith(".json")]
+        if _a:
+            _pp = _j.loads(Path(_a[0]).read_text())
+            _n = _re.apply_dir(HERE / "output" / _pp["prefix"])
+            print(f"  Roadmap email links: {_n} link(s) set")
+    except Exception as _e:
+        print("  !! Roadmap email links skipped --", _e)
+
+    # Casey, 28 Dec 2026: another agent's Roadmap links to no CST site.
+    try:
+        import json as _j, agent_links as _al
+        _a = [x for x in sys.argv[1:] if x.endswith(".json")]
+        if _a:
+            _pp = _j.loads(Path(_a[0]).read_text())
+            import miss_sentence as _ms
+            for _b in ("", "_Buyer"):
+                _ms.apply_dir(HERE / "output" / (_pp["prefix"] + _b))
+            _n = _al.apply(_pp, HERE / "output" / _pp["prefix"])
+            if _n:
+                print(f"  CST links taken out of {len(_n)} file(s)")
+    except Exception as _e:
+        print("  !! CST links not taken out --", _e)
+
+    # Casey, 29 Dec 2026: Roadmaps produced from today on get each new press
+    # release; the build date tells press_release.py --sync which they are.
+    try:
+        import json as _j, press_release as _pr
+        _a = [x for x in sys.argv[1:] if x.endswith(".json")]
+        if _a:
+            _pr.stamp(HERE / "output" / _j.loads(Path(_a[0]).read_text())["prefix"])
+    except Exception as _e:
+        print("  !! Build date not stamped --", _e)
 
     # Casey, 26 Nov 2026: every home is saved to GitHub after each build.
     try:
