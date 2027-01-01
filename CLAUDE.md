@@ -38,6 +38,8 @@ source of truth for the CST portal builder.
 - Another agent's Roadmap (private label, and the sample recovery) never links to or names a CST site or the A-listers
   site; Casey's own keep every link (Casey, 28 Dec 2026). See agent_links.py; LOCK-checked. Its Press Release tab opens
   its own copy, with that agent as the contact.
+- Choice of two releases (Casey, 1 Jan 2027: "When you select Press release, it has just the two selections"): the public press release page has
+  its own two buttons, so the Press Release tab opens that page and nothing of ours goes above it. Do not add a row of choices to a Roadmap.
 - Press release (Casey, 29 Dec 2026): every Roadmap built from 29 Dec 2026 on gets each new release. Builds stamp their
   date; a daily scheduled check runs `python3 press_release.py --sync`, which publishes what is out of date. Roadmaps
   from before that date keep the release they have. New address for the release: `--moved ADDRESS`, then `--sync`.
