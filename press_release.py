@@ -44,6 +44,9 @@ SOURCE = HERE / "templates" / "Press_Release.html"      # the cleaned release, c
 PAGE = "press_release.html"
 CC = "casey@caseysamson.com"
 SINCE = "2026-12-29"
+# 1 Jan 2027: the public page now opens on this release, which names Casey's team and results. Other agents' copies stay
+# on the one saved here ("Home Sellers Need a New Strategy for 2027") until the public page opens on a later release.
+HELD = "The Sky Is Not Falling"
 STAMPED = re.compile(r'<meta name="roadmap-built" content="(\d{4}-\d\d-\d\d)">')
 CONTACT = re.compile(r"<!--press-contact (\{.*?\})-->\n?")
 # Published on 29 Dec 2026 by a builder without the stamp; Casey counts it.
@@ -250,7 +253,7 @@ def sync(dry=False):
     say, state = [], json.loads(STATE.read_text(encoding="utf-8"))
     host = urllib.parse.urlparse(LIVE).netloc
     pages = sorted(f for f in _files(host) if f.endswith(".html"))
-    path = urllib.parse.urlparse(LIVE).path
+    path = state.get("page") or urllib.parse.urlparse(LIVE).path      # the file behind LIVE, which forwards to it
     if path + ".html" not in pages and path not in pages:
         return [f"!! The release is no longer at {LIVE}. Find its new address, run --moved, then --sync."]
     for f in sorted(set(pages) - set(state["pages"])):
@@ -259,7 +262,8 @@ def sync(dry=False):
         elif not dry:
             state["pages"].append(f)
     raw = urllib.request.urlopen(LIVE, timeout=60).read().decode("utf-8")
-    new, old = clean(raw), SOURCE.read_text(encoding="utf-8")
+    old = SOURCE.read_text(encoding="utf-8")
+    new = old if HELD in raw else clean(raw)
     if new != old:
         say.append("The public release changed.")
         if dry:
@@ -312,6 +316,7 @@ def main(argv):
         clean(urllib.request.urlopen(to, timeout=60).read().decode("utf-8"))
         state = json.loads(STATE.read_text(encoding="utf-8"))
         state["address"] = to
+        state.pop("page", None)
         state["pages"] = sorted({*state["pages"], urllib.parse.urlparse(to).path + ".html"})
         STATE.write_text(json.dumps(state, indent=1) + "\n", encoding="utf-8")
         print(f"The release is now {to}. Run --sync.")
