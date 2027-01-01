@@ -355,6 +355,10 @@
   "/oakton_market_snapshot.html",
   "/piedmont_flier.html",
   "/piedmont_market_snapshot.html",
+  "/press-release-2026-12-25.html",
+  "/press-release-email.html",
+  "/press-release-story.html",
+  "/press-release.html",
   "/prince_william_county_flier.html",
   "/prince_william_county_market_snapshot.html",
   "/purcellville_family_flier.html",
@@ -587,5 +591,6 @@
   "/wv_under_contract_map.html",
   "/wv_va_vs_md_vs_wv.html",
   "/wv_vienna_luxury_map.html"
- ]
+ ],
+ "page": "/press-release.html"
 }
