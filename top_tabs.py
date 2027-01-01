@@ -89,12 +89,11 @@ def _two(a, b):
 
 def tabs(p):
     """[(label html, address, #name)] of the three framed pages."""
-    import press_choice
     import exec_summary as es
     b = p.get("buyer_portal") or {}
     return [(_two("Buyer", "Portal"), p.get("buyer_host_url") or b.get("url"), "#buyer-portal"),
             (_two("Track", "Record"), TRACK, "#track-record"),
-            (_two("Press", "Release"), press_choice.PAGE if press_choice.on(p) else es.PRESS_URL, "#press-release")]
+            (_two("Press", "Release"), es.PRESS_URL, "#press-release")]
 
 
 def bar_html(p):
@@ -202,10 +201,7 @@ td:first-child,th:first-child{{text-align:left}}th{{font-size:12px;letter-spacin
 
 
 def build(p, out):
-    """Write the Track Record page, and the press releases where there are two, into the Roadmap's folder."""
-    import press_choice
-    if press_choice.on(p):
-        press_choice.write(out)
+    """Write the Track Record page into the Roadmap's folder."""
     page = track_page(p)
     if not page:
         print(f"  !! {TRACK} not written: no sales in the range")
@@ -228,8 +224,6 @@ def check(r, p, h, out):
     got = re.findall(r'<a class="es-press" href="([^"]*)"', bar.group(1)) if bar else []
     r.check(len(got) == 3 and [_html.unescape(u) for u in got[:2]] == [u for _, u, _ in tabs(p)[:2]],
             f"LOCK: the Buyer Portal or Track Record folder opens the wrong page: {got}")
-    import press_choice
-    press_choice.check(r, p, h, out)
     rows, cs, _ = range_sales(p)
     t = (Path(out) / TRACK).read_text() if (Path(out) / TRACK).exists() else ""
     r.check(t and t.count("<tr><td>") == len(rows), "LOCK: the Track Record page does not hold the range's sales")
