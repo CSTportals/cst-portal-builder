@@ -864,6 +864,8 @@ def shell(source, back_href, portal_url="", buyer_url="",
         html = SHELL_CACHE.read_text(encoding="utf-8")
         origin = "cache (%s)" % SHELL_CACHE.name
 
+    import roadmap_story
+    html = roadmap_story.official_volume(html)
     head = html[:html.index("</head>") + len("</head>")]
     head = re.sub(r"<title>.*?</title>",
                   "<title>Local Market Snapshot™ &mdash; "

@@ -618,6 +618,8 @@ def lock_new_listing(r, p, h, secs):
     r.check(bp > 0, "LOCK: no Buyer Portal section")
     r.check(bp < 0 or h.find("Show the Negotiating Strategy") < bp < h.find('class="ol-sec"'),
             "LOCK: Buyer Portal must sit after the Negotiating Strategy and before the track record")
+    # Casey, 1 Jan 2027: the team's volume is the official $284M
+    r.check(not re.search(r"\$296(\.9)?M\b", h), "LOCK: the track record still shows the old $296M volume, not $284M")
     # Casey, 31 Dec 2026: the same boxes and wording under them on both views
     import roadmap_story as _rs
     if _rs.words_on(p) and 'data-ww="' in h and 'id="es-view"' in h:

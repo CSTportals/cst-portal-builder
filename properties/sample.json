@@ -20,6 +20,8 @@
   "window_sections": true,
   "market_frozen": "frozen_market/sample",
   "window_words": true,
+  "pricing_third": true,
+  "track_record_over": true,
   "subject_title_address": true,
   "sold_under_values": {
     "listed": 2150000,

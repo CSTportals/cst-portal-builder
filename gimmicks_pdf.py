@@ -45,7 +45,7 @@ ROWS = [
 ]
 
 # The Track Record band as Casey sent it (9 Dec 2026 screenshot).
-TEAM = [("$296.9M", "CST 1 Year Production"), ("97%", "Success Rate"), ("6", "Avg Days on Market"),
+TEAM = [("$284M", "CST 1 Year Production"), ("97%", "Success Rate"), ("6", "Avg Days on Market"),
         ("102.4%", "Of Original List Price"), ("80%", "Sold in the First 10 Days"), ("74%", "Sold Above List Price")]
 AREA_LABEL = "Area&rsquo;s Top Team<br>Over $1M<br>Last 90 Days"
 # Casey, 9 Dec 2026: the area's top team row recounted from MLS Bright (VA

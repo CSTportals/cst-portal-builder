@@ -45,7 +45,15 @@ CST_DOM = 6
 CST_OVER_LIST = 74
 CST_CONTINGENT = 10
 # Casey, 19 Dec 2026: "In track record Add $296M under it 2026 Volume".
-CST_VOLUME = "$296M"
+# Casey, 1 Jan 2027: "Change 296 in track record to $284 which is our official production".
+CST_VOLUME = "$284M"
+
+
+def official_volume(h):
+    """The team's volume in a page copied from the Market Snapshot, which may still carry the old figure."""
+    return re.sub(r"\$296(?:\.9)?M\b", CST_VOLUME, h)
+
+
 CST_VOLUME_LABEL = "2026 Volume"
 SALES = ("templates/Portfolio_Under_1_5M.html", "templates/Luxury_Experience.html")
 

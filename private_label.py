@@ -282,7 +282,8 @@ def mss_copy(folder, p):
         if src.exists():
             dst = Path(folder) / f"{slug}.html"
             shutil.copy(src, dst)
-            h = roadmap_cta(dst.read_text(encoding="utf-8"), p)
+            import roadmap_story
+            h = roadmap_cta(roadmap_story.official_volume(dst.read_text(encoding="utf-8")), p)
             # The Two Windows link (market_windows.py) points at a page on the
             # MSS site, not in this seller site, so the copy leaves it out.
             h = re.sub(r'<!-- cst-windows -->.*?<!-- /cst-windows -->', '', h, flags=re.S)
@@ -365,7 +366,8 @@ def flier_copy(folder, p):
     src = here / f"{name}.html"
     if not slug or not src.exists():
         return None
-    html = src.read_text(encoding="utf-8")
+    import roadmap_story
+    html = roadmap_story.official_volume(src.read_text(encoding="utf-8"))
     # QR codes: the market update, seller roadmap and buyer roadmap codes
     # point at this home's own sites instead of CST's.
     root = (p.get("portal_url") or "").rstrip("/")

@@ -457,6 +457,12 @@ def _short_lists(frame):
     return re.sub(r"(<ul[^>]*>)(.*?)(</ul>)", cut, frame, flags=re.S)
 
 
+def pricing_third(p):
+    """Casey, 1 Jan 2027: "In exec summary move pricing strategy (4 now 3) under authenticated value that makes moving the
+    needle #4". The Sample first; the other homes wait for Casey's word."""
+    return bool(p.get("pricing_third", False))
+
+
 def needle_html(p, h):
     v = p.get("values") or {}
     lo, mid, hi = v.get("dated"), v.get("customary"), v.get("premium")
@@ -475,7 +481,7 @@ def needle_html(p, h):
 <div class="es-ntrack"><div class="es-nbar"></div><div class="es-nmark" style="left:{pos}%"><i></i><small>Customary {_money(mid)}</small></div>
 <div class="es-ngap">{_money(hi - lo)} between Dated and Premium</div></div>
 <div class="es-nend r"><small>Premium Value</small><b>{_money(hi)}</b></div></div>"""
-    return f"""<section class="es-sec es-ndl"><div class="es-sh"><span>3</span>Moving the Needle</div>
+    return f"""<section class="es-sec es-ndl"><div class="es-sh"><span>{4 if pricing_third(p) else 3}</span>Moving the Needle</div>
 <p class="es-lede">Preparing the home can return 7 to 10 times the investment.</p>
 {bar}
 {_unid(frame)}
@@ -551,7 +557,7 @@ def pricing_html(p, h):
     # Casey, 21 Dec 2026: "Pull this too" -- the "After a thoughtful review
     # ..." intro stays on the Detailed Roadmap only.
     s = re.sub(r'<p class="section-sub"[^>]*>\s*After a thoughtful review.*?</p>', "", s, count=1, flags=re.S)
-    return f"""<section class="es-sec es-ps{' es-rec' if rec else ''}"><div class="es-sh"><span>4</span>{"CST Recovery Plan" if rec else "CST Roadmap Pricing Strategy"}</div>
+    return f"""<section class="es-sec es-ps{' es-rec' if rec else ''}"><div class="es-sh"><span>{3 if pricing_third(p) else 4}</span>{"CST Recovery Plan" if rec else "CST Roadmap Pricing Strategy"}</div>
 {_unid(s)}
 </section>"""
 
@@ -663,8 +669,9 @@ FONTS = ("@import url('https://fonts.googleapis.com/css2?family=Playfair+Display
 def track_record_doc(p, out):
     """<prefix>_Track_Record.html and .pdf: the CST Roadmap Track Record, two
     letter pages -- homes sold under $1.5M, then over $1.5M -- every sale
-    listed (Casey, 21 Dec 2026)."""
-    pages = "".join(_tr_page(fn, t) for fn, t in TR_PAGES).replace('<section class="es-trp">', '<section class="es-trp open">')
+    listed (Casey, 21 Dec 2026). "track_record_over": true opens on the over $1.5M page alone (Casey, 1 Jan 2027: "the
+    sample links to track record under $1.5 should be over $1.5")."""
+    pages = "".join(_tr_page(fn, t) for fn, t in TR_PAGES[1 if p.get("track_record_over") else 0:]).replace('<section class="es-trp">', '<section class="es-trp open">')
     pages = re.sub(r'<button type="button" class="es-trb".*?</button>\n', "", pages, flags=re.S)
     if not pages:
         return None
@@ -1155,7 +1162,8 @@ def summary_html(p, h):
     # Casey, 21 Dec 2026: "balance the two pages that print so they are
     # symmetrical" -- each printed page is a column that fills the sheet.
     pg1 = "".join(x for x in (header_html(p), windows_html(p), values_html(p, h)) if x)
-    pg2 = "".join(x for x in (needle_html(p, h), pricing_html(p, h), track_html(p), contact_html(p, h)) if x)
+    mid = (needle_html(p, h), pricing_html(p, h))
+    pg2 = "".join(x for x in (*(mid[::-1] if pricing_third(p) else mid), track_html(p), contact_html(p, h)) if x)
     parts = [f'<div class="es-page">{pg1}</div>', f'<div class="es-page es-p2">{pg2}</div>', PRINT_BTN]
     return (f'<!--ES--><style>{CSS}</style>{bar_html(p)}\n<div id="es-view"><div class="es-in">'
             + "\n".join(x for x in parts if x) + f"</div></div>{JS}<!--/ES-->\n")
