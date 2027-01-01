@@ -175,8 +175,9 @@ def _put(site, new, was=None):
     dig = _files(site)
     if was is not None and dig != was:
         raise SystemExit(f"{site}: it was republished a moment ago. Run --sync again.")
-    body = {hashlib.sha1(t.encode()).hexdigest(): (f, t.encode()) for f, t in new.items()}
-    dig.update({f: hashlib.sha1(t.encode()).hexdigest() for f, t in new.items()})
+    new = {f: t.encode() if isinstance(t, str) else t for f, t in new.items()}
+    body = {hashlib.sha1(t).hexdigest(): (f, t) for f, t in new.items()}
+    dig.update({f: hashlib.sha1(t).hexdigest() for f, t in new.items()})
     code, d = N._req("POST", f"/sites/{site}/deploys", {"files": dig})
     if code not in (200, 201):
         raise SystemExit(f"{site}: Netlify said {code} {d}")
@@ -292,7 +293,7 @@ def sync(dry=False):
             else:                                      # Casey's: the tab shows the public page
                 for f in sorted(was):
                     h = _read(s["id"], f) if f == "/index.html" or f.endswith("_roadmap.html") else ""
-                    t = re.sub(r'(<a class="es-press" href=")[^"]*(" data-hash="#press-release")', rf"\g<1>{LIVE}\g<2>", h)
+                    t = re.sub(r'(<a class="es-press" href=")https:[^"]*(" data-hash="#press-release")', rf"\g<1>{LIVE}\g<2>", h)
                     if t != h:
                         put[f] = t
             if put and not dry:
