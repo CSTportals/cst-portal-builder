@@ -75,3 +75,7 @@ source of truth for the CST portal builder.
   Two Windows wording is separate.
 - Gold boxes (Casey, 31 Dec 2026, "Yes, this is the look!"): that text sits in two gold-bordered boxes with gold headings. Default for new
   builds; "window_gold": false keeps plain lines, and weekly_refresh.py keeps each live page on the look it has.
+- Official production (Casey, 1 Jan 2027): our 2026 volume is $284M (roadmap_story.CST_VOLUME), never $296M / $296.9M. Copied Snapshot pages and
+  fliers are corrected on the way in (official_volume); LOCK-checked.
+- Sample only so far (Casey, 1 Jan 2027): "pricing_third" puts Pricing Strategy third and Moving the Needle fourth on the Executive Summary;
+  "track_record_over" makes its track record link open the over $1.5M record.
